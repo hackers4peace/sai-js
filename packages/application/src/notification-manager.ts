@@ -82,15 +82,12 @@ export class NotificationManager extends EventTarget {
       return
     }
     this.streamMap.set(resourceId, response)
-    // The stream stays open until the network drops or the page closes, so
-    // subscribing must not wait for it — the caller only waits for the setup.
     void this.consumeStream(response.body).catch((error: unknown) => {
       console.error('notification stream failed:', receiveFrom, error)
     })
   }
 
   private async consumeStream(body: ReadableStream<Uint8Array>): Promise<void> {
-    // TODO remove from map on error or close, and reconnect
     const reader = body.getReader()
     const decoder = new TextDecoder()
     let buffer = ''
@@ -112,7 +109,6 @@ export class NotificationManager extends EventTarget {
           if (!line) {
             continue
           }
-          // discard the initial state notification (first line)
           if (!initialDiscarded) {
             initialDiscarded = true
             continue

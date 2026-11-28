@@ -16,16 +16,10 @@ const loadDataRegistration = loader(DataRegistration.fromJsonLd)
 import { CONTEXT, asScopeTerm, loader } from '@janeirodigital/interop-utils'
 import type { WhatwgFetch } from '@janeirodigital/interop-utils'
 
-/**
- * Whether the application registration has any access grants.
- */
 export function getGranted(data: ApplicationRegistrationData): boolean {
   return (data.hasDataGrant ?? []).length > 0
 }
 
-/**
- * Fetch all access grants of this application registration.
- */
 export async function getAccessGrants(
   data: ApplicationRegistrationData,
   fetch: WhatwgFetch
@@ -33,14 +27,6 @@ export async function getAccessGrants(
   return Promise.all((data.hasDataGrant ?? []).map((id) => loadGrant(id, fetch)))
 }
 
-/**
- * Iterate over the ids of the data instances described by this grant.
- * Dispatches based on scopeOfGrant.
- *
- * Application-only domain logic: the former data-model copy was removed and
- * components switched to an authorization-agent SPARQL-backed enumeration, so
- * this is the single home of the iterator.
- */
 export async function* getDataInstanceIterator(
   grant: GrantData,
   fetch: WhatwgFetch
@@ -71,10 +57,6 @@ export async function* getDataInstanceIterator(
   }
 }
 
-/**
- * Child instance ids referenced by a parent instance for a shape tree, via
- * the parent shape tree's reference predicate.
- */
 async function getChildInstanceIris(
   parentGrant: GrantData,
   parentId: string,

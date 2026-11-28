@@ -70,6 +70,8 @@ flowchart TB
 
 ## Example
 
+The example shows the original API shape. The current accessor for data owners is `getDataOwnersAsync`; the notes below describe the current methods.
+
 ```ts
 import { DatasetCore } from '@rdfjs/types';
 import { Application } from '@janeirodigital/interop-application';
@@ -187,6 +189,50 @@ class Task extends Custom {
   }
 })();
 ```
+
+## How it works
+
+### Application
+
+`Application.build(webId, applicationId, { fetch, randomUUID })` discovers the authorization agent for the WebID, the agent registration link, and the authorization redirect endpoint. Without an agent registration, `applicationRegistration` stays undefined and the app can send the user to `authorizationRedirectUri`. That URI carries the encoded `client_id`; `getShareUri(resourceIri)` also carries `resource`.
+
+`refreshRegistration` re-reads the registration link and its `hasDataGrant` links after the authorization flow. The authorization callback returns to the app before the Temporal workflows finish the grant generation and the registration projection, so the registration link may not exist yet and the grant links may be stale. The method sends `cache: 'no-store'` so the browser or an intermediary cannot answer with the pre-grant representation. Callers poll until `getGranted` reports the grants.
+
+`getDataOwnersAsync` fetches the grants and groups them by data owner. The synchronous `dataOwners` getter returns an empty array and is kept only for the old property shape; use the async accessor.
+
+`resourceOwners` returns the data owner ids. `resourceServers(resourceOwner, scope)` returns the storages with a grant for that owner and shape tree. `resources(resourceServer, scope)` returns the data instance ids from the grant and records them in `parentMap`; it rejects `Inherited` grants because their instances come from the parent grant.
+
+`canCreate`, `canCreateChild`, `canUpdate`, and `canDelete` check the matching grant for the `create`, `modify`, or `delete` access mode. `canCreateChild` uses the parent's resource server.
+
+`iriForNew(resourceServer, scope)` mints an identifier through the identifier strategy and runs the creation plan for an empty resource plus containment. The caller writes the representation afterwards. `iriForChild(parentId, scope)` mints under the parent's resource server and records the child. `findParent` returns the recorded parent, and `discoverDescription` wraps the description-resource discovery helper.
+
+### Grants and data instances
+
+`getGranted` reports whether the application registration has any `hasDataGrant` links. `getAccessGrants` loads all grants.
+
+`getDataInstanceIterator` yields data instance ids from a grant and dispatches on `scopeOfGrant`:
+
+- `AllFromRegistry` loads the data registration and yields its `contains` entries.
+- `SelectedFromRegistry` yields the grant's selected data instances.
+- `Inherited` loads the parent grant, walks its instances, and finds the child instances through the parent shape tree's reference predicate.
+- Any other scope throws.
+
+The iterator lives in this package. The former data-model copy was removed; components use the authorization-agent SPARQL enumeration instead.
+
+### Notifications
+
+`NotificationManager.build(authnFetch, authorizationAgentIri)` discovers the Web Push service and its VAPID key.
+
+`subscribeViaPush(subscription, topic)` posts a notification channel in JSON-LD to the service and returns the channel. It throws when no Web Push service is known. `unsubscribeFromPush(topic, channelId)` deletes the channel and returns whether the request succeeded.
+
+`subscribeToResource(resourceId)` reads the resource's notification channel from its `Link` header and opens the stream. A resource is subscribed once; a second call returns immediately. The stream stays open until the network drops or the page closes, so setup does not wait for consumption. Each event is dispatched as a `notification` CustomEvent with `detail.type` (the RDF type) and `detail.object` (the ActivityStreams object). The first line is the initial state notification and is discarded.
+
+## Known gaps
+
+- `applicationRegistration` should be renamed.
+- `iriForNew` should be renamed to `idForNew`.
+- The notification stream map is not cleaned up on error or close, and the stream does not reconnect yet.
+- The synchronous `dataOwners` getter is a compatibility stub; use `getDataOwnersAsync`.
 
 ## Funding
 

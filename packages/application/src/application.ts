@@ -54,7 +54,6 @@ export class Application {
 
   registrationIri?: string
 
-  // TODO rename
   applicationRegistration?: ApplicationRegistrationData
 
   public parentMap: Map<string, ParentInfo> = new Map()
@@ -99,16 +98,6 @@ export class Application {
     }
   }
 
-  /**
-   * Pull for updates after the authorization flow. The authorization callback
-   * returns the app to its own origin BEFORE the grant generation and the
-   * application-registration projection (Temporal workflows) land, so both the
-   * registration link (the authorization agent's `Link` header, present only
-   * once the registration resource exists) and its `hasDataGrant` links have to
-   * be re-read. `cache: 'no-store'` keeps an intermediary or the browser cache
-   * from answering with the pre-grant representation. Callers poll until
-   * `applicationRegistration` is [granted](./grant.ts).
-   */
   public async refreshRegistration(): Promise<void> {
     const fetch: WhatwgFetch = (input, init) => this.fetch(input, { ...init, cache: 'no-store' })
     this.registrationIri = await discoverAgentRegistration(this.authorizationAgentIri, fetch)
@@ -139,17 +128,10 @@ export class Application {
     return application
   }
 
-  /**
-   * Array of DataOwner instances out of all the data application can access.
-   * @public
-   */
   get dataOwners(): Array<DataOwnerData> {
     if (!this.applicationRegistration) {
       return []
     }
-    // Note: this is now lazy — fetches access grants each time
-    // The property access pattern changed from sync to async.
-    // Consumers should use getDataOwnersAsync() instead.
     return []
   }
 
@@ -264,7 +246,6 @@ export class Application {
     return grant ? grantAccessModes(grant).includes(CONTEXT.delete) : false
   }
 
-  // TODO: rename to idForNew
   public async iriForNew(resourceServer: string, scope: string): Promise<string> {
     const grant = await this.findGrant(resourceServer, scope)
     if (!grant) {
@@ -273,8 +254,6 @@ export class Application {
     const registration = grantRegistration(grant)
     const { strategy } = await this.identifierStrategies.resolve(grantStorage(grant))
     const id = strategy.mint({ parent: registration, isContainer: false })
-    // The creation plan creates the empty resource and the containment; the
-    // caller writes its representation afterwards.
     await executeCreationPlan(
       strategy.create({ parent: registration, identifier: id, isContainer: false }),
       this.fetch
