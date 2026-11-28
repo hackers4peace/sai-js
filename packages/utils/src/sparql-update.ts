@@ -2,11 +2,6 @@ import { discoverDescriptionResource } from './discovery.ts'
 import { toNQuads } from './jsonld.ts'
 import type { WhatwgFetch } from './whatwg-fetch.ts'
 
-/**
- * Serialize a JSON-LD document (with embedded context) as a SPARQL
- * `INSERT DATA` block body. Default-graph documents yield N-Triples (valid
- * Turtle); a named-graph document yields N-Quads.
- */
 export async function insertPatch(doc: Record<string, unknown>, base?: string): Promise<string> {
   return `INSERT DATA { ${await toNQuads(doc, base)} }`
 }
@@ -15,13 +10,6 @@ export async function deletePatch(doc: Record<string, unknown>, base?: string): 
   return `DELETE DATA { ${await toNQuads(doc, base)} }`
 }
 
-/**
- * PATCH the description resource of a container with a SPARQL update.
- *
- * The description resource is discovered via HEAD + Link header unless
- * `descriptionResourceIri` is provided. Throws if the patch fails, if the
- * discovery HEAD fails, or if no description resource can be discovered.
- */
 export async function applyPatch(
   containerIri: string,
   fetch: WhatwgFetch,
@@ -47,7 +35,6 @@ export async function applyPatch(
   }
 }
 
-/** Add a statement (JSON-LD document) to a container via SPARQL patch. */
 export async function addStatement(
   containerIri: string,
   fetch: WhatwgFetch,
@@ -56,7 +43,6 @@ export async function addStatement(
   await applyPatch(containerIri, fetch, await insertPatch(doc))
 }
 
-/** Remove a statement (JSON-LD document) from a container via SPARQL patch. */
 export async function removeStatement(
   containerIri: string,
   fetch: WhatwgFetch,
@@ -65,7 +51,6 @@ export async function removeStatement(
   await applyPatch(containerIri, fetch, await deletePatch(doc))
 }
 
-/** Replace a statement (JSON-LD document) in a container via SPARQL patch. */
 export async function replaceStatement(
   containerIri: string,
   fetch: WhatwgFetch,

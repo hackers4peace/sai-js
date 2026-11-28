@@ -1,16 +1,7 @@
 import { INTEROP, LWS, ODRL, SAI, SHAPETREES } from './namespaces.ts'
 
-/** URI of the bundled SAI wire context. */
 export const SAI_CONTEXT_URI = 'https://www.w3.org/ns/solid/interop-context/v1'
 
-/**
- * Bundled SAI wire context (`https://www.w3.org/ns/solid/interop-context/v1`).
- *
- * It defines every `interop:` term used by the frozen access request/grant
- * payloads so compaction emits bare keys. LWS terms (`storage`, envelope
- * types) come from the LWS context; ODRL policy terms come from the local ODRL
- * context.
- */
 export const saiContext = {
   '@context': {
     interop: 'http://www.w3.org/ns/solid/interop#',
@@ -48,8 +39,6 @@ export const saiContext = {
     },
     grants: { '@id': INTEROP.grants, '@type': '@id', '@container': '@set' },
 
-    // ODRL classes/terms used in profile positions that are not in every
-    // engine's ODRL context copy.
     Agreement: ODRL.Agreement,
     Request: ODRL.Request,
     Asset: ODRL.Asset,

@@ -7,18 +7,12 @@ import { odrlContext } from './odrl-context.ts'
 import { ODRL_ID_JAG_CONTEXT, odrlIdJagContext } from './odrl-id-jag-context.ts'
 import { saiContext } from './sai-context.ts'
 
-// Local type for the document loader result compatible with jsonld's RemoteDocument
 interface RemoteDocument {
   contextUrl?: string | null
   document: unknown
   documentUrl: string
 }
 
-/**
- * Wrapper around jsonld.toRDF to parse JSON-LD text into an N3 Store.
- * @param text Text to parse (JSON-LD)
- * @param source Base IRI
- */
 export const parseJsonld = async (text: string, source = ''): Promise<DatasetCore> => {
   const doc = JSON.parse(text)
   const dataset = await jsonld.toRDF(doc, {

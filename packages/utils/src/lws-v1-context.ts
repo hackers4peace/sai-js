@@ -1,26 +1,3 @@
-/**
- * Bundled copy of the LWS v1 JSON-LD context (`https://www.w3.org/ns/lws/v1`).
- *
- * Source: `lws-test-suite/lws-v1.context.json` (generated from
- * `w3c/lws-protocol/lws10-vocab/vocabulary.yml`). The context is not published
- * upstream yet, so SAI must resolve it locally — never over the network.
- *
- * Local fixes pending an upstream PR:
- * - `odrl:assignee` is coerced to `@type: @id` (otherwise the agent is stored
- *   as an RDF literal, breaking SPARQL joins and IRI comparisons).
- * - `odrl:target` gets a scoped context defining `value` as `lws:value`
- *   (`@type: @id`, `@container: @set`); the upstream context drops the target
- *   value array entirely during JSON-LD expansion.
- * - `storage` is defined at the top level (the upstream context only scopes it
- *   inside `AccessRequest`/`AccessGrant`); permission targets need the
- *   top-level term.
- * - the top-level `@protected` is removed so the LWS, ODRL, and SAI contexts
- *   can be composed in one document; nested scoped contexts stay protected.
- * - `AccessGrant`/`AccessRequest` scoped contexts declare `@container: '@set'`
- *   on `type` and `access`: a type-scoped context wins over the composed
- *   top-level definitions, so without them a grant frames with a scalar
- *   `type` and an object `access` instead of arrays.
- */
 export const lwsV1Context = {
   '@context': {
     id: '@id',

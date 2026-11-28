@@ -1,10 +1,3 @@
-/**
- * Bundled copy of the ODRL 2 JSON-LD context (http://www.w3.org/ns/odrl.jsonld).
- *
- * Local change: `uid` maps to `odrl:uid` (IRI-coerced) instead of `@id`, so
- * ODRL nodes can carry both `id` (@id) and `uid` (odrl:uid) with the same
- * value. This is required for the SAI wire shape.
- */
 export const odrlContext = {
   '@context': {
     odrl: 'http://www.w3.org/ns/odrl/2/',

@@ -43,12 +43,6 @@ export interface StorageIdentifierStrategy {
   create(args: CreateArgs): CreationPlan
 }
 
-/**
- * Flat LWS identifier strategy: every member is allocated directly under the
- * storage root as `{storageRoot}{uuid}`. Creation POSTs to the containing
- * resource with that UUID as the Slug; flat containers are created empty and
- * their description resource is patched afterwards.
- */
 export class FlatIdentifierStrategy implements StorageIdentifierStrategy {
   private readonly storageRoot: string
   private readonly randomUUID: () => string
@@ -82,7 +76,6 @@ export class FlatIdentifierStrategy implements StorageIdentifierStrategy {
           type: 'post',
           url: parent,
           headers,
-          // Containers ignore the representation; their description is patched.
           ...(isContainer ? {} : { body: body ?? [] }),
         },
         ...(isContainer && body !== undefined
@@ -100,7 +93,6 @@ async function serializeBody(body: unknown): Promise<string> {
   return JSON.stringify(await expandedJsonLd(body as Record<string, unknown>))
 }
 
-/** Execute a creation plan and return the identifier it created. */
 export async function executeCreationPlan(plan: CreationPlan, fetch: WhatwgFetch): Promise<string> {
   for (const step of plan.steps) {
     if (step.type === 'post') {
@@ -110,8 +102,6 @@ export async function executeCreationPlan(plan: CreationPlan, fetch: WhatwgFetch
         body: await serializeBody(step.body),
       })
       if (!response.ok) {
-        // TODO(idempotency): send Idempotency-Key and treat an existing
-        // identifier as a safe retry instead of failing on the duplicate UUID.
         throw new Error(`failed to create ${plan.identifier}: ${response.status}`)
       }
       const location = response.headers.get('Location')
@@ -150,11 +140,6 @@ export interface IdentifierStrategyResolver {
   forStorage(storageRoot: string): StorageIdentifierStrategy
 }
 
-/**
- * Resolves a storage through `rel="storage"` and its LWS storage description.
- * The cache is keyed by the exact URLs returned by discovery — identifiers are
- * not normalized. Root/strategy stability is assumed for the process lifetime.
- */
 export class CachingIdentifierStrategyResolver implements IdentifierStrategyResolver {
   private readonly byUrl = new Map<string, Promise<ResolvedStorage>>()
   private readonly byRoot = new Map<string, StorageIdentifierStrategy>()
@@ -210,8 +195,6 @@ export class CachingIdentifierStrategyResolver implements IdentifierStrategyReso
       throw new Error(`cannot discover the LWS storage root of ${storageUrl}`)
     }
 
-    // TODO(identifier-strategy): select the strategy advertised by the storage
-    // description. Flat is the only supported strategy for now.
     const randomUUID =
       this.randomUUID ??
       (() => {
@@ -235,7 +218,6 @@ function resolverFor(context: IdentifierStrategyContext): IdentifierStrategyReso
   )
 }
 
-/** Mint a new identifier for a member of `parent`. */
 export async function mintResource(
   parent: string,
   context: IdentifierStrategyContext & { randomUUID(): string },
@@ -245,7 +227,6 @@ export async function mintResource(
   return strategy.mint({ parent, isContainer })
 }
 
-/** Create a resource at an already-minted identifier. */
 export async function createResource(
   parent: string,
   identifier: string,
@@ -260,7 +241,6 @@ export async function createResource(
   )
 }
 
-/** Mint and create a new member, returning its identifier. */
 export async function createMintedResource(
   parent: string,
   context: IdentifierStrategyContext & { randomUUID(): string },

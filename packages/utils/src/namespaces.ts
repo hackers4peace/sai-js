@@ -115,7 +115,6 @@ export const INTEROP = createVocabulary(
 export const NOTIFY = createVocabulary(
   'http://www.w3.org/ns/solid/notifications#',
   'vapidPublicKey',
-  // notification channel terms (subscription + storage description)
   'topic',
   'sendTo',
   'channelType',
@@ -141,11 +140,6 @@ export const LDP = createVocabulary(
   'Resource'
 )
 
-/**
- * Linked Web Storage vocabulary. Flat storage keeps containment in metadata:
- * `lws:contains` on the container and `lws:partOf` on the child, independent
- * of the URI path (https://www.w3.org/ns/lws#).
- */
 export const LWS = createVocabulary(
   'https://www.w3.org/ns/lws#',
   'access',
@@ -166,10 +160,6 @@ export const LWS = createVocabulary(
   'StorageResource'
 )
 
-/**
- * ODRL 2 terms used by LWS access policies (action vocabulary + policy shape).
- * The canonical SAI access actions reuse these IRIs — see `ACCESS_ACTIONS`.
- */
 export const SAI = createVocabulary(
   'https://www.w3.org/ns/solid/sai#',
   'DataStorage',
@@ -211,13 +201,6 @@ export const ODRL = createVocabulary(
   'uid'
 )
 
-/**
- * The canonical SAI access actions (LWS Access Profile vocabulary):
- * `odrl:read`, `odrl:modify`, `lws:create`, `odrl:delete`.
- *
- * These are the only values allowed in `interop:accessMode` — ACL terms are
- * kept for ACR/ACP metadata only.
- */
 export const ACCESS_ACTIONS = {
   read: ODRL.read,
   modify: ODRL.modify,
@@ -297,11 +280,6 @@ export const SPACE = createVocabulary('http://www.w3.org/ns/pim/space#', 'Storag
 
 export const AS = createVocabulary(
   'https://www.w3.org/ns/activitystreams#',
-  // activities are typed RDF classes (see the OpenWiki `services/activity-lifecycle.md`) — `actor`
-  // (the registry owner, plain IRI on the wire), the as:target/as:object
-  // wire fields, and the ASV activity types carried beside the interop class
-  // in the `type` tuple (`['Activity', '<Class>', 'as:Accept']` — spelled as
-  // compact IRIs via the `as:` prefix in dataModelContext).
   'actor',
   'object',
   'target',

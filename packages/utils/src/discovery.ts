@@ -56,7 +56,6 @@ type CidService = {
   serviceEndpoint?: string
 }
 
-/** CID media type for WebID/ClientID service documents. */
 export const CID_ACCEPT = 'application/cid'
 
 function serviceTypeMatches(type: unknown, expected: string): boolean {
@@ -87,7 +86,6 @@ async function fetchCidServices(
   )
 }
 
-/** Find a service endpoint in a WebID/ClientID CID document. */
 export async function discoverCidService(
   resourceIri: string,
   fetch: WhatwgFetch,
@@ -135,33 +133,8 @@ export async function discoverAgentRegistration(
   return getAgentRegistrationIri(linkHeader)
 }
 
-/**
- * `Accept` for auxiliary-resource discovery HEADs (`rel="acl"`,
- * `rel="describedby"`). A concrete type is required: a **storage root**
- * answers a wildcard-only (or absent) `Accept` with the public LWS storage
- * description (`application/lws+cid`, `wildcardDescribes`), and that response
- * carries no auxiliary links — only the root container representation does
- * (see `LwsStorageDescriptionHandler`). Registry sets and pods are storage
- * roots under flat LWS, so this affects every registry-set ACL lookup. The
- * low-quality wildcard keeps non-RDF resources discoverable.
- */
 export const AUXILIARY_DISCOVERY_ACCEPT = 'text/turtle, application/ld+json;q=0.9, */*;q=0.1'
 
-/**
- * The parent container of `resourceIri`, from the LWS `up` link relation on a
- * HEAD response (LWS, §Containment; the storage's stored `lws:partOf`).
- *
- * This is what flat LWS storage requires: the parent is NOT derivable from the
- * IRI path (members are allocated directly under the storage root as UUIDs).
- * Returns `undefined` when the response has no `up` link (a storage root, an
- * auxiliary resource, or a server that does not implement LWS §Containment) —
- * the caller decides what that means.
- *
- * The wildcard-`Accept` warning in TODO §Gotchas applies to storage ROOTS
- * (they answer with the public storage description, which has no `up` link);
- * a data resource answers its own metadata, and the low-quality wildcard
- * keeps non-RDF (blob) instances discoverable too.
- */
 export async function upContainer(
   resourceIri: string,
   fetch: WhatwgFetch
@@ -178,8 +151,6 @@ export async function upContainer(
     return undefined
   }
   const up = getUp(linkHeader)
-  // the header is absolute in practice; resolve defensively so a relative
-  // reference can never leak out as a bogus identifier
   return up ? new URL(up, resourceIri).toString() : undefined
 }
 
@@ -234,16 +205,10 @@ export async function discoverStorageDescription(
   return getStorageDescription(linkHeader)
 }
 
-/** Media type of the LWS storage description resource (LWS, §Discovery and Binding). */
 export const LWS_STORAGE_DESCRIPTION_ACCEPT = 'application/lws+cid'
 
-/** The service type of the storage root in the LWS storage description. */
 const LWS_STORAGE_ROOT_TYPES = new Set(['StorageRoot', 'https://www.w3.org/ns/lws#StorageRoot'])
 
-/**
- * Discovers the storage a resource belongs to through the LWS `storage` link
- * relation (LWS, §Discovery and Binding).
- */
 export async function discoverLwsStorage(
   resourceIri: string,
   fetch: WhatwgFetch
@@ -259,7 +224,6 @@ export async function discoverLwsStorage(
   return getLwsStorage(linkHeader)
 }
 
-/** Fetches the LWS storage description (`application/lws+cid`). */
 export async function fetchLwsStorageDescription(
   storage: string,
   fetch: WhatwgFetch
@@ -277,19 +241,12 @@ export async function fetchLwsStorageDescription(
   return (await response.json()) as Record<string, unknown>
 }
 
-/**
- * The storage types advertised by an LWS storage description. The SAI context
- * aliases `sai:DataStorage` and `sai:RegistryStorage` to the bare terms
- * `DataStorage` and `RegistryStorage`, so accept both the compact and the
- * expanded IRI.
- */
 export function descriptionStorageTypes(description: Record<string, unknown>): Array<string> {
   const raw = description.type
   const types = Array.isArray(raw) ? raw : raw ? [raw] : []
   return types.filter((type): type is string => typeof type === 'string')
 }
 
-/** Whether the storage description advertises `type` (compact alias or expanded IRI). */
 export function descriptionHasStorageType(
   description: Record<string, unknown>,
   type: string
@@ -300,7 +257,6 @@ export function descriptionHasStorageType(
   )
 }
 
-/** The exact `StorageRoot` service endpoint advertised by the description. */
 export function storageRootFromDescription(
   description: Record<string, unknown>
 ): string | undefined {
@@ -322,12 +278,6 @@ export function storageRootFromDescription(
   return undefined
 }
 
-/**
- * Resolves the storage root of a resource through LWS discovery:
- * `rel="https://www.w3.org/ns/lws#storage"` → storage description → the
- * `StorageRoot` service entry. The endpoint is used verbatim — no URL
- * normalization or trailing-slash changes.
- */
 export async function lwsStorageRoot(
   resourceIri: string,
   fetch: WhatwgFetch
@@ -343,14 +293,6 @@ export async function lwsStorageRoot(
   return storageRootFromDescription(description)
 }
 
-/**
- * The storage root of a resource, resolved through LWS discovery only
- * (`rel="storage"` → `StorageRoot` service). Callers that need a definite
- * answer (grant `hasStorage`, registry labels) handle `undefined` themselves —
- * the Solid `space:Storage` fallback is gone: every data and registry pod in
- * this deployment advertises the LWS storage link, and the auth server is an
- * authorization server, not a storage.
- */
 export async function requireLwsStorageRoot(
   resourceIri: string,
   fetch: WhatwgFetch

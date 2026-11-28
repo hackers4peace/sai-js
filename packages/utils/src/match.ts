@@ -1,13 +1,5 @@
 import type { DatasetCore, Quad, Term } from '@rdfjs/types'
 
-/**
- *
- * @param dataset
- * @param subject
- * @param predicate
- * @param object
- * @param graph
- */
 export const getOneMatchingQuad = (
   dataset: DatasetCore,
   subject?: Term,
