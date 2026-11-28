@@ -35,27 +35,14 @@ const DEFAULT_SCOPE = ['openid', 'webid']
 const DEFAULT_RENEWAL_MARGIN = 30_000
 
 export interface BrowserSessionOptions {
-  /** Default OpenID provider, e.g. `https://auth.docker/` (a trailing slash is optional). */
   issuer: string
-  /** Client identifier the app is registered under (`client_id`). */
   clientId: string
-  /** The page the authorization code flow returns to. */
   redirectUrl: string
-  /** Persists the pending flow and the session (IndexedDB in the browser, memory in tests). */
   store: KeyValueStore
-  /**
-   * Send DPoP proofs for the session access token. Defaults to `true`; set to
-   * `false` to keep the flow on a bearer access token while DPoP is rolled out
-   * one credential at a time. The LWS chain keeps its own DPoP binding either way.
-   */
   dpop?: boolean
-  /** Underlying fetch (discovery, token and resource requests). */
   fetch?: WhatwgFetch
-  /** Scopes to request. Defaults to `openid webid` (+ `offline_access` when supported). */
   scope?: Array<string>
-  /** Clock, injectable for tests. */
   now?: () => number
-  /** Renew the access token this many milliseconds before it expires. Defaults to 30s. */
   renewalMargin?: number
 }
 
@@ -66,32 +53,16 @@ export interface BrowserSessionInfo {
 }
 
 export interface BrowserSession {
-  /** The issuer of the current session (the default one before login). */
   readonly issuer: string
   readonly clientId: string
   readonly webId: string | undefined
-  /**
-   * The client's single DPoP key pair. Non-extractable; the same one signs the
-   * session token's proofs and the ID-JAG exchange.
-   */
   readonly dpopKeyPair: CryptoKeyPair | undefined
-  /** Whether session requests send DPoP proofs (see {@link BrowserSessionOptions.dpop}). */
   readonly dpop: boolean
   readonly isLoggedIn: boolean
-  /**
-   * The session's DPoP-bound access token, refreshed with the refresh token
-   * when it is about to expire. It is the credential the app exchanges at its
-   * authorization server for ID-JAGs, so it needs to be sender-constrained with
-   * `cnf` (DPoP) or restricted to that server with `aud`.
-   */
   accessToken(): Promise<string>
-  /** Starts an authorization code flow and returns the URL to navigate to. */
   login(issuer?: string): Promise<string>
-  /** Completes the flow from the redirect URL the provider sent the browser to. */
   handleRedirect(url: string): Promise<BrowserSessionInfo>
-  /** Loads a stored session (refreshing it when needed). */
   restore(): Promise<BrowserSessionInfo | undefined>
-  /** `fetch` that presents the session's DPoP-bound access token. */
   fetch: WhatwgFetch
   logout(): Promise<void>
 }
@@ -127,19 +98,6 @@ function sessionInfo(session: StoredSession): BrowserSessionInfo {
   return { issuer: session.issuer, clientId: session.clientId, webId: session.webId }
 }
 
-/**
- * A Solid-OIDC browser session the LWS client owns end to end.
- *
- * One non-extractable DPoP key pair is generated when the flow starts and is
- * used for everything afterwards: the authorization code token request, the
- * session's `.sai` requests and the ID-JAG exchange at the UAS. The access
- * token it obtains is the app's LWS authentication credential, so the UAS
- * verifies possession of the same key instead of trusting a bearer token.
- *
- * No third-party session library is involved: `oauth4webapi` runs the
- * authorization code + PKCE flow, and {@link createDpopProof} signs resource
- * requests.
- */
 export function createBrowserSession(options: BrowserSessionOptions): BrowserSession {
   const baseFetch = options.fetch ?? globalThis.fetch
   const now = options.now ?? (() => Date.now())
@@ -244,7 +202,6 @@ export function createBrowserSession(options: BrowserSessionOptions): BrowserSes
     return updated
   }
 
-  /** The session's access token, refreshed when it is about to expire. */
   async function accessToken(): Promise<string> {
     const session = await load()
     if (!session) {
@@ -263,8 +220,6 @@ export function createBrowserSession(options: BrowserSessionOptions): BrowserSes
       throw new Error(`${issuerId} does not advertise an authorization endpoint`)
     }
 
-    // The one key pair for this session: token requests, `.sai` and the
-    // ID-JAG exchange all use it (and it never leaves WebCrypto).
     const keyPair = await createDpopKeyPair(false)
     const codeVerifier = generateRandomCodeVerifier()
     const state = generateRandomState()
@@ -366,12 +321,9 @@ export function createBrowserSession(options: BrowserSessionOptions): BrowserSes
   }
 
   const sessionFetch: WhatwgFetch = async (input, init) => {
-    // Capture the caller's span (the storage request's `sai.lws.*` root) before
-    // the first await; async context is not preserved by StackContextManager.
     const activeSpan = trace.getSpan(context.active())
     const token = await accessToken()
     const request = new Request(input, init)
-    // The body (if any) has to be reusable for the refreshed retry.
     const retry = request.clone()
     const keyPair = current?.keyPair
     if (!keyPair) {
