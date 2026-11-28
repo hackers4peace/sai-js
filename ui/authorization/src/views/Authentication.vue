@@ -99,9 +99,6 @@ const showPassword = ref(false)
 const handle = ref('')
 const step = ref('signIn')
 
-// The answer belongs to `checkedHandle`, not to `handle`: a pending check must
-// not reuse the previous answer (that rendered every unchecked handle as "is
-// already taken") and `undefined`/rejected checks must not be read as "taken".
 const checkedHandle = ref<string>()
 const checkedAvailable = ref(false)
 const checkFailed = ref(false)
@@ -143,7 +140,6 @@ watch(
   },
   { immediate: true }
 )
-// a new input invalidates the previous failure, not just the previous answer
 watch(handle, () => {
   checkFailed.value = false
 })
@@ -171,9 +167,6 @@ const errors = computed(() => {
 async function signIn() {
   const signedIn = await coreStore.signIn(email.value, password.value)
   if (signedIn) {
-    // a login during an OIDC interaction answers with the interaction's resume
-    // URL: following it brings the browser back (here to the authorization
-    // screen) with the account session
     if (signedIn.location) {
       window.location.href = signedIn.location
     } else {
@@ -192,6 +185,5 @@ async function signUp() {
   if (await bootstrapAccount(handle.value)) {
     coreStore.navigateHome()
   }
-  // if (await coreStore.linkWebId(webId)) coreStore.navigateHome()
 }
 </script>

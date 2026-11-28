@@ -1,4 +1,3 @@
-// Composables
 import { createRouter, createWebHistory } from 'vue-router'
 
 import { getWebId } from '@/effect'
@@ -12,64 +11,59 @@ const routes = [
       {
         path: '',
         name: 'dashboard',
-        component: () => import(/* webpackChunkName: "dashboard" */ '@/views/Dashboard.vue'),
+        component: () => import('@/views/Dashboard.vue'),
         children: [
           {
             path: '/applications',
             name: 'application-list',
-            component: () =>
-              import(/* webpackChunkName: "application-list" */ '@/views/ApplicationList.vue'),
+            component: () => import('@/views/ApplicationList.vue'),
           },
           {
             path: '/social-agents',
             name: 'social-agent-list',
-            component: () =>
-              import(/* webpackChunkName: "social-agent-list" */ '@/views/SocialAgentList.vue'),
+            component: () => import('@/views/SocialAgentList.vue'),
           },
           {
             path: '/roles',
             name: 'role-list',
-            component: () => import(/* webpackChunkName: "role-list" */ '@/views/RoleList.vue'),
+            component: () => import('@/views/RoleList.vue'),
           },
           {
             path: '/role',
             name: 'role',
-            component: () => import(/* webpackChunkName: "role" */ '@/views/Role.vue'),
+            component: () => import('@/views/Role.vue'),
           },
           {
             path: '/data-registries',
             name: 'data-registry-list',
-            component: () =>
-              import(/* webpackChunkName: "data-registry-list" */ '@/views/DataRegistryList.vue'),
+            component: () => import('@/views/DataRegistryList.vue'),
           },
           {
             path: '/authorizations',
             name: 'authorizations',
-            component: () =>
-              import(/* webpackChunkName: "authorizations" */ '@/views/Authorizations.vue'),
+            component: () => import('@/views/Authorizations.vue'),
           },
           {
             path: '/settings',
             name: 'settings',
-            component: () => import(/* webpackChunkName: "settings" */ '@/views/Settings.vue'),
+            component: () => import('@/views/Settings.vue'),
           },
           {
             path: '/invitation',
             name: 'invitation',
-            component: () => import(/* webpackChunkName: "invitation" */ '@/views/Invitation.vue'),
+            component: () => import('@/views/Invitation.vue'),
           },
         ],
       },
       {
         path: '/authorize',
         name: 'authorization',
-        component: () =>
-          import(/* webpackChunkName: "authorization" */ '@/views/Authorization.vue'),
+        component: () => import('@/views/Authorization.vue'),
       },
       {
         path: '/login',
         name: 'login',
-        component: () => import(/* webpackChunkName: "authn" */ '@/views/Authentication.vue'),
+        component: () => import('@/views/Authentication.vue'),
       },
     ],
   },

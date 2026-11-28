@@ -57,7 +57,6 @@ const appStore = useAppStore()
 
 const enableNotificationsLoading = ref(false)
 
-/** registry views target the switched context, not just the user (org-admin §2.6) */
 const currentContext = computed(() => appStore.context ?? coreStore.userId)
 
 await coreStore.getPushSubscription()
@@ -68,7 +67,6 @@ async function enableNotifications() {
   enableNotificationsLoading.value = false
 }
 
-// TODO: act differently depending on message.data
 navigator.serviceWorker.addEventListener('message', (message) => {
   appStore.listSocialAgents(true)
   appStore.listSocialAgentInvitations(true)

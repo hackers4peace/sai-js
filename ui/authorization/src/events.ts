@@ -2,29 +2,11 @@ import { useAppStore } from '@/store/app'
 
 import { getRuntimeConfig } from './runtime-config'
 
-/**
- * Client for the always-open NDJSON event stream (`GET /.sai/events`),
- * driven by the activity lifecycle (pending → done) on the auth server
- * (see openwiki/ui/authorization-ui.md).
- *
- * - connects with the account cookie, like the RPC calls in store/core.ts
- * - parses NDJSON lines and dispatches completion-driven store refreshes
- * - auto-reconnects with backoff on error/close; heartbeat-timeout detection
- * - on first open and every reconnect triggers a full store refresh (the
- *   server never replays missed events — openwiki/ui/authorization-ui.md)
- */
-
 export interface ActivityEvent {
   id: string
-  /** the typed activity tuple — `['Activity', '<Class>', <as:*>]` */
   type: Array<string>
-  /** as:target — absent on classes whose changed-record id rides the embedded
-   *  object (`InvitationCreated` + re-pins); present elsewhere */
   target?: string
-  /** as:actor — plain IRI (the registry owner the activity was written to) */
   actor?: string
-  /** as:object — live-link IRI / snapshot POJO (the matching anchor for the
-   *  step-1 create claim — the echoed pre-minted invitation id) */
   object?: unknown
   createdAt: string
   status: 'pending' | 'done'
@@ -44,41 +26,22 @@ let backoff = INITIAL_BACKOFF_MS
 let lastDataAt = 0
 let stopped = false
 
-/** The full store refresh run on first connect and on every reconnect. */
 function fullRefresh() {
   const appStore = useAppStore()
   void appStore.listSocialAgents(true)
   void appStore.listApplications(true)
   void appStore.listRoles(true)
   void appStore.listSocialAgentInvitations(true)
-  // recover a done-row missed while the stream was disconnected (the C0
-  // authorization view may still show revoked rows)
   void appStore.refreshAuthorizations()
 }
 
-/** The registry owner an activity was written to — `actor` (as:actor, plain
- * IRI) on every activity. Phase 3 forwards org-context activities onto the
- * admin's stream keyed by the admin's webId (R3 of org-admin-feature.md
- * §3.3) — the UI must refresh only the context the event belongs to.
- */
 function registryOwner(activity: ActivityEvent): string | undefined {
   return activity.actor
 }
 
-/**
- * Completion-driven refresh — maps the completed activity's type to the
- * store refetches (§5 of the plan). `pending` events are ignored for now
- * (optional "applying changes…" indicator, out of scope).
- */
 function handleActivity(activity: ActivityEvent) {
   const appStore = useAppStore()
-  // track every activity (pending → done) — the step-0 tracker; claims bind
-  // a user-triggered action to its activity (create: the echoed as:object id)
   appStore.recordActivity(activity)
-  // terminal resolutions (see the OpenWiki `services/activity-lifecycle.md`) — the class IS the
-  // outcome and never gets an `activityCompleted`, so react to the row at
-  // ANY status: the REQUESTER's outgoing badge/list clears as soon as the
-  // granted/archived Add lands (no done-row to wait for)
   const owner = registryOwner(activity)
   if (
     activity.type.includes('AccessRequestGranted') ||
@@ -93,15 +56,9 @@ function handleActivity(activity: ActivityEvent) {
   if (activity.status !== 'done') {
     return
   }
-  // org-context events arrive on the admin's stream for every org the user
-  // administers — refresh only the context that owns the activity; switching
-  // contexts already performs a full refresh (switchContext)
   if (owner && appStore.currentContext() !== owner) {
     return
   }
-  // dispatch on the type discriminant — the grantee kind is resolved in the
-  // store, so authorization done-rows refresh the agent/application lists; a
-  // revocation additionally re-reads the C0 authorization list
   if (
     activity.type.includes('AuthorizationGranted') ||
     activity.type.includes('AuthorizationRevoked')
@@ -109,8 +66,6 @@ function handleActivity(activity: ActivityEvent) {
     void appStore.listApplications(true)
     void appStore.listSocialAgents(true)
     if (activity.type.includes('AuthorizationRevoked')) {
-      // the workflow deletes the selected DAs asynchronously — only now is the
-      // C0 list authoritative; re-read the grantee the view last loaded
       void appStore.refreshAuthorizations()
     }
   } else if (
@@ -124,31 +79,18 @@ function handleActivity(activity: ActivityEvent) {
     void appStore.listSocialAgents(true)
     void appStore.listSocialAgentInvitations(true)
   } else if (activity.type.includes('InvitationAccepted')) {
-    // the acceptor's workflow built the acceptor → inviter registration;
-    // refresh the context's agent list (e.g. the org's list for a
-    // peer-owned invitation accepted by an admin — admin-invitation-receive)
     void appStore.listSocialAgents(true)
     void appStore.listSocialAgentInvitations(true)
   } else if (activity.type.includes('InvitationCreated')) {
-    // step 1: the capabilityUrl is learned from the invitation resource after
-    // completion (never from an RPC or activity) — the done-row refresh does
-    // exactly that via the invitation list
     void appStore.listSocialAgentInvitations(true)
   } else if (
     activity.type.includes('NeedBasedAccessRequestSent') ||
     activity.type.includes('NeedBasedAccessRequestReceived')
   ) {
-    // requester side: sent → the outgoing request is now pending on Kim's side;
-    // owner side: received → a new pending request has landed in the registry.
-    // Both sides refresh the social-agents list so the UI reflects the pending
-    // request state (e.g. a "pending" badge next to Kim in Alice's list, and the
-    // incoming request entry in Kim's list).
     void appStore.listSocialAgents(true)
   } else if (activity.type.includes('DelegatedGrantsUpdated')) {
     void appStore.listSocialAgents(true)
   } else if (
-    // org-admin (Phase 1/3): the admin marker lands via the grant workflow —
-    // refresh the context's agent list so toggle-admin flags stay current
     activity.type.includes('AdminAuthorizationGranted') ||
     activity.type.includes('AdminAuthorizationRevoked')
   ) {
@@ -166,7 +108,7 @@ function handleMessage(line: string) {
       handleActivity(message.activity)
     }
   } catch {
-    // a malformed line must not break the stream
+    return
   }
 }
 
@@ -210,8 +152,6 @@ async function open() {
     lastDataAt = Date.now()
     fullRefresh()
 
-    // heartbeat-timeout detection: no data for several heartbeats → the
-    // connection is dead; abort it so the close handler schedules a reconnect
     heartbeatWatchdog = setInterval(() => {
       if (Date.now() - lastDataAt > HEARTBEAT_TIMEOUT_MS) {
         controller?.abort()
@@ -235,7 +175,7 @@ async function open() {
       }
     }
   } catch {
-    // aborted (timeout/stop) or network error — reconnect unless stopped
+    return
   } finally {
     if (!stopped) {
       scheduleReconnect()
@@ -243,13 +183,11 @@ async function open() {
   }
 }
 
-/** Open the stream (after sign-in — `coreStore.userId` set). */
 export function startEvents() {
   stopped = false
   void open()
 }
 
-/** Close the stream (on sign-out / unmount). */
 export function stopEvents() {
   stopped = true
   clearTimers()

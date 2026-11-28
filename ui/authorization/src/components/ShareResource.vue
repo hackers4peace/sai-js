@@ -142,9 +142,6 @@ const existingGrantees = computed(() =>
   props.socialAgents.filter((agent) => directIds.value.has(agent.id))
 )
 
-// an agent can hold access directly AND through a granted role (both facts are
-// reported by the server); role members are not offered as new grantees — the
-// role grant already covers them (one grant per member on the server side)
 const potentialGrantees = computed(() =>
   props.socialAgents.filter(
     (agent) => !directIds.value.has(agent.id) && !roleMemberIds.value.has(agent.id)

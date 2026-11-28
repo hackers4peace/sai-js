@@ -13,10 +13,7 @@
       </v-card-subtitle>
       <v-card-actions>
         <v-spacer />
-        <!-- promote/demote admins: org context — fellow admins of the org;
-             personal context (Phase 5, org-admin-feature.md) — the user's
-             OWN admins, so a regular user can manage their own registry set.
-             `agent.admin` is the direct marker in both contexts. -->
+
         <v-btn
           :disabled="inOrgContext && agent.admin && adminCount <= 1"
           :prepend-icon="agent.admin ? 'mdi-shield-remove-outline' : 'mdi-shield-plus-outline'"
@@ -40,8 +37,6 @@
           {{ $t('data') }}
           <template v-if="agent.accessRequestsSent.length > 0" #append>
             <v-badge inline color="warning">
-              <!-- direction icon + count via the custom badge slot (Vuetify
-                   renders `icon` and `content` mutually exclusively) -->
               <template #badge>
                 <v-icon icon="mdi-outbox" size="small" />
                 {{ agent.accessRequestsSent.length }}
@@ -121,10 +116,6 @@ appStore.listSocialAgents()
 appStore.listSocialAgentInvitations()
 const showAdd = ref(false)
 
-/** Open incoming request count + the access-button target: a SINGLE open
- *  request keeps the direct-to-authorization flow (`request: <iri>` opens
- *  the approval screen); multiple requests route to the peer detail where
- *  each entry is approvable (see the OpenWiki `services/activity-lifecycle.md`). */
 function accessRoute(agent: { id: string; accessRequestsReceived: ReadonlyArray<string> }) {
   if (agent.accessRequestsReceived.length === 1) {
     return {
@@ -135,13 +126,8 @@ function accessRoute(agent: { id: string; accessRequestsReceived: ReadonlyArray<
   return { name: 'data-registry-list', query: { agent: agent.id } }
 }
 
-/** switching contexts re-targets the list; the last-admin disable applies to
- *  an org context only (Phase 5: in the personal context the owner remains —
- *  the RPC guard is skipped there, so demoting the last admin is allowed) */
 const inOrgContext = computed(() => !!appStore.context && appStore.context !== coreStore.userId)
 
-/** last-admin guard: refuse to demote the only remaining admin in an org
- *  context (the RPC enforces it there too) */
 const adminCount = computed(() => appStore.socialAgentList.filter((agent) => agent.admin).length)
 
 function copyCapabilityUrl(invitation: Schema.Type<typeof SocialAgentInvitation>) {

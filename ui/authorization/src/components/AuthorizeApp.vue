@@ -347,7 +347,6 @@ const props = defineProps<{
 
 const granteeId = computed(() => props.application?.id ?? props.agent?.id ?? props.role!.id)
 
-// TODO add stepper to support multiple top level access needs
 const accessNeed = computed(() => props.authorizationData.accessNeedGroup.needs[0])
 
 const alternativeLang = ref(props.authorizationData.accessNeedGroup.lang)
@@ -367,9 +366,6 @@ watch(accessNeed, (need) => {
 
 watch(alternativeLang, (selectedLang) => {
   langLoading.value = true
-  // preserve the current query (the request approval entry or the explicit
-  // access need group) — the needs come from the request's embedded copy or
-  // accessNeedGroupIri, never from agent registrations
   const request = route.query.request
   const needs = route.query.needs
   appStore.getAuthoriaztion(
@@ -389,7 +385,6 @@ interface Agent {
   scope: Scope
 }
 
-// TODO: add proper type from sai-api-messages
 function buildAgentsIndex(data: typeof props.authorizationData.dataOwners): Record<string, Agent> {
   const index: Record<string, Agent> = {}
   for (const agent of data) {
@@ -413,7 +408,6 @@ interface Registration {
   shapeTree: string
 }
 
-// TODO: add proper type from sai-api-messages
 function buildRegistrationsIndex(
   data: typeof props.authorizationData.dataOwners
 ): Record<string, Registration> {
@@ -445,7 +439,6 @@ interface SelectableDataInstance {
 
 const dataInstancesIndex = reactive<Record<string, SelectableDataInstance>>({})
 
-// TODO: add proper type from sai-api-messages
 function addDataInstancesToIndex(
   agentId: string,
   registrationId: string,
@@ -482,12 +475,6 @@ function setScopeForAgents(scope: PropagatingScope): void {
   }
 }
 
-/**
- * Apply the requested scope of a pending access request: preselect the
- * specific instances (or the registration) the requester asked for, instead
- * of defaulting the owner's whole data set to `all`. The owner can still
- * widen or narrow the selection before authorizing.
- */
 async function applyRequestedSelections(): Promise<void> {
   const requested = props.authorizationData.accessNeedGroup.needs.filter(
     (need) => need.dataInstances?.length || need.dataRegistration
@@ -496,7 +483,6 @@ async function applyRequestedSelections(): Promise<void> {
     return
   }
 
-  // a specific request is not an implicit "all of my data" grant
   topLevelScope.value = 'agent'
   setScopeForAgents('none')
   panelsOpened.value = ['top']
@@ -541,8 +527,6 @@ async function applyRequestedSelections(): Promise<void> {
     try {
       await loadDataInstances(registration.agent, registration.id, false)
     } catch {
-      // the requested target is not readable in this context; leave the
-      // registration unselected for the owner to choose
       continue
     }
     for (const instance of findRegistrationDataInstances(registration.id)) {
@@ -553,11 +537,8 @@ async function applyRequestedSelections(): Promise<void> {
   }
 }
 
-// TODO: make propagation independent of DOM
 onMounted(async () => {
   initRolesIndex()
-  // set default to current user (they may not own data in this authorization,
-  // e.g. approving an access request in an org context)
   if (props.agent || props.role) {
     topLevelScope.value = 'agent'
     setScopeForAgents('none')
@@ -627,7 +608,6 @@ function toggleOneInstance(instanceId: string) {
   const instance = dataInstancesIndex[instanceId]
   const registration = registrationsIndex[instance.registration]
   if (registration.scope === 'some') {
-    // UI is also disabling the element
     dataInstancesIndex[instanceId].selected = !dataInstancesIndex[instanceId].selected
   }
 }
@@ -735,7 +715,6 @@ function chooseIcon(access: ReadonlyArray<Schema.Type<typeof IRI>>): string {
   return 'mdi-euey-outline'
 }
 
-// TODO throw error if required need is not satisfied
 function createDataAuthorizations(
   need: Schema.Type<typeof AccessNeed>,
   parent?: Schema.Type<typeof AccessNeed>
@@ -815,7 +794,6 @@ function createDataAuthorizations(
 }
 
 function authorize(granted = true) {
-  // UI also disables the authorize button
   if (granted && activeTab.value === 'roles' && statsForRoles() === 0) {
     throw new Error('Use granted = false if no data is being shared')
   }
@@ -852,11 +830,6 @@ function authorize(granted = true) {
   }
 }
 
-// activity-first: the store claims the AuthorizationGranted activity the
-// moment the RPC ack resolves (the app-shell snackbar then tracks pending →
-// done) — navigate away from the authorization screen at that point; the
-// store's eager post-RPC list refetch plus the done-event fullRefresh keep
-// the target list fresh
 watch(
   () => appStore.activitySnackbar.claim,
   async (claim) => {
@@ -864,13 +837,6 @@ watch(
       return
     }
     if (props.redirect) {
-      // two ways in: the app sent the browser to its authorization redirect
-      // endpoint (`?client_id=` — there is no OIDC interaction to finish), or
-      // this screen IS the OIDC interaction (unified authN/authZ, no
-      // `client_id` in the query), which has to be completed with the consent.
-      // The first returns to the app's own callback endpoint; the grant
-      // generation and the registration projection still have to land, so the
-      // app pulls for them once it is back.
       const callbackEndpoint = route.query.client_id
         ? props.application?.callbackEndpoint
         : undefined

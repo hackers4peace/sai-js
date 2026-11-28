@@ -63,7 +63,6 @@ appStore.listApplications()
 const addDialog = ref(false)
 const addClientId = ref('')
 
-// https://acme.pod.docker/projectron/vue
 function addApplication() {
   addDialog.value = false
   if (addClientId.value) {

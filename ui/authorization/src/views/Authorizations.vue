@@ -146,8 +146,6 @@ const grantee = computed(() =>
   typeof route.query.grantee === 'string' ? route.query.grantee : undefined
 )
 
-// ── selection (C2): parent toggles its inheritance descendants; the revoke
-// dialog calls the authorization-level RPC — grants are never targeted ──
 const selection = reactive(new Set<string>())
 const confirmRevoke = ref(false)
 const revoking = ref(false)
@@ -228,7 +226,6 @@ async function revoke() {
     selection.clear()
     confirmRevoke.value = false
   } catch (error) {
-    // typed `AuthorizationRevocationFailure`: show the code (C4 / D11)
     const code = (error as { code?: string } | undefined)?.code
     revokeError.value = code ? $t('revocation-failed-code', { code }) : $t('revocation-failed')
   } finally {
@@ -272,8 +269,6 @@ const groups = computed<Array<AuthorizationGroup>>(() => {
     }
   }
 
-  // Build the tree once across the whole list: a child whose own `dataOwner`
-  // is missing still nests under its parent and joins the parent's group.
   const seen = new Set<string>()
   const nodesFor = (root: DataAuthorization): Array<AuthorizationNode> => {
     const nodes: Array<AuthorizationNode> = []
@@ -298,7 +293,6 @@ const groups = computed<Array<AuthorizationGroup>>(() => {
     nodes.push(...nodesFor(root))
     byOwner.set(key, nodes)
   }
-  // malformed cycle: the unreachable remainder renders at the root
   for (const authorization of sorted) {
     if (seen.has(authorization.id)) {
       continue
@@ -368,8 +362,6 @@ function dataOwnerLabel(dataOwner?: string): string {
   if (dataOwner === coreStore.userId) {
     return $t('me')
   }
-  // the current context (personal or org) is a data owner but is not part of
-  // the social-agent list; the context switcher already carries its label
   const contextLabel = appStore.contexts.find((entry) => entry.webId === dataOwner)?.label
   if (contextLabel) {
     return contextLabel
@@ -392,15 +384,12 @@ watch(
   { immediate: true }
 )
 
-// a refreshed list (eager or done-event) invalidates the old selection
 watch(
   () => appStore.authorizationList,
   () => selection.clear()
 )
 
 onMounted(() => {
-  // labels for the subject and the data owners (the lists may not be loaded on
-  // a direct navigation / reload)
   void appStore.listSocialAgents()
   void appStore.listApplications()
 })

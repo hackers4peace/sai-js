@@ -9,15 +9,10 @@ import type { PushSubscription } from 'web-push'
 import { getRuntimeConfig } from './runtime-config'
 import { UiTracingLive } from './tracing'
 
-// Create the client
 const makeClient = Effect.gen(function* () {
   return yield* RpcClient.make(rpcGroup)
 })
 
-// `/.sai/api` answers an unauthenticated request with a non-NDJSON 4xx body,
-// which the NDJSON transport cannot read: without `filterStatusOk` the RPC call
-// never settles and the authorization UI stays blank instead of the router
-// guard sending the browser to `/login`.
 const AuthFetch = Layer.effect(
   HttpClient.HttpClient,
   Effect.map(HttpClient.HttpClient, HttpClient.filterStatusOk)
@@ -33,10 +28,6 @@ const AuthFetch = Layer.effect(
   )
 )
 
-// RPC transport + the web OTel provider that exports the browser spans.
-// The URL is read when the layer is built (first RPC), not at import: this
-// module is imported by the router before main.ts has loaded config.json, and
-// reading it eagerly throws "Runtime config not loaded" (blank page).
 const AuthLayer = Layer.mergeAll(
   Layer.unwrapEffect(
     Effect.sync(() =>

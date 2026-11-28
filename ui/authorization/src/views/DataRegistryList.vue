@@ -60,9 +60,6 @@
       </v-card-title>
     </v-card>
 
-    <!-- peer detail — open access requests (see the OpenWiki `services/activity-lifecycle.md`):
-         incoming approval entries + outgoing sent requests, one action per
-         request (approve/archive any of them — the multi-request future) -->
     <v-card
       v-if="
         agent && (agent.accessRequestsReceived.length > 0 || agent.accessRequestsSent.length > 0)
@@ -160,13 +157,6 @@ watch(
   { immediate: true }
 )
 
-// Access-state changes while ON this view must re-fetch the agent's data
-// registries: the profile refreshes on activity events (grant detected,
-// archived, direct share — `DelegatedGrantsUpdated`, revoke), and the data
-// this user can see from the agent depends on exactly that access state.
-// The route watcher above covers the first load; this covers in-place
-// changes (the reported gap: the approved request clears after the event
-// streamed, but the granted registries never appeared until re-navigation).
 watch(
   () => agent.value,
   async (next, prev) => {

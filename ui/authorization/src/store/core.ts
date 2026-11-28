@@ -37,12 +37,6 @@ export const useCoreStore = defineStore('core', () => {
     { immediate: true }
   )
 
-  /**
-   * Signs in. A login that is part of an OIDC interaction answers with the
-   * interaction's resume URL (`location`), which the browser has to follow to
-   * finish the interaction; a login outside an interaction has none.
-   * Returns `undefined` when the email/password combination is rejected.
-   */
   async function signIn(
     email: string,
     password: string
@@ -110,7 +104,6 @@ export const useCoreStore = defineStore('core', () => {
       body: JSON.stringify({ webId: userId.value }),
     })
     const data = await webIdResponse.json()
-    // this is required to update the OIDC interaction
     const confirmResponse = await fetch(data.location, {
       credentials: 'include',
       redirect: 'manual',

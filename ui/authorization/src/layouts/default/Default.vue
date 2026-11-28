@@ -6,7 +6,7 @@
         SAI
       </v-app-bar-title>
       <v-spacer />
-      <!-- org-admin context switcher: personal context + each administered org -->
+
       <v-select
         v-model="currentContext"
         :items="contextItems"
@@ -21,10 +21,6 @@
     </v-app-bar>
     <router-view />
 
-    <!-- activity indicator (step 0): the latest claimed activity — spinner +
-         yellow while pending, ✓ + light green on done, auto-hides 5s after
-         completion (the store schedules the hide; timeout=-1 keeps pending
-         visible until the workflow finishes) -->
     <v-snackbar
       v-model="appStore.activitySnackbar.visible"
       :color="
@@ -75,7 +71,6 @@ const currentContext = computed({
   set: (webId: string) => void appStore.switchContext(webId),
 })
 
-/** the snackbar label for the claimed activity class (map + class-name fallback) */
 const activityLabel = computed(() => {
   const claim = appStore.activitySnackbar.claim
   if (!claim) {
@@ -85,7 +80,6 @@ const activityLabel = computed(() => {
   return key ? $t(key) : claim.type
 })
 
-// prime the switcher list once the user is known (personal-context discovery)
 watch(
   () => coreStore.userId,
   (userId) => {

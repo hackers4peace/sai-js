@@ -55,10 +55,6 @@ watch(
       return
     }
     if (!cId || Array.isArray(cId)) {
-      // Advance the interaction (WebID pick) before anything app-specific is
-      // rendered: the resume rotates the interaction cookie to the consent
-      // step, and a consent fetched against the consumed pick step answers
-      // without OIDC controls.
       await coreStore.setWebId()
       clientId.value = await coreStore.getClientInfo()
       await appStore.listApplications()
@@ -88,11 +84,6 @@ watch(
         throw new Error('only one agent is allowed')
       }
       agentId.value = webid
-      // the approval entry (authorization-granting.md §6.8): a social-agent
-      // authorization ALWAYS originates from a pending need-based access
-      // request — the group comes from its embedded copy. There is no other
-      // group source (registrations carry none) and no producer builds a
-      // bare `?webid=` entry, so a missing request is a malformed entry.
       const request = route.query.request
       if (!request || Array.isArray(request)) {
         throw new Error('a social-agent authorization requires an access request')

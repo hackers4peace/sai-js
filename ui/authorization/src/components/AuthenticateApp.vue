@@ -24,7 +24,6 @@ const props = defineProps<{
 }>()
 
 async function cancel() {
-  // TODO: cancel interaction
   if (props.application?.callbackEndpoint) {
     window.location.href = props.application?.callbackEndpoint
   }
