@@ -10,7 +10,7 @@ const monorepoRoot = path.resolve(__dirname, '../..')
  * GitHub Pages (project site) uses a subpath — set in the deploy workflow via
  * ASTRO_SITE and ASTRO_BASE_PATH. Local dev: unset → defaults below and base "/".
  */
-const site = process.env.ASTRO_SITE || 'https://janeirodigital.org'
+const site = process.env.ASTRO_SITE || 'https://sai.js.org'
 const base = process.env.ASTRO_BASE_PATH || '/'
 
 export default defineConfig({

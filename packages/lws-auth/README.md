@@ -1,8 +1,8 @@
 # LWS auth
 
-[![CI](https://github.com/janeirodigital/sai-js/actions/workflows/ci.yml/badge.svg)](https://github.com/janeirodigital/sai-js/actions/workflows/ci.yml)
+[![CI](https://github.com/hackers4peace/sai-js/actions/workflows/ci.yml/badge.svg)](https://github.com/hackers4peace/sai-js/actions/workflows/ci.yml)
 [![Matrix chat](https://badges.gitter.im/gitterHQ/gitter.png)](https://app.gitter.im/#/room/#solid_specification:gitter.im)
-[![MIT license](https://img.shields.io/github/license/janeirodigital/sai-js)](https://github.com/janeirodigital/sai-js/blob/main/LICENSE)
+[![MIT license](https://img.shields.io/github/license/hackers4peace/sai-js)](https://github.com/hackers4peace/sai-js/blob/main/LICENSE)
 
 Client-side LWS authorization: a DPoP-bound authentication credential becomes an ID-JAG for one resource authorization server, then a storage access token. The package runs in browsers and Node, keeps the DPoP private key non-extractable, and never sends the authentication credential to a storage. See `openwiki/architecture/lws-auth.md` for the flow.
 

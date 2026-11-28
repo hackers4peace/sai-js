@@ -1,5 +1,15 @@
 {
   "name": "sai-authz-ui",
+  "author": {
+    "name": "elf Pavlik",
+    "email": "elf-pavlik@hackers4peace.net"
+  },
+  "contributors": [
+    {
+      "name": "Maciej Samoraj",
+      "email": "maciej.samoraj@gmail.com"
+    }
+  ],
   "version": "0.1.0",
   "scripts": {
     "dev": "vite",

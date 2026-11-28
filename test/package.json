@@ -9,7 +9,16 @@
     "dagger:test": "vitest run --no-file-parallelism",
     "dagger:debug": "node --inspect-brk=0.0.0.0:9240 ../node_modules/vitest/vitest.mjs run --no-file-parallelism"
   },
-  "author": "",
+  "author": {
+    "name": "elf Pavlik",
+    "email": "elf-pavlik@hackers4peace.net"
+  },
+  "contributors": [
+    {
+      "name": "Maciej Samoraj",
+      "email": "maciej.samoraj@gmail.com"
+    }
+  ],
   "license": "MIT",
   "devDependencies": {
     "@elfpavlik/lws-auth": "0.1.0",

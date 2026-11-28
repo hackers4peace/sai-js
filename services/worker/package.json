@@ -4,7 +4,16 @@
   "version": "0.1.0",
   "description": "",
   "scripts": {},
-  "author": "",
+  "author": {
+    "name": "elf Pavlik",
+    "email": "elf-pavlik@hackers4peace.net"
+  },
+  "contributors": [
+    {
+      "name": "Maciej Samoraj",
+      "email": "maciej.samoraj@gmail.com"
+    }
+  ],
   "license": "MIT",
   "dependencies": {
     "@elfpavlik/sai-components": "file:../../packages/components"

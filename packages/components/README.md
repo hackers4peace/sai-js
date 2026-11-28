@@ -1,8 +1,8 @@
 # SAI components
 
-[![CI](https://github.com/janeirodigital/sai-js/actions/workflows/ci.yml/badge.svg)](https://github.com/janeirodigital/sai-js/actions/workflows/ci.yml)
+[![CI](https://github.com/hackers4peace/sai-js/actions/workflows/ci.yml/badge.svg)](https://github.com/hackers4peace/sai-js/actions/workflows/ci.yml)
 [![Matrix chat](https://badges.gitter.im/gitterHQ/gitter.png)](https://app.gitter.im/#/room/#solid_specification:gitter.im)
-[![MIT license](https://img.shields.io/github/license/janeirodigital/sai-js)](https://github.com/janeirodigital/sai-js/blob/main/LICENSE)
+[![MIT license](https://img.shields.io/github/license/hackers4peace/sai-js)](https://github.com/hackers4peace/sai-js/blob/main/LICENSE)
 
 Community Solid Server components for the SAI authorization agent, registry, data, and id services. The package contains the HTTP handlers, the services layer behind the RPC API, Temporal workflows and activities, the LWS token-chain pieces, access-control readers, and per-pod storage routing. It builds with `tsc` and `componentsjs-generator`.
 

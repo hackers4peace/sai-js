@@ -29,7 +29,16 @@
     "config/"
   ],
   "keywords": [],
-  "author": "",
+  "author": {
+    "name": "elf Pavlik",
+    "email": "elf-pavlik@hackers4peace.net"
+  },
+  "contributors": [
+    {
+      "name": "Maciej Samoraj",
+      "email": "maciej.samoraj@gmail.com"
+    }
+  ],
   "license": "MIT",
   "dependencies": {
     "@comunica/query-sparql-rdfjs": "^5.4.1",

@@ -1,8 +1,8 @@
 # Authorization UI
 
-[![CI](https://github.com/janeirodigital/sai-js/actions/workflows/ci.yml/badge.svg)](https://github.com/janeirodigital/sai-js/actions/workflows/ci.yml)
+[![CI](https://github.com/hackers4peace/sai-js/actions/workflows/ci.yml/badge.svg)](https://github.com/hackers4peace/sai-js/actions/workflows/ci.yml)
 [![Matrix chat](https://badges.gitter.im/gitterHQ/gitter.png)](https://app.gitter.im/#/room/#solid_specification:gitter.im)
-[![MIT license](https://img.shields.io/github/license/janeirodigital/sai-js)](https://github.com/janeirodigital/sai-js/blob/main/LICENSE)
+[![MIT license](https://img.shields.io/github/license/hackers4peace/sai-js)](https://github.com/hackers4peace/sai-js/blob/main/LICENSE)
 
 Vue 3 and Vuetify front end for the SAI authorization agent. It talks to `/.sai/api` over Effect RPC with NDJSON, subscribes to the `/.sai/events` stream, and supports personal and organization contexts, application authorization, resource sharing, roles, invitations, access requests, push notifications, and browser tracing.
 

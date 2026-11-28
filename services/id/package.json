@@ -4,7 +4,16 @@
   "version": "0.1.0",
   "description": "serves WebID, soon CID",
   "license": "MIT",
-  "author": "",
+  "author": {
+    "name": "elf Pavlik",
+    "email": "elf-pavlik@hackers4peace.net"
+  },
+  "contributors": [
+    {
+      "name": "Maciej Samoraj",
+      "email": "maciej.samoraj@gmail.com"
+    }
+  ],
   "type": "module",
   "main": "http.ts",
   "scripts": {

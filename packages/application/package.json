@@ -2,23 +2,19 @@
   "name": "@janeirodigital/interop-application",
   "version": "1.0.0-rc.31",
   "description": "Top-level module for applications confirming to Solid Application Interoperability specification",
+  "author": {
+    "name": "elf Pavlik",
+    "email": "elf-pavlik@hackers4peace.net"
+  },
   "contributors": [
-    {
-      "name": "elf Pavlik",
-      "email": "elf-pavlik@hackers4peace.net"
-    },
     {
       "name": "Maciej Samoraj",
       "email": "maciej.samoraj@gmail.com"
-    },
-    {
-      "name": "Ángel Araya",
-      "email": "angel.araya@janeirodigital.com"
     }
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/janeirodigital/sai-js.git"
+    "url": "https://github.com/hackers4peace/sai-js.git"
   },
   "license": "MIT",
   "type": "module",

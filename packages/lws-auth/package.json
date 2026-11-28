@@ -1,5 +1,15 @@
 {
   "name": "@elfpavlik/lws-auth",
+  "author": {
+    "name": "elf Pavlik",
+    "email": "elf-pavlik@hackers4peace.net"
+  },
+  "contributors": [
+    {
+      "name": "Maciej Samoraj",
+      "email": "maciej.samoraj@gmail.com"
+    }
+  ],
   "version": "0.1.0",
   "description": "LWS authorization client: DPoP-bound access token -> ID-JAG -> storage access token (openwiki/architecture/lws-auth.md)",
   "license": "MIT",

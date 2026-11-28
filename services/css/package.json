@@ -5,7 +5,16 @@
   "description": "",
   "main": "index.js",
   "scripts": {},
-  "author": "",
+  "author": {
+    "name": "elf Pavlik",
+    "email": "elf-pavlik@hackers4peace.net"
+  },
+  "contributors": [
+    {
+      "name": "Maciej Samoraj",
+      "email": "maciej.samoraj@gmail.com"
+    }
+  ],
   "license": "MIT",
   "dependencies": {
     "@solid/community-server": "8.0.0-alpha.2",
