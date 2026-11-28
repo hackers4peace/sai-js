@@ -1,11 +1,13 @@
 ---
 type: architecture
 title: Deferred and open designs
-description: Design decisions that are recorded but not implemented — creation-metadata auditing, the n3 dependency decision, the components/Temporal extraction options, and the open JSON-LD context split.
-tags: [design, backlog, auditing, n3, refactoring, json-ld]
+description: Design decisions that are recorded but not implemented — creation-metadata auditing, the n3 dependency decision, the components/Temporal extraction options, the open JSON-LD context split, creating an organization, requesting access on behalf of an organization, and the journeys still unverified in an org context.
+tags: [design, backlog, auditing, n3, refactoring, json-ld, org, context]
 sources:
   - id: openwiki-source-c0205b43a17c234bb2f8a74c
     resource: repo://docs/jsonld.md
+  - id: openwiki-source-6028df227cf0c5e36d839191
+    resource: repo://environments/data/registry.trig
   - id: openwiki-source-5b54a58d1b51cd490b0e7162
     resource: repo://package.json
   - id: openwiki-source-fc4b5fd3338ed5d4ced2af52
@@ -16,8 +18,16 @@ sources:
     resource: repo://packages/components/src/ActivityWebhookHandler.ts
   - id: openwiki-source-f61ceb613541bbcadb627564
     resource: repo://packages/components/src/InvitationHandler.ts
+  - id: openwiki-source-3e8f48f62968e08a27cd3572
+    resource: repo://packages/components/src/services/Account.ts
+  - id: openwiki-source-452244fad48fe4fdb39195dd
+    resource: repo://packages/components/src/services/Context.ts
   - id: openwiki-source-c4233c9bce7ccb07d3edd54a
     resource: repo://packages/components/src/services/ReciprocalMirror.ts
+  - id: openwiki-source-ec9b01d4f49d308517fdc575
+    resource: repo://packages/components/src/services/ShareResource.ts
+  - id: openwiki-source-7cd34df70d8c46bce104c371
+    resource: repo://packages/components/src/services/SocialAgentRegistry.ts
   - id: openwiki-source-03c71d0f7eed5c1f113d08e3
     resource: repo://packages/components/src/temporal/workflows/grants.ts
   - id: openwiki-source-42b7781fbb51339433b3e01d
@@ -34,10 +44,16 @@ sources:
     resource: repo://packages/utils/test/match.test.ts
   - id: openwiki-source-04f6a81cd8f58552c8dfc86f
     resource: repo://services/id/cid.ts
-generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
+  - id: openwiki-source-0d7251d8ee3022c78e8a71bc
+    resource: repo://test/org-context.test.ts
+  - id: openwiki-source-1de1cb7b4e5904caddca9b5c
+    resource: repo://ui/authorization/src/store/app.ts
+  - id: openwiki-source-172b310dc5b668a3d7d2c391
+    resource: repo://ui/authorization/src/views/DataRegistryList.vue
+generated: { by: "pi", at: "2026-11-28T20:26:32.997Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-28T14:19:28.935Z
+    at: 2026-11-28T20:26:32.997Z
 ---
 
 # Deferred and open designs
@@ -167,7 +183,75 @@ the `@protected` rollout once data instances stop remapping `label`, an
 assertion that every write payload key expands to a predicate, and `@import`
 composition. None of these changes the current wire behaviour.
 
-## 5. Status summary
+## 5. Organization lifecycle and context coverage
+
+An organization is an agent with its own registry set and pods, and the only way into it
+is [`resolveContext`](../../packages/components/src/services/Context.ts): the personal
+context is returned unconditionally, while an org context requires the signed-in user's
+registration of that org to carry a reciprocal `interop:hasAdminGrant` (`isAdminOf`).
+Nothing in the API creates one; the two open items below are the gaps.
+
+### 5.1 Creating an organization (TODO)
+
+What exists: account bootstrap provisions exactly one account from a handle —
+`AccountService.startBootstrapAccount` derives the WebID and both pods, and the workflow's
+five find-first activities create the Fuseki datasets, the data bucket and key, the endpoint
+records, the bootstrap TriG and the account records
+([`services/Account.ts`](../../packages/components/src/services/Account.ts)). Organization
+registry sets appear only as fixtures in the test environment
+([`environments/data/registry.trig`](../../environments/data/registry.trig)), and
+`test/org-context.test.ts` reads the seeded ACME and YoYo sets. There is no RPC, workflow,
+or UI path that creates an organization, its registry set, or the first
+`AdminAuthorizationGrant`.
+
+Decision needed: whether an org is a second account the individual bootstraps, an
+operator-provisioned account, or a new workflow; who owns the org WebID before the first
+admin exists; and how the reciprocal marker is established in both registries so the
+context can be switched into. Until then an org context is only reachable when someone
+else has already registered the user as its admin.
+
+### 5.2 Requesting access on behalf of an organization (TODO)
+
+What exists: both request RPCs write into the selected context, so `recordAccessRequest`
+stamps `actor`, `grantee` and `grantedBy` from `ctx.webId` and records the request in the
+org's own registry set
+([`services/ShareResource.ts`](../../packages/components/src/services/ShareResource.ts)).
+The UI cannot reach that path: the "Request access" button, the "Access requested" state and
+the Archive list are all rendered from `agent.accessRequestsSent`
+([`views/DataRegistryList.vue`](../../ui/authorization/src/views/DataRegistryList.vue)), and
+`getSocialAgents` fills that list only when the context is the signed-in user
+([`services/SocialAgentRegistry.ts`](../../packages/components/src/services/SocialAgentRegistry.ts)).
+The store passes `currentContext()` to `requestAccess`/`archiveAccessRequest`, so a view that
+offered them in an org context would work
+([`store/app.ts`](../../ui/authorization/src/store/app.ts)).
+
+Decision needed: read the sent list from the selected context's activity registry (which
+also makes org requests visible), or keep outgoing requests personal and add a separate org
+request surface; and confirm that archiving an org request is an admin action, which the
+context gate already implies.
+
+### 5.3 Journeys still unverified in an org context
+
+The org-context integration suite covers discovery, registry-set resolution, context
+authorization, owner identity, admin gating and the last-admin guard, peer granted data, the
+org's own data plane, sharing an org instance, and authorizing a social agent over the org's
+data ([`test/org-context.test.ts`](../../test/org-context.test.ts)). The following are not
+pinned in an org context, only in the personal one or not at all:
+
+- authorizing an **application** over the org's data (the social-agent path is tested);
+- approving or denying an incoming access request in an org context;
+- listing and revoking the org's authorizations;
+- role update, role delete and the membership regrant (only role creation and listing are
+  tested);
+- sharing an org resource with a **role**;
+- language picking in either context.
+
+No Playwright spec switches into an org context, so the context switcher, the org-owned
+write paths and the org read plane are covered by integration and component tests only. The
+journey-by-journey status lives in
+[Supported user journeys and per-context availability](user-journeys.md).
+
+## 6. Status summary
 
 Specific-instance access requests (#135) are implemented and therefore no longer
 listed here; see
@@ -185,9 +269,14 @@ those readers use.
 | Temporal extraction | all Temporal code still in components; cycle decision open | #136 |
 | Residual components logic | engine predicates, admin marker, admin-grant materialization, session `findRegistration` reads | #104–#107 |
 | JSON-LD context split | global dictionary plus per-model frames; language-map models still on the context-wide frame | `docs/jsonld.md` §6.7, §8 |
+| Organization creation | no path; bootstrap covers the signed-in account only | this page §5.1 |
+| Request access on behalf of an org | RPC writes to the selected context, but the UI affordances read a personal-only list | this page §5.2 |
+| Org-context coverage | application authorization, request approval, listing/revocation, role update/delete, role sharing, localization unverified | this page §5.3 |
 
 ## Related pages
 
+- [Supported user journeys and per-context availability](user-journeys.md) — the
+  journey matrix these gaps belong to.
 - [Access request wire profile and need resolution](access-request-profile.md) —
   the implemented specific-instance and plain LWS request paths.
 - [Architecture overview](overview.md) — package topology and the dependency

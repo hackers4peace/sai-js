@@ -1,11 +1,10 @@
 ---
-type: data-model
-title: JSON-LD read/write layer
-description: The JSON-LD transport in packages/utils: the fetch boundary that resolves every base IRI, frame-as-schema with @explicit term lists, the set-term contract, Framed* readers and projectNode, selector and multi-id frames, language maps, the expanded write path, container creation, and tracing.
-tags: [json-ld, transport, framing, typescript, solid]
+type: "Reference"
+title: "JSON-LD read/write layer"
+openwiki_generated: true
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-28T14:19:28.935Z
+    at: 2026-11-28T20:26:32.997Z
 sources:
   - id: openwiki-source-82daddf07d8ad3efedbe52d2
     resource: repo://packages/authorization-agent/src/activity-registry.ts
@@ -23,8 +22,8 @@ sources:
     resource: repo://packages/utils/src/sparql-update.ts
   - id: openwiki-source-228968b8fb4f70750899249e
     resource: repo://packages/utils/src/whatwg-fetch.ts
-generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 ---
+
 
 # JSON-LD read/write layer
 

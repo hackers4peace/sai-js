@@ -35,8 +35,12 @@ sources:
     resource: repo://packages/components/src/DurableWebhookEmitter.ts
   - id: openwiki-source-20f656c24c37f213c002731b
     resource: repo://packages/components/src/index.ts
+  - id: openwiki-source-bc6348a5e5c2ba0a1275d82e
+    resource: repo://packages/components/src/temporal/activities/webhook-delivery.ts
   - id: openwiki-source-55f67d07018be4b3c4161eb1
     resource: repo://packages/components/src/temporal/queues.ts
+  - id: openwiki-source-4b9eeba4dd0aabcf86743edc
+    resource: repo://packages/components/src/temporal/workflows/webhook-delivery.ts
   - id: openwiki-source-04f6a81cd8f58552c8dfc86f
     resource: repo://services/id/cid.ts
   - id: openwiki-source-2fd7b9e9b2c7414ea65e9cc2
@@ -46,7 +50,7 @@ sources:
 generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-28T14:19:28.935Z
+    at: 2026-11-28T20:26:32.997Z
 ---
 
 # Auxiliary services

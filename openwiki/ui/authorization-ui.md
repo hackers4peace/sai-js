@@ -4,6 +4,8 @@ title: Authorization UI
 description: The Vue 3 + Vuetify + Pinia authorization console — entrypoint, router and pages, Pinia stores, the @effect/rpc client, the NDJSON events stream, localization, and PWA push.
 tags: [ui, vue, vuetify, pinia, effect, pwa]
 sources:
+  - id: openwiki-source-bd75eaf04aa4e6c706ab491f
+    resource: repo://ui/authorization/e2e/support.ts
   - id: openwiki-source-791f6c3ba8bda98bd2981258
     resource: repo://ui/authorization/src/components/AuthorizeApp.vue
   - id: openwiki-source-a3fc2fbd28c4b3f035ac208f
@@ -26,10 +28,10 @@ sources:
     resource: repo://ui/authorization/src/views/SocialAgentList.vue
   - id: openwiki-source-1f2b0c598f24062f7708088d
     resource: repo://ui/authorization/vite.config.ts
-generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
+generated: { by: "pi", at: "2026-11-28T20:26:32.997Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-28T14:19:28.935Z
+    at: 2026-11-28T20:26:32.997Z
 ---
 
 # Authorization UI
@@ -59,6 +61,23 @@ resolver), and `/login`. A global guard calls `getWebId()` and redirects to
   (org context or own webId), `switchContext` with revert-on-error, and the
   activity snackbar/claim tracker. Most actions pass `currentContext()` as the
   RPC `context` argument.
+
+### Contexts in the UI
+
+- The context switcher is populated only while the current context equals the
+  signed-in user (`listSocialAgents` builds `contexts` inside that guard), so an
+  org context is entered from the personal one and a rejected switch reverts.
+- The request-access, "access requested" and archive affordances in
+  `DataRegistryList.vue` are rendered from `agent.accessRequestsSent`. The
+  service fills that list only for the personal context, so an org admin sees
+  neither the button nor any outgoing request; the RPC would still accept the
+  org context.
+- Activity rows are filtered by `currentContext()`: a done row whose `actor` is
+  not the current context is ignored (`events.ts`), and org activities arrive on
+  the admin's personal stream with the org as actor.
+
+Journey-by-journey coverage is in
+[Supported user journeys and per-context availability](../architecture/user-journeys.md).
 
 ## RPC client and events stream
 
@@ -170,7 +189,15 @@ with 20 s expect timeouts for cold pods and traces, screenshots and video on for
 every test. The specs cover login during an auth redirect, invitation
 acceptance, the need-based access request flow, the authorization list, and the
 vuejectron share flow; `e2e/support.ts` and `e2e/fixtures.ts` hold the browser
-and seeding helpers. The suite runs under Dagger through `dagger call
+and seeding helpers. The specs are individual-context only — each signs a seeded
+individual account in and never switches context — so org behaviour is covered
+by the vitest and component suites. The suite runs under Dagger through `dagger call
 playwright` (red runs fail) or `dagger call playwright-report` (always exports
 the HTML report and traces). See
 [Integration test suite](../testing/integration-tests.md#browser-e2e).
+
+## Related pages
+
+- [Supported user journeys and per-context availability](../architecture/user-journeys.md)
+- [Org-context data plane](../services/org-context.md)
+- [Integration test suite](../testing/integration-tests.md)

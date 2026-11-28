@@ -6,6 +6,10 @@ tags: [lws, oauth, token-exchange, id-jag, tracing, browser, sai]
 sources:
   - id: openwiki-source-dc0056d569331f0bd8143f65
     resource: repo://packages/components/src/builders/sessionManager.ts
+  - id: openwiki-source-95310ca3c4786b5a5c369581
+    resource: repo://packages/components/src/IdJagSubjectTokenVerifier.ts
+  - id: openwiki-source-759ab06bf1f6a0b228effe16
+    resource: repo://packages/components/src/IdJagTokenHandler.ts
   - id: openwiki-source-9e48de6d257af7bddeefbf7f
     resource: repo://packages/components/src/tracing/http-capture.cjs
   - id: openwiki-source-03d6c784ce18f515fdbcf364
@@ -14,6 +18,8 @@ sources:
     resource: repo://packages/lws-auth/src/fetch.ts
   - id: openwiki-source-20fab4f5c9ab14dbd2f69cdd
     resource: repo://packages/lws-auth/src/session.ts
+  - id: openwiki-source-71141913d0e025039b47e142
+    resource: repo://packages/lws-auth/src/tokens.ts
   - id: openwiki-source-6dd9e9dc8e0e3ba3136c4d10
     resource: repo://packages/utils/src/lws-auth.ts
   - id: openwiki-source-e4d066b2ebcf6881274f4339
@@ -23,7 +29,7 @@ sources:
 generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-28T14:19:28.935Z
+    at: 2026-11-28T20:26:32.997Z
 ---
 
 # LWS auth client and tracing

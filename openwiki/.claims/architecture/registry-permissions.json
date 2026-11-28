@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c449dbc4c3b1997708ab7bc874ca112059d1bd41c2b9a3e2661cf7e181a1bfb1",
+  "pageVersion": "sha256:eb3030075a04788f05026f7fd064800941716a7679e61aa914bb05b5190de5d2",
   "claims": [
     {
       "id": "claim_40159922917c4b2ab043138e6c325951",
@@ -27,8 +27,12 @@
       "statement": "AdminGrant resources and their ACRs are written by the org's own session in the org's GrantRegistry; the admin's UAS does not write grant resources.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/activities/admin.ts#L193-L235",
-          "version": "repo-lines-v1:sha256:6bdd9fe7da6fc8c4c6c369d076b1ed23504b37c8628ebe2e7e551e37b2a45ff1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkY2EzMWMwN2M5OTI0MWMwMTM2OTVkYjhiMjM4MDc0YmQ5NmQwNTBmODVjYTQ1OGU5NmNhYmJmZmQxOGE1NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4OTVhYjhiMTIyOTczMDhjM2M5YzdhN2UxN2NkZGVhOGU1NGIyYmIwODcxOTc2OWM1OTJmODA2ZmMzNTE4NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0NmMyYWZlODE4OTE0ZmRlNjdkN2MyOGRiZWY5ZDc5OWY1NTQwMGRiN2Y3ZmY3M2RmY2EwMmJhZjNmMDYzMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1N2MwNTE0YmQxM2U0NzI4NDNmMTU4MGNkMWNiMzIyODkzN2RhNTUxMTMxOTljNWFmMWY2NmViYmQwMDcxMTkifQ"
+          "resource": "repo://packages/components/src/temporal/activities/admin.ts#L163-L212",
+          "version": "repo-lines-v1:sha256:c64602668bf5a13d128c36163d06e6ea7f11abe12ab74e0a50ad457b828f940d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkY2EzMWMwN2M5OTI0MWMwMTM2OTVkYjhiMjM4MDc0YmQ5NmQwNTBmODVjYTQ1OGU5NmNhYmJmZmQxOGE1NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2MDhiNzExNzIyMzNkZDY1NGI2ZmM3NjM1MjRkOWQyNzg4MzViYzMzMGVhNTU2YzgwMjZhMjBlZjM2Yzc1ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyMGEzZjdhODZhMWQzYTg4MDI3NGExN2ZlMmQ0M2VkYzMwMTBiNzQ2MjQyOTQ4NmQzOWM0NDI0MGRhMTZiNmYifQ"
+        },
+        {
+          "resource": "repo://packages/components/src/temporal/activities/admin.ts#L214-L227",
+          "version": "repo-lines-v1:sha256:9471b8db8157dc91fa39b7a66645d0aa4beef4204d6add0c734b409046dc7ee3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YWYyZTNmNDYwMWVhYmRkYTEwNmQwMjMzZTYwNmRkNjE1NzY0Y2RjMWQxYzRkYjFjYWRlZmZmNTJlYjMyZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0MGM1ZDNkYzNhNzczMDc5M2M4OTI3OTQ4YjU1OTY2NDIwN2Y3OWJhODc3NzNjMjE1MDA0NDMxOTYyZmQ0ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlNDdhM2I5NDNkZWM0YjY5OWRmMTY1ZWRlOGZlYTM2YWE1MDBhYjFkZDI1ZWUzNDVkM2Q5ODQwNTkwZDQ2MmEifQ"
         }
       ]
     },
@@ -37,28 +41,28 @@
       "statement": "Data-registry enforcement uses SPARQL over the storage owner's registry-pod dataset and exchange-minted owner/admin scopes, not an admin HTTP fetch of grant resources.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/SaiAuthorizationManager.ts#L40-L114",
-          "version": "repo-lines-v1:sha256:1af8f8128809f2b1536a3124fd0c6db6b261e318b9263d7a74d2f06d224278ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMmEyZjk5NmYwOGU2ODBiZDI5MjEzNWE2ZmE0OTc4YmRhMjZlNjAyZDg0ZjMzY2IxZDU5NDc3NWQ0MzA0YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3YjU0NGZkODUxMWFlNGMyOTFjMzNjNWU0NjFhNDQ1ZDczZGM3OGJmMzBkOTBhYjM5OGNiNDljZTgwMjNiZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://packages/components/src/SaiAuthorizationManager.ts#L47-L96",
+          "version": "repo-lines-v1:sha256:f8de5bd1af1585394f884d7b78750a39c0154f157529d14499644eff34275225:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNzQ2ZjRlMTg2ZTA1N2MzMDI3MDc3ZTlkYTEzY2NjYTRjN2U2YjRiNzk1YzE2YTgyNDAyMWRhNGFkOTdkYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxYTRmOWVlMTUwNWE3NGUyNDg1MTU2ZjA5OTM4NWQ4NTk5NGQ2OWFhYmFhYjI0ZjAyNjNhMzYzNWViNDE3YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         },
         {
-          "resource": "repo://packages/components/src/StorageExchangeAccessPolicy.ts#L50-L100",
-          "version": "repo-lines-v1:sha256:f0f1697a91212a730ee2fe8557a7bcf004d6ad849c5f8e989c8f20de76890dc5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0ZWZlOGEzNGNlYmU4NWViYTU5NDE1YzU1ODA3N2I0YTUyMmVlY2NmNGUzODJhNmE2M2UzYTc3MzNiNjUwMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiMjEzMGUxNDk4YTY0YjYzMzA4NjY4ZGZiMDQ5OTFkZjA4ZWIzZTFmMzA1MmUzZmM1ODgwMmZkMjZhZWViNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5NjgwYjZhZGQ2OGI2NGM3MjhiMTMyYjU2ZTM0NGU5OGVjOTYzYzZmYzAxYTFlNTAxNWQ4N2E3MmUyNDJjNDQifQ"
+          "resource": "repo://packages/components/src/StorageExchangeAccessPolicy.ts#L36-L62",
+          "version": "repo-lines-v1:sha256:a3e275253b1838c696ac66bc84804288eed30e740f98f5494557719c5c8020e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxYjE2MzgxMjlkNDY0YzkxMzgyMWUwMTZkMjI4MTk5YTAzODk0NjY2NmZhNjkwMWE3ODVjZDkzZjcxMzM2NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MjIwZDFjOTgyNmFiYTNiYzc2MTRjOWQ4MDMyZDY3MDU1M2ZhZmI1ZmE5ZWQyZmU0MzZhMGRlZDQ3YjgzYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxNTBkMDRiYjU5NjQyOTIwMjk2MmQyYWQ3ZDI3MmRlMzM1NjFhMmZiZTJhMDBlZWQwNmM1ZTBjYzRmZjQ2NWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2ZTM3Yzc5YjdkMzUyNDY2ODIxNWJlZGI2OWQ0ODViZjgwMTM1YjAxY2IyMWQzMzkwYjFmMTg2OTJiNWZlNWUifQ"
         }
       ]
     },
     {
       "id": "claim_652a9843bc9144989d4f2d4cd6a16955",
-      "statement": "The ActivityRegistry exposes activity creation as appending an immutable activity resource, matching its append-only log semantics rather than arbitrary Read+Write+Control of registry members.",
+      "statement": "The ActivityRegistry exposes activity creation as an append: createActivity mints the activity IRI, writes the activity document into the registry container once, and never mutates an existing activity resource.",
       "evidence": [
         {
-          "resource": "repo://packages/authorization-agent/src/activity-registry.ts#L69-L89",
-          "version": "repo-lines-v1:sha256:ec038e66859d955972f5b6543d0e70a8fb58f4997cca6ff66f159cce6652c41d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NmVkNzcyZmI3MTlkMDFiYTI2ZDcyMmZkNWViMTNiN2E5YmUyYzE2ZmJiMjBlOWJjOGUzYjYwNjE2ZDk1YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2ZDM2NGEwMzk4NDA2YjhlOTYzOGJhYWM2ZjY0YmE4Y2JkNzNhM2NiZGUxYTFhNzEwYWI1MzY1ZGE0ZDkzMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxN2Q0ZmY3NzlhOGZkMDczZjZmYjY0OTM3NzRmOWQzZThmNWI3MGM3YWE2YzMyMzE0YzIzZDVkZDY4NmVkZjMifQ"
+          "resource": "repo://packages/authorization-agent/src/activity-registry.ts#L56-L65",
+          "version": "repo-lines-v1:sha256:9a6dd949ca706afb0ab7cdb9a372e5d0f833a3574131fe071acc199c638a56e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1NGY3YzRkY2IyYTIyN2I5NzNkMzVlMjRmMGNhMmEyYTYzNWIyZGZmYjExZjAxODAwNGUyNzkyMTFkMDI4YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhNWZkMmNlMWJmNWE4ODYwYjQwZWY1ZGE5ZmFlMmIyNGYyMTYzZGU0MTRkYzg3Zjc1Nzc3MzIyOGQ3NWY3ZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzNTIxZWNmNDdhMzNkNjc1ZTU1MGJlNDY3NTc5ZjQ0OGEzNTE4NzBlY2IyNTc1ZDBmYWZiMDYzN2JjNDFjNWIifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-28T14:19:28.935Z"
+    "at": "2026-11-28T20:26:32.997Z"
   }
 }

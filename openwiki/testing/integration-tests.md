@@ -74,10 +74,10 @@ sources:
     resource: repo://test/temporal-idle.ts
   - id: openwiki-source-44922de4c3997ca2d1d53cd9
     resource: repo://test/util.ts
-generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
+generated: { by: "pi", at: "2026-11-28T20:26:32.997Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-28T14:19:28.935Z
+    at: 2026-11-28T20:26:32.997Z
 ---
 
 # Integration test suite
@@ -156,7 +156,11 @@ run hits cold registry and data pods, and traces, screenshots and video are on
 for every test (the report is published as the "journeys" page). The specs
 cover access requests, authorizations, invitation acceptance, and the
 vuejectron share flow; `e2e/support.ts` and `e2e/fixtures.ts` hold the shared
-browser and seeding helpers.
+browser and seeding helpers. The specs are individual-context only: each signs a
+seeded individual account in and never switches context, so the org-context
+journeys are covered by the vitest and component suites instead — see
+[Supported user journeys and per-context availability](../architecture/user-journeys.md)
+for which journey each spec covers.
 
 Run it under Dagger so the stack is provisioned in the same pipeline:
 `dagger call playwright [--grep="<title regex>"]` fails on a red test, while
@@ -347,39 +351,38 @@ the black-box `/test` suite may not.
 
 ## Coverage
 
+The per-file inventory below is the test-side view: which file proves which journey, and
+which facts about a file matter when reading it. Journey semantics, per-context status, and
+the Playwright counterpart of each row live in
+[Supported user journeys and per-context availability](../architecture/user-journeys.md).
 
-Each `/test` file verifies one protocol surface: `access-request.test.ts` (need-based
-requests), `account-creation.test.ts` (bootstrap workflow provisioning),
-`admin-events.test.ts` (org-admin activity forwarding),
-`agent-discovery.test.ts` / `discovery.test.ts` (Link-header discovery),
-`agents.test.ts`, `authorization.test.ts` (authorization + approval),
-`authorizations.test.ts` (read-only authorization listing for a seeded grantee,
-including the inherited child, plus the empty case),
-`authorization-revocation.test.ts` (revoke the seeded parent + child → the
-DataAuthorizations, the derived grants, and the registration projection are
-gone; a re-revoke is a no-op success),
-`check-equivalence.test.ts` (two-run identical IRIs for source and delegated
-grants), `federation-mirror.test.ts` (mirror contents, the only replica-reading
-file), `impersonation.test.ts` (read-only admin impersonation),
-`invitation.test.ts` (personal + org invitation), `key-scoping.test.ts`
-(per-pod S3 key isolation), `lws-auth.test.ts` (the two-storage ID-JAG chain),
-`org-context.test.ts` (admin org context + `/sparql-admin`),
-`personal-admin.test.ts` (AddAdmin/RemoveAdmin + ACR),
-`policy-engine.test.ts` (WAC/ACP matrix), `reciprocal-webhook.test.ts`,
-`reconciliation.test.ts` (sweep arms + seed subtree reuse), `roles.test.ts`,
-`services.test.ts` (reachability smoke), `share.test.ts`, and
-`specific-instance-access-request.test.ts` (an instance-scoped request → the
-approval view's requested instances → an instance-limited authorization and
-grant → the requester's granted-request detection, plus the plain LWS `Asset`
-POST returning a `Location`). The owner
-`RevokeGrants` RPC suite (`revocation-rpc.test.ts`) was removed together with
-that RPC; revocation is exercised through `authorization-revocation.test.ts` and
-the boundary cases.
+| Test file | Journey |
+| --- | --- |
+| `account-creation.test.ts` | create an account |
+| `agent-discovery.test.ts`, `discovery.test.ts`, `agents.test.ts` | discovery and registrations |
+| `authorization.test.ts` | authorize an application, approve a request, deny |
+| `access-request.test.ts` | request access |
+| `specific-instance-access-request.test.ts` | request access with instance scope and the plain LWS shape |
+| `authorizations.test.ts` | inspect authorizations |
+| `authorization-revocation.test.ts` | revoke authorizations |
+| `share.test.ts`, `roles.test.ts` | share a resource, manage roles |
+| `invitation.test.ts` | invite and accept a peer (personal and org) |
+| `personal-admin.test.ts`, `admin-events.test.ts`, `org-context.test.ts` | manage admins, work in an org context |
+| `reciprocal-webhook.test.ts`, `federation-mirror.test.ts`, `reconciliation.test.ts` | propagate grants to peers |
+| `lws-auth.test.ts`, `access-grants.test.ts`, `impersonation.test.ts`, `policy-engine.test.ts`, `key-scoping.test.ts` | consume grants at a resource server |
+| `check-equivalence.test.ts` | grant reuse behind sharing and revocation |
+| `services.test.ts`, `registry-invariant.test.ts` | deployment and storage invariants |
 
-Revocation assertions wait on `waitForActivityCompletion(acme,
-'AuthorizationRevoked')` before reading the registries: the workflow deletes the
-DataAuthorizations, reconciles the projections, and only then completes, so an
-earlier read can observe a half-finished revocation.
+Test-side facts that stay with the file rather than the journey:
+
+- `federation-mirror.test.ts` is the only file that reads replica graphs directly; every
+  other file asserts through a public RPC after the `done` barrier.
+- Revocation assertions wait on `waitForActivityCompletion(acme, 'AuthorizationRevoked')`
+  before reading the registries, because the workflow deletes the DataAuthorizations,
+  reconciles the projections, and only then completes, so an earlier read can observe a
+  half-finished revocation.
+- The owner `RevokeGrants` RPC suite (`revocation-rpc.test.ts`) was removed with that RPC;
+  revocation is exercised through `authorization-revocation.test.ts` and the boundary cases.
 
 ## Residual limits
 
@@ -397,3 +400,11 @@ reconciliation mirror arms already exist. The mirror-freshness case can lean on
 the consumer's ordering: `done` on a `DelegatedGrantsUpdated` activity implies
 the mirror write happened, so an assertion after the barrier needs no extra
 polling.
+
+## Related pages
+
+- [Supported user journeys and per-context availability](../architecture/user-journeys.md)
+  — the journey matrix these files prove.
+- [Sequence and discovery flows](../temporal/sequence-views.md) — the views the
+  suite asserts against.
+- [Authorization UI](../ui/authorization-ui.md) — the Playwright surface.

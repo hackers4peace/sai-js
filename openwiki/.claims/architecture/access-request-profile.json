@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ef72b395fed965efb84e5f314f78c9186e9bb6d66e6e450f0f2a4456ccabdee0",
+  "pageVersion": "sha256:c2de13e02a03f30db31a671ed72a4740a727b5a5ad09cdd12e29847d6f1412cb",
   "claims": [
     {
       "id": "claim_7eb7d6262f294e81b230e5d60b2a4b25",
       "statement": "The owner-scoped access request endpoint is `/.sai/access-requests/<base64url(owner)>`: the handler decodes the owner segment, requires it to be an http(s) WebID, and scopes every request to that owner.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L211-L243",
-          "version": "repo-lines-v1:sha256:e15cde92828df70909760ae2ffe948dfed7ffc8727ad549773d97cdf6423ab61:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMmEyZjk5NmYwOGU2ODBiZDI5MjEzNWE2ZmE0OTc4YmRhMjZlNjAyZDg0ZjMzY2IxZDU5NDc3NWQ0MzA0YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0NjNmMzE2MGRhMzUzMjhiMTIwOTJkMWZhMTMxNmMwMTI2MTc3MmMyMTUzZGQ4NzM2NGRmMmVkYmRlYzg1NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwZDhjODU1MjY0MjU1ZWEzMWNhZDcwMTk1YTU0MjFlZjE1NzFkMjA3OTFlMGY1NTRmN2MyNGE5ZWY4ZThmYTMifQ"
+          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L187-L212",
+          "version": "repo-lines-v1:sha256:7be938856a0e73bf89b0ce09055a8b2fdffd3f94ea9232216560239b5a9ebe4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMGRkZDM4Y2VkYzM2OWMxMjAyNmU0ZmYzODJjOTU1YmZmMjFlODUyYzA1ODg0Y2RmMTNjNGE1YjM1OGNkOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0NjNmMzE2MGRhMzUzMjhiMTIwOTJkMWZhMTMxNmMwMTI2MTc3MmMyMTUzZGQ4NzM2NGRmMmVkYmRlYzg1NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjZWQ3NTcwZjZkYzcxOTcyODgwOTkxNGQ1YmI1NDNkYmRkYzM5ZGJmMDFiNTIyMjE4MGJkYTBhNjI4NTQyMTUifQ"
         },
         {
-          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L32-L34",
-          "version": "repo-lines-v1:sha256:0feca6c14d247846a6cd065253da7e92bd5b98c5783587b9f962620d9b42b586:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTlhNDMwOGU0YWI0OTFiNDIxMDM3YzRmNTA0MWQzNzA4YmZjZWJhNTJlZjllZjZhMGU0ODliYmYyZGE0NWZhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNjMWI0NDE5MGVmMWIwYzg0Y2M2YzNkMTRiMzhhMWNhYjY1YmY2MjY3MDhiMWM4NWEzNzIyMGE3YTNmODgyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDFkNjhkYjllZmZkY2RkMmJlMzkyMzcwNDJhZjAzMmQyYzJkMWJhOGI1OTFlZDA0MjQ0YTc5NWIwMTgxNDY0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQxNGRiMTM5NzZiYWRlY2EyODFmMmY1MmZkOWQ0OGFkNjZiY2I0OGUyYjNiNDQ1MmMzYzYwMjdiZTA1YTMyNiJ9"
+          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L33-L33",
+          "version": "repo-lines-v1:sha256:43c1b44190ef1b0c84cc6c3d14b38a1cab65bf626708b1c85a37220a7a3f8820:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNjMWI0NDE5MGVmMWIwYzg0Y2M2YzNkMTRiMzhhMWNhYjY1YmY2MjY3MDhiMWM4NWEzNzIyMGE3YTNmODgyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNjMWI0NDE5MGVmMWIwYzg0Y2M2YzNkMTRiMzhhMWNhYjY1YmY2MjY3MDhiMWM4NWEzNzIyMGE3YTNmODgyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWQwOTlmNjA4YzUyYmViN2IwMTA4MDFhNzk1ZjI5NjJkZmU0MjgzOGUzNmQ4NDBjMjQ3OTdkYzdkMWIyNTRmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQxNGRiMTM5NzZiYWRlY2EyODFmMmY1MmZkOWQ0OGFkNjZiY2I0OGUyYjNiNDQ1MmMzYzYwMjdiZTA1YTMyNiJ9"
         }
       ]
     },
@@ -25,7 +25,7 @@
           "version": "repo-lines-v1:sha256:b632eb8a41ad61b50e8f83d84bf8180b39e5d225e59753cedf64252bda10b83f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NDViZWI3OTQ5YzQyZDI4MmIzZDM3OWY5NmVjNWMwMDZkNTYzNGQ0ZWJhNmE0YzM0ZGUyMDRkMmJjN2ZmNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5ZTRiZTI4NzdmMzE5MGM0MzE0YTJhNGZiMWE0OTE0ODk4MjM3M2Y2NmIxYzIzYjVmMGMyMDc0ZTMzMzRlZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzNzRhYTRlMGJmMjMxZTU0ZGRkYTUzZjczM2EzYjc1MTA1YzZiOGJlNjMxNjdhMTYxOTU2MWQ5ZGE3Mjc4NDUifQ"
         },
         {
-          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L72-L84",
+          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L57-L69",
           "version": "repo-lines-v1:sha256:561958e247267cdaae181681b0f55716a6067b672e2d26ed9834cadd3061942a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMjhiY2FlZjBmOGE0YTg2OTFiM2I2ZjhkYWVlMzVmYmU4OWZlYmYzZGI3NDY1ZWE2Y2ZlNWZhZmMzODI1YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1ZWJiYTU0NTI1MmQ5MjE1NGQ5YWNkZDQzNmQzZTVkMmE0ZjRmYTk4ZTdhNjBjOGQxZGJmZTQ3ZTczNGNhNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjZGUyNTUxZGY1NjBmYTI2ZGNhNDI0YmJlMDBhMjYyYTllYzhkZDIwMGNhZDRkMmQ2MmYzM2VmNmZjYWU4ZjUifQ"
         }
       ]
@@ -35,12 +35,12 @@
       "statement": "A request POST requires a client-bound credential (401 when absent), a client id equal to the requester's discovered authorization agent (403 otherwise), and an application/ld+json or application/lws+json body (415 otherwise).",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L188-L202",
-          "version": "repo-lines-v1:sha256:89daef06b29edf0d7e288e0df506d89de2497f92b2e555a7ac2eaf633acbb6b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxNzZlOWIzYzJkOGQ3NjM0ZDFmOGIwOGZjOGVhNGI4ZDgwNTkzZDMxYjU4ZDhkYTc5ODhjM2M1ODFjMzU5ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkOGNmMWYyMGU4NTg0MjYxZWFlOTlmNWExYzM2MDFhYjgxMjkxNGEwZWExODM1OTA3YjljY2RkZGE5OGUzNTAifQ"
+          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L168-L180",
+          "version": "repo-lines-v1:sha256:0389b84acf453cb307f9618898d229376d8503363a36e55c9198b226e30bbd8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmOGRkNDEyMzBjNTdkMzhjMTNkMjZiMTBiMDcxNzAxMmMyNmViMmE2NDk4NDI2MzcxMDBhYzdjZmQwYjQ4NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5ZjQyOGIxNDAwOTAzY2JmYWZhNjZlNzgzZmU4ZDAyNmRhZmQwM2Y3MTg1OWNlNWM4MDk3NWQ5MjljMzA2MmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlY2NiZjhjMzFhMmNhMzc1YWM5NzhkNzYyZGMwOGYxNDkxMzBlYjU5ODNkYjhmMTQ1MGIwMjZhN2YxY2ZjNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3ZWEwMWQwNGM5NmRkOTU5YzMxYWYxOGNkOTJhZjdjNjAyOGFkY2EyZGIyMTEwYjJjODc0ZjBlNzRmMWRmYzMifQ"
         },
         {
-          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L88-L104",
-          "version": "repo-lines-v1:sha256:488d387d9813c7525f91d64336750e3f1de1c4735ea97b0d8987390db20d48b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YjU5YzE2MzkxNGJmNWIyZTM4YzA4MjBiNDA0YzllMmJkMGVkN2RkZTE3YTRhMWRhN2Q0Y2JkYTA5OGMzYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjZGUyNTUxZGY1NjBmYTI2ZGNhNDI0YmJlMDBhMjYyYTllYzhkZDIwMGNhZDRkMmQ2MmYzM2VmNmZjYWU4ZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyOTg0YTYzZDY5OTA3ZjI2YzhlYzUyZmM0NDQwMDZiN2YzYTUxZmVjYmIzNDNjYzY0N2VjMWNiOGM2MGI2N2UifQ"
+          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L73-L96",
+          "version": "repo-lines-v1:sha256:5d179b223edb873df8c81052d2c84b579ad0a4414b72b3469960c9f942a98ea4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YjU5YzE2MzkxNGJmNWIyZTM4YzA4MjBiNDA0YzllMmJkMGVkN2RkZTE3YTRhMWRhN2Q0Y2JkYTA5OGMzYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MjIwZDFjOTgyNmFiYTNiYzc2MTRjOWQ4MDMyZDY3MDU1M2ZhZmI1ZmE5ZWQyZmU0MzZhMGRlZDQ3YjgzYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjZGUyNTUxZGY1NjBmYTI2ZGNhNDI0YmJlMDBhMjYyYTllYzhkZDIwMGNhZDRkMmQ2MmYzM2VmNmZjYWU4ZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3YjM5NWVmMGUyZjFkODZmZDU1NWY5OWRiNzMxM2NlYjM3YTIxNzViY2I3OTA1ZmQ4NjliZmFlYjljNTA1NzMifQ"
         }
       ]
     },
@@ -49,16 +49,16 @@
       "statement": "The handler dispatches a request to the need-based path when the type includes NeedBasedAccessRequest with an `access` array, to the plain LWS path when the type is AccessRequest without need-based or delegation/revocation markers, and otherwise returns 400 'expected a need-based access request'.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L105-L140",
-          "version": "repo-lines-v1:sha256:3ab92b6e85a9b460a0bc74a828f8c7fd97ad8d5dad37589839465962b9b8c42c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyZmMzOGMzODZjYjNjZDlkZWY4MTM3ZmM4N2MxNGUxZjk2M2ViZTE1YWEwNzVmYTRjYzU2MmIyODk4ZGNkZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2MzAxZTUyODQ3YWE2OTVlZjkzMWYzMDVhZGY3M2VjMWUyYWIzMDVkYzAzMzBjMmFmMWI2OGUwZmQxYmJkMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkNmRiM2I4OTBkYzk4Y2EwYmMzNGE4MDg0MWRmMzBiMjExZjlhN2U0MDdjMjljMGIwMDYyMDYzMTA5ZDg2YTQifQ"
+          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L89-L118",
+          "version": "repo-lines-v1:sha256:c9746267a19e97ef6398540997d2f0720dccaa027e3406e853857c281a0b5a56:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyZmMzOGMzODZjYjNjZDlkZWY4MTM3ZmM4N2MxNGUxZjk2M2ViZTE1YWEwNzVmYTRjYzU2MmIyODk4ZGNkZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxOWRjNmIyMGEyYTI2Zjk5ZDExZmQzODU1NzNjYWEyMWEwNDgwMGU5YWRmMTFjOWQ3MTkyNjJiZmJiYWE4NjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2MzAxZTUyODQ3YWE2OTVlZjkzMWYzMDVhZGY3M2VjMWUyYWIzMDVkYzAzMzBjMmFmMWI2OGUwZmQxYmJkMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMzdmYjRhZjRlOWI0ODI0MjAyNDkwYmFlMTRjMzI3NGU5ODhiY2NkYmFiYzY2NzY2NzI3NjYzNmMwMjg3MzQifQ"
         },
         {
-          "resource": "repo://packages/components/src/need-based-access-request.ts#L314-L326",
-          "version": "repo-lines-v1:sha256:948396988a3f2736372a3e5ccee8e9182b401415b0e4934dd6207f360fd5900e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMTQzMDQwNjNkMGRhN2FiMTU0ZWM3MDE1NjY5Y2UwNzdlNDBlYzE1YjY4ZDRkMTU5YjVmMGJjOWE1MmQzMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5ZjNiNjgyZjFlMTM1Y2M2MTJhZGQ4ZWYzNjdjZGM5NDk3NjZhZTRmZmUyNjgxNTNmY2RkODFlYzVhNWEwYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMzg1NzY0NDcxYTYzNjk4NTYxMzZjZjQ4ZWQ4ZWY3ZTEzNGU4MDFkMDIzNmYyMzc4MDcxY2VmNzlkMjE3OWMifQ"
+          "resource": "repo://packages/components/src/need-based-access-request.ts#L304-L313",
+          "version": "repo-lines-v1:sha256:96a3a332db247303ed911a138365110fea46bbd779e0bf79d62bbd3cf8a468b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyMTU4ZTI5NjcyMDU0ZDI0M2ExMDI2N2ZlODE2N2M1ZjQ0MDJhZjQ0MjA4ZjU0ZjcwZTA0ODk5NmNiODY4NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkNjI4NGNkMzUyYjliYzg3NDMyNGE5ZjIxMDkxODY3MjUxNzA0Y2E0NGZjNmVlYTYzNzE0MWM1N2VkODAxMjMifQ"
         },
         {
-          "resource": "repo://packages/components/src/plain-lws-access-request.ts#L77-L91",
-          "version": "repo-lines-v1:sha256:4a5c56e787b823a1756dcb9626fffdef9e372ac42bf4369d093794eed5bff7c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOTdhZTU1NDQzZDRkNzc1YWM5NGJlOTBkNzcxYmZmOTQwOWZlNjVmZmJhOTM1Yzk0ODIxOTkxOGI5M2ZmOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3ZmFiOTU2N2RhMjI1ZDZkMTBiZTQ1ZTg1NjFhN2ExMzQ2NDE0Y2FkZTY4ZjI2OTI0MzBkODhkYjU5MTg2YWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzZGVlMzZhZDdlMzc1NzNmY2ExODk1ZjNjNzQ1YzJhYTczMTljY2E4OTEwMGMxMGQxMmJhZTJhYjIwMmZkMzUifQ"
+          "resource": "repo://packages/components/src/plain-lws-access-request.ts#L66-L76",
+          "version": "repo-lines-v1:sha256:c5522ade9524a5a63801f200d58a337daade5e66d45c5c3dabd4dc9475cbc31b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOTdhZTU1NDQzZDRkNzc1YWM5NGJlOTBkNzcxYmZmOTQwOWZlNjVmZmJhOTM1Yzk0ODIxOTkxOGI5M2ZmOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ZmFiNDQ2NGU2NmQ3MjczZmZhYjViNjQ4OGIxZDQ2OTdjODRlZjQ2YjAzYzA1YmE2MTNkNzE0OTkzYTNjZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5MGQzYzY3M2MyZDU1ZDNhMGYxNTI4MDIwMmZlZWFhYWFhNzRkODM5ODZkYTc3NjMyYWVjMzMzNjU3NTRjZTkifQ"
         }
       ]
     },
@@ -67,8 +67,8 @@
       "statement": "Access actions are normalized from compact (read/modify/create/delete), prefixed (odrl:/lws:), and full-ODRL forms onto the SAI access-mode IRIs, deduped, and an empty or unknown action list is rejected with 400.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/need-based-access-request.ts#L37-L68",
-          "version": "repo-lines-v1:sha256:f923f6910460275600040cebb3984b24900a7cb8ca06ad22a0223b1faa0f090f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NjMyNGRmNWZiODMxOTYxNDRkOWQwMjA5M2ZkMjY5MWY4NGJmMTExZmYxYjY4MGJlNGViNzRkODAzOWFlY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3YzJjYjVkOTE4YmRjZTcxM2NjMWRiYjM1OTM1NjAyNTVlMDliM2UyM2I0OTg4MTlhYjE0OWM0NTQyYTRjZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmNGZiNGZjNTMwNTNlZGFhODBmNzBjNDkxNjIwMGY1YjI2NmUzZjBkYzM5NzE2NjcxOGNiNGE2MDY2OTNkMmMifQ"
+          "resource": "repo://packages/components/src/need-based-access-request.ts#L38-L62",
+          "version": "repo-lines-v1:sha256:704db7028eee34e4c68d20927b32574bfd321e1b8da265d756389113649c5b76:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NjE1Njg1Njc2OTQ3Mzk5MjFjZDRjMzZlMDBhYmI4ZWEyYTUxMDFlNGI2YjA5NTIwYmJlNjkwOTEyNjMyZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMDc3NDU1ZjVjYmM2OGVjMzNkNGFjYTE3YmJjYTc5NDlhMjM5Y2I1MWFjN2Q5YjJiNWZmNzFiMzdmYzUyYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmNGRkZjA0YjRlMzczZjNjOWExYzYyNzJkZmRkZjdkODA5MTYzN2ZhZjdlZWIzMzk0YTJlOTE1NDliNTdkZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhNzBjZDc1MDBmOTZiY2JjOTc4YThjMzE3OGU4MWM0ZDU4MWNhNGFkOTM5MDQ0MGI1NTY3OWQ4ZWMwZjU5Y2YifQ"
         }
       ]
     },
@@ -77,12 +77,12 @@
       "statement": "ODRL constraints on a policy or on any of its permissions are rejected with 400 in both the need-based and the plain LWS parsers, because the SAI need model has no constraint representation.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/need-based-access-request.ts#L113-L126",
-          "version": "repo-lines-v1:sha256:96dd98798311699199db341937f27e36acf3cc6e85100c5c7c4a68e03a06882f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlZTdjNzg5ZWQxZGM3MDdjYTkzMWMzNTM2ZjRhYjIwNjI3ZmI3ODZhZDQ0ZjA0ZmNlZTgwNDliMGFkMWVkOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiMDFkMWJhNDliODdhMzM0YzdhMDJhZDczNTBmMzc4OGNkMzk0Mjk5NzVkOTcyODFlM2Q4NDUxOGEwNzZkZWQifQ"
+          "resource": "repo://packages/components/src/need-based-access-request.ts#L108-L117",
+          "version": "repo-lines-v1:sha256:c7f7744b67f9e6b4c42b03fb86358c646bd56bb21bfb8df86a6ef45f3a43b526:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NTA5Zjk5MzU3YjY1MmJjNTlkYzM0OGE0YjQ2MmZlMDZlMmI3ZTU3NTM0NWVmYTg4M2IwZTM5Y2RmOTc4ZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1YzI5NzI0NTlhMjdmYmViNDcxMmEzOTVmMGFkMTUzYTRlYmQyNjFlOTdlMTI2YWM4MWM5MGY0ZGU3YzA4MmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEifQ"
         },
         {
-          "resource": "repo://packages/components/src/plain-lws-access-request.ts#L59-L71",
-          "version": "repo-lines-v1:sha256:f07662dcd33ac40ff54413016f65c32cea5991e15f7e317e2e5fa7d1a1410e3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MWMxNDEyZWYwMjI2ZjE0NTRhMDlmNTczMDI2NmZkMjEzNDhmYTlkMjBlNzQ1OTlkOGEwMjZhM2RhOGU3YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZjk1ZjJhMmZmNDU0NDJlMTM1ZDA0ZjY2ZmIyNTRiYTcwMTBlZTMyYmU4YjNhY2EwMDI3M2UxNzdkMDlmMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4ZjJkOGMyZDFmYmJlMzgxMDBlODk5NDdlZmM0MGIyMDk2NjMzNmVlNWUzNGFjNTMxNmQyMWZiYzk0ZWYwMWUifQ"
+          "resource": "repo://packages/components/src/plain-lws-access-request.ts#L52-L62",
+          "version": "repo-lines-v1:sha256:c328947a3de2dd6a7c53ddc8dc7bc4c69e9cee336e38d38649373197f8986c38:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1MWMxNDEyZWYwMjI2ZjE0NTRhMDlmNTczMDI2NmZkMjEzNDhmYTlkMjBlNzQ1OTlkOGEwMjZhM2RhOGU3YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZjk1ZjJhMmZmNDU0NDJlMTM1ZDA0ZjY2ZmIyNTRiYTcwMTBlZTMyYmU4YjNhY2EwMDI3M2UxNzdkMDlmMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEifQ"
         }
       ]
     },
@@ -91,11 +91,11 @@
       "statement": "Need-based policy parsing maps Asset targets to instance-scoped needs (registeredShapeTree on the target, at least one source, at most one hasDataRegistration, legacy partOf rejected), AssetCollection+DataRegistration to registration-scoped needs, and AssetCollection+ShapeTree to shape-tree needs, rejecting mixed instance/collection targets, multiple registrations, multiple shape trees, a declared shape tree that does not match the target, a policy-level registeredShapeTree, and more than one accessNeedGroup.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/need-based-access-request.ts#L164-L309",
+          "resource": "repo://packages/components/src/need-based-access-request.ts#L156-L301",
           "version": "repo-lines-v1:sha256:1216543f060032fbbd5914d26bc81d52ac0903e7acf4470b410d02221ef124cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxODQ0OWFhZGI3M2I0NGQzZjgyYTY3NDg2MzNjNmQ0NmI3NmMyZGNlYTJlNzQ0YTcyNzc0ZGM3NGFiZTczNjIxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmMmM3ZmJjOWUyODBiZjI5M2ZkMGFiMzkxMTZmOTk4MGI0ZjBjZDEyMGMzOGJmMmM3YzVlM2Y0YmZkNjExODAxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzNzkyOWU5MWUwZjk5YzNlODI1ZGU2OWI0MzVmYjY0ODRkMWIwYTFkZjJmNDY1NjFhYmYxYTI5ZjA0MTg4Yjg4In0"
         },
         {
-          "resource": "repo://packages/components/src/need-based-access-request.ts#L334-L380",
+          "resource": "repo://packages/components/src/need-based-access-request.ts#L315-L361",
           "version": "repo-lines-v1:sha256:3ebf76b26ca6d0a97a1f9b8a4a70926fa7699fb34c85f66d4ecdcb4fabbd6910:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZjQ1YzQ3NzA0M2EzZGFiMjc0ZjE0ODdhYWI2MDg1OTc3NDdmOTM5ZWRlODZhMDFkZDgyNmMzNjE1ZjA1MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2MWJkZWUwODI2NzFjYjQyZjM5NGE5MTQ2OTE4MDhkZDAzZDM5YzQwODMwNDhiNDgxZDU0MzA0NzA2M2NkZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4N2I5Y2I1MTQwYTM3OTUwN2Q5MzMzZDNmNWQ4ZjhiMWVkOTM4ODM3MjJiNjA0ZWVkYzA1OGM3ZWU5Zjk4YWQifQ"
         }
       ]
@@ -105,7 +105,7 @@
       "statement": "The plain LWS target resolver maps Asset targets to instance needs by loading each instance's data registration and shape tree (verifying the optional partOf containment), AssetCollection+DataRegistration to the registration's shape tree, and AssetCollection+ShapeTree to the named shape trees, and rejects container/storage-only targets with 400.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/plain-lws-target-resolver.ts#L107-L125",
+          "resource": "repo://packages/components/src/plain-lws-target-resolver.ts#L96-L114",
           "version": "repo-lines-v1:sha256:760b98e12426b6a85dec90dafcbe81b2224ab653750fcd1657e6a6bb877b2773:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMDQyMTc0N2MzMTI3MTU3ZjhhZWUzMWI1NWI0N2Q4Y2I5Y2E5ODBlNzRlNmZjYmQyMDY0MDkxZjZjOGJlNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhMzFiMjJkMzhmNGJlMWIxZDZmN2IwMDRiNDJiYjRkZWRlOWNiNDkwNGEwMWRkNDYwYmQ2MzIyZjE2OWQ1MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
@@ -119,8 +119,8 @@
       "statement": "The plain LWS conversion groups permissions into needs keyed by shape tree, registration, and action set, unions their instances, marks every generated need AccessRequired, and generates fresh urn:uuid need and need-group ids; an unresolvable target aborts the request with 400.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/plain-lws-access-request.ts#L128-L204",
-          "version": "repo-lines-v1:sha256:331939c76cda09ee8b8959f95d0abd71f5371c0dff39a0b036dd47a0582a834d:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0ZWUxODI4OTZjYzZmZTY0MGQ0YTdiYjBlZGYxMmJkNDcyNDAyMDBkMmVhZDY5MjdlNTYzOTE2ZGM3NjJkZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYWVlMDgzMDE5ZDA5NjI2MGQxOWMxNmNkOWViYjRhZGUyMGJiMzkxYWY0YTI4YTM5YzdhN2Y0YmZlNTJlMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2MjRkYjBhNmExZjZlNjllYzc5ZjdhMzlhNDBiODE4Y2NlNTE2ODNlODgzYmYwZGQ5NDQxNGY1NzdhNzhhYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3MWQ2NDc5MmI1NjlmOTc4YTViNDI1ZjQwMTNjNWQ1OWExMTdiMGZiZDRjYWVjYzFjYjcwMmQ2OTVmZGZjZDUifQ"
+          "resource": "repo://packages/components/src/plain-lws-access-request.ts#L111-L190",
+          "version": "repo-lines-v1:sha256:75a398509dfd254074dc3c4b939adb871764a15be6d9fa928277aed18d3bd73f:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0ZWUxODI4OTZjYzZmZTY0MGQ0YTdiYjBlZGYxMmJkNDcyNDAyMDBkMmVhZDY5MjdlNTYzOTE2ZGM3NjJkZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3Y2ZmMjg4M2FkMWY5YWQ4Y2UwNzFiZWI3MzRlM2RkNWE2ZGI5NGFiMDFmZDI0Nzc3NmIxZmEyYWQwYmIwNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
         }
       ]
     },
@@ -129,12 +129,12 @@
       "statement": "Acceptance mints the request id in the owner's AccessRequestRegistry and writes a NeedBasedAccessRequestReceived activity carrying the embedded request, returning 202 immediately; only the plain LWS path adds a Location header with the minted request IRI.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L120-L140",
-          "version": "repo-lines-v1:sha256:0e8828455607a4f2dcf8abec8b6d30870492c743b90877ad69d671f7c43e25f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1N2VlMjA3YjFiZTk1MmEwNjg3MDJjYTcwZDkzMzJmY2MwNTg3YjJiNTNjMTkyMTU1ZjVjYWQ5NTNlYWRjZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhOWYwY2U4NzZjYzRlMTFhZDFiNmMyZDZiY2FiOTIxYjI3MGM1NDFkYmJlZWI5MGI0M2FkNzAwYzI3NmY4ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkNmRiM2I4OTBkYzk4Y2EwYmMzNGE4MDg0MWRmMzBiMjExZjlhN2U0MDdjMjljMGIwMDYyMDYzMTA5ZDg2YTQifQ"
+          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L98-L117",
+          "version": "repo-lines-v1:sha256:4922953be099aa28b62f3814d91b9372d89b7982800aaea338bf6f3d837931b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMzJiZjRiZGU3OGMzYjQzZWFmYTgxYzEyMzFkYzg4NDBmY2UyNTc5NTY0NTk0NjA4ZTVkOTA2ZTgzOWJkMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3MzI2ZTE3NzEyYzU0ODQ4NzRjMjJlOWYzMDdlMzFiMGU0N2M1ZWVkYzliODczZTI1NmQ3MjA0M2Y2NWMyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjZWVhOWQyYmMxNjk1NWMyNWYzMDc4OGEzMzk4YzNhNDdmNTQ5ODRiMWY2NWJiZWFiZDIzYjc4NDg2MTEzZmYifQ"
         },
         {
-          "resource": "repo://packages/components/src/need-based-access-request.ts#L424-L468",
-          "version": "repo-lines-v1:sha256:804dfbff7b16befba432163f8f4d44898efa3087e261dc1779eae47aa47acd5e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4NTY5OGQxNTYyMTUzNmQyOWM3ZjhjZTQzNTYwMWFmNjE5NGU3Njg5MDg0MGRmZjkyYTlmYmM2OGZlMmMzNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxMDYwM2U3MTE0M2RiMmRlYTQzOGE0ZTNmZTEzN2RlMzFmYTIwODg5ZWZlYzA5ZDE2ODIxNWQ4NmI4OGIyNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkNzllNTMyYjVkNjE3MjJjMTJjYmFmNDE3YTFhZjhjYzFmMDk4Y2U5ZmQ3ZmM0NDc5YTc1OTM1MzNiYzYxNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://packages/components/src/need-based-access-request.ts#L393-L432",
+          "version": "repo-lines-v1:sha256:d430042e275a6e45c99cbd0ca8da63c54e69ed74d508333706da6fdd08f0c146:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMDAyMTJjNWQ5ZWJmNWE4NWI3ZDUwZGI3MzJhM2VjYjhjYTc3M2M0ZmRjMDNjODc3M2JhMTA1NWM2ZWQzMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkNzllNTMyYjVkNjE3MjJjMTJjYmFmNDE3YTFhZjhjYzFmMDk4Y2U5ZmQ3ZmM0NDc5YTc1OTM1MzNiYzYxNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -143,8 +143,8 @@
       "statement": "Acceptance rejects non-self requests and a dataOwner that differs from the endpoint owner with 400, and rejects a requester that is not a registered social agent of the owner with 403.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/need-based-access-request.ts#L410-L423",
-          "version": "repo-lines-v1:sha256:d79019a9402c4e35637a7c5e6901a875a42f52c4883ce557bd223f60baa74fa5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NmM1ZDE5NzczOTA2ZjgyYThiZDVmMTU0OTBmZWMyMTZkOTNiN2VjZWVkNjMxZjc3ZDc4YjYyZjZlMTEwODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3ZGNhYTZiODU1NmUyZjdiOTY4NTljYjc5OWNiZDQ5ZDEzYmQ4ZGIyM2U2NTA0M2Y1ODY3YzBiNTU0Y2U2ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzM2E3ODc0YWE2NjU5MjU1MGI2MDA4YzZiMzYwNzY3NDhhYjcwZTExMDVlMzdjNTQ0NGVkOTRhNjU0YmRhNjgifQ"
+          "resource": "repo://packages/components/src/need-based-access-request.ts#L383-L392",
+          "version": "repo-lines-v1:sha256:46430aa10e425a38e05585bb7295d8453ff0b78ba1df27690ffa590230e215d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1MDBlNWE1NTBhYWY2YzliZmY0YTU0YTBjODM1OTczZjk1MWQ5MmQyYzk0NGRjNmM4ZDBmOTVkOTk0ODk4MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2OWRhZDcyMzhhM2M4OWJjNGY0YzY0YmU5ZjVjNWNlNzRkNTIyZjVlM2YyMTExNzA0ZTRjODc4YWNiOWZhMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjOTBhOTQ1NTI1NTJlNjRlMjY3YjhlZWY3YjcwODEzNzg0ZDEyZTk4ZTNkY2VhZjRjMDdjY2EyMTQwNDY5YzEifQ"
         }
       ]
     },
@@ -153,12 +153,12 @@
       "statement": "GET/HEAD on the access request endpoint is owner-only (403 for other authenticated agents, 401 unauthenticated) and proxies the owner's AccessRequestRegistry with the forwarded accept, accept-language, prefer, if-none-match, if-modified-since, and range headers.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L142-L188",
-          "version": "repo-lines-v1:sha256:8caf35d1bf968210210690fe2d862f0736b01b51f4d5e06d66f3d79fc884461f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkMWE1NzU1ZjZmZDYxNzU2YzA1YTU2YjllMTJjYjYwOWFhNGU5OGVkZmZlOGZiNzMxNGFmNjY5ODA5YmEwYjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZWVhOWQyYmMxNjk1NWMyNWYzMDc4OGEzMzk4YzNhNDdmNTQ5ODRiMWY2NWJiZWFiZDIzYjc4NDg2MTEzZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlY2NiZjhjMzFhMmNhMzc1YWM5NzhkNzYyZGMwOGYxNDkxMzBlYjU5ODNkYjhmMTQ1MGIwMjZhN2YxY2ZjNGYifQ"
+          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L121-L155",
+          "version": "repo-lines-v1:sha256:fce13ed55341a46280488660f58d24b0b640425880c5710a33ed07cf90c6f041:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkMWE1NzU1ZjZmZDYxNzU2YzA1YTU2YjllMTJjYjYwOWFhNGU5OGVkZmZlOGZiNzMxNGFmNjY5ODA5YmEwYjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZWVhOWQyYmMxNjk1NWMyNWYzMDc4OGEzMzk4YzNhNDdmNTQ5ODRiMWY2NWJiZWFiZDIzYjc4NDg2MTEzZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0YzJjZDhiNzZhMDVkNjBiZWZiMzgyMzdmNTA3OWExYjhhMWY3OTMwZjY0YjMzZDE2NjFhYmVjNmIyYTU3YjcifQ"
         },
         {
-          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L40-L47",
-          "version": "repo-lines-v1:sha256:ee4a8e295fafe7a5614732c95d2d43196058b9761397f9e8e3d788c54ef18dfc:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjI2OWM4YjcxNTVkNzI5ODA2M2UzMGQyZWQ3N2NmMmU2MTM3MWUzY2I0ODdjOTg2MzEyOWQzYzI2OTljNWY0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUxZTkxOTUzMDIyZmIyMGU1MDRlODUyMWY5YmJmYmE1MThjZWZlM2Y1NjA4MDQ3NTllZjUyNzNhNjU1OThlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGM1ZmU3YjFkMmFkNDhhZjgwNmQ3ODY4Y2M3NmE4MGM0NjZhZDdhMjgwNmRjYzlmODZjYjIwMGZjOTgyMTg2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmU1NGY3YzhmNWYxOGEzYWViYzYwZmY2ZjBmNjk4Zjg3ZjNiYTA1ZjhmOTJmZjFhNDQ2OTc2NjVhMDU5OTIxZiJ9"
+          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L38-L45",
+          "version": "repo-lines-v1:sha256:ee4a8e295fafe7a5614732c95d2d43196058b9761397f9e8e3d788c54ef18dfc:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjI2OWM4YjcxNTVkNzI5ODA2M2UzMGQyZWQ3N2NmMmU2MTM3MWUzY2I0ODdjOTg2MzEyOWQzYzI2OTljNWY0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUxZTkxOTUzMDIyZmIyMGU1MDRlODUyMWY5YmJmYmE1MThjZWZlM2Y1NjA4MDQ3NTllZjUyNzNhNjU1OThlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjFkYjcxZmFmMGEwZTU4ZWNkMDE0MzcyMDkzZWQwYTIwOTg2ODlkYjczMTk3YTQyOGE4N2YwZTAyNzM3ZDgyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWMxYzAzNjI3ZTZlZjZkNjlmYmNhNWMyYTkzOWU2YmQ4OTFhMTczMTE4ZTViMzYxNzVkOGQ1ZDY5NDQ2MGQ1NCJ9"
         }
       ]
     },
@@ -167,8 +167,8 @@
       "statement": "The storage description advertises the AccessRequestService as conforming to both the LWS and SAI access profiles and the AccessGrantService as conforming to the SAI profile only, on endpoints built from the owner's authorization agent origin and the base64url-encoded owner WebID.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/SaiAccessServiceDescriber.ts#L56-L76",
-          "version": "repo-lines-v1:sha256:15d6d2baa2889a3cd9f72e214d949ab069c2e63b2b3efb2d17da69e216c42ac0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNTczMTk5NDY1OGE1Y2U3YjExMWQ3NjRhMGJjODk0YWM3NTAxYmU5Njc0N2U5Y2E0ZGM5MDY5ZjM4ZmNmMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkZDI0NDU4MmI2ZmIwM2QyM2I4NDE1YWJlY2QzNDZiMGM5ZjQ2NmI2Zjc1MmIwNjgxODljZTdlOWEyZGMzNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhM2MwN2QxZDhhZGEwMzA0YzhjODE4ODFlMzRhYzAxM2UxZDNhYTMwYjdmZGFkNWMzMmZkOThlMGRkMmNjNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxMmNmNDUzMGVlYTdkYzQxMzMzNmVlODk4MWQzNjc5YmU3NDI5MDc5Y2Y1Yjg1ZDhiMmYwOWM2Nzg2YmQyZjEifQ"
+          "resource": "repo://packages/components/src/SaiAccessServiceDescriber.ts#L50-L62",
+          "version": "repo-lines-v1:sha256:8fe85e304fb473e7537b9aa829faecff736058334d3d8f24472bc394685dfcaf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzMjk1N2Y0ZThlYzg3ZDk3ZjZmMGNmZTRjYWM0NzcwNDE1NmM4Zjc3MGJmODg3NjhmZTQzY2MzODQ3YzYxMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjOTdiZWNiNDU0ZmI1OTIwNTA0ZTNiZTkzNTU0NTdiN2U5MjE0MzhkZmVlYmE3MjQ5ZjQyZjljOGQwZjBkNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyMDQyYjIyZTcxZWM3OGFmMjc1YTk2YzBlYTA1YjQyNjFlODQ3OGI2MTM5NTJlZmE5YTMzZjI2MjQxZmI1NDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
         }
       ]
     },
@@ -177,8 +177,8 @@
       "statement": "The requester-side forwarding leg renders the frozen ODRL wire from the embedded request: instance needs become one Asset permission per instance with SelectedFromRegistry and registeredShapeTree plus hasDataRegistration on the target, registration needs become AssetCollection+DataRegistration with AllFromRegistry, and shape-tree needs become AssetCollection+st:ShapeTree with no grant scope.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/activities/access-request.ts#L48-L122",
-          "version": "repo-lines-v1:sha256:0f14b2e21445180bfc391fe369906831b2e9d346736fffd71d55efce5fb474a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiNjYxZjM2NjI3YThjNGQ1NTFmMmUxN2JkODFlMGM2ZjJjMjZiMjIwYTgzZTc1ZjJmZWNmMWNiMDAyYzBhMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkZTRlNDdiMjk1YTE0OWNkNGYxOTM2ZDY3YjM5MWM5OTliNjcyNjM3MzkzNTE2MjZjZmIyMWU4ODQ1MDZlOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2MThmMDFiNjE5YTc0ZjFjNWVkZjNlNmU1MzA3NDU2Y2FjNzhmZTY0NDZjNzVmOGFmY2Y4N2RhMGE0ZTk3OWIifQ"
+          "resource": "repo://packages/components/src/temporal/activities/access-request.ts#L27-L133",
+          "version": "repo-lines-v1:sha256:db1bb323237f36d3c9d265484f89d2222d11b43b5c840ce3bbd866e93c018ba9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNzBkY2NiY2UyMjRlODhjMTg0ZmE3NjM0NDI3YjRmMjJhMjM1N2Y0YWE3ZThmOTRjMDU2M2RlYTcxYmQ1NGNkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4NTcxMGRjMDA2MTA3ZDNkMTczNDczNTgwZjM4M2EwYmNhMDBhYTI1OTJhYTQwYjUxMWVmZGIyNWRjOTFlZjI1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjM2Y0ZTdhNWNiZGQ1MmQzYmVkZmI0YTNjNTY3NTJjYzM1Y2FlNzFmYjFhMjI2YzViMzFmZjU3ZGMwY2I5NWIzIn0"
         }
       ]
     },
@@ -187,8 +187,8 @@
       "statement": "Request-granted detection closes an open request only when the union of received grants for its shape tree covers every requested instance, so a partial instance grant leaves the request open.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/activities/access-request.ts#L183-L195",
-          "version": "repo-lines-v1:sha256:d526ec4171c378e365f33f4a580659c5023cfceaaaf588743e9516e5528862d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NjdmNTcyNTdiZDRlZGI0NmUwMDY4NDU5MjgxNDg0Njg5MTY3OGRhNzU1MDg5YjljYzcxYTI0ZTU4Y2E0ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMTRmMjllMzFiZjgwMWJlOTJiNDJkYTYzZjNiYmYyOGVhMjVlNjI4NzI1OWU4MjJiMWM5MDI4ZTI3ZDY3Y2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxYmY5ZGQ0MjE4M2UwNzUzMDNjOWNkMDNlZDE5ZjRlMzU1ZTgzYTlkMGU4YjY1NzVlMDhkZDk0OGY0NTQzOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhN2NhNzFmZDQyYWFjZDY0NmM5YzE2OWM2ZWJjYjJkZTAzZWNmOWQ0OGNmZjUzNmM1NTZmZTdjMjVlNTAyODIifQ"
+          "resource": "repo://packages/components/src/temporal/activities/access-request.ts#L152-L187",
+          "version": "repo-lines-v1:sha256:d1a5e5016f4ffbdd35a58c52205fefa206ce8d6c030e4378b9bcad5175e1ea2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMTRmMjllMzFiZjgwMWJlOTJiNDJkYTYzZjNiYmYyOGVhMjVlNjI4NzI1OWU4MjJiMWM5MDI4ZTI3ZDY3Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0MGM1ZDNkYzNhNzczMDc5M2M4OTI3OTQ4YjU1OTY2NDIwN2Y3OWJhODc3NzNjMjE1MDA0NDMxOTYyZmQ0ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiOGUxNzQwMTc2NzMwZWY5MTViYzNmMzgwZDA3OGVmNjBhNzI3ZTZjMTI4NjMyOGQzYzc2NmY4ZGQ1ZDViN2IifQ"
         }
       ]
     },
@@ -197,7 +197,7 @@
       "statement": "Every need-based policy target must carry owner, and it must equal the owner encoded in the endpoint; the parser rejects a target without owner instead of filling it from the endpoint.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/need-based-access-request.ts#L186-L204",
+          "resource": "repo://packages/components/src/need-based-access-request.ts#L178-L196",
           "version": "repo-lines-v1:sha256:bca1506fea39101eeb31dbedec6039f4a99c099a74de98abc06660a225250b56:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMWQ3ZWI2ODBjN2I3NzNiYTU1NDUzZmI2N2JhNDIzNDMyYjNmMjQ1YTU1NWFkM2Q2Y2IwMjI0MjQ2NDhmZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZTAzZGI3MTlkYWM5ZWY2ZTk2ZTljMTJkMTQ0YTgxNTFmNGViMjIzMzY0OTQyMTAyMDExMDA3ZDI4YTQ2NTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2YjZhNzNjMDNkYjk1ZGM5Y2MyOTQzNWQ5YWFmY2QzNmE3NmMyNDExNmFlODlhNGYyNzA1ZGEzZDJiYzU3MDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzNjExMTdlOWM1MTJkOTBkMzRiZGNjZWMxNWZjYzNkY2UzOWRlZDU0NjA0OTY4MzBlNDMzNzM0MjVhOWYyNWUifQ"
         }
       ]
@@ -207,14 +207,14 @@
       "statement": "The read facade resolves a member path against the owner's registry set when the request registry IRI sits under that set, and against the registry IRI otherwise.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L255-L273",
-          "version": "repo-lines-v1:sha256:28a96204578dffbba15522990037394b53f0548da2460066ad06903e97a0e7cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3ODJiYWNhODdmNDVjMmZhN2YyZjhiNTZiZWMwODAwNDk2OGIxOGJlMWQxZmNlZTlkZDBjNDJlNWQ5NDZhMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://packages/components/src/AccessRequestHandler.ts#L227-L238",
+          "version": "repo-lines-v1:sha256:553732c913450cb46b252e742d1f54dd2eae84cf90b75e69cb2f05dd7e40c52a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhY2ZkYmQ2YjcwNDY0Y2E1NTg2ZDIxOTU3MjU5MDlmNzM5MDUyNjM4ZmEwN2RiYjRiNGUyMmFhZGZjM2QyNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0ZmQyMDc0NDk5YzE3MGVkYjQ1NTliODI4ODZkNGIyNmNjMjYxNDViMTc1ODI0YzExMjg2ODQ0ZDI3NDc5YjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-28T14:19:28.935Z"
+    "at": "2026-11-28T20:26:32.997Z"
   }
 }

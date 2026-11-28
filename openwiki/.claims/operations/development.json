@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:12cf5418e6f3df9a7ef68fb100ba785186ed067de3da60fb63da849a8cf858b0",
+  "pageVersion": "sha256:13094b4365f124799cd3b40d8a0e210d5ab81e1232fb01a0e6e6c6daf7f4b565",
   "claims": [
     {
       "id": "claim_8c7199519a8143bcb06e138d401a49f2",
@@ -131,12 +131,12 @@
       "statement": "The worker process registers four queues: forward-to-push, reciprocal-registration, webhook-delivery, and create-grants.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/queues.ts#L1-L2",
-          "version": "repo-lines-v1:sha256:6847784df029b69c7ce781235b6377e1b7d97d2ba5ae161c957aa3cdc519b2de:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNiNmEyOTlkOGQ1ZDIyOTIyMDEyYWMzZjM1MjcyYWQzOGUyNzU5NGVlNWMwYzUyYWU4YTFiZjJjMzFhYWY0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQzYzQ5NDNlYjEwZDQzZWVjM2I5YTRiNjE3YjI3NTQ1Nzk1YjFlYWNmMzg5NTU5MGQzNjE4YTM2Y2JmZjBkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://packages/components/src/temporal/queues.ts#L1-L1",
+          "version": "repo-lines-v1:sha256:843c4943eb10d43eec3b9a4b617b27545795b1eacf3895590d3618a36cbff0d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQzYzQ5NDNlYjEwZDQzZWVjM2I5YTRiNjE3YjI3NTQ1Nzk1YjFlYWNmMzg5NTU5MGQzNjE4YTM2Y2JmZjBkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQzYzQ5NDNlYjEwZDQzZWVjM2I5YTRiNjE3YjI3NTQ1Nzk1YjFlYWNmMzg5NTU5MGQzNjE4YTM2Y2JmZjBkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://packages/components/src/workers/main.ts#L38-L89",
-          "version": "repo-lines-v1:sha256:87523417454ec9088cb16ed7de722480165af4606cfe748a2102d8d8b868378b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NTk1ZjRlZTVmZjYzZDUwOTUwNDE5ZGMzNDQxNDUxMzg1MWRjOTczNmZkMTdhNGY3YmZhOTMwYjI2MWI2ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNzgyYWExZTkyZDkwYTc3OTAzZGU4YzhjZTY3MjA2NjU2MTE2MDc4NmFiNGEwMGZkYmZjMzIwZGJmYWQzOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiOTFmNTRjNTAwMWQzYTYyNmViNTEyOTE1ZDFkMThiOTFmN2MyZDRiYmZlZjM1ODE1MmIwZTU3YzJmYWM4ODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0NGYwOGI0YjFiNjU3NGFiMzdiYzM3MGQ3MWRmNWYzOWNlNTIxMGY5MGVhNTAxNzRmZTQ4NDQwNTE0MjEzNDUifQ"
+          "resource": "repo://packages/components/src/workers/main.ts#L36-L86",
+          "version": "repo-lines-v1:sha256:7b7af7796ebb6d0e9b08106fcc82f71c53008c0c6e605b9c997335550c89f365:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZmQwMjM2NjIzMDQwNzJhNWIzZGEzN2ZiMmYwNzhjOTVhMDgyYWI5YzUzMzM2NmZiNWQ3MmJjMzQwYjg4M2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkMDQwMWMxMGUxNjg0NTA2MjNhYjIwYjFlNmVhMTFjMWQ3NGVhYjc4MWJmZWQ1ZjVlYTdjYWM0OGQ5MTk5MTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyNzQ5ODY2MTA0MmI1NzJlMWY3ZTZiNmEwYWExZTRmNmEzZmVlZDBhYTc4YTgyZWY3OTNlZjdlMmIyZGM0MmIifQ"
         }
       ]
     },
@@ -169,8 +169,8 @@
       "statement": "Package tests run as plain vitest (`npx vitest run packages/...`), while `devbox run -- local-css` builds a local CommunitySolidServer checkout and `devbox run -- fork-css` restores the pinned fork before running Dagger.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md#L1-L16",
-          "version": "repo-lines-v1:sha256:53e528fd7530b6baa6f0f1590033577034e6016e06de42e1be02be0063d08cf4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYWQ1MTk4OTU5MDYzZWMwZDYzZGVkNGI0NmI1ODliYjgyOWI3YzUyOWYzZTM5ZGUyYTBiOGFmMjNjY2MxMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmNjhiMmEwYzE3NTgwOTNlNGUwNWYwYWQ1ODdjYzM4MDI4NjQ5OTYzMGE3MmIwNmYxMjZjYzhjNjE2ZWE0OGEifQ"
+          "resource": "repo://AGENTS.md#L14-L20",
+          "version": "repo-lines-v1:sha256:53db882dbd2aa5166391c51238d59230d0f0a8988f14079ef64ca3319be8f0de:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmZkZGI0ZTJjNjAxYmU5MDhkOWU2ZjU2NWJlOTY1ZTM0MjlmOGNjOTIyMzk0OGIwZDAxZjVhN2Y3ZTZjMTc1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWZhODRkM2VhNDI5YjZiYWQwM2E0MWFmZDMwNGZiMGViNjU0MmFmMGYxOWRlMTUwY2Q4YjdlNzQzMTVkMjcxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODE1ZjJmMjRkMDc5MjYwZWJhYmU1N2FlZjNkMjBhYzM0NDc5ZmExNTQyZDMyZDY3ZDVjMTBlMGM2MmU5N2E3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjNlMGIyZjAwOTIwNDU0MmNkYTkzZTkxOTg0MzQ3ZjcxNWQ3NmZiMDc4YjJiMDFiYmE2YjQyYjE0MGZjNzY4YSJ9"
         },
         {
           "resource": "repo://devbox.json#L35-L59",
@@ -181,6 +181,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-28T14:19:28.935Z"
+    "at": "2026-11-28T20:26:32.997Z"
   }
 }

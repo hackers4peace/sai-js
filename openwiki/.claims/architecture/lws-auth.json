@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:554425c1ca06577e472d114dc3ab6e62c7176282a12b375cf19a8c6cf4e277cf",
+  "pageVersion": "sha256:17a6f913f563fefd2d923442510ef60924eaf6651a6c3b7e323540a4f3c05550",
   "claims": [
     {
       "id": "claim_17f3a5d2a8d547da8addcf59bb200c31",
       "statement": "`createLwsAuthFetch` performs the two-step LWS chain: a DPoP-bound request to the UAS token endpoint, discovered from its LWS metadata, for one ID-JAG per storage authorization server (keyed by issuer, storage, and impersonation UAS), then a bearer ID-JAG exchange at the storage's discovered token endpoint for an access token, then the storage request with one retry on `401`.",
       "evidence": [
         {
-          "resource": "repo://packages/lws-auth/src/fetch.ts#L77-L225",
-          "version": "repo-lines-v1:sha256:9acf75d566a7838ac7654b08d09d5b7e4d8fb0c8693b8e119bf8d747b76a1722:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxMWVkYzI0MjJlYjdhMjE2NDQwNDJhZjQ0NzViOGY4ZTdhMzZhYThlMjliYTIwY2EyZDI3Nzc3NjVkZmY5MjY1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4Mjk0OTRmNGQyOTM1YzFiMjFlNTU0MzQ2NGQ5ODQ1YmQ3ZDEwYjRmYmMyYmQzMjE5NDQ3MmVlOTU0ZTdlYmFmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNzkyOWU5MWUwZjk5YzNlODI1ZGU2OWI0MzVmYjY0ODRkMWIwYTFkZjJmNDY1NjFhYmYxYTI5ZjA0MTg4Yjg4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyNzNhMDEyNWFlYzM1MGRlYTMwZjQyYzdjMDY5Y2VmODk2YmQ0ZDRjMzlhYTA0ZDQxYTYxMWQ5YTViZmEwMjJkIn0"
+          "resource": "repo://packages/lws-auth/src/fetch.ts#L64-L167",
+          "version": "repo-lines-v1:sha256:d6b4aece00d27d2ea19dcb07c8d60348e3809a9cd20b4f5aaa5314ebf4ace804:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwODFlZTY3OTg4MGE4Yzk3Y2QzYmY2ZGZlMjcyNTY2Njk1N2FiZmE0MGJiNzBjM2EwOGFhM2FjMTNhZmZkMWM5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmYjU4MGU5NjRmODNhNDczZjQzZDQ0Mzg0NjI5NDlkNjhiNTYwMGZkYTc4N2YxNjM3NDVkMDBkZTg5Y2JmMzZhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxYmEyYTVlODI5MTMwY2JlZjNjNThlYzBmZjRmZjFlZTExMWRlZGI3MTE1YWJjZTU5NGI2ZDU1ODBiYjcyZjE5In0"
         }
       ]
     },
@@ -17,12 +17,12 @@
       "statement": "The ID-JAG cache is keyed by issuer, storage and impersonation UAS and renews 30 seconds before expiry; access tokens are cached per storage by createLwsFetch, and a storage 401 refreshes the token.",
       "evidence": [
         {
-          "resource": "repo://packages/lws-auth/src/fetch.ts#L100-L225",
-          "version": "repo-lines-v1:sha256:f1bace9bd6e36e6aa42c7de8140675ae878c6a4a32296d2765bd11711bcd42ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiNDM5ZmQ0YjdlNzRmMmYxZmE5MWRjYzU5Y2NlNjIyODI0NzQ4MTNmOGY4NjBjMDZhYmVhZjUzYTY0YWZlNjg2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4Mjk0OTRmNGQyOTM1YzFiMjFlNTU0MzQ2NGQ5ODQ1YmQ3ZDEwYjRmYmMyYmQzMjE5NDQ3MmVlOTU0ZTdlYmFmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxM2M3ZWQxOTBmNzlkZWFiNTI4MWFkZWNiYjhiZDk2OWEwMzY5OTgzNzBlOWExZDdjN2FhZWFmNmI5Y2Y3Zjc2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyNzNhMDEyNWFlYzM1MGRlYTMwZjQyYzdjMDY5Y2VmODk2YmQ0ZDRjMzlhYTA0ZDQxYTYxMWQ5YTViZmEwMjJkIn0"
+          "resource": "repo://packages/lws-auth/src/fetch.ts#L75-L115",
+          "version": "repo-lines-v1:sha256:ad347ffca39055b84bdd369130fb28b939cd9050e379517431d7d91cf066fab6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZTcxMjhmOGQ2ZTI0NGJlNGQxMjEwNDIzZTM2NTJmNzM1MmFlMzQzMDNjZjk5OTMwMWZmZTdjNmQ3ZmU5NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YjE5ODJlOGRkNzQ4MTE4MTQ2YjM5YTJkMDA2MmY0MDgxZTM0Nzc5Yjg2NzVjMjM0YzRmYjEyNGRjMzkzOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwZDJiMjZjOTc2YjVjNGIxNzZjZmUyMDY2ZmM4MmFhZTYwOTM5ZjhlNTk0NjJhMzhmNjJlMDM2MGY0OWZhNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ODk1ZTUwYjEwZmJjNzA4ODk0NTYxYzYxNmI2YjRlYjlkYTMyOGM2ODkxMzVjNThlNWM5ZTZjMmExZDk0ZjUifQ"
         },
         {
-          "resource": "repo://packages/utils/src/lws-auth.ts#L423-L445",
-          "version": "repo-lines-v1:sha256:60b36dc6be9be6edc5169c4757fa75569d9b164c0e12944e5f70a82eb679c8cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3Mjk2YmY0NWNjZmVmMzNiYTI4MGI5YTkwZGVhYzljOGNhMzkwM2IzNDQ1ODY4NzZmNmI4MDdlNjEyYjg5NzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3MWZhYWY2YzQxMTJiMjBkODFmMzkwMjgzNjJiNzllMjAyZTY0YzYwM2NkYTkwNTFjZmVlZjBmMTc2ZWFkNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4OGY1ZDYyYjI1ZjdiMzk0NWExMjI2NDA2MDc1OTU1Y2Y3YzM1MWVkYTFiYjdhOTc2OGVhYTMyMGY0ODUxNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwMmViMmQ0ZjY5ODIyMzBlYzA5OWQ5N2IyYWM3NGY1YzdhOTY0YWE4NTQ1YTY2M2IxMzYxZTQ4Y2NlMWM1NTQifQ"
+          "resource": "repo://packages/utils/src/lws-auth.ts#L415-L458",
+          "version": "repo-lines-v1:sha256:b42d96fb9fb69974f0550def490e988668eec85355c3ef8f4a6fd9384e191805:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyOTFjYzI5ZjgwNDAwYWJmNDk2M2NiOTM1MGNjNmVlODM5NDE1YzcwZjEyNDlhNDBjOTAxOWY2M2JiYTQxODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhZGI4NTA1M2Q2ZjU1MzQzYzQ4OTA1ODg3NWQ4ZDc0YTIzYTkwZGQ5OGE5NmZjNGU3YjUzZTJmODBjNTVjMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -31,12 +31,12 @@
       "statement": "createBrowserSession implements redirect login with PKCE and optional DPoP, persists the session, refreshes the access token with a renewal margin, and retries a request once after refresh on 401.",
       "evidence": [
         {
-          "resource": "repo://packages/lws-auth/src/session.ts#L120-L230",
-          "version": "repo-lines-v1:sha256:c4969249398453b7480c618b03872aca31667b22bebb48977c5381eda5c5f1fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTExLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkZjUwNjA2ZGJhMzkwMGQ3OWY1MmQ1NmRjZDI4YmY3NjM3Y2I2NDYwYWE2MmU0NTQxYzM2OWExOTc4NGJlMjQwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlOWY0ODQ5ZjlmNzYxNzBmZWFiODY2NmNmYzk2N2UyYmJlOTdmNGE2NGZiNmY2OWQ1ZTZlZjM1YTY3NzUxMTk4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlMzI4YzMxODMwNjEyZGRiZjRjYTFkMTc2Yjk4YTU3MTI1ZWFiN2IzNmNkOWJiYmQzMTBlMzNjM2I2YjUxNTk1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzYTlhMTQ5MjRiZDFmMjE2Mzc1OTcyYWNlMmMxMjBmOWViNmY3NjE0ZjA5YjgwOWZhMmM2N2Y3YTRkZTRhNTgwIn0"
+          "resource": "repo://packages/lws-auth/src/session.ts#L101-L230",
+          "version": "repo-lines-v1:sha256:42d19f842170eeced60356fe541af4b817033e675877e4258b6393c059d0b2a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3ODYxZmNlMGFiNGM2N2U2YWE1YTk2OTUyMmY5ZTcwYjk4N2JiYjQzMDYyYTJlOTQ4YzI5ZTJhNDAyNzliN2NiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2YTM3M2FkZjljMWJlMzk2NmVmYzFmOTZmMGJhZmJiODhmMGJiMWUzNDA1NDg4YWRjODE4NWY0MTU3NDk0NjM5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmZjRkZTIzZTRiNTk3MWFjMDA1MTg4MjU5ZDU4MjkyYzVmNzkxYjJmMGM2OWZkZjc0MTUwMWEyMmRiMGJlZjcxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0YjRlMTk5OWU3NWIwYzJhZTJjMDI5ODNmNzI0NDVjYWNlNGExZDJkZDdjZjkxOTY0MjQ2NDBhNDY0MzdhODgwIn0"
         },
         {
-          "resource": "repo://packages/lws-auth/src/session.ts#L300-L400",
-          "version": "repo-lines-v1:sha256:56dfc956d9631773b7e8fc73a3c31610f9e8e7856ef453ceb997df022bead87c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNjAwZjRkNDFhZGI0ZjVkZTFmNjE3M2FmNmQ1N2YwYTY5YWQyOGYyOGUwMjViMzZkZGFjMDk1NWEwMDE3YzMyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmZDEwODE1MzE2ODY1YzYyMmU0NGVjMjllY2JhODkxMTMyYWVjMGIwYzJkY2RmODIwZGFiMzE5NWJmMjYzMDc2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2MTUyMjc0OTAzM2E0ZGIwYjNlNTdkN2U2NTc4YWZiZTI2NjZhMWY2MmU4Njc2MzY3N2E2ZmQ4MTUwNDVhNjA0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0YjAyM2ZjOGFjOTYxNTYyYTBiNTg2MTc5MTJiOTY2MDkwNmJmYjEwMmY0NDkyZjgwYTc2NGZjODYyMjM0MjkyIn0"
+          "resource": "repo://packages/lws-auth/src/session.ts#L294-L397",
+          "version": "repo-lines-v1:sha256:ce7ec9b7119d2d7e7751e1b5ac63077449ce4a42d9ea606641937677d0e60821:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3ZTVmZTdlYjAzMmNkZjAxNWI0YzBkNDU0NmM2ZjQ0ODQ0N2VlYWE3NzgzZWRjNThjNmNjMTVjZGQ0NDk4M2EzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2MGM5ZWNhOWYzNzRkZDRkY2Q1ZWVhNjM1NGEwNzVmYWM2ZTQyMjZhYTcyNGE4YmVlOTBkYjMzZjBjZmZjMDk5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
@@ -45,8 +45,12 @@
       "statement": "`buildLwsFetch` wires the storage fetch to the self-issued DPoP-bound credential and `createLwsAuthFetch`; ID-JAG is always on, so the old `idJag` flag and single-exchange default no longer exist.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/builders/sessionManager.ts#L120-L143",
-          "version": "repo-lines-v1:sha256:fbf31529bbb2b5ac0ce6306d6ed5762359c3e3118e6b80c26704d105d496c922:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2OTI0MTNiMzhmYzY1YjZlNDU5OTUyNzllNzA4MDM0NjhhNTdhNjA4MTU1YzU4NTdkZDMzNGEwOTU0NWVkMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://packages/components/src/builders/sessionManager.ts#L100-L111",
+          "version": "repo-lines-v1:sha256:b18ee33d4df2b7ea37931fe3e0d63a7082d5407e4cf49bd666063cc4f8b062f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0OTViY2NkMmFlYjQ3MmE5ZmI3Njk3OGNiMWQ0YmI4MzAwMmRjZjk5OWJhOTZkZTg0M2RiMjU5ODdmMDQyOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2OTI0MTNiMzhmYzY1YjZlNDU5OTUyNzllNzA4MDM0NjhhNTdhNjA4MTU1YzU4NTdkZDMzNGEwOTU0NWVkMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/components/src/builders/sessionManager.ts#L40-L60",
+          "version": "repo-lines-v1:sha256:75d302e92465f36a6f99dc29eca4d7610ce1b8f310e268aa558772bf4382786b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyYTk4ZThmYTlmYjg0MGU1MzBhZTUxM2VjOGMyOWFkYTY0NGI1ZjM3MTkwYmIzMWZlNTU2MTA2MjBlNzU3MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4M2IzMGE5MWE5ZWQyZDE3ZmMyNjNmYTlmYjQyODVjOTUxNmQ1ZWZmM2ZhNzFkYTJhZTBlZmFjNTgxY2EwZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlODBiZjdlZDk5Mzk3ZGM1OTQ2MGJkODE0NWZmMTI3NmU1Nzg2MWY0MzYwMTQ1YTBjODZhMjFiZDM3NGRmZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0MGM1ZDNkYzNhNzczMDc5M2M4OTI3OTQ4YjU1OTY2NDIwN2Y3OWJhODc3NzNjMjE1MDA0NDMxOTYyZmQ0ODgifQ"
         }
       ]
     },
@@ -55,8 +59,24 @@
       "statement": "The LWS chain emits sai.lws.request-id-jag, issue-id-jag, exchange-access-token, and verify-id-jag spans, each carrying decoded token attributes under sai.token.<role>.* when token capture is enabled.",
       "evidence": [
         {
-          "resource": "repo://packages/utils/src/tracing/tokens.ts#L70-L170",
-          "version": "repo-lines-v1:sha256:be42be10bd6ac1ce57004c4ff2c62ac09d8e56836f1f63d3bf132ccda0f7ad0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1YTM4YWYwMGMzYjUxN2ExYmU2NWRjMDI1YTE5Y2Y5YWJiZDg3YTUyNzYxZDI0YmI5ODMyODFiZjI2Y2VmZWI3IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiZGU5MGNiZWRmZTBmZDJhZDZlZTExODBhNzZkYjVjOWE4MzJhZjRmYjFhY2FmZWRjOTEyMmRhYWQ2MDc2MmQzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkOTVjZTVmNWYxN2NlMzk2MGYwNzQwOWU2MGYwNmMyMTIzMDQ3M2FkYTI5MWViYzhmY2M4ZjkyN2Q2YmQzZjYwIn0"
+          "resource": "repo://packages/components/src/IdJagSubjectTokenVerifier.ts#L63-L80",
+          "version": "repo-lines-v1:sha256:3aa71861408e887eaf855cbf1428cf5bb53bf7d03fa537c3455597d42f1ab603:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZTY3ODYzZjQ3MmU4NzE2OWMwNTNkZjIzYmNmMzk4OGQ1OTAyMzNiMTY4ODE1Nzk5ODFkZWY3Y2Y4OThjYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0NmI1NDkwNmQ3MTIzMGQ4MDRkYWJkMTBiMTcyMzBmYzA1NDY5YjEzNTViNmVmNTI1ZDNkYWIzNGZmNDQyN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyYmQ0NzEzOTdlNzhmOTZlMDVkNWI1YTg5YjI0OGRjZTg1ZDQ3ZmViYjhkNjI5YWY0MzYwMWE0YjQyNmJiNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0Yjg3MDllZWY2ZDY1NDMwZmQ3NmM1MDk0ODU3ZWQxNTg5ZGE3NzM2OWU3MTAwODVkMjIyZTMyZDg3NjExOWQifQ"
+        },
+        {
+          "resource": "repo://packages/components/src/IdJagTokenHandler.ts#L87-L100",
+          "version": "repo-lines-v1:sha256:b813b2d2f7a2ee5f85bbc57ca2423949f8f20bee0c0f5ac1d314ef9f6a9cef57:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZDNiOWE5MDljODE4ZmZjNTc0YjI4Y2E3ODg5MGY1NzJlMTNjOWNkNzY2ODc5N2VlNWFhNDBjODk5MjU1NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NzUzNDhmZWU4MjhiMjJlZjBjZmNmZGQ0ZWZkMzVhN2Y3ZTZjZTgyOTU1NmIyYTczYTcyNWNmNjEyMWJjODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1Mzk0NzVhYTg2NTlkMjgzZTgwMDEwMDdlMDVkN2ZjMWZkYTA3ZjllMGYxYzdjZTE0YTg2ODRiOGExOGM0MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2NWFmYjQ5NWRiNmIzMTUzNjE3ZjViNzQwYzVhYjU2MTA2ZDJmYWM0NGZkMjY4MjMzNThjYTYyNWRiMzhkZTUifQ"
+        },
+        {
+          "resource": "repo://packages/lws-auth/src/tokens.ts#L113-L130",
+          "version": "repo-lines-v1:sha256:35015a8122a4095780d2b20498d2194551591d44b249bf4815edb7a8b3e5057e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzM2VmOTU4YWI0OGFjOGRkMmQ4MjYyMmI5MDIzNWM4MWY3NjNjYjg0MDFmZTE4ZWNjZDI1OGRiYWM5ZWZlZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NWI4YzViZjg2Mzc0MzY3MWRlZjNmNjMwZWIyMzJkNTlhN2E2MzRhMDcwZmM0MzZlZWMzN2E4Njc0ZTZjMzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2MTNkNmZkNjMwMTU4NGQ2ZmI0MTFkNGI2Y2U1NzkzNGRhNjcwY2E5ZTk0NmMzN2QxNmY4MTY3MTliYzliOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiYjE1MGE2NjA4YTE2NWJhYjEzMjU0Zjk2ZTBmYmM0ODQ4YzE5ZWUwMDk5MGU1NTg0NzJiMGM4NDZhODA0N2YifQ"
+        },
+        {
+          "resource": "repo://packages/lws-auth/src/tokens.ts#L166-L189",
+          "version": "repo-lines-v1:sha256:2424649dca4be16330c123ed646a165a43d22c33a8fa1572ce6e12f886bdb8e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmOGM1MjRhZDcxNDJjODYyNTVjNWNkZGExNjEzNDA2Y2NiNDM4YjkzMDU5MmRjNWNhOGU4MmVhMThjZjM5NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkNTQ2MDRkZjI5ODVkM2JmMzhiMjdjNTgxYWViMjE0Y2Q2ZWVhZDEwNTVhMjlmYmE0NzUzYzI1ZGU3MjkwZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/utils/src/tracing/tokens.ts#L58-L90",
+          "version": "repo-lines-v1:sha256:7e576a03e1bcfacf0f3e28d98d511e5851c83a325e0b2a0557cf33f1dd268b5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1YWZkNDE1ZjkxMjNmN2YyMTM0N2FjYTc0ZGQ2Y2RlNTI0ZGFmYmQ4YjU3MThiZjc1NzhmMWQ4YzQ4YjgwMzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlMGY3MjkzZDE1NmE2ZDEyNTI4ZGIxMjkzMzc5ZTUyYTVmODM2NzA0NDI5N2IyMjgyYjk3ZmYyYzg2MDQzOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjOWQ2MjM1NjljMzczZDEyMjk1ZjcxYzhlNDk2YTdkNjZkNDg2ZDdhNWZmOTg0MjZhM2E4YjU5ODJiMjgwMzUifQ"
         }
       ]
     },
@@ -65,8 +85,8 @@
       "statement": "HTTP body capture is opt-in through OTEL_CAPTURE_BODIES, raw JWTs require OTEL_CAPTURE_RAW_TOKENS, and captured bodies are capped and redacted by default.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/tracing/http-capture.cjs#L190-L245",
-          "version": "repo-lines-v1:sha256:4ab63cd988f6aa7f0ab57c4a62c958494814053270349bbb293fac8bb062590e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4Mjc1YjYwZDdmOTJkYjYyOTM1YWM3MTk5ZWI3OGFhYTc4NTAwZmM4NzE0OTAzOGQ5OTgyNmNhZDY3ZTVmYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://packages/components/src/tracing/http-capture.cjs#L185-L205",
+          "version": "repo-lines-v1:sha256:082d15a35a0db685e12c26a348dcd2eb31ba6c8913eb84eb457b4b39113a699e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDk5MWY0YmI1OWE0OGRmNTdlY2M5ZTA4NTUxNTJhMjEwYzg0ODY4NTJlNjg4YjRmNzZiNmEyYjk0ZTJlNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlMjJmZWUyZDI1YjFlOWE0NDJjYTE5Yjk2MmU0OTc0YmNlNzAwYjM1YzE3YzViYjA1MmE2MDA0ZDdkNTdiYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -85,8 +105,8 @@
       "statement": "`createIdJagFetch` mints one identity-only ID-JAG per resolved `.sai` audience (no `resource`, no `access` claim), sends it as a plain Bearer token, caches grants per audience until shortly before expiry, and on `401` discards the cached grant, mints a fresh one, and retries once with the cloned body.",
       "evidence": [
         {
-          "resource": "repo://packages/lws-auth/src/fetch.ts#L254-L325",
-          "version": "repo-lines-v1:sha256:136049ad553971665990971fb9929712766b032ca92339b782f097f23f4976b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwMjRmZTUxODViYzBlMDIwMzQyNjkyYTEwNmZmMWMzODllZjg3OTAzMmM5YzNlMDNlNGRjMzcwNWMyZWFjMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://packages/lws-auth/src/fetch.ts#L168-L233",
+          "version": "repo-lines-v1:sha256:367840f39924bcd6d538e21a0835211196e4e0dc5086ec55f0c837a80d20ab47:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiOWFiMjMzOTFjMmNmZGQxOGJlYWVmN2I5NTAzMzU0ODVhOTYyYTgwMTE4MzJiMDdiYjIzNWVkNTMzZDhmNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiOWQ0MmQ1OTExNjUyZDk5OWVkNDFmNjZkN2FkYzY3MThlYTZlOGNhYmEzYjliNDE5YzY0MWM0YTVkMTFiNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -95,7 +115,7 @@
       "statement": "`createSelfIssuedCredential` mints a short-lived `at+jwt` with `iss`, `sub`, `client_id`, `aud` (defaulting to the issuer), `cnf.jkt`, `jti`, `iat`, and `exp`, caches the DPoP thumbprint, and delegates signing to the caller.",
       "evidence": [
         {
-          "resource": "repo://packages/lws-auth/src/credential.ts#L100-L125",
+          "resource": "repo://packages/lws-auth/src/credential.ts#L46-L71",
           "version": "repo-lines-v1:sha256:5eef691519daaee2375bb5388f27162998b45a5ef7ebad37d8ca855fd8b6bd85:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmY2U1MDk1MjA3MDJjYzY5YjAwYjgzZGU3OTUwY2EyMmYwYTI0ZWQ3OTA5ZGYyYzQ1NDRmMGQ3YjI4M2MzZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5ZWJlY2RmYzg4NTJjNzQxYTFkNjM5MTA1NTEwZTc4YmZhMTdlZjM1NTE0MDA1MmUxY2M0ZWNiNjg2ZTI5MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -105,14 +125,14 @@
       "statement": "HTTP body capture skips `application/x-ndjson` and `text/event-stream` responses because buffering those long-lived streams would stall the client fetch until the stream ends.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/tracing/http-capture.cjs#L30-L55",
-          "version": "repo-lines-v1:sha256:6ac770086d54512eaa5738a0c8adbbaa87db6332ee57036890627f6b4c149735:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhZGUwNjcxMjU1MzNjNzYzODlhNDIzYzkxMzM1ZDA3OTg3ZDY5MWQ0ZWU0MDVlMDkwYjRjOWMwMmQwZDA5YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1Mzk1MzdhNzZhMWU5NmYxMDE5N2M5YmRiMTlkYjVkMmNmNzE3Yjg1N2IzZTIwZjQ5MDUzMTllZDhlYWJjZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0MzYyYzBiOTc2NDFmY2JlMzYzYzRmM2VmMmFlMWI5N2RjMWNhZWZjYjE2YzFjYWQ5YmQ2N2U1YWIyZjZlZDEifQ"
+          "resource": "repo://packages/components/src/tracing/http-capture.cjs#L10-L25",
+          "version": "repo-lines-v1:sha256:6e8774047c245be40f858ebbd9582768c1f2f4a3c7c4d79a6010c910ef2f9b58:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3Mzc0ZjhiYjNjOWEzOGU5ZmYwZjg1ZjQ4ZDY3MzVmMzllMDkyOTk0MWQyMzFiNzg4Y2Y2MGUzMzM1ZDJkYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4OGM2OGI3ODU1MGM1N2I1ZWQ4Yjg1OTRlMWQ3YzhiZWU5YzI1Y2E2ZWU1MzFiZGU5MTExYzE5MDFjODg3NTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5YjI2NTgzMzRiNzY4YjY5YzBhMjY5MTYyMjU0OTU4ZmRmNzEzZThkMDUxYjY4OGE0N2ZmZjlkNzYzNDU3NGYifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-28T14:19:28.935Z"
+    "at": "2026-11-28T20:26:32.997Z"
   }
 }

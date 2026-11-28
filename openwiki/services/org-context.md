@@ -10,16 +10,22 @@ sources:
     resource: repo://packages/components/src/AdminImpersonationAuthority.ts
   - id: openwiki-source-77182bdd0f02f880bb397ec8
     resource: repo://packages/components/src/AdminSparqlHandler.ts
+  - id: openwiki-source-e8d4b9864d3ab4faffa47974
+    resource: repo://packages/components/src/services/Admin.ts
   - id: openwiki-source-d1409b74f54faf54952386b2
     resource: repo://packages/components/src/services/adminGate.ts
   - id: openwiki-source-09198068dc92d7c890b3e305
     resource: repo://packages/components/src/services/peerData.ts
   - id: openwiki-source-d5d71ad8cddece4a004d0065
     resource: repo://packages/components/src/services/queries/org.ts
-generated: { by: "pi", at: "2026-11-19T00:32:33.147Z" }
+  - id: openwiki-source-7cd34df70d8c46bce104c371
+    resource: repo://packages/components/src/services/SocialAgentRegistry.ts
+  - id: openwiki-source-431ff780c51bd57ac5545ec1
+    resource: repo://packages/components/src/StorageExchangeAccessPolicy.ts
+generated: { by: "pi", at: "2026-11-28T20:26:32.997Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-28T14:19:28.935Z
+    at: 2026-11-28T20:26:32.997Z
 ---
 
 # Org-context data plane
@@ -102,6 +108,29 @@ Storage isolation keeps a peer pod out of the context's endpoint allowlist, so
 the peer's own containment (`lws:partOf` metadata) is resolved from the
 registrations the context's grants name.
 
+## Availability consequences
+
+Three facts about this plane change what an org admin can do, as opposed to what the
+services can do:
+
+- **Outgoing access requests are not listed.** `getSocialAgents` fills
+  `accessRequestsSent` only when `ctx.webId === ctx.userWebId`
+  ([`SocialAgentRegistry.ts`](../../packages/components/src/services/SocialAgentRegistry.ts)),
+  and the request/archive affordances are rendered from that list, so the RPC would write to
+  the org context but the admin cannot see or archive the request.
+- **The last-admin guard is org-only.** `removeAdmin` refuses to remove the final admin only
+  when `ctx.webId !== ctx.userWebId`
+  ([`services/Admin.ts`](../../packages/components/src/services/Admin.ts)); the personal
+  context keeps the owner as the operator and clears `fullAdminAccess` when the list empties.
+- **Peer reads are narrowed, and own-storage impersonation is refused.** Peer access claims
+  are narrowed to `odrl:read`, and impersonating an org for its own storage is rejected
+  because the admin's own scope applies there
+  ([`StorageExchangeAccessPolicy.ts`](../../packages/components/src/StorageExchangeAccessPolicy.ts),
+  [`AdminImpersonationAuthority.ts`](../../packages/components/src/AdminImpersonationAuthority.ts)).
+
+Journey-by-journey availability is in
+[Supported user journeys and per-context availability](../architecture/user-journeys.md).
+
 ## Known limitation: ACP does not cascade
 
 CSS ACP does **not** cascade: `acp:memberAccessControl` applies only to
@@ -123,6 +152,7 @@ ACR rewrites such as `syncAdminAcr` are the intended fix.
 
 ## Related pages
 
+- [Supported user journeys and per-context availability](../architecture/user-journeys.md)
 - [Organization admin model](../architecture/org-admin.md)
 - [ID-JAG access claims and impersonation](../architecture/id-jag-access-claims.md)
 - [Federation constraints](../architecture/federation.md)

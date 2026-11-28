@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:726df2213a832757acc88f2d7265b0eee1714a26d1ca4eb3ac58e462330f4da6",
+  "claims": [
+    {
+      "id": "claim_8dd058aa3cc74dbda40587b0ce4f5252",
+      "statement": "The RPC surface is uniform: every service invocation passes the request's context IRI through resolveContext, so the same handlers serve the personal and the org context instead of splitting into per-context endpoints.",
+      "evidence": [
+        {
+          "resource": "repo://packages/components/src/ApiHandler.ts#L104-L330",
+          "version": "repo-lines-v1:sha256:b4b9b8756d70ff244b583378f7514d16bc80b53aff94063e589d5ded4901ab20:eyJzZWxlY3RlZExpbmVDb3VudCI6MjI3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjM2FmN2VlZTFiYTFkNzA0N2VkM2UwOWM4MzNkYjUzOWI5M2I4NDBiMWY2YTRlYzkyZGE4MGQ5YjllNTFiMzE2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwZmFjYzcyNmVjYWZlOGRlMmRkMzgyMzJhYmNlMjE3YTA0ZTBhOGFkNTUyMjdlMzM5NGM4MjAyZjY3ZTMxNDUwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1OTVmNWRhMzU3M2JkM2E0MWIwYzc2MzA0NGU2YzJjMzcyOTM3NDNhODY2YjUyZWYwYTVkMzc5Yzk1NjcyMWRkIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzNGQ5NGMzMDE5MjU3NGE3MDEwOGVhMTM5NGY3NDk4ZjZiMDEzYWNiNDA3MTc5YTM1MDJiYWZkMDMxMWJlNzkzIn0"
+        },
+        {
+          "resource": "repo://packages/components/src/services/Context.ts#L53-L81",
+          "version": "repo-lines-v1:sha256:1f27112443b3c8fb2489d0553c999d4b0f7c0c0df0e3c0206f2570454ac989c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2NzdmZTFmMWNkMWJhMmNmY2M3MGE2NjFlZWIxYWI4YTljMmY0ZTJkMTJhOWVmMjRkNTE5ODY2NDJjMDE3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwOTQ4NmQ1YTcyYmY1ZGEzZmQwZmNjOTcxNWY2OWU0MjVlMTQ3ZjA0NjZmMmQ2NjM4ZDU5N2NhYzU5NjUyYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c11dd6e3ec64f9e8f8826aebb3745a6",
+      "statement": "resolveContext returns the personal context unconditionally, and returns an org context only when the user's registration of the org carries a reciprocal interop:hasAdminGrant; otherwise it throws 'not an admin of <org>'. There is no member or reader context for an organization.",
+      "evidence": [
+        {
+          "resource": "repo://packages/components/src/services/Context.ts#L53-L81",
+          "version": "repo-lines-v1:sha256:1f27112443b3c8fb2489d0553c999d4b0f7c0c0df0e3c0206f2570454ac989c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2NzdmZTFmMWNkMWJhMmNmY2M3MGE2NjFlZWIxYWI4YTljMmY0ZTJkMTJhOWVmMjRkNTE5ODY2NDJjMDE3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwOTQ4NmQ1YTcyYmY1ZGEzZmQwZmNjOTcxNWY2OWU0MjVlMTQ3ZjA0NjZmMmQ2NjM4ZDU5N2NhYzU5NjUyYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_68ec1de69d3049388cc5e410c5d41833",
+      "statement": "Activity producers stamp the selected context as the actor: request-access, role and invitation activities take actor (and where applicable grantee/grantedBy) from ctx.webId, so the same RPC in an org context creates records owned by the organization rather than by the person.",
+      "evidence": [
+        {
+          "resource": "repo://packages/components/src/services/InvitationRegistry.ts#L52-L75",
+          "version": "repo-lines-v1:sha256:c10beffed33b7cb93d399a2fed1d050dd4d2b5fa205fbb8c27ffc7db5bc5ca67:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4ZTU1NTk1OGQyYmMwYzQ5ZDdmNjFkOWQ4NGYzNGNjNmNiZjJmNGY4NjJlYTg3MDZhMTFjMjUyYmIxNTU4MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMzNkNGI0Mjk5NWU4NjdiOWM3YTBmYjE2YjIwNjMwOTdhMDNhZTZiYzlkMDQzOWIyNTlmMWM0NDNmNjdiYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4M2ViNzg1MTE0OTQ2ZWRkYTZhMTRkNDY3ODU3Y2VhNjQ1ZDc1MmViNjllODU4MzA3MjI4NjU5Zjk5ZGM4ODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkZjU5MjM3MDZkNGU1YTY3NTljMzVmYmM4YjNiYjY1MTEwYWE3NjZiYTA4MmUwNjZlYzI0YWIzMDU4OWFmZTMifQ"
+        },
+        {
+          "resource": "repo://packages/components/src/services/RoleRegistry.ts#L45-L57",
+          "version": "repo-lines-v1:sha256:4c5d8e666e3b5ff984dfed114dc677e1497fe33df575bd3225bf51d27b5671d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1MWEwMmYwYjkzNzhkYTM5NTkwMzY5YjE1NDBlM2JiOGNmYTVjM2ZmMTIwZjc0MDA3OGM0ZmE3MWE0MjM1ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMjVhNjAwMzVjNDMxM2JkZmIxNjhmNDhjZTE1MjI0ZmFhZjllMzNiNDM3MGJjMGNkMjY5ZmZlYzNiMDBlNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjMTJjZjU4NTUwZjcwYzcyMDEwYTMwZjYyZmIwYjQzZjJlNDU3Y2I3YzE2MzJlYTY4MzA2NTNhMWI4YzdmYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4MTI5ZTA1OTliZGM4M2M3MTg3NGU4ZmRhMzBkNzM4ODZiODc4MGQxMjQyNzk5YTQxZTQ3NjFmNTAxYjMyN2UifQ"
+        },
+        {
+          "resource": "repo://packages/components/src/services/ShareResource.ts#L281-L313",
+          "version": "repo-lines-v1:sha256:5dcf9dcc1927886ee1255ec37298ba877db8d19bc4e97e7aaffc42effdc0630f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiOTQyYWM0MzVkZWM0OGNhYWU3NDk0NGExYTlkYjI3NDY0YzU4YTY5NWU5N2E4ZWU0MDM5NjRmMjc4NDE5YzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNzkyMTdmOGM0NTI4N2YzNTJlODRmN2NkN2MxZDIxZWRmZWU5NzQyYTFlZWJjNWI1YThhMjY4MzY1MjljN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkZGRiMmNmY2U3MTgxYTRkNjJkNTZiMDVlM2NjMTRlOGZjZjJmYWU3ODY2NmU2MjcxYjcxZGQ5MzkxMGQ4NWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_86996bc6557f426e9672fb17bffdc119",
+      "statement": "The org read plane differs from the personal one: registry queries switch to the query-only /.sai/sparql-admin transport, the org's own pods are read with a read-only admin exchange, and peer storages with read-only impersonation; impersonating an org for its own storage is rejected because the admin's own scope applies there.",
+      "evidence": [
+        {
+          "resource": "repo://packages/components/src/AdminImpersonationAuthority.ts#L80-L101",
+          "version": "repo-lines-v1:sha256:2287c69e1db7766ef84e5bcb89dd152b140cf59f886feb38d45b1213b3e87e4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0NTJhM2IzNWIzM2EwODlmYTQwNzYyMjNkMDhhMTQwNDI0YTM5MGJlMjNkNGJlYzM2ZDU3MWY1MmViYjUzMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMDMzYmQ4N2Y3M2Q2MGJlNDQ2MDcwY2VkYmQ4MTg5YmM1Njk0OGNkNTVmZGMyNmU3OTFjMTQ3MWE5YjQ3MzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmMzYzNmUyYzE2ZjZkZWNiYWRkNGZhODYzY2IwZjRhMzQ0ZWNkNjEyYThlNzZhMDA2NzY0MmFjNmMzMmFjMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiYmU4NGQ4Y2VhZmQ3NzkyNmMwYWY2ZDlkMzg2YTc4MDhmMGJkMzU1OGFlMmNlNDk0NDhmZGVkMmIwNDYyZTkifQ"
+        },
+        {
+          "resource": "repo://packages/components/src/StorageExchangeAccessPolicy.ts#L36-L62",
+          "version": "repo-lines-v1:sha256:a3e275253b1838c696ac66bc84804288eed30e740f98f5494557719c5c8020e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxYjE2MzgxMjlkNDY0YzkxMzgyMWUwMTZkMjI4MTk5YTAzODk0NjY2NmZhNjkwMWE3ODVjZDkzZjcxMzM2NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MjIwZDFjOTgyNmFiYTNiYzc2MTRjOWQ4MDMyZDY3MDU1M2ZhZmI1ZmE5ZWQyZmU0MzZhMGRlZDQ3YjgzYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxNTBkMDRiYjU5NjQyOTIwMjk2MmQyYWQ3ZDI3MmRlMzM1NjFhMmZiZTJhMDBlZWQwNmM1ZTBjYzRmZjQ2NWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2ZTM3Yzc5YjdkMzUyNDY2ODIxNWJlZGI2OWQ0ODViZjgwMTM1YjAxY2IyMWQzMzkwYjFmMTg2OTJiNWZlNWUifQ"
+        },
+        {
+          "resource": "repo://packages/components/src/services/queries/org.ts#L161-L171",
+          "version": "repo-lines-v1:sha256:6f54e53e262dfaa20f82cd6e3d765c9b633f78eb7e9b884dc1cf46d0be30c954:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3ZTljNjBkNGU0MDRlOGMyYzIxMzdlZjkwOTkwMzFjZjM3OTEzMjZjZmM4NTYyYjQ5ODM5YjUwN2UwYTFhNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0MGM1ZDNkYzNhNzczMDc5M2M4OTI3OTQ4YjU1OTY2NDIwN2Y3OWJhODc3NzNjMjE1MDA0NDMxOTYyZmQ0ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhNDU0NjNhNmQzNzVjMzMyODA3MjFkZGIwOGZjZWMzOTgyMjc2YWIzMjk5Yjg4MDZlNzg1MWI2ZjdjNTI5YmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_32eb1bc37f2541e0b65e38008cb6db95",
+      "statement": "Outgoing access requests are individual-only in the UI: getSocialAgents fills accessRequestsSent only when the context equals the signed-in user, and the request, access-requested and archive affordances read that list, so an org admin can neither request nor archive from the UI even though the RPC would write to the org context.",
+      "evidence": [
+        {
+          "resource": "repo://packages/components/src/services/SocialAgentRegistry.ts#L97-L120",
+          "version": "repo-lines-v1:sha256:17e84dca44c4dc67f7609a6de9c6d0e57e902fdc46e9f19a466a6789d478b789:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2OTdiMDQ1YzMxYjAzOTIyMjdkZjM3YTkxOTZjZWM3ZWRkOGE1Mjc1Y2JkMWM1NzA2NDYyY2Y2NGE4OGU3MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1M2VmMzFkMDY1NTEyOWU3Mzg3MWM3N2Q0ZTZmNGUxZDI3MGQwN2E0NzRmOGFiZGZlMWJiNDI5ZDE1MmY1YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjZWZkYTI5MTgzYjFlOTE3ODY2ODZiYzA5NjUzYmJmYjE3YTk4N2Q2OTliMWExMDRmMzYwZjQ3ZTU3ZjYwMDMifQ"
+        },
+        {
+          "resource": "repo://ui/authorization/src/views/DataRegistryList.vue#L51-L61",
+          "version": "repo-lines-v1:sha256:8cb0a8451881d74c3b2b0bad0aeb87f9349e6e06ea20df8471f8690137ba7ea6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2NWNkZDhkNTZhYmM4ZWI3Zjk0NmI3ODMyZGI1OWQ5MWUwNjE5M2Q3ODJmODUyMmY4YmUxNjA4YzlmZWE5NzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5M2M1ZWIxZjViZmExZGYyOGU5NDI1YzlmYmRiZjVkYzExOGI4NDJlYzJjNDk1ZGVjYjVlYzQxYWUyYmJhMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0MGQxZTk0Yjg3OTk2M2E3YWRlNzVlM2I2NDBkZWFjMTQ2NjkwN2E4NzgzODhiM2Q2NjcxN2EzZTFhYzkwNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5YzY2NzlkZDBhNmQzZjU3YmEwOGEyNDI1MTgxMWVhNDNkODAxMjlmZWEzYzQ3NjBkY2JkNzY5M2RlOTcwM2QifQ"
+        },
+        {
+          "resource": "repo://ui/authorization/src/views/DataRegistryList.vue#L90-L99",
+          "version": "repo-lines-v1:sha256:043ace57e1b7ff8210456706166e8ec89d2214416fbc5839a27e3fce319ce480:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYjcwYjJlZWRhZDdkMTU0MDg3NjRhODg1ZDAzMjNlMWFmN2EyMGM0NDU0NWFiNmE3NTU2Y2UwZTE4NzgxN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ZTQ2OWZhZTk4MmIzMGMyNmZhMGQ1Y2Q2MmJkM2JiMzM0ZTc2MGUzZWY1ZWEyZTUxNDFiMGI4NzQ5ZDdiMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1NjlkYzJlOTdiOWY0NjE5MDkzYmEyN2I5MzVkMDE5ZTRkMDllZTA2OWRhMjA5MDM3NjRhMjM1NjUyOGQ0NGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4MmUzZDE1ZjU2MmI3MDM4MWVlOWU4OWMzNGFlYTJjMjczOTc3MDFiMGQyNjhhMDFhYTA0NWVlNTY1NzFiZGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7e1a8928f734a84ac719ce453ded01e",
+      "statement": "The last-admin guard applies only in an org context: removeAdmin refuses to remove the final admin when ctx.webId differs from ctx.userWebId, while in the personal context the owner remains the operator and demoting the only admin is allowed.",
+      "evidence": [
+        {
+          "resource": "repo://packages/components/src/services/Admin.ts#L88-L100",
+          "version": "repo-lines-v1:sha256:9b7b0eb9fd70ff42a5a43326177d6cc31e186a8d85dc61f7c09cd380c342be92:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MjY3OTM1ZmM2MzM0NjVkODQ4YjQwYTRlZDY5NjdlN2I3YTMyM2Y4MWNkNTNjMTEwYWUyMTAyOTY4N2FhMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1MWEwMmYwYjkzNzhkYTM5NTkwMzY5YjE1NDBlM2JiOGNmYTVjM2ZmMTIwZjc0MDA3OGM0ZmE3MWE0MjM1ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmMGNlYTU2ZTA5NGM5NjM3MGY2Mjk5NGNiZTZmMzJkZTUxMDY2ZWM1ZjYxYTdkZDg0NGY0Yzk2NDBhNjVjOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjZjEzNzdlN2JhMzUwODBhMDFjYmE4ZWEyZGMwMzA2OGVhN2Q2YWI2NDIxNDI5MGRiYTk4NWQxODViZjExMDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36f28dd5a81e4a28810a9a6090fa3416",
+      "statement": "Push subscriptions are keyed to the person, not the context: registerPushSubscription takes no context and stores under session.webId, while the webhook handler forwards activity events onto the admin's own stream keyed by the admin's WebID.",
+      "evidence": [
+        {
+          "resource": "repo://packages/components/src/ActivityWebhookHandler.ts#L368-L391",
+          "version": "repo-lines-v1:sha256:5913957862af0ca328475fc080abbc0200958fdb240a756e6ab865d8ee19c5ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjMmE1ZjU4YjczYTdjZDQ5YzJjZjRjMjQ4MThkZDk0ZDg2MDVkMmQwOGNhZjdmNGYxYmRjYTU3NzM3YmVlYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzMWFmMmM4MGVlY2UxODFkNTMzNDBiMjM5OThkZDQ5MjQzYjMwNmNiZTdjMzE0ZTY0OWZhZGI2MDQ3NzQ3MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/components/src/ApiHandler.ts#L263-L266",
+          "version": "repo-lines-v1:sha256:47d44dcac07885dd1c6ececb654d49e11d3d374cf1159e0c92d1c059453b292e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRkOTMzZmMyZWY3YzRmZjJmYjk2MWMzNDFmNjYxYWQ2ZGNjNmY3OTcwZDg1MjdlNzhhM2JlMmMwOGExYzAxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQzNGE5ZGY3NzliOTU2NmIwNGFkMmI5ZTZjZGRlM2IxZDVlNmMxYThjOGI5N2FiN2MyOGE3YjEzYTMzYmQ2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTI4YTNkYTczMGM2ZDdlZDMyZTY5NmZlY2JjMzI5ZTUyYTAwZjc5ZWJlMzJiZWQ1NTA4NmExYTI1ZDgxZTgyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWJjM2Q2ODdhNjJhMGE0YTVkMTliY2ZjNmFjZGIzMzUzNTM2OGZhZjdlZGJmZjA2NDkxYmUyNzM3M2RmMGUwNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_230b260b128c4e3496db245db61acbea",
+      "statement": "The context selects the transport, never the query: sparqlTransportFor routes the personal context to the session's local endpoint and the org context to the admin SPARQL transport, and every registry service uses it.",
+      "evidence": [
+        {
+          "resource": "repo://packages/components/src/services/queries/org.ts#L161-L171",
+          "version": "repo-lines-v1:sha256:6f54e53e262dfaa20f82cd6e3d765c9b633f78eb7e9b884dc1cf46d0be30c954:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3ZTljNjBkNGU0MDRlOGMyYzIxMzdlZjkwOTkwMzFjZjM3OTEzMjZjZmM4NTYyYjQ5ODM5YjUwN2UwYTFhNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0MGM1ZDNkYzNhNzczMDc5M2M4OTI3OTQ4YjU1OTY2NDIwN2Y3OWJhODc3NzNjMjE1MDA0NDMxOTYyZmQ0ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhNDU0NjNhNmQzNzVjMzMyODA3MjFkZGIwOGZjZWMzOTgyMjc2YWIzMjk5Yjg4MDZlNzg1MWI2ZjdjNTI5YmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f54e328ccb14698adef9efe063d9a2b",
+      "statement": "The Playwright specs sign seeded individual accounts in and never switch context: the context switcher is populated only while the current context equals the signed-in user, and every spec drives the personal context.",
+      "evidence": [
+        {
+          "resource": "repo://ui/authorization/e2e/support.ts#L60-L90",
+          "version": "repo-lines-v1:sha256:c3adca82422220664c892859eeeffc94e83d5a310ae00d600ee4d5fd13b94a96:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExZDZiYWM2ZjIzNmY0Zjg0M2MzODY2NzM3YWZlMThjZmZjMjIyYTAxNmIxMzEzMTY0YzEyY2NiZDA3M2FmZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5NTJkZjA5OWQ2N2JiODZhNTZhODYwMzhjN2M1NDRjYjY4Mzk0YzdmODYwMjY2NzFhZWQ3YTc1ZjE5MjdjMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiN2FhNDJlNzc5ZDk5NmExOTg1NzM4ZDg5OTE5NTVlNmIxODIzZTAwZDdlZjJhZDExMjVkMzIyNTQ1MGU1NjQifQ"
+        },
+        {
+          "resource": "repo://ui/authorization/src/store/app.ts#L136-L148",
+          "version": "repo-lines-v1:sha256:62debda6fa898178e4cb8c0c2e1ea7b1a4b1b8849e6c26b1ffe8adcf6e77d0fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyOGY4ODc5YTMzMmJlNDhmODQ4YmM2YTEwYWEyZjFiYjE4Y2NiMjc2ZTAzMzU0N2YzNDVhYjkzM2YxNDQ3YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjOWU1OGJhZTBiZThkMDM3MDIyM2NkYzEyMWQ5M2JkOGQyMDQ4NzYxMzkzYmQwNTAyY2QyMWIwMzJiN2I3YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5YzVlYzdlMmU5N2NlMGUxMjk1MGY2NDllMDMyOGVlZGQ2MmNkM2NjYzllMTZmZDE0MjI4NDg1MjA5MDIyNDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ece717c82ca47078620734109b74643",
+      "statement": "The org-context integration suite covers discovery, registry-set resolution, context authorization, owner identity, admin gating and the last-admin guard, peer granted data, the org's own data plane, sharing an org instance, and authorizing a social agent over the org's data; application authorization, incoming request approval, authorization listing and revocation, role update/delete, role sharing and localization are covered only in the personal context or not at all.",
+      "evidence": [
+        {
+          "resource": "repo://test/org-context.test.ts",
+          "version": "repo-file-v1:sha256:a33c53c47bf9b28fa3b6b53d2510e1ba1e56b7c4cf524e833555e1d2207802e0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.3",
+    "at": "2026-11-28T20:26:32.997Z"
+  }
+}

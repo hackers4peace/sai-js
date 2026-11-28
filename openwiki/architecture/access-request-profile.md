@@ -5,7 +5,7 @@ description: The owner-scoped /.sai/access-requests endpoint — the SAI need-ba
 tags: [access-request, odrl, lws, sai-profile, need-based, http-endpoint]
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-28T14:19:28.935Z
+    at: 2026-11-28T20:26:32.997Z
 sources:
   - id: openwiki-source-f43abf593fa5899437adf71e
     resource: repo://packages/components/config/http/handler/default.json

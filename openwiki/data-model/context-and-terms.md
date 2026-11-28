@@ -1,11 +1,10 @@
 ---
-type: data-model
-title: Contexts and vocabulary terms
-description: The JSON-LD contexts the data model reads and writes through: the shared dataModelContext, the composed access/claim context, the ACR and per-instance contexts, the type-scoped set containers, the CONTEXT/CONTEXT_IRI token maps, language maps, and the measured jsonld@9 constraints behind the deferred context split.
-tags: [json-ld, context, vocabulary, tokens, framing, data-model]
+type: "Reference"
+title: "Contexts and vocabulary terms"
+openwiki_generated: true
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-28T14:19:28.935Z
+    at: 2026-11-28T20:26:32.997Z
 sources:
   - id: openwiki-source-c0205b43a17c234bb2f8a74c
     resource: repo://docs/jsonld.md
@@ -23,8 +22,8 @@ sources:
     resource: repo://packages/utils/src/terms.ts
   - id: openwiki-source-720b7e4c7fce7bb125c0ff60
     resource: repo://packages/utils/test/terms.test.ts
-generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 ---
+
 
 # Contexts and vocabulary terms
 

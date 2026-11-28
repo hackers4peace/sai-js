@@ -3,9 +3,6 @@ type: architecture
 title: Deployment landscape
 description: The h4p.net production landscape modeled in docs/architecture.c4 — reverse proxy, auth, registry set, data, WebID, UI, workers, and their Fuseki/Garage/Postgres backends — plus the dev/test/production differences that matter for federation.
 tags: [architecture, deployment, solid, c4, h4p]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-19T00:32:33.147Z
 sources:
   - id: openwiki-source-b8a927b0cc8a1ee64f5a4f78
     resource: repo://docker-compose.yaml
@@ -21,7 +18,10 @@ sources:
     resource: repo://packages/components/src/temporal/workflows/webhook-delivery.ts
   - id: openwiki-source-23ba2a7bbe5efb6e2d77954d
     resource: repo://packages/components/src/workers/main.ts
-generated: { by: "pi", at: "2026-11-19T00:32:33.147Z" }
+generated: { by: "pi", at: "2026-11-28T20:26:32.997Z" }
+verified:
+  - by: openwiki/0.7.3
+    at: 2026-11-28T20:26:32.997Z
 ---
 
 # Deployment landscape
@@ -107,8 +107,11 @@ notable edges are:
 - `Auth`, `Registry`, `Data`, and `WebID` each reach `Temporal`. Registry and
   data use it for durable webhook delivery as well as workflow dispatch;
   `Auth`/`Registry`/`Data`/`Temporal` use `KVstore`.
-- The worker process registers the `forward-to-push`, `reciprocal-registration`,
-  `create-grants`, `account`, and `webhook-delivery` queues.
+- The worker process registers four queues: `forward-to-push`,
+  `reciprocal-registration`, `create-grants`, and `webhook-delivery`. Account
+  bootstrap activities run on `create-grants` alongside the grant, admin,
+  invitation, and access-request activities; there is no separate `account`
+  queue.
 - `Auth` talks to `Data`, `WebID`, and `Registry`; the CSS servers read their
   per-pod Fuseki datasets; `Data` uses Garage (S3).
 - `Account` depends on `Auth`; `WWW` depends on `Data` and `WebID`.

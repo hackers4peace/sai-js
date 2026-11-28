@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:978d16df1acc8ee7b8721ff6034f150eec1eed1ac1f5e7d66f5c46769521eb17",
+  "pageVersion": "sha256:c12dc38aa94111703869713d8c1c09ef0413f6da4d0086392161748f71ecffca",
   "claims": [
     {
       "id": "claim_a37d9f84a1bf479dafbd6027acc2804e",
       "statement": "GrantData is the wire shape: id?, type[], access (the ODRL policy tree), optional scopeOfGrant, inheritsFromGrant and hasInheritingGrant, with no derived target facts and no normalizeTarget/normalizePermission/normalizePolicy pass; embedded policies and permissions are normalized only for their set defaults and required profile, assigner and assignee.",
       "evidence": [
         {
-          "resource": "repo://packages/data-model/src/grant.ts#L161-L192",
-          "version": "repo-lines-v1:sha256:2eb9362c63c9d345f9708f2401e8a152d0d8bc19fe3ee877ac47a8470f1d2040:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NTg3YThiZjJjM2Y0ODI0NmY2YzQzZGYxMDE1OTQ1NDcwM2IxZGVjZTUzMTE0MzM3NGI5OGQyODg1Yjc0ODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwOTM1OTU3OWRlNDdlN2QwNmNiMTkzMDk5NjI3NWI1MTdhZjRjOGZmZWI5NjI3YjQ3MjUwYzA5MDNkODBjMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NGJiN2FmYTBkOWVmYTk2Y2RkNTJjYjkwNTVmMDI5Yjc4NTlhMjY5YTYzODlhZjY1M2YzMWUyMjQ5ZTZjZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5ZGFmYTQ5NGMwMDE2MDQzMDg0MDUyOWUwYjkzY2VkZjU5MWRmNTk4ZTdiMzEwMWUwMjEyZDE3MmE4NzYyY2MifQ"
+          "resource": "repo://packages/data-model/src/grant.ts#L129-L148",
+          "version": "repo-lines-v1:sha256:80315880edd213f4a6394102c665a7da44f719d67c4076c2e39dd5d8344fe8bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0ZTM0MmU3ZjZiNzAyOTcwMjY1MmE1NDczMTA1YjAzYmNjZTdlYTZmYzAwNmUzYTk3MjJjZTgwNjdhNTIxODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMDJiNzQ4NTcyZmNiMDM0MTlmMzNlNjM4M2ZjY2M0NjYzN2RkMzg5ZTViZDY4NDIxYjExMzdkMDMwYzdiZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmYjMwNWE5YTQyNzUxZTA4OGNhOTAzM2QyZjE4MzliMjk2OTg5ZjlhYTFlZWUzZGE1OWExYzEwMjMyNWU2ZGIifQ"
         },
         {
-          "resource": "repo://packages/data-model/src/grant.ts#L20-L95",
-          "version": "repo-lines-v1:sha256:a0419650e59f9094ca222180ad3140113d65fcd71d9762e5c1b9fb8be0f3240f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhYTg1MGM3ODA1ZmZlMTAwZWUxYWE4MThlNTk3ODBjZDkzZGQ2ZmY4NjljMzkyNzU3YTZhN2YyMzVkOTgyNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwYTZjZTRhNTU4OGQ0NWFkMTQyMzE1Mjc4ZjdlZGMzNTJlNGU4YzNkZGQ3YWZjNjM4NDc1ZmRlODRiZDIzYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3YTk4N2Q0NGZmNGY5ZGI3NWM5ZTQyZjA2ZDk1YWFiYWZmNmI3YTY0MzA3MTg0MmZmNzA3NGJjNzIxNDViYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3YzMwYTFmZTM3OGI1ZTA4NTkyMjI2MjQ4MDVjNjJhYWFmNWRhNTU1MjA1NWQzNmI0NjE0MTJhZTNiY2VlZTEifQ"
+          "resource": "repo://packages/data-model/src/grant.ts#L21-L69",
+          "version": "repo-lines-v1:sha256:397aae113535307e616dc2209222489224ed78315713a724af46a3900fc06e99:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OGJiNjA4OGM3YjdhNDU4ZWM5Mzc5NGJlNzhhN2Q5NmZiODk4YWI2ZWFjM2QzYmUxMjI0MjJmMjFlNWI5ZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5MWMwYzc5MTBlOTU4ZjY0MTg3Mzk2NjYyMzI3Y2QxMjZhNzE0MTM2NDkwZjgxYjBhYzdmMjJhN2Q0NmNhZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1ODg2MjNkMzgxNjJhN2RhNWQ5OTMwMjU0Y2U4ZWNmNmI1ODgwMWNmZDFiNjJkNWRjYjBjNWI0NmIyMDE5MjQifQ"
         }
       ]
     },
@@ -21,8 +21,8 @@
       "statement": "Target facts are derived by helpers over the permission tree: grantStorage, grantDataOwner, grantAssigner and grantGrantee read the first permission, grantShapeTree reads a ShapeTree target's source or a registeredShapeTree, grantRegistration reads a DataRegistration target's source or a hasDataRegistration, grantDataInstances reads Asset non-registration sources, and the shape-tree/registration helpers return an empty string when the grant is not scoped that way.",
       "evidence": [
         {
-          "resource": "repo://packages/data-model/src/grant.ts#L194-L326",
-          "version": "repo-lines-v1:sha256:31ea8ef5383f1ec73c50b0afbeac0b25339f564accbc2cba96db610a630ed7e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI1MzUxZDE1YzM1MWQwNTg0MDMyYjliZGU3YjllMGZiM2VkYzBiOThkN2EwY2UyMmZiODllNTdmNDM2NDk4ZjUwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4NWM2ZjBiZmUzMTkwZmNhYTAwNmMwMTdjNDUxZTNjZGU5Yjk1YmI4ZjQ5M2YxNjA4ZmNhZWVjZWZmN2RiN2E3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlOTUyZGM3YTM5YjNhM2ExODc0NTJjYmYwMmQ4ZTBjZjM5YmYxZmRhNzFhNmU1OTk5NjRkOWE1NTRiZmY1MmRiIn0"
+          "resource": "repo://packages/data-model/src/grant.ts#L201-L256",
+          "version": "repo-lines-v1:sha256:852ce233aa878c3bbc80479e2aa8fcfff159f699f96bd84f74b5319eb794ae8d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWIwNzhkZTVlODZmNmQ0MjFmMjIwYTNhZmI2Njk2ZmQ3OWNjOWNmZDdhZTExNmExOTYwOGYyNWJjMGNhZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyMTM3OTVmZTA5OTM5MzgxZmMxNTRmYThmMGRjMWU2NDgyZDk3MzRkZjMwYjVjY2I2ZmI1ODE2NWM3YmI1NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwYTMzZTFkYWMxYzE3OWI1YjAzNTJlZTAzZTFmYzE1NDM0NzZiNGIwMDUzZWI2YmQ1N2MyMzI1MjFmY2E0NTgifQ"
         }
       ]
     },
@@ -31,8 +31,8 @@
       "statement": "grantAccess builds an ODRL Agreement with profile AccessProfile: SelectedFromRegistry becomes one Asset permission per instance with the instance in source plus registeredShapeTree and hasDataRegistration, AllFromRegistry and Inherited become AssetCollection plus DataRegistration with the registration in source, and AllFromAgent becomes a SocialAgent target naming the agent.",
       "evidence": [
         {
-          "resource": "repo://packages/data-model/src/grant.ts#L328-L426",
-          "version": "repo-lines-v1:sha256:cb1e6c815dd36009e56ca10d5421fb1ad8893dd1442daa178a5ba1f0aaef7b9b:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ODgxMGEwMDA4ZGVlMmE4ZDZmN2FlNTM3ODkxZjA0MjNjMWJlNjQ2OTU1ODdlMWQ5ZWRkOWM0MmE5MGE4MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5YWQ1ZTk2MGIxYjM4YTk5MjIwYTkzYjZkYThkODljMjc2ZTc2OTA4MzRjZGUwOTA1Mzg3MDgzNjJiYjJjZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4YmQ0NzFhZDM3NzliMjc1N2NjNTI0YWFmOWU0MGIxOWMyODA3NzUwOGFiN2JiMjg3NjhkY2FiNDE3N2Y5NGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1MTVlMzEwODU5YjZjNWMxZTI3ZDY1YzUzZDU4NDhhZTQyMjc0NTU2Y2E3MTQzMjgwZDA5ODk3M2U5Zjg1NWMifQ"
+          "resource": "repo://packages/data-model/src/grant.ts#L257-L348",
+          "version": "repo-lines-v1:sha256:5622ebdc86848d3bf8c2f84f7a58422019a24972dd747aad938fb726c5287ea1:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ODgxMGEwMDA4ZGVlMmE4ZDZmN2FlNTM3ODkxZjA0MjNjMWJlNjQ2OTU1ODdlMWQ5ZWRkOWM0MmE5MGE4MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4YmQ0NzFhZDM3NzliMjc1N2NjNTI0YWFmOWU0MGIxOWMyODA3NzUwOGFiN2JiMjg3NjhkY2FiNDE3N2Y5NGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhOTRhMTVkMzgzMzAzODRlMDhlMWQzMzdlYTRhMTQxOTczNGQ1MGE5NDMzZTEyMzA2YzlhNTMyMTQ1YWYzNmEifQ"
         }
       ]
     },
@@ -41,8 +41,8 @@
       "statement": "The grant reader frames with the access, scopeOfGrant, inheritsFromGrant and hasInheritingGrant terms (access embedded), falls back to the first policy's scope, and throws when the grant has no storage, no grantedBy or no data owner; scopeOfGrant stays optional because an AdminGrant carries scopeOfAdminGrant instead.",
       "evidence": [
         {
-          "resource": "repo://packages/data-model/src/grant.ts#L229-L255",
-          "version": "repo-lines-v1:sha256:f0a0462b06deaabc197683248c212e4fc064450b421b07c5fa9dc6762e4ad73c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhYjRhMTVlYTE1MGZhYTJhYWY5ODJmYTI5MmI5OTQ2ODRiNDNkNzQwYjhmZTMxZWNiZDhlNjQ0Yzk2NDc1MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzYjFmODc1YmU5ZWExYTEyMDllZjViMDFiNjdkMjczNTU2ZGZmN2E3Y2RhOTcwMGM3MTAxZGZhYWVhMDlhOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2YzBhMDIxNmFiMjQwZTIxN2FhYTgwYmE3ZjM1MmZjZWJkMzk3YWE4OTk1YjVhMjIyMmJiODRhZTBkYTI5NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwZjQyYjlmNDA5OGM3YjRlZTkzNDBlMmYwN2M3NTI2NzE2NzYwZDBmYTM5YjVjMWZmZjg3MDcwODQyMmI1OGYifQ"
+          "resource": "repo://packages/data-model/src/grant.ts#L127-L200",
+          "version": "repo-lines-v1:sha256:53a95335dcac70ebc321be9f99bf3011a68026d4120fbeed720820a2051e4186:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NTg3YThiZjJjM2Y0ODI0NmY2YzQzZGYxMDE1OTQ1NDcwM2IxZGVjZTUzMTE0MzM3NGI5OGQyODg1Yjc0ODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzYjgwMGE4Y2EwYzkxNGE4M2M5NDkwMzAwZThjNTdmOWI0YjI4ZTI2NTQ1ODZjYjMxOTMzMjgwMTRmZDUxNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwZjQyYjlmNDA5OGM3YjRlZTkzNDBlMmYwN2M3NTI2NzE2NzYwZDBmYTM5YjVjMWZmZjg3MDcwODQyMmI1OGYifQ"
         }
       ]
     },
@@ -51,8 +51,8 @@
       "statement": "toJsonLd writes the POJO back with a per-level pick of wire terms plus two normalizations a builder may not have applied: the AccessGrant envelope class and uid defaulting to id at policy, permission and target level; the body is then expanded so no client @context reaches the wire.",
       "evidence": [
         {
-          "resource": "repo://packages/data-model/src/grant.ts#L428-L475",
-          "version": "repo-lines-v1:sha256:499acf39e586a3a18b004577461b131aa1d94178d926fad961c9816ae33b83fe:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMmY4MTJhOTVmNDNiZmZhOGI0NDdmMzAwM2Q1NDM1YWJjYTVkZmI4NTA4YjRkZGQ1ZDcwY2YwYmE4YjcxNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjYjY5ODc4NGIxYzQyYmZiMzU3YWUyY2E2YTkxMzg4OTY1MjE0YmI1ZTkyMWY5ZmVhMDdhNWUyMjA4YWE0NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://packages/data-model/src/grant.ts#L350-L392",
+          "version": "repo-lines-v1:sha256:13a8fb6751fa3c11e306f2bafa9ee60a00b94bdaee3a0fd45c44090dec0b9de3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMmY4MTJhOTVmNDNiZmZhOGI0NDdmMzAwM2Q1NDM1YWJjYTVkZmI4NTA4YjRkZGQ1ZDcwY2YwYmE4YjcxNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzOGQzMjk0MWM5YmE0NWMzZWJjZmYwYzkyNmQxZmQwMWFiYjliZDQ4MGNhYjc3Y2ZmY2ZhNGQ1MGU2MjQzMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMGZhNmY4MDc0NGQ1YmRhOTNlOTMyNGIwYmZkNDUwZGMxOWVkMGQ4MmJmYzJkMmUyZjQyYjgyNjIyNTBmNTIifQ"
         }
       ]
     },
@@ -61,12 +61,16 @@
       "statement": "Chain validity and grant equivalence consume the wire tree through the helpers: grantCovers and parentCoversChild compare derived facts, grantChainValidity and invalidGrantsAfterRemoval run over them, and equivalence compares helper values plus an access-shape tuple multiset rather than raw POJO keys.",
       "evidence": [
         {
-          "resource": "repo://packages/authorization-agent/src/grant-chain.ts#L171-L369",
-          "version": "repo-lines-v1:sha256:627d14e9fdfc4f324b57bae61e2ab164d8d0a240b6eb5d5b19b7d647927c918b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTk5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0ZDRjZjdmODBhNjE5MDZmZDFhZGU5ZTIwZTZiYjBkODlmM2MwN2UxNThkNTAwMzkyNTBkYmUwODM0Nzc0ZTM2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5ZDViZTE1OWFlM2Q2NDQ5ZjRhMTZkNWQzMTFiMjk3MzBjOGE5ZGMwN2U0YThjNDA2MDVkYWI5YWU2NGI2Y2VkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlNmY2YWViOTc1MzhkOTExNzI1MWM3ZTg2NDNjY2UzMWFjMWVlYmYyNjc4YjkxNWU3ZWRjOWM4OTgxY2NmNGViIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwNmJkYTgzY2RlZTA3M2EwZmZlYjRhZjhlYWRjOGI2ZTMyNDYwZDA4ZmJmYzhiOGM2MTI0NmU0MjllODk1MjQyIn0"
+          "resource": "repo://packages/authorization-agent/src/grant-chain.ts#L101-L222",
+          "version": "repo-lines-v1:sha256:9c554c73006019ff9d1c8328880b668c734dbb2661d94645f5c514d45ee70e67:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0ZDRjZjdmODBhNjE5MDZmZDFhZGU5ZTIwZTZiYjBkODlmM2MwN2UxNThkNTAwMzkyNTBkYmUwODM0Nzc0ZTM2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNDBjNWQzZGMzYTc3MzA3OTNjODkyNzk0OGI1NTk2NjQyMDdmNzliYTg3NzczYzIxNTAwNDQzMTk2MmZkNDg4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhNDRkNDk5YWEzZDhjOTNiZmM3OGNjYjg3YWIzMGRiZTU3M2RiYWNlMDJiYTE2M2VlYjVlODUyMzUyYTA1ODdkIn0"
         },
         {
-          "resource": "repo://packages/components/src/temporal/activities/check-equivalence.ts#L16-L111",
-          "version": "repo-lines-v1:sha256:e9140789995c8875dd2c521f82d46f6eb8dc7f2f9e312db8e566732d8826d50c:eyJzZWxlY3RlZExpbmVDb3VudCI6OTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNzg4YTc2ODRlZTI5MzBkOWQ3NTFjZjI0NmQ3NTA0YTA0MzMxNWIyNWE4MDlhZjA1YTRjZWEzZDk0YmI4ZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczOWE4NTBlYzQxZTYxYzRjMmJiMjRjMTgzOGFkYzZmNGYyODZiMjIyMzdmMDgyZTliMThhOTRjMmFjNTMyOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmMGQ0NTY2ZWFmY2M1YmEyYmU0OTIwNDVmM2E3NThkMDlmYzJhM2IyMTQ4NDg5OTA2MjUxYTg1YTMzZTQ1YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlYWE2ZDk3ZDhmNzRhZmY5YTdlYzBjOWFlZjZiNTBlMjdmOWU1YzczZDcyMzE0OWYxYjExNGZmMTE0YzA4YzEifQ"
+          "resource": "repo://packages/authorization-agent/src/grant-chain.ts#L224-L261",
+          "version": "repo-lines-v1:sha256:d9400d082cee4457e3a8a74c3ea5bca321a02a57cf2a02f2666b54fb840e6980:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YjJjMDA0ZTYzNTU4NmUxZDYzMzM1ODJiM2VmM2Q2MTZmMDBkMGFmMjdlYTBlODA1MGVjMDc1OTVhYjNlMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0YjQxMTBjYmU0YmQwODBmMjNlZmY3OTZkN2I2N2FiYTZlM2VhOThkNzExYzdjZjVmMTM1MzhmNzI4MjI5ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjZDMxMTM5ZTM1Yzk1YWJiYzA3ZDViZTVjNDQyMmNiZjM4ZTMwNDAzNGU0M2JmZDgwMThiZTA4YjA1MmU5NjUifQ"
+        },
+        {
+          "resource": "repo://packages/components/src/temporal/activities/check-equivalence.ts#L11-L80",
+          "version": "repo-lines-v1:sha256:83cf16cc178f40f7c1055ea15b6fecb9a94ecdd73b095d40fb7c5b3b10b5531a:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0Y2FlNWI1MmI0ZmJjZDU2OGI5ZGYzMTAxMjVhNWQ2NzFlZmQ1OTMyZDVjZTMyNjY2NjA3M2JlMTMwZjE2OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhNjk2OGMyOGI4NTc1OTI1M2NiMjY0MzZkNDA3YjMwNTNiMzhmNDAyNDNmOTBkZjhhMWM0YjEzNmU2ZTI0NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExNzBkZWNmNTJhM2VjM2I1MTUyNDRiZGZjODUwOTgxMzJlMjJhZmIwMjE0MDk4OGZhMjBmNzViNGFlNzlmMDgifQ"
         }
       ]
     },
@@ -87,6 +91,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-28T14:19:28.935Z"
+    "at": "2026-11-28T20:26:32.997Z"
   }
 }

@@ -1,18 +1,22 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7f6da4e9a3ed733c865c5a208f8b3651670df026a9c992c65dd6385262bba001",
+  "pageVersion": "sha256:861654dcd2fcc32bc2b7f795070bbcaee2fe8ea2b6550ac840e09e92f762beab",
   "claims": [
     {
       "id": "claim_35059e54a3364d9fba2032482c9b9191",
       "statement": "An org admin is marked by an AdminAuthorization plus an AdminGrant: one RegistrySet-scoped marker linked from the org's registration of the admin via hasAdminGrant, and one read-only DataRegistry-scoped grant per data registry whose target is the registry storage and whose only action is read.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/activities/admin.ts#L158-L200",
-          "version": "repo-lines-v1:sha256:2fa862d24c1d1dbb5fc8d07dfbffcdd5f238218bcd30161a399394c4fb263b32:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyYTk4MzBkMmQ2NWNlOGUxNDc2ZjYxMTM3Mzg2ZmJmOWExMzk5N2ZhNzY5Njc0ZWI5MzFlZWYzMDI3YTcyYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3NDA5MjY4ZTliNWFlY2FmNjUwYjkyMjVhMmI3ZDQwZmUwNzEzMWNjMjk3Yzc4N2E3ZDQyNzRjZTRkNDBmYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyMjliYWI3ZThiNDc0NTlkMWZiOTIwYTgwM2Y1ODRjZmRhNTFjYjY1NjRjZThiYjAwNjFmMjNlOTQ4NWFkNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3YjI1OTBmNjkzNGExMTRkMzA1ZThlMzcyNzQwMmVjOWIwMWM5NDc1YjFlODVlYmNmOWE5NGNjNDE1OTNmYjMifQ"
+          "resource": "repo://packages/components/src/temporal/activities/admin.ts#L129-L161",
+          "version": "repo-lines-v1:sha256:7442cf52df7c8e4cebe6e1487d44c8eb66078bc64070dca3c1b740184dfa254c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyYTk4MzBkMmQ2NWNlOGUxNDc2ZjYxMTM3Mzg2ZmJmOWExMzk5N2ZhNzY5Njc0ZWI5MzFlZWYzMDI3YTcyYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkNWZiOGI4OGZlMWNkNGIyMWViZWJkODcxOGIwYmI0OTMwMjVjOTNlYmU0OTVhZjNhNDRmZjgwNjQ3OWYwODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhZWZiMTcyMTI3NTQwNmQyYTk2MDg3MTIxZGI2NmNlNzlkMTIwYWEyOGJiOTg3MTVkMDJkYWMwNWNmODZlNDYifQ"
         },
         {
-          "resource": "repo://packages/components/src/temporal/activities/admin.ts#L51-L80",
-          "version": "repo-lines-v1:sha256:a3f73fbd7d5ae73e07f0ba05f6d00ae5afca8c35e59392e855d2b9caf8e40e65:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyOTg5YjE5ZmMxYjFjN2Y3ZmQxZjNkNTg5YjUxMmM2OTM2ZTZlOTM0M2VkMDNkZTU3MTY4ODNjNjFhZGVmZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ZDFiNGJhMDJhZTA5ZDE3YTdhNzNmODhmYmQ2ZDA2MTNkODUxZTcyNDhhOWI0MDAxZDYwOTIzZDI2ZTFmYmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmZTg2YTg5ZDkzOTcyYmM3ZDdjYzE4NWZiMmE3ZGQ4NjIzMDdjMDA3ZjZmMTE2NmVlNGRhYmU0MTQ0YTg1YjIifQ"
+          "resource": "repo://packages/components/src/temporal/activities/admin.ts#L214-L227",
+          "version": "repo-lines-v1:sha256:9471b8db8157dc91fa39b7a66645d0aa4beef4204d6add0c734b409046dc7ee3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YWYyZTNmNDYwMWVhYmRkYTEwNmQwMjMzZTYwNmRkNjE1NzY0Y2RjMWQxYzRkYjFjYWRlZmZmNTJlYjMyZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0MGM1ZDNkYzNhNzczMDc5M2M4OTI3OTQ4YjU1OTY2NDIwN2Y3OWJhODc3NzNjMjE1MDA0NDMxOTYyZmQ0ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlNDdhM2I5NDNkZWM0YjY5OWRmMTY1ZWRlOGZlYTM2YWE1MDBhYjFkZDI1ZWUzNDVkM2Q5ODQwNTkwZDQ2MmEifQ"
+        },
+        {
+          "resource": "repo://packages/components/src/temporal/activities/admin.ts#L45-L74",
+          "version": "repo-lines-v1:sha256:a3f73fbd7d5ae73e07f0ba05f6d00ae5afca8c35e59392e855d2b9caf8e40e65:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyOTg5YjE5ZmMxYjFjN2Y3ZmQxZjNkNTg5YjUxMmM2OTM2ZTZlOTM0M2VkMDNkZTU3MTY4ODNjNjFhZGVmZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4NjU1ZjkzYjJmMGE1MTVhOGJiOWM5MGRiNGNhYmI1M2FmNjJjZmExZTgwZWEzODMyYTVmYTZjNmUyMWMzMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmZTg2YTg5ZDkzOTcyYmM3ZDdjYzE4NWZiMmE3ZGQ4NjIzMDdjMDA3ZjZmMTE2NmVlNGRhYmU0MTQ0YTg1YjIifQ"
         }
       ]
     },
@@ -21,7 +25,7 @@
       "statement": "The admin-marker rule is a non-empty hasAdminGrant link on a SocialAgentRegistration, exposed by getAdminGrantIris.",
       "evidence": [
         {
-          "resource": "repo://packages/data-model/src/social-agent-registration.ts#L74-L76",
+          "resource": "repo://packages/data-model/src/social-agent-registration.ts#L57-L59",
           "version": "repo-lines-v1:sha256:9b85e8df676961437020195339fde2eb71b6e310a1e8494af1eaf7b8cc34042e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY3NjNiYmU1M2MzMDZkY2ZjY2VjODdkZDYxZTM2YjFmMjU0NGU3MzQ3ODQwMTFjMGM0ZDdmNWQ2ZWU5YWE1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
@@ -31,12 +35,12 @@
       "statement": "AddAdmin and RemoveAdmin are activity-first: the RPC writes an AdminAuthorizationGranted/Revoked activity with the AdminAuthorization embedded, and the workflow materializes or deletes the authorization, grants, and ACR rewrite before completing; the org-context last-admin guard refuses removal of the final admin unless the context is the user's own.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/services/Admin.ts#L32-L164",
-          "version": "repo-lines-v1:sha256:f6460aebf19ad47414afef873714f8577d262ba3d94c0d798b9fb7d75f435dc3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0Nzk5YzdkODc0ODU0ZjgyYzRhODllNjQxNDExZWVmM2Y5NTc1YTRhOWJiMDY4YTk3YWY0Y2MyNjg2NzgwYzZhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmNTY1N2I3NTBiOTI4YWI1NTUwYzQ2ZDdlM2FiMDM4MTg5NmEzZWM5Mjc1OTI2MmQzMjk5MmM3ZjIyYTNmMjY4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://packages/components/src/services/Admin.ts#L32-L128",
+          "version": "repo-lines-v1:sha256:4d04cc0aa063d8e34ea782adf45d2a180feb3b323c1adca4ca3587beeff4fc6a:eyJzZWxlY3RlZExpbmVDb3VudCI6OTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhM2EwMDA4ODcyNTFiZjEzNDY3Zjc5MGIwNWIwZDQ1NzliOTQ4Njg0NzhhODA5MWY3NWQ2MWZhNmU2MGNmZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjY2QyMjllODM1YzJjZGE1YWIzYjgxOTEyY2UzN2E5ZjBhNzdkZWJkMDMwMDdkODU2YTY4MzE1M2Q3M2VlMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://packages/components/src/temporal/workflows/admin.ts#L56-L149",
-          "version": "repo-lines-v1:sha256:4e69d91763c90498c89fba2dbe2dd417e4e0c2899875c154dd34903869abc720:eyJzZWxlY3RlZExpbmVDb3VudCI6OTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOTE0NWQ2MmJlNDJkYjI3M2M3YWRhOWVlOTA3ZDE1YjUzMzRhNzVjZTMyMjI3ZjBiOTU2NTQyYTg5ODI4MjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjMWU1OTQwMzllZDUzMGQwMzNlYWU5ZDAxOGE1YTQwMDhlMDMyZTdjYzZkMDcyYTFjMmUxOWQyZWI1YzlhMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://packages/components/src/temporal/workflows/admin.ts#L41-L94",
+          "version": "repo-lines-v1:sha256:81a97cc0ba83d3ce6af2a8f3616d0437f20c366620d2b7fc21b19d0bac2da023:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlOTAzMWExMjhkNGM3Y2Q0Yjg4NDQxYjNlMzdkMjY0Y2E5MzhhMTRmMzNmNzc2NTkxMjA5YWE1ZTNlMjRiMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4OTE1NzBmYzE1ZjMxNGU4ZThmMWYyZjI1OWE4MTY1ZGYxNzViMGZlMzlkMDVhNWMxZTg0ZjYyMWFmYWUwODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -45,8 +49,12 @@
       "statement": "syncAdminAcr derives the registry-set fullAdminAccess matcher set from the current admin list, is idempotent, and removes the control and its wiring when the admin list is empty.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/activities/admin.ts#L317-L341",
-          "version": "repo-lines-v1:sha256:ac59eb8a93498894adc0dfb4439d1f06939da3866df1a14bc358d7150957e491:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNTUyZWI2YmUzNzY0YTg3NzUzZjQxMDExYzc5YjY0MWFlOWRlZTJmMTJkZTNmZDJiMTY5NmY3ZDY5NTk2OWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlYjA0ZTFhYjZkZDk5OGEwNWRjYjkwN2MwODk3MjA5MWU0MzU3ZTg2ZWFiMmZiZjZmZDIzNmMwNTNiMDg1YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://packages/components/src/temporal/activities/admin.ts#L266-L288",
+          "version": "repo-lines-v1:sha256:416e5cef541187da1b6b869641de15ab2cd64ddd8c76faee7dd71e5ab5a33f81:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNTUyZWI2YmUzNzY0YTg3NzUzZjQxMDExYzc5YjY0MWFlOWRlZTJmMTJkZTNmZDJiMTY5NmY3ZDY5NTk2OWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/data-model/src/acr.ts#L130-L200",
+          "version": "repo-lines-v1:sha256:4cd223bfb5f1825b6dd3cbd1c450efe4ff978b71046cd74a5347e53b14084bc7:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2YTQ2ZTgwNzM5YzgzNzYwYzMwOTgwYjQ3NjEwOTFmMjA0N2RlNThjZGUyMWY0YjVkMWVmZTMxNmE5Mjk0MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1MmEzN2I0MDE1OTE5ZTAyN2Y0Y2JjZDM0MDBhNzBjZTkwODk1NTNjMWE5ZGE0NTBiYmRlOTdiMTAzZGQzODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4NjljZjg1ZGM3NzcxNDM2YTdhYmVhZWNkNzAzMzFiZDc0OGVmNzkyNDJmNTBiYjMyZTQ3NWM3ZmQ4MTc4MTgifQ"
         }
       ]
     },
@@ -55,12 +63,12 @@
       "statement": "resolveContext allows the personal context unconditionally but permits an org context only when the caller holds a non-empty hasAdminGrant on the org's registration; the org registry set is resolved from the admin-only hasRegistrySet link without building a second session.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/AgentIdHandler.ts#L90-L110",
-          "version": "repo-lines-v1:sha256:6a1b0682a5ea0ef36664229b5c6df103298c15b9b600110e16fc833490888c3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMTY0N2Y1N2FlNmZkMDQxNmNkYmY3NDI3NzI1YWUzMTk1Njc2M2RlYzA3YTNkOTIxYjk4ODQwODEwMDg4NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZmE1OTQzMmQ1Y2IyYWRhZDZkYzY4MTllOWRkYjM5ZWNjZGY3ZmUxN2RkNmVlMzc4Y2RmOTVlNTkzNjk4NjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNDRjYzEzZjJkZmJlMjgyZjc2NDI3NjcwMWRiZjEwNDA3NzkzMDdiY2I3ZDFlYjg3OGFiNjRmYjNlMGFmZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0NTZjMGU0MTQ3NWUxYzEwMWMyNWUzNzhlYjFjNDIxZTk5YmJlNGM1YmYzYmNmODI3Y2MwYzc5N2VkNDkyNWUifQ"
+          "resource": "repo://packages/components/src/AgentIdHandler.ts#L88-L100",
+          "version": "repo-lines-v1:sha256:f80dc1ef084804273373d368b9f798ecd54430147ef63a2b87aaa04671cf95a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkOTgyMGFiNzZmNzExNWE2NDJkZjU0ZWVmNWM5NzQyZDcwMDE5YjdhNTVmMTM0Njg3NDdiMjlkMjExNWFhYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0NzU2N2ZhMjU4NGIyMDgxZDA3MzE1N2JmMTRkYmRiNjQ2NjdlMmRiY2RiMDljYTgxYjgyMGJkOThlNDIwOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2NzE5MWRkZDc2YjFhYjMwNGU3ZTQ2M2U4YzRmZDMxZmNjNDNhYzk0YzhiNjZjNzk0MDc5NDU3OGUwZmI3NzMifQ"
         },
         {
-          "resource": "repo://packages/components/src/services/Context.ts#L69-L120",
-          "version": "repo-lines-v1:sha256:fe852f1ce6d9d53d0126b44aa4876732837c01e4db81517b62b891373812af7f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2ZGZiMjdiYTA5OTA0YTA4ODI0NjNkMDQyZWVmNzFlMTY2MDhkMmNmMjY1NGY5ZDUyNzE3N2FiNWZkYjQ0YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4N2EyYjIwOTUwYzAxZWMzNmVhMzdkYzE3MGVlMjI0NTk2ODI1Nzg2OTFjMzIxMjUwYzc5OTU0OGY3N2Q2NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3OTQzMDAwNzdhZjNiNDg4NjIxOGFjNmEwZWFmNWM5YjUyMmMzYjM2YzBhMjZjMzc4NmVjODg1N2Q2ZGE2ZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzOWI5M2ZhYmFhZTJkZmMxOGNlYzY4NWM3NTM1NTNlYzJlMTg0NzlkZDc5YjRlMTIyMWU5NDNkY2MyMzA5OTIifQ"
+          "resource": "repo://packages/components/src/services/Context.ts#L53-L81",
+          "version": "repo-lines-v1:sha256:1f27112443b3c8fb2489d0553c999d4b0f7c0c0df0e3c0206f2570454ac989c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2NzdmZTFmMWNkMWJhMmNmY2M3MGE2NjFlZWIxYWI4YTljMmY0ZTJkMTJhOWVmMjRkNTE5ODY2NDJjMDE3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwOTQ4NmQ1YTcyYmY1ZGEzZmQwZmNjOTcxNWY2OWU0MjVlMTQ3ZjA0NjZmMmQ2NjM4ZDU5N2NhYzU5NjUyYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -69,8 +77,8 @@
       "statement": "requireOrgAdmin gates the org-context read endpoints by loading the org's session, finding the caller's registration, and requiring a non-empty hasAdminGrant marker.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/services/adminGate.ts#L28-L58",
-          "version": "repo-lines-v1:sha256:1d421e3f77a7ec7ceef0109a29b9c93328e11afdd6ce2c160597fb559a1a9efc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMjM2NTY1ZGRhN2U3YzIxOWY4NWY5NTA0MmM3ZGYzNmMyMjlkNTQ3YzkyYjRjZmI2NThjZDA4ZjQxNjg3MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiOGFjZDMzOTkzM2JjYzNlMzBiMGVkNWFiMGUzNDcyZjBjODYzMTVlYWM3ZmNlYmRhOWNhMTU2MDdhOGQyNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://packages/components/src/services/adminGate.ts#L28-L40",
+          "version": "repo-lines-v1:sha256:c79dacd50e665a26f23396423b9b17c508244c920b87e18e5a8d08358d0404e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzODc2NDI2ZmVkZWI3NGQ3N2Q5ZDc1ODY3ZTMzMmUwNWQ3NGUzMGRiNDI1YzRlYTY4ZjA4YjRiY2IzNDU5ZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkMTU5ZjU1ZjIwOTg2MmU0YTdjNWVmNDNjNGM3MDI5MzkxMWM3MWM0MWRlNDMyOTcwZDgyZWEyZjZlYmE5NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -79,8 +87,8 @@
       "statement": "Admin activity channels are separate per (admin, org), keyed to the admin's webId, and forward-only: after the shared event forwarding, a channel whose webId is not the owner of the activity registry at that topic returns 200 without dispatching workflows.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/ActivityWebhookHandler.ts#L100-L150",
-          "version": "repo-lines-v1:sha256:2c28dc831a46a02042120576f93ba9c583348b3dedd3c22fbca5d46f70724133:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2MDM0ZjAzMWQ3OTliOGIzYWE5MmQxZDNhNTlmZGI0NDBkZGY3MWY3ZTQwYTU2YzNkYjM4NmU4ZWMzNzBhNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExYzNjYWRhOGU2NGFiOWU1OWIyZjExZTQ0ODNmYWRhOTQ0Y2Q5MjUzZGVhOWQ1ZjkxMjYwZDEzZjk3ZWJmZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhZjlhZTgwYmQ4ZTAyOWEzNjljZWYzYTk1NWM1OTNiMzljNGU1ODk0YWNhODhhYmM4YWRiYzdjNjQ3MTEzZjQifQ"
+          "resource": "repo://packages/components/src/ActivityWebhookHandler.ts#L88-L115",
+          "version": "repo-lines-v1:sha256:cd353cd19f9d7cec0d41413a7dd3f328d4701080a5038efa2096513ed07f916b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyOTNkYmVkY2JiMTEzMzMzNjA5OTA5ZGViYTQ1NWYxODdiZmViZWYxMGIxZWNjMDU2ZjNlNzg3Mjc4NDEyYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExN2NmMmZhOTBlZTM4OGM1ODVkOGJiZTU3MzQ5OTZkMmY0NGQ4NDFiMjdjZmUyZmI1MjY3ZDQ3ZDNjYzQ5Y2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzNWE2YWNkMjUxN2JlOGE4OTQ1NmNmNTgxZDBjZWYxNmE4NDdkMGQzZTk3ZjRjMGJiZmQzYTdmYTg1NzI0YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViODU1MjViNTI0NzA2OGI1NmEzY2RkNzlkNTUzMTkwZmRhMDlkYTBmNjc1MGZmMzk5YTJiODM1ZmRkOGNjNmQifQ"
         }
       ]
     },
@@ -89,12 +97,12 @@
       "statement": "Data-plane admin access is token-carried: the storage exchange mints read-only scope admin for a DataRegistry AdminGrant and the admin's own UAS, and peer reads use read-only org impersonation rather than a document proxy.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/AdminImpersonationAuthority.ts#L60-L180",
-          "version": "repo-lines-v1:sha256:823d2150bd4fb76f6cbee79601ca6fa2f8d4c201ca77a0571a40f631419594eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYWYyMmNmMDczMjU5MmMyNDcxNDFjYmU2MWVmYTExMDEyNjEyZjVhMzEyMmI5YWY5YmJhZjUyZjU3MjRkMTk0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhMWEzY2JmY2JhN2RkYmI2ZDAzZWNhMDZlNGRjNTU2M2ZlMDAxYmQyYmExYjNlMWM2OGMzYmJjN2I0YmFiNDBhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkY2Y5NWYyYTJmZjQ1NDQyZTEzNWQwNGY2NmZiMjU0YmE3MDEwZWUzMmJlOGIzYWNhMDAyNzNlMTc3ZDA5ZjIzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwOGY2YjZhZWM3Mzk5Y2U2MTFlMzMyOTZhOGI2ZTI2ZDQ4Nzc4ZjliYmUyY2I5YjNmNjI5ODQ4NDI5MGIxMzY5In0"
+          "resource": "repo://packages/components/src/AdminImpersonationAuthority.ts#L60-L171",
+          "version": "repo-lines-v1:sha256:0819425f1ca647a38e551290ab1e1e14806732375c25a84b5a9aa1e33de38e5a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3OWE4NjJjZWNjNGNmYmQ4OWU4NGU5ODZkZDQzZWE3ZWRmZjU4ODU2YjNmOTc1ZmEwYjc3ZjQ5ZjZjYjUxNmIzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0Y2ZiOTg1NGE0NjlmYmJlZDYwOWRjNzhiMGVlOTkwOTQwMGE4OTM4ODYyZWRhYWI2Y2Y5OTljMDFjM2U1ZmJiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         },
         {
-          "resource": "repo://packages/components/src/StorageExchangeAccessPolicy.ts#L50-L100",
-          "version": "repo-lines-v1:sha256:f0f1697a91212a730ee2fe8557a7bcf004d6ad849c5f8e989c8f20de76890dc5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0ZWZlOGEzNGNlYmU4NWViYTU5NDE1YzU1ODA3N2I0YTUyMmVlY2NmNGUzODJhNmE2M2UzYTc3MzNiNjUwMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiMjEzMGUxNDk4YTY0YjYzMzA4NjY4ZGZiMDQ5OTFkZjA4ZWIzZTFmMzA1MmUzZmM1ODgwMmZkMjZhZWViNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5NjgwYjZhZGQ2OGI2NGM3MjhiMTMyYjU2ZTM0NGU5OGVjOTYzYzZmYzAxYTFlNTAxNWQ4N2E3MmUyNDJjNDQifQ"
+          "resource": "repo://packages/components/src/StorageExchangeAccessPolicy.ts#L36-L62",
+          "version": "repo-lines-v1:sha256:a3e275253b1838c696ac66bc84804288eed30e740f98f5494557719c5c8020e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxYjE2MzgxMjlkNDY0YzkxMzgyMWUwMTZkMjI4MTk5YTAzODk0NjY2NmZhNjkwMWE3ODVjZDkzZjcxMzM2NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MjIwZDFjOTgyNmFiYTNiYzc2MTRjOWQ4MDMyZDY3MDU1M2ZhZmI1ZmE5ZWQyZmU0MzZhMGRlZDQ3YjgzYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxNTBkMDRiYjU5NjQyOTIwMjk2MmQyYWQ3ZDI3MmRlMzM1NjFhMmZiZTJhMDBlZWQwNmM1ZTBjYzRmZjQ2NWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2ZTM3Yzc5YjdkMzUyNDY2ODIxNWJlZGI2OWQ0ODViZjgwMTM1YjAxY2IyMWQzMzkwYjFmMTg2OTJiNWZlNWUifQ"
         }
       ]
     },
@@ -103,14 +111,14 @@
       "statement": "When an `Add` delivery names a source activity that can no longer be loaded (`404`), `ActivityWebhookHandler` answers `410 Gone` as a permanent outcome instead of a retryable error, for owner and admin channels alike.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/ActivityWebhookHandler.ts#L106-L122",
-          "version": "repo-lines-v1:sha256:36e6d87b6c59980c56066b3a2f54abeb7a96ec5805f435e227d4c5c14dec4377:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2MTU0YThiZjgyYWM3MjdmMDJlZWIwMjlmZGFkNDVmZjFmOGRlM2E3ZTJjYjVjOTgzNjY0OWMwZDQwMTI2NmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyMTFhY2UyMTNhMzU2NDY4Nzk2MGZiNjMyMzQwZjVjMDg0OTlhYWNlY2QwM2YwYWZkNDQ5YTNhY2ViZTllYjIifQ"
+          "resource": "repo://packages/components/src/ActivityWebhookHandler.ts#L91-L102",
+          "version": "repo-lines-v1:sha256:c0c35171b85b7542cf94c649654448b821e0242e2b4dbf6557669b1d51490753:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YTdlNjUwNDc0YWVmNGU5Zjg1MDI0MGY5MzgzMzkwNzNiMWRjOTQxNTg2OTI0NmM5YWM5NmQ3ODdkZDY0ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1OTI1ZTAyNmYzNDlmOTA2NjE4MDBkODA3NmUzNDNjNjE2NWViMDJhZTUwOTllZjhiNjk5NjBlYWQ2MDlmYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3OTYzYmFlNjhlMGU1NTM4MmM0ZjZlMzg1OGM0MDVhYmQ3NThjNWRjYzZmY2UwYjdjNTI5YmY4NzYyZDVkMjMifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-28T14:19:28.935Z"
+    "at": "2026-11-28T20:26:32.997Z"
   }
 }

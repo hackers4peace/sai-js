@@ -18,10 +18,10 @@ sources:
     resource: repo://packages/components/src/services/Context.ts
   - id: openwiki-source-20e9ce588a1e0e4469c2c993
     resource: repo://packages/components/src/services/RoleRegistry.ts
-generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
+generated: { by: "pi", at: "2026-11-28T20:26:32.997Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-28T14:19:28.935Z
+    at: 2026-11-28T20:26:32.997Z
 ---
 
 # RPC contract and service layer
@@ -113,6 +113,12 @@ renamed accordingly: `bootstrapAccount` calls
 
 ## Context resolution (personal vs org)
 
+Every RPC in the group carries a `context` IRI and `ApiHandler` resolves it per call
+before touching a service, so one RPC surface serves both contexts: availability is a
+property of the context, not of the endpoint. The journey-level view is in
+[Supported user journeys and per-context availability](../architecture/user-journeys.md);
+this section documents the resolution itself.
+
 `services/Context.ts` owns `ResolvedContext`. The invariant is that the session
 is **always the signed-in user's own AuthorizationAgent** — no org session is
 minted. If `context === userSession.webId`, it resolves to the user's own
@@ -183,5 +189,7 @@ stores it and binds the stream event by exact id (the uniform claim anchor).
 
 ## Related pages
 
+- [Supported user journeys and per-context availability](../architecture/user-journeys.md)
+  — which journeys are reachable per context.
 - [Authorization revocation and grant projections](../architecture/authorization-revocation.md)
   — the producer, carrier, workflow, and boundary behind the authorization RPCs.

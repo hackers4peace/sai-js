@@ -1,11 +1,10 @@
 ---
-type: data-model
-title: Grant wire model
-description: The grant document as the data model reads and writes it: the ODRL policy, permission and target tree, the scope-specific target shapes, the grant* helpers that replace derived POJO fields, the required read-boundary checks, and toJsonLd as a per-level pick.
-tags: [grants, odrl, data-model, json-ld, wire-model]
+type: "Reference"
+title: "Grant wire model"
+openwiki_generated: true
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-28T14:19:28.935Z
+    at: 2026-11-28T20:26:32.997Z
 sources:
   - id: openwiki-source-91b9eb868de58a18862849c3
     resource: repo://packages/authorization-agent/src/grant-chain.ts
@@ -17,8 +16,8 @@ sources:
     resource: repo://packages/data-model/test/framing/grant.test.ts
   - id: openwiki-source-9ef76ffcadd54e12b8ac2b57
     resource: repo://packages/data-model/test/framing/schema.test.ts
-generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 ---
+
 
 # Grant wire model
 

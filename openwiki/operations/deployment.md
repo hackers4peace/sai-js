@@ -33,7 +33,7 @@ sources:
 generated: { by: "pi", at: "2026-11-19T00:32:33.147Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-28T14:19:28.935Z
+    at: 2026-11-28T20:26:32.997Z
 ---
 
 # Production deployment and observability

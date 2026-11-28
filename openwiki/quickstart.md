@@ -26,10 +26,10 @@ sources:
     resource: repo://packages/components/src/temporal/activities/grants.ts
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
+generated: { by: "pi", at: "2026-11-28T20:26:32.997Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-28T14:19:28.935Z
+    at: 2026-11-28T20:26:32.997Z
 ---
 
 # Quickstart
@@ -66,6 +66,8 @@ Use this map to find the page for the topic you need.
 | Trace the activity/outbox flow | [Activity outbox and events pipeline](services/activity-lifecycle.md) |
 | See the async workflow machinery | [Temporal workflows and activities](temporal/workflows.md) |
 | Find the interaction sequences | [Sequence and discovery flows](temporal/sequence-views.md) |
+| See which user journeys are supported, and in which context | [Supported user journeys and per-context availability](architecture/user-journeys.md) |
+| Ask whether a feature works as an org admin, or only as an individual | [Supported user journeys and per-context availability](architecture/user-journeys.md#what-actually-differs) |
 | Understand the browser console | [Authorization UI](ui/authorization-ui.md) |
 | Set up local development | [Local development environment](operations/development.md) |
 | Deploy and observe | [Production deployment and observability](operations/deployment.md) |

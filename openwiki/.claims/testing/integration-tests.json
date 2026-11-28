@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:25fcadb10628a2dd207201c2641d7d1b4b570f8e9a221d7a3cfdecf270bddec1",
+  "pageVersion": "sha256:a7872f089b7313dbdef2b5f6a95ce79e4b4aa58b6e2a12f7134c320f04e57f44",
   "claims": [
     {
       "id": "claim_5965c5e97fbd4467b278f92b3397d866",
@@ -131,16 +131,16 @@
       "statement": "The Temporal dev default activity retry policy is maximumAttempts 1, while webhook-delivery sets an explicit 10-attempt transient retry policy and stops on permanent 4xx responses.",
       "evidence": [
         {
-          "resource": "repo://environments/temporal/dynamicconfig/development-sql.yaml",
-          "version": "repo-file-v1:sha256:0d67f6069430a7549f3f7c3f30b3b126900dd8b0e9de6689455f0ede47963fc1"
+          "resource": "repo://environments/temporal/dynamicconfig/development-sql.yaml#L1-L12",
+          "version": "repo-lines-v1:sha256:0d67f6069430a7549f3f7c3f30b3b126900dd8b0e9de6689455f0ede47963fc1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYjRkNzg5YmRhM2NjZTIyNWJjZTVkMWVmNjQzZjQyNzVlMjk0ODQ5NWU1MzBhYmU3YzVmNWQyNTA3MWY3NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5OTI4ODJlNzUyMzFmODA0NmJjZTkwMDc3MzA1ZmVhZTg2NDBjNWY3ZGFhNjRhZmQ5NDVmYTg0OTZkNmI0ZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://packages/components/src/temporal/activities/webhook-delivery.ts",
-          "version": "repo-file-v1:sha256:042dd6ad99a3c53ac5f5762d3ac7008cd4ec35b5ceb9d2845157c645b24ebe1d"
+          "resource": "repo://packages/components/src/temporal/activities/webhook-delivery.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:2cbc20ed5bbf303e4b63e27d62869b77e45e6dc6ec961efad554053d6fa3d2cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NDc0NzM5MDI1NzRjMzMxODQ4MjU0YjRhZTRiNTVkMWZiNDZiYmRlMTVkNTgyZTg2ZTJhNGYxYzE5N2UzMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://packages/components/src/temporal/workflows/webhook-delivery.ts",
-          "version": "repo-file-v1:sha256:f74f77be542cb8839786d3437ebcb270843efa527c056cb33bbc592ded43c19c"
+          "resource": "repo://packages/components/src/temporal/workflows/webhook-delivery.ts#L1-L17",
+          "version": "repo-lines-v1:sha256:54c70034bd78b4316519e95a40eacf525acaa8b54274162b6e52f7f62ce452c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MTI1Mzc4NTNlYTAzYjU2ZTI0NjUyYTEzM2ViY2RkMTkyYTQ1OGUzNWY0MDMzNDkyNDE1MDI4NGFiODFmNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -375,6 +375,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-28T14:19:28.935Z"
+    "at": "2026-11-28T20:26:32.997Z"
   }
 }

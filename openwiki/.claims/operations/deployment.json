@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ba5dfbe0fe19a4245415d75b3d044c6a15caa8ac93d25c177d0edda039e984f1",
+  "pageVersion": "sha256:444246f50f27eb800948ccc11ff054835fe8468a4d3303524af278795a429c7a",
   "claims": [
     {
       "id": "claim_6ad365bb567b4686bdb7422b4b2103d5",
@@ -47,12 +47,12 @@
       "statement": "Node processes start OpenTelemetry through packages/components/src/tracing/preload.cjs and bootstrap.ts, exporting OTLP/HTTP to Tempo, with SAI_OTLP_ENDPOINT taking precedence over OTEL_EXPORTER_OTLP_ENDPOINT and OTEL_SDK_DISABLED or OTEL_TRACES_EXPORTER=none as the hard-off.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/tracing/bootstrap.ts#L16-L124",
-          "version": "repo-lines-v1:sha256:4c1b4df961d490ba1018f11ca9744080dad2da4bfaeb980d928b68b61100b727:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2MjNjYjRjMTNkNjc3NTlkNTRmNzY3MWQ0NDAzNDk3MmQwOTAzYTM5ZDA4YWZhZTczYmI5ODFlYjlhYjBkY2YzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwZTUwMjIyYjUxNDlhYmFjYjgyYmIyYjM1OTQ5YmMwZDQ0YTBiYjA1YjgyOWM4NjQ2M2Q1ZjE0MDA3MzJmZjVlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://packages/components/src/tracing/bootstrap.ts#L1-L79",
+          "version": "repo-lines-v1:sha256:9a75fc3707974e3cbfb185f01d4c930200e75d7e2effa7b22ba32465899eb9a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2YjY2MjBiZGM4NDdkM2E1NjBhOWVhZDA2ZDIyMWY4ZmYwM2ExYTFlOTJlNDJhNjlhNGRjYmE0OTRiNDg0Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://packages/components/src/tracing/preload.cjs#L1-L35",
-          "version": "repo-lines-v1:sha256:879d619e58fb7051d68d690d0b30f423dc53414ba0709d3840fa21a142895665:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZGVjNDU3YmJjNTFhMzJmMGQ5MTYxYTc4YzQyZmQzM2RiMGY3Yjk0YzBmYWJjNjhkODg1ZTQwNDE1ZWFhNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NDFkMmRiNmVlMjBjZWVmMmE3YWFkYTIxY2QxZDFjMTUxODE3OTkwYTc2NWI0N2IzY2IyZTc1ODViYzUxODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjODhmZGM0NmRiNDg3NjVkMWZjNzgwNWYzNDczYWI3NzRjOWE2MzFlY2NjNmE5MDk5ODM2NDhmZjdhNTg3ZjcifQ"
+          "resource": "repo://packages/components/src/tracing/preload.cjs#L1-L76",
+          "version": "repo-lines-v1:sha256:4dd0df9ad9d6102bca716e38760f0c854d83ffb878f3d15b470aaff5325a3695:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZGVjNDU3YmJjNTFhMzJmMGQ5MTYxYTc4YzQyZmQzM2RiMGY3Yjk0YzBmYWJjNjhkODg1ZTQwNDE1ZWFhNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -71,7 +71,7 @@
       "statement": "The OpenTelemetry hard-off escape hatch is OTEL_SDK_DISABLED=true or OTEL_TRACES_EXPORTER=none, which makes initNodeTracing return undefined.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/tracing/bootstrap.ts#L24-L26",
+          "resource": "repo://packages/components/src/tracing/bootstrap.ts#L8-L10",
           "version": "repo-lines-v1:sha256:0cf0bdd6e00e25a5a8d17fbf17223d3452bb51802e08b5757435c3ec9af35338:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGRjOWQyYTdlOWM5NmE1MTE3ZDY5YWQwMmY4MjExZWUzMDdiMjQ5ZDE5OWVjNjI2ZWE3ZWY1NTU2YmExZGE1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZmNGYwMDk4YTE5OGZkMGNiYTYzYTE0ZGY3YzhhMTdhOWZhOGZjODhjZjRhMGY4NzA2N2E1ZWE4NzkyMzQ1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzU3OTVlZDhkYTY5NGQ1NTNiMWZmZTM5NmQ3YTFiNTUyNWRkZDk2N2YzMWQzYjI1MjIyNzk5Nzg1ZTYyMjUzZSJ9"
         }
       ]
@@ -81,7 +81,7 @@
       "statement": "Header capture is opt-in via OTEL_CAPTURE_HEADERS=true and attaches the authorization, cookie, content-type, accept, if-none-match, and link headers as span attributes.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/tracing/bootstrap.ts#L61-L70",
+          "resource": "repo://packages/components/src/tracing/bootstrap.ts#L36-L45",
           "version": "repo-lines-v1:sha256:8ccb120cc970e348bde4541c9c073dd5244e3bea9aab87e0ff7fb639143c0560:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MzJiOTM5NWYzZTE0NjEyMjI5ZTYxMDE1NjMwMmVkOTdjYjI5YTNkMmNmODlkNjIzODFmOGExOGMzYjRhYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4Nzk0ZDU0MzFjMmZmMTViOTFiMTE0YmEwOTE3ZjdlNDA4YzZlMzk0ZGU1ZmRjMjZlOGQwMDAwNDBlNzllYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2ZGIwODhhNDQwZDk4ZTU3NDU0ZWQ1ZDMwZThkMGE3NTg0OGFiZjE4YjdlMTlkNzBlZTRkYzMwZmU0NjFlYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3ZGVjODc1ZGU2NmU3YWM3OGJiZGNhOTMwNjkzZjUyYmYwMmIwYTkwODJiOWU0NWQyNTMxODZjYjQyNjE1MzUifQ"
         }
       ]
@@ -119,12 +119,12 @@
       "statement": "The worker process registers four Temporal queues, including the dedicated webhook-delivery queue for deliverWebhook and postWebhook.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/queues.ts#L1-L2",
-          "version": "repo-lines-v1:sha256:6847784df029b69c7ce781235b6377e1b7d97d2ba5ae161c957aa3cdc519b2de:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNiNmEyOTlkOGQ1ZDIyOTIyMDEyYWMzZjM1MjcyYWQzOGUyNzU5NGVlNWMwYzUyYWU4YTFiZjJjMzFhYWY0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQzYzQ5NDNlYjEwZDQzZWVjM2I5YTRiNjE3YjI3NTQ1Nzk1YjFlYWNmMzg5NTU5MGQzNjE4YTM2Y2JmZjBkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://packages/components/src/temporal/queues.ts#L1-L1",
+          "version": "repo-lines-v1:sha256:843c4943eb10d43eec3b9a4b617b27545795b1eacf3895590d3618a36cbff0d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQzYzQ5NDNlYjEwZDQzZWVjM2I5YTRiNjE3YjI3NTQ1Nzk1YjFlYWNmMzg5NTU5MGQzNjE4YTM2Y2JmZjBkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQzYzQ5NDNlYjEwZDQzZWVjM2I5YTRiNjE3YjI3NTQ1Nzk1YjFlYWNmMzg5NTU5MGQzNjE4YTM2Y2JmZjBkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://packages/components/src/workers/main.ts#L38-L89",
-          "version": "repo-lines-v1:sha256:87523417454ec9088cb16ed7de722480165af4606cfe748a2102d8d8b868378b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NTk1ZjRlZTVmZjYzZDUwOTUwNDE5ZGMzNDQxNDUxMzg1MWRjOTczNmZkMTdhNGY3YmZhOTMwYjI2MWI2ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNzgyYWExZTkyZDkwYTc3OTAzZGU4YzhjZTY3MjA2NjU2MTE2MDc4NmFiNGEwMGZkYmZjMzIwZGJmYWQzOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiOTFmNTRjNTAwMWQzYTYyNmViNTEyOTE1ZDFkMThiOTFmN2MyZDRiYmZlZjM1ODE1MmIwZTU3YzJmYWM4ODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0NGYwOGI0YjFiNjU3NGFiMzdiYzM3MGQ3MWRmNWYzOWNlNTIxMGY5MGVhNTAxNzRmZTQ4NDQwNTE0MjEzNDUifQ"
+          "resource": "repo://packages/components/src/workers/main.ts#L36-L86",
+          "version": "repo-lines-v1:sha256:7b7af7796ebb6d0e9b08106fcc82f71c53008c0c6e605b9c997335550c89f365:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZmQwMjM2NjIzMDQwNzJhNWIzZGEzN2ZiMmYwNzhjOTVhMDgyYWI5YzUzMzM2NmZiNWQ3MmJjMzQwYjg4M2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkMDQwMWMxMGUxNjg0NTA2MjNhYjIwYjFlNmVhMTFjMWQ3NGVhYjc4MWJmZWQ1ZjVlYTdjYWM0OGQ5MTk5MTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyNzQ5ODY2MTA0MmI1NzJlMWY3ZTZiNmEwYWExZTRmNmEzZmVlZDBhYTc4YTgyZWY3OTNlZjdlMmIyZGM0MmIifQ"
         }
       ]
     },
@@ -155,6 +155,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-28T14:19:28.935Z"
+    "at": "2026-11-28T20:26:32.997Z"
   }
 }

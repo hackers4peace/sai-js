@@ -22,12 +22,14 @@ sources:
     resource: repo://packages/components/src/temporal/activities/admin.ts
   - id: openwiki-source-8234a6e736dae0174b21a1ec
     resource: repo://packages/components/src/temporal/workflows/admin.ts
+  - id: openwiki-source-8b149b790c910713311c36a2
+    resource: repo://packages/data-model/src/acr.ts
   - id: openwiki-source-2efbd3f6886bb62ccfb8efaf
     resource: repo://packages/data-model/src/social-agent-registration.ts
 generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-28T14:19:28.935Z
+    at: 2026-11-28T20:26:32.997Z
 ---
 
 # Organization admin model

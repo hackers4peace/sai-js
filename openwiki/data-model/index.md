@@ -1,6 +1,6 @@
 # Files
 
-- [Contexts and vocabulary terms](context-and-terms.md) - The JSON-LD contexts the data model reads and writes through — the shared dataModelContext, the composed access/claim context, the ACR and per-instance contexts, the type-scoped set containers, the CONTEXT/CONTEXT_IRI token maps, language maps, and the measured jsonld@9 constraints behind the deferred context split.
-- [Data model entities](entities.md) - The data-model package's JSON-LD POJO entities — registries, registrations, grants, roles, access needs, shape trees, activities — their server-managed containment, the framing-based readers, the ACR JSON-LD builders rooted at
-- [Grant wire model](grant-wire-model.md) - The grant document as the data model reads and writes it — the ODRL policy, permission and target tree, the scope-specific target shapes, the grant* helpers that replace derived POJO fields, the required read-boundary checks, and toJsonLd as a per-level pick.
-- [JSON-LD read/write layer](json-ld-layer.md) - The JSON-LD transport in packages/utils — the fetch boundary that resolves every base IRI, frame-as-schema with @explicit term lists, the set-term contract, Framed* readers and projectNode, selector and multi-id frames, language maps, the expanded write path, container creation, and tracing.
+- [Contexts and vocabulary terms](context-and-terms.md)
+- [Data model entities](entities.md)
+- [Grant wire model](grant-wire-model.md)
+- [JSON-LD read/write layer](json-ld-layer.md)

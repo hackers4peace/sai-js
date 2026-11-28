@@ -18,10 +18,10 @@ sources:
     resource: repo://packages/components/src/temporal/workflows/grants.ts
   - id: openwiki-source-fabda8691f79a477b70b0c57
     resource: repo://packages/components/src/temporal/workflows/reciprocal.ts
-generated: { by: "pi", at: "2026-11-19T00:32:33.147Z" }
+generated: { by: "pi", at: "2026-11-28T20:26:32.997Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-28T14:19:28.935Z
+    at: 2026-11-28T20:26:32.997Z
 ---
 
 # Sequence and discovery flows
@@ -35,6 +35,13 @@ Authorization Server) containing `UiApi`, `Temporal`, `WebhookReceiver`, and
 and an `AUI` authorization UI. `App` owns the application-side
 `StreamingHTTPReceiver`, `UI`, and `CID`. `Common` hosts the shared
 `Shapetrees` directory.
+
+## Views by journey
+
+Each group below belongs to one journey in
+[Supported user journeys and per-context availability](../architecture/user-journeys.md),
+which owns the per-context availability and the test evidence; this page owns what the view
+draws. Where a view and the running code diverge, the divergence is noted in place.
 
 ## LikeC4 conventions
 

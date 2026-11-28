@@ -1,11 +1,10 @@
 ---
-type: data-model
-title: Data model entities
-description: The data-model package's JSON-LD POJO entities: registries, registrations, grants, roles, access needs, shape trees and activities, with their server-managed containment, the framing-based readers, the ACR JSON-LD builders rooted at #root, and the bootstrap TriG templates.
-tags: [data-model, json-ld, solid, entities, typescript]
+type: "Reference"
+title: "Data model entities"
+openwiki_generated: true
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-28T14:19:28.935Z
+    at: 2026-11-28T20:26:32.997Z
 sources:
   - id: openwiki-source-1d72172ac5b4243a0342f708
     resource: repo://packages/application/src/grant.ts
@@ -49,8 +48,8 @@ sources:
     resource: repo://packages/data-model/src/templates/index.ts
   - id: openwiki-source-f85019c83f715134175770e1
     resource: repo://packages/data-model/test/framing/access-need.test.ts
-generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 ---
+
 
 # Data model entities
 

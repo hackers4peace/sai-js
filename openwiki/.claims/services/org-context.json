@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e8be9ac86e1f9a52d1b271a9a1f5b7980acabf45d8aa8d954b17f9e3cea434c3",
+  "pageVersion": "sha256:4df46301c9c450671522af3c989e2ee18c3bbe90a0c6620fa0b247d303e134e4",
   "claims": [
     {
       "id": "claim_b5871d230f8c4e0f9c3ae3d8ea64b36b",
       "statement": "adminSparqlTransport implements fetchBindings (SELECT) and fetchTriples (CONSTRUCT) over HTTP QUERY to /.sai/sparql-admin/<base64url-org> (optionally with ?pod=), sparqlTransportFor dispatches registry-plane reads to localSparqlTransport or adminSparqlTransport, and sparqlTransportForPod dispatches data-plane reads to the session's per-pod transport or the admin transport for that pod.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/services/queries/org.ts#L144-L210",
-          "version": "repo-lines-v1:sha256:d79f2d212b87ed86dd8e7937e1c703289f05430ed9e465b23405efa2517bc4d1:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjZTIyMjIzZjZiMjJkMGRmM2I5ODQyYTNmMDgyMWNhNjJhYjEwMDRmN2RjYjU4OTY1MDE5MjMxNThiYjMzNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5ODExNDU5NTBiN2IyNTZkODcyZjEyYjkxYTI0YzNlZjk3YzMzOGU4YmNkZWYyZTBkMzkxYmM1NjRmZGQzYzAifQ"
+          "resource": "repo://packages/components/src/services/queries/org.ts#L129-L171",
+          "version": "repo-lines-v1:sha256:93cdc16ff0cc59a2d114cccf50631e85b59d58b6eb6687e30199985656dc927a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyM2NmMDM4YzEyNDA2NzQxMzQ3YTY2MTBiMTZhNzdkODdiYWM2NmE2Y2Q5YTMzYmZiODdkNGMwZjhmMDk1YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhNDU0NjNhNmQzNzVjMzMyODA3MjFkZGIwOGZjZWMzOTgyMjc2YWIzMjk5Yjg4MDZlNzg1MWI2ZjdjNTI5YmUifQ"
         }
       ]
     },
@@ -17,18 +17,8 @@
       "statement": "The /.sai/sparql-admin handler accepts QUERY only (rejecting other methods with MethodNotAllowedHttpError(['QUERY'])) and requires requireOrgAdmin.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/AdminSparqlHandler.ts#L133-L148",
-          "version": "repo-lines-v1:sha256:37d3f083e4ff77a47baab3a2d8adede2e9a8a587eedbde0f1cad34308a1bd6eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMjhiY2FlZjBmOGE0YTg2OTFiM2I2ZjhkYWVlMzVmYmU4OWZlYmYzZGI3NDY1ZWE2Y2ZlNWZhZmMzODI1YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1N2Y0MzhlY2FkODU2NzQ1M2M5NzJmOGYyMDAyMGQzNWIyMzM2ZWM5NzQ2MDI4ZTMzYTFlOGNlMmU2ODQyZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2OTU4NGQzODQ0M2RkYzZmYTcwNWE1YWZlODQ3NmE4NjJlYjgwZjlmYjEyOTY0MzU5YTk4NzZmMmVjZGI3YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0YzY2ZGZiY2Y0ZmQwNDFhNDUyMzI4ZTBkZWJlNTU5ZDM1ZDAzNzQ0ZmFlYmUwZmI2YWVlZTNmMmQwZjMyZDQifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_8f63f28f3b894b0680417563cedd5df9",
-      "statement": "requireOrgAdmin returns 403 unless the org's registration of the caller carries a non-empty hasAdminGrant, making an unknown org indistinguishable from a non-admin.",
-      "evidence": [
-        {
-          "resource": "repo://packages/components/src/services/adminGate.ts#L35-L55",
-          "version": "repo-lines-v1:sha256:3441414923a8d8603755749084814ce1263a5f14f45cf35a465922d1eabec0e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NmZiZTg4YWIwN2VhZWExMTliZGFjMjJhOTI0ZTA1OTQyZDc1ODhmMmFmYWI5ZGMyZGMwZjNhNjQ3YzZkMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZjQwNWRlMThlYTcyODBjNmY3ZGFhZjJlNjNlODVlNmUxNTExODhjZmY0YjUwYjkzOWExNjcxM2ZlNWIyZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0MjQyMDAyYjMzZDMxNzk5N2QwMWIzYWNhNTlhODFmZWM4OTQzZGYzYjQ4ZTI3YzI5YzU2N2RhMjg5MmE0NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlMmViMTVjZTRiNjAxNThlYTU1MzU4YmQxZTQyZTYzYzcwZjUwZTk4OWNmYzBkYTQxZGU4ZTg3NTA4NWExNGEifQ"
+          "resource": "repo://packages/components/src/AdminSparqlHandler.ts#L93-L98",
+          "version": "repo-lines-v1:sha256:a441a0c1ba6f119435cb46fafc3e611e06f7a8f07c7df67100a61919d36a9b80:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZhNzllMTg0Nzk2YTEyMzQ5YzAwMzEzNDdiMDFjMzA4MDAyNjEzYWYwZmUwNDUzMDIxYzI0NmM0ZjUwMDlmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBlNTBiNjAxM2Y3YzRmYzRkYzUwZjAyNWJlYWZkMWY0ODU4YTc5ZTRiZmViMDgxMmRlNjM3MTBmODk0YzFjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFhNzczZTllMDRjMGU3MjNlZmM1NmFmMmRiOTk4YjY5MTljODEyODM5ZmViYWJiZDE5YjBjYTM3NGQ4OTZhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTIyZjgwMzZjMTY5Y2FjMDUxZjA3YTYwZmY2NTZhYzhlZTMxNzNlMjZkNGNlNDFhNTBjYjFjMDQ2NWRlYWQ0ZCJ9"
         }
       ]
     },
@@ -37,7 +27,7 @@
       "statement": "SparqlTransport is a two-op interface (fetchBindings for SELECT, fetchTriples for CONSTRUCT), and query functions are endpoint-agnostic, taking the transport as their first argument.",
       "evidence": [
         {
-          "resource": "repo://packages/authorization-agent/src/sparql.ts#L68-L70",
+          "resource": "repo://packages/authorization-agent/src/sparql.ts#L47-L49",
           "version": "repo-lines-v1:sha256:d1d3dfb258eca7ed2486657945049b2378b93cdea6ea7c72298f12b198a6b74e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzNlNDI4MTM5MDI4NTliNWYyYTY2ODEwZTNiOWNjMGU0OTgyYjcyODU2NmYzYzJlZjE5NjFmNWM5MTcxODJkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY0NGM0NDYyYThlMmEwOWVjZmExOTUwMGRlZWUzN2I5ZjAxMWQyY2VkM2VjNTRlMzUzYjgwNmJjMjE3NzVkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODkwZGJkZTVjNjMyZmY1MzU4YWVkOTg4NGVkMzJjOGM4YjFhNDlhYjQ2MzJiYmJiNjI5YzBiMTc2NDliMTZhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDQzZGIwZTZmNjdkNzgzYTAwMDcwOTA0NzQzN2NiYmM2YWYzNGE4MDQ0NmE4NjQwMzRiYWI1YzM1ZDFhMjcyZiJ9"
         }
       ]
@@ -47,7 +37,7 @@
       "statement": "localSparqlTransport runs the same endpoint-agnostic queries over the internal endpoint via SparqlEndpointFetcher, used for the personal context and the AA's own session reads.",
       "evidence": [
         {
-          "resource": "repo://packages/authorization-agent/src/sparql.ts#L86-L94",
+          "resource": "repo://packages/authorization-agent/src/sparql.ts#L60-L68",
           "version": "repo-lines-v1:sha256:35d9b51201180ef4d42ca9449af1a82c9e10fa3fd8ec43c2e1a5f6bf20bd28f1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFjNTU1MjQ3MjljZTQyZDBiMzA5ZDdiODA4MzkxODM3ZmU0NTc4NTA3ZjQ0NGU3ZmQ4MjBkM2VmZDZiNDJlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzViMTRhYmFmMmQ5MDJhOGZlNTlkYzNjNzk1ZDk0OWRkMjViY2U4ZWQ1OGFhZTgyYWEyZDdkY2I4NzgwY2ZkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTU5MTE5ODI4NDFmZDY5ZjcyNDZlYTkzM2EzNzBmYjZkMDNkMTA0NmYyZjRjMDBjYjE0MWU4YjA2ZjUxNDA5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhlMGQyOTgwNDcwYmNjNzhiYmE3YWM0MTg2MWFmODYwMzhhNzU2NDFjMDUzYTFmYWVhNjdiMmU4OTRmN2RjOSJ9"
         }
       ]
@@ -57,12 +47,12 @@
       "statement": "The /.sai/sparql-admin handler resolves the org's registry-pod endpoint from the endpoint store by default, and an explicit ?pod=<podUrl> is served only when the endpoint record's accountId matches the org's account, otherwise ForbiddenHttpError.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/AdminSparqlHandler.ts#L115-L123",
-          "version": "repo-lines-v1:sha256:532b8b732b7965c966c0d74513638903a0231153875d69eb026eb014f2c4b074:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGEzNmU3NWM4YTdhNGJlM2EzODYwNzFlNTBlYjUwMWZmZmEwMzYwOWYwNTRjNDNlYzc0OTQ1MzM3YWY2YzZhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjgyNWRhM2Q4Y2YyZTNlNGU3M2YxZGQzZTJiN2Q2YzRjNmNiYzhkYjVlYTI2ZmE0YTk0YmEwMmU3OTVmN2RkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzhhMmYzNDk1ODhlMmYzNTBkMmM5YjgyZGE2NTJhNzBiMGU1MDEzODVkOTAxMmViZTgwNDY3MWNmZWZiOTQ2YiJ9"
+          "resource": "repo://packages/components/src/AdminSparqlHandler.ts#L70-L80",
+          "version": "repo-lines-v1:sha256:56e2262460439e4cc0efb02345216e1a4f2e4290bd4bdf1fcf37bee233f1376d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhY2EwOWM1MTFkZGM0ZjMyNzI2MjVhMzQ2NTFiZWI0YWRjOWRmNjA3YTYwNjFjMDI5YTkzYTFlZDU2MjAwYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NmZkMGYyMDE5ZWIwNjRjMmU4NmE2YmRiMGQyYTI5YmJiMzcyNTBmODQ0NGE3OWY0ZTIyZTYxMjA4MGU3ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjN2EwZTZhZjIyZDk1YTQ0MDM3NzAzOGZkYjMyNTZkMjA2Y2JjYmI0NTQyNmE1YjVmNmQ0NDE2NGE5NjgxYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2ZjljNzY1NGM1NmJiOWM5Nzg1NDMyMjNiOWUzOWY3YWRkYmVkOWNjNjNmZTFkZjcyZTRmMTAzODE0YzdiMzIifQ"
         },
         {
-          "resource": "repo://packages/components/src/AdminSparqlHandler.ts#L147-L153",
-          "version": "repo-lines-v1:sha256:78b0c40681083ca95f3a6fb4c667184136411225a508f34bb356a450c8827807:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBlNTBiNjAxM2Y3YzRmYzRkYzUwZjAyNWJlYWZkMWY0ODU4YTc5ZTRiZmViMDgxMmRlNjM3MTBmODk0YzFjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWMwODVhYjkyZjlmZDMyZGMxMDhiY2NjZjc4NjRkN2ZhZGE0NjBkNGE3MGIyZWJlODNkOWNiMjQ5NDhhOGU3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTJhYThlYTU1ZjdiNjJmZmQ0ZTk1Y2E2OTU3MzMyY2IzYTEyOGNmM2ZhNjExMWM1NWIxYTMzNzQ4MTRlYTJmZiJ9"
+          "resource": "repo://packages/components/src/AdminSparqlHandler.ts#L93-L100",
+          "version": "repo-lines-v1:sha256:b02e6b2e243195e2520a53d44fabb2fc7166e733857e1dca62d492c1951d19b1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZhNzllMTg0Nzk2YTEyMzQ5YzAwMzEzNDdiMDFjMzA4MDAyNjEzYWYwZmUwNDUzMDIxYzI0NmM0ZjUwMDlmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFhNzczZTllMDRjMGU3MjNlZmM1NmFmMmRiOTk4YjY5MTljODEyODM5ZmViYWJiZDE5YjBjYTM3NGQ4OTZhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmU0NmY5YjZiZjY4ZDg4MGNiNjc1M2U4YmZjMzdhZDc1YjVhNzU5MTQ4OTBiNmNmZDQ1N2ZkNzEzODdmMjMzYSJ9"
         }
       ]
     },
@@ -71,7 +61,7 @@
       "statement": "Admin MUST/CONSTRUCT-style queries are returned as application/ld+json by converting the fetched triples with jsonld.fromRDF, replacing the former text/turtle response.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/AdminSparqlHandler.ts#L192-L206",
+          "resource": "repo://packages/components/src/AdminSparqlHandler.ts#L142-L156",
           "version": "repo-lines-v1:sha256:103b2027e677b6901f7b2956d204a25267a74eb84f9a2d7cd18c7f56c9819813:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1NDA0YWM4MjFmNjcwNDJjMjE3NWIyODE5NDY5YjgwMjY2OTIyZjVkMjBmOWMxNDk4ZDEyMGEyN2YwYWVlZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNzI5MDVhMmQwYjhiM2IyM2I1ODc2NTA0NDc2NmUzY2FjYWNhZjkyOGEyMTVlOTQzOGZiZjFkZmRkZmIwMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzYWQxNTgxY2ZmNTQ0MDJlMGM5MTJjMzdkNGE5ZGNiMjM5YTU4ZWExMDM2OGM1Y2FjNzRiZjNhZmEwNTgwMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhZmMxMjAwMmNhYjUxZTNiZGFlZTVmMTI2N2E3ZTYwMmY3MTc1YmE0NjA3MGViMjIyNTQ3NTZlM2VkZGE1NDMifQ"
         }
       ]
@@ -81,12 +71,12 @@
       "statement": "Peer-granted data is read through ctx.storageFetch: the personal context uses the user's own LWS fetch, and the org context uses the admin's own credential for org pods or read-only org impersonation for peer storages, with no document-proxy endpoint.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/AdminImpersonationAuthority.ts#L70-L130",
-          "version": "repo-lines-v1:sha256:c98a0daf014c230d7702b8f8447e9c6583e9bd06597105223bb813e90503b77f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiMzM4ZTkwNjdhMzUyNmQxNzUyOTIxY2E4Nzc1NTU0Njc1ZDE2NjdlNWE1Nzk5Mzc2NWViZTQ3YWYyNGFmNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMDk2MWIzNjFmZWJlN2M4OTY4Y2E2ZDcwNzc0YjNhYTVjNWNhNWVlOTA3MzQ3ZGQyODdjMzU4MDdjYjc1YjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3ZjRkMjhjODFjNmFmN2RjNDZjNmMxZWExNmMwYjQ5ZWJhNzM1MzkzZmY4YzNiNDA2ZGJjNWUwYzEzZTBjZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYmFiZjNmZGI1NTQ2ODkwZTMwZTc1ODIwMGJkMzE2YjJlOTdiNjcwMmYyMzBkMGRhMmMxZTk4ZTQ0OWM1ZDkifQ"
+          "resource": "repo://packages/components/src/AdminImpersonationAuthority.ts#L80-L130",
+          "version": "repo-lines-v1:sha256:489a370338ce8eee397795264166b26793d47105e512d9fa07e69aee428b06e3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0NTJhM2IzNWIzM2EwODlmYTQwNzYyMjNkMDhhMTQwNDI0YTM5MGJlMjNkNGJlYzM2ZDU3MWY1MmViYjUzMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmMzYzNmUyYzE2ZjZkZWNiYWRkNGZhODYzY2IwZjRhMzQ0ZWNkNjEyYThlNzZhMDA2NzY0MmFjNmMzMmFjMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmZjYyYzJiOTAzYTM5YzYyNjQ1YzRjNzMwYThjZGZlNDM4YmEzOGUwNzEyZTNiOGNmMGFhMDNlYmUwMDI4YzMifQ"
         },
         {
-          "resource": "repo://packages/components/src/services/peerData.ts#L32-L64",
-          "version": "repo-lines-v1:sha256:37c636be86447dd38589b5b1447143281909048440e8c5d6c37fd8c37faf8081:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxZDQyZmU3N2FhZGM0ODZiMmU0MjNiZDM1NGIzNzE4ZmE1NDUwY2Y4M2Q0OGRhZTEzZjYwNmFlMGM0ODBkMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlMjk0NzM5NzNkOGFjOTNiZGMwMzQ5ZjYxZjcxNmY2ZmJlOWMyODQ1Y2JkMWFhNmJkMjg3MDlhMDljZDFmZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhOTg1OTNmNjc3OGM4MDAxZjRiYTdiMzk0OGUyY2Y4YzEzNzg4ZTVjOTJkNzFkYzhiMDNmMWE1MDE3ZmY5YTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkMGZmZTVmYWQ3NDAyMjhjYzE4ZjVmZjk1YTlmMTBiZWQxMjVhMGNlNGE4MTU3YWQxMmYxMDFjYzIyZjAyOTUifQ"
+          "resource": "repo://packages/components/src/services/peerData.ts#L31-L60",
+          "version": "repo-lines-v1:sha256:703b6883518a2f602c94433108688cd82ad0bb5a07f359fb46f5b47d2d1a4cf8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0YmQxOGY3MWMyZTk4NGVhM2QxNDNmMzFjZjUxNzI0MmQ5ZWU2YjJlYzQ2OTgxZmEyZGFjODJiMDM2YmZlMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmODQxNDFlZjkwMDNmNzkyMTllOTViYjAwZmZmZDg2NTczZGY2ZjRjODUyNjU5OGQxN2YyODcxZmVlNjFjOGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmOGViOWM0NDE2OGJhYWJmZTlmMGQ1YTk3Y2FmMTYwZDYzMmQ1NTY3YTk4OTQyYmE5N2QzOWIxN2M3MDdkYTkifQ"
         }
       ]
     },
@@ -95,14 +85,48 @@
       "statement": "requireOrgAdmin returns 403 unless the org's registration of the caller carries a non-empty hasAdminGrant, and an unknown org is indistinguishable from a non-admin.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/services/adminGate.ts#L28-L58",
-          "version": "repo-lines-v1:sha256:1d421e3f77a7ec7ceef0109a29b9c93328e11afdd6ce2c160597fb559a1a9efc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMjM2NTY1ZGRhN2U3YzIxOWY4NWY5NTA0MmM3ZGYzNmMyMjlkNTQ3YzkyYjRjZmI2NThjZDA4ZjQxNjg3MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiOGFjZDMzOTkzM2JjYzNlMzBiMGVkNWFiMGUzNDcyZjBjODYzMTVlYWM3ZmNlYmRhOWNhMTU2MDdhOGQyNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://packages/components/src/services/adminGate.ts#L28-L40",
+          "version": "repo-lines-v1:sha256:c79dacd50e665a26f23396423b9b17c508244c920b87e18e5a8d08358d0404e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzODc2NDI2ZmVkZWI3NGQ3N2Q5ZDc1ODY3ZTMzMmUwNWQ3NGUzMGRiNDI1YzRlYTY4ZjA4YjRiY2IzNDU5ZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkMTU5ZjU1ZjIwOTg2MmU0YTdjNWVmNDNjNGM3MDI5MzkxMWM3MWM0MWRlNDMyOTcwZDgyZWEyZjZlYmE5NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_229fcaf490394b118c774424c0b3bbec",
+      "statement": "getSocialAgents computes accessRequestsSent only when the selected context equals the signed-in user, so an org context never lists outgoing access requests even though the request producer writes into that context.",
+      "evidence": [
+        {
+          "resource": "repo://packages/components/src/services/SocialAgentRegistry.ts#L97-L120",
+          "version": "repo-lines-v1:sha256:17e84dca44c4dc67f7609a6de9c6d0e57e902fdc46e9f19a466a6789d478b789:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2OTdiMDQ1YzMxYjAzOTIyMjdkZjM3YTkxOTZjZWM3ZWRkOGE1Mjc1Y2JkMWM1NzA2NDYyY2Y2NGE4OGU3MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1M2VmMzFkMDY1NTEyOWU3Mzg3MWM3N2Q0ZTZmNGUxZDI3MGQwN2E0NzRmOGFiZGZlMWJiNDI5ZDE1MmY1YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjZWZkYTI5MTgzYjFlOTE3ODY2ODZiYzA5NjUzYmJmYjE3YTk4N2Q2OTliMWExMDRmMzYwZjQ3ZTU3ZjYwMDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e61775c587f4cc3805d5c783c83d16a",
+      "statement": "The last-admin guard in removeAdmin applies only when the context differs from the user's own, so an org refuses to demote its final admin while the personal context allows demoting the only admin.",
+      "evidence": [
+        {
+          "resource": "repo://packages/components/src/services/Admin.ts#L88-L100",
+          "version": "repo-lines-v1:sha256:9b7b0eb9fd70ff42a5a43326177d6cc31e186a8d85dc61f7c09cd380c342be92:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MjY3OTM1ZmM2MzM0NjVkODQ4YjQwYTRlZDY5NjdlN2I3YTMyM2Y4MWNkNTNjMTEwYWUyMTAyOTY4N2FhMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1MWEwMmYwYjkzNzhkYTM5NTkwMzY5YjE1NDBlM2JiOGNmYTVjM2ZmMTIwZjc0MDA3OGM0ZmE3MWE0MjM1ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmMGNlYTU2ZTA5NGM5NjM3MGY2Mjk5NGNiZTZmMzJkZTUxMDY2ZWM1ZjYxYTdkZDg0NGY0Yzk2NDBhNjVjOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjZjEzNzdlN2JhMzUwODBhMDFjYmE4ZWEyZGMwMzA2OGVhN2Q2YWI2NDIxNDI5MGRiYTk4NWQxODViZjExMDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1f4ddb0291c4e0fbe6f191a5e6c7b1a",
+      "statement": "Org peers are read with a claim narrowed to odrl:read, and impersonating an org for one of its own storages is rejected because the admin's own credential and scope apply there.",
+      "evidence": [
+        {
+          "resource": "repo://packages/components/src/AdminImpersonationAuthority.ts#L80-L84",
+          "version": "repo-lines-v1:sha256:0b0d545496e0735dc52d2fdff7193fb133869af10979a39c2e9b0e14e35a5b38:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQ1MmEzYjM1YjMzYTA4OWZhNDA3NjIyM2QwOGExNDA0MjRhMzkwYmUyM2Q0YmVjMzZkNTcxZjUyZWJiNTMyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmYzNjM2ZTJjMTZmNmRlY2JhZGQ0ZmE4NjNjYjBmNGEzNDRlY2Q2MTJhOGU3NmEwMDY3NjQyYWM2YzMyYWMwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTI0MDFjOWJjYzBlODg5YmY0NWRhMjRkNDE2ZThiZDc0MzMyMDEwYjc4NDAxNTUwNjM5ZjJlNmI3Njg3NjQxNCJ9"
+        },
+        {
+          "resource": "repo://packages/components/src/StorageExchangeAccessPolicy.ts#L36-L62",
+          "version": "repo-lines-v1:sha256:a3e275253b1838c696ac66bc84804288eed30e740f98f5494557719c5c8020e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxYjE2MzgxMjlkNDY0YzkxMzgyMWUwMTZkMjI4MTk5YTAzODk0NjY2NmZhNjkwMWE3ODVjZDkzZjcxMzM2NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MjIwZDFjOTgyNmFiYTNiYzc2MTRjOWQ4MDMyZDY3MDU1M2ZhZmI1ZmE5ZWQyZmU0MzZhMGRlZDQ3YjgzYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxNTBkMDRiYjU5NjQyOTIwMjk2MmQyYWQ3ZDI3MmRlMzM1NjFhMmZiZTJhMDBlZWQwNmM1ZTBjYzRmZjQ2NWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2ZTM3Yzc5YjdkMzUyNDY2ODIxNWJlZGI2OWQ0ODViZjgwMTM1YjAxY2IyMWQzMzkwYjFmMTg2OTJiNWZlNWUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-28T14:19:28.935Z"
+    "at": "2026-11-28T20:26:32.997Z"
   }
 }
