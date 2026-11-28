@@ -18,19 +18,9 @@ export type AccessNeedGroupId = {
 
 export type AccessNeedGroupData = AccessNeedGroupId & {
   hasAccessNeed: Array<string>
-  /** The group's access needs, loaded recursively (see the AA `accessNeedGroup` composed read). */
   accessNeeds: Array<AccessNeedData>
 }
 
-// ──────────────────────────
-// Read path: JSON-LD → AccessNeedGroupData
-// ──────────────────────────
-
-/**
- * Convert a JSON-LD document (fetched as application/ld+json) directly into an
- * AccessNeedGroupData POJO. The document can be in expanded, compacted, or
- * flattened form.
- */
 export async function fromJsonLd(doc: unknown, id: string): Promise<AccessNeedGroupData> {
   const framed = (await frameNode(doc, dataModelContext, id, {
     terms: ACCESS_NEED_GROUP_TERMS,

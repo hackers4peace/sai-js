@@ -17,19 +17,9 @@ type FramedAccessNeedGroupDescription = {
 const ACCESS_NEED_GROUP_DESCRIPTION_TERMS = ['label', 'definition', 'hasAccessNeedGroup'] as const
 
 export type AccessNeedGroupDescriptionData = AccessDescriptionData & {
-  // TODO handle missing value
   hasAccessNeedGroup: string
 }
 
-// ──────────────────────────
-// Read path: JSON-LD → AccessNeedGroupDescriptionData
-// ──────────────────────────
-
-/**
- * Convert a JSON-LD document (fetched as application/ld+json) directly into an
- * AccessNeedGroupDescriptionData POJO. The document can be in expanded,
- * compacted, or flattened form.
- */
 export async function fromJsonLd(
   doc: unknown,
   id: string

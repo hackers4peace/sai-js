@@ -20,15 +20,6 @@ export type AccessNeedDescriptionData = AccessDescriptionData & {
   hasAccessNeed?: string
 }
 
-// ──────────────────────────
-// Read path: JSON-LD → AccessNeedDescriptionData
-// ──────────────────────────
-
-/**
- * Convert a JSON-LD document (fetched as application/ld+json) directly into an
- * AccessNeedDescriptionData POJO. The document can be in expanded, compacted,
- * or flattened form.
- */
 export async function fromJsonLd(doc: unknown, id: string): Promise<AccessNeedDescriptionData> {
   const framed = (await frameNode(
     doc,

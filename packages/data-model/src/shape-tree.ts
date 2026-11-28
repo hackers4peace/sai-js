@@ -22,18 +22,12 @@ export interface ShapeTreeReference {
   viaPredicate: NamedNode
 }
 
-// ──────────────────────────
-// Types
-// ──────────────────────────
-
-/** A reference node: a child node of the tree document, not a plain IRI. */
 type FramedShapeTreeReference = {
   id?: string
   hasShapeTree?: string
   viaPredicate?: string
 }
 
-/** Identity of a shape tree. */
 type FramedShapeTree = {
   id: string
   type?: Array<string>
@@ -44,38 +38,21 @@ type FramedShapeTree = {
 }
 
 const SHAPE_TREE_TERMS = ['shape', 'describesInstance', 'expectsType'] as const
-/** The frame's property list: node properties + the embedded reference nodes. */
 const SHAPE_TREE_FRAME_TERMS = [...SHAPE_TREE_TERMS, 'references'] as const
 
 export type ShapeTreeId = {
   id: string
-  /** rdf:type IRIs — captured from the document on read (e.g. `[SHAPETREES.ShapeTree]`) */
   type: Array<string>
 }
 
-/** Plain JSON representation of a shape tree. */
 export type ShapeTreeData = ShapeTreeId & {
   shape?: string
   describesInstance?: string
   expectsType?: string
-  /** Languages used by description sets in the shape tree document. */
   descriptionLanguages: Array<string>
   references: Array<ShapeTreeReference>
 }
 
-// ──────────────────────────
-// Document helpers (framed nodes, no expanded-document walks)
-// ──────────────────────────
-
-/**
- * The tree's `references` as content pairs, from the reference nodes the frame
- * embedded (`references: { '@embed': '@once' }`).
- *
- * A reference node carries `hasShapeTree` and `viaPredicate`; one missing
- * either (e.g. a dangling reference the framer left as a plain IRI string) is a
- * malformed shape tree. References are deduplicated by (shape tree, predicate):
- * a document may reference the same child shape tree more than once.
- */
 function referenceNodes(
   references: ReadonlyArray<FramedShapeTreeReference> | undefined,
   treeId: string
@@ -104,29 +81,10 @@ function referenceNodes(
   return pairs
 }
 
-// ──────────────────────────
-// Read path: JSON-LD → ShapeTreeData
-// ──────────────────────────
-
-/**
- * Convert a JSON-LD document (fetched as application/ld+json) directly into a
- * ShapeTreeData POJO. The document can be in expanded, compacted, or flattened
- * form.
- *
- * Node-level properties and the `references` (child nodes carrying
- * `hasShapeTree`/`viaPredicate`) come from one frame — the references embed
- * with `@embed: '@once'`, so no expanded-document walk is needed. The
- * `descriptionLanguages` stay a document-wide lookup: they live on the
- * description sets, which are separate nodes linked only by `inDescriptionSet`.
- */
 export async function fromJsonLd(doc: unknown, id: string): Promise<ShapeTreeData> {
   const framed = (await frameNode(doc, dataModelContext, id, {
     terms: SHAPE_TREE_FRAME_TERMS,
     overrides: {
-      // reference nodes are child nodes of the tree document, not plain IRI
-      // references: embed each once. No sub-patterns — a subframe would make a
-      // dangling reference match nothing and drop it silently, while a bare
-      // `@embed` leaves it as an id-only node `referenceNodes` can reject.
       references: { '@embed': '@once' },
     },
   })) as unknown as FramedShapeTree
@@ -137,11 +95,6 @@ export async function fromJsonLd(doc: unknown, id: string): Promise<ShapeTreeDat
   }
 }
 
-// ──────────────────────────
-// Write path: ShapeTreeData → JSON-LD (test-only round-trip support)
-// ──────────────────────────
-
-/** Build a JSON-LD document (with embedded context) ready for PUT as application/ld+json. */
 export function toJsonLd(data: ShapeTreeData): Record<string, unknown> {
   return withContext(dataModelContext, {
     ...data,
@@ -152,25 +105,6 @@ export function toJsonLd(data: ShapeTreeData): Record<string, unknown> {
   })
 }
 
-/**
- * Fetch and load a shape tree resource as a ShapeTreeData POJO
- * (fetched as application/ld+json).
- */
-
-// ──────────────────────────
-// Behavior functions (replacing class methods)
-// ──────────────────────────
-
-/**
- * Fetch the shape tree description for the given language, or null when the
- * tree has no description set for that language.
- *
- * Two selector frames replace the former expanded-document scans: the
- * description sets are matched by the languages they declare (the tree document
- * does not type them — `a shapetrees:DescriptionSet` lives in the set's own
- * graph), then the description is the node whose `describes` is the tree and
- * whose `inDescriptionSet` is that set.
- */
 export async function getDescription(
   tree: ShapeTreeData,
   lang: string,
@@ -190,9 +124,6 @@ export async function getDescription(
   if (!descriptionSetIri) {
     return null
   }
-  // the selector returns every description of this tree: jsonld@9 matches a
-  // node when ANY frame property matches (`@requireAll: true` did not restrict
-  // it), so the exact pair is filtered here
   const descriptions = await frameMatches(
     doc,
     dataModelContext,

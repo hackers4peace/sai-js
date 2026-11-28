@@ -22,7 +22,6 @@ export * as SocialAgentInvitation from './social-agent-invitation.ts'
 export type { RoleData, RoleId } from './role.ts'
 export * as Role from './role.ts'
 export * as SocialAgentRegistration from './social-agent-registration.ts'
-// registries exported as namespaces to avoid colliding names
 export type {
   SocialAgentRegistryData,
   ApplicationRegistryData,
@@ -123,12 +122,6 @@ export * as DataRegistration from './data-registration.ts'
 export * as ApplicationRegistration from './application-registration.ts'
 export type { DataOwnerData } from './data-owner.ts'
 
-// ──────────────────────────
-// Boundary-facing identities
-// ──────────────────────────
-
-/** An agent identity: a social agent or an application. */
 export type AgentId = SocialAgentId | ApplicationId
 
-/** An agent or role identity (workflow boundaries route on `type`). */
 export type AgentOrRoleId = AgentId | RoleId

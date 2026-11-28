@@ -18,9 +18,7 @@ export type ApplicationRegistrationId = {
 
 export type ApplicationRegistrationData = ApplicationRegistrationId & {
   registeredAgent: string
-  /** `interop:hasDataGrant` — the registration's link predicate to `lws:AccessGrant` resources (the wire term is kept for Interop compatibility). */
   hasDataGrant: Array<string>
-  /** Derived: whether the registration has any access grants. */
   granted: boolean
 }
 
@@ -29,11 +27,6 @@ export type ApplicationId = {
   type: Array<string>
 }
 
-/**
- * Convert a JSON-LD document (fetched as application/ld+json) directly into an
- * ApplicationRegistrationData POJO. The document can be in expanded, compacted,
- * or flattened form. `granted` is derived from the presence of access grants.
- */
 export async function fromJsonLd(doc: unknown, id: string): Promise<ApplicationRegistrationData> {
   const framed = (await frameNode(doc, dataModelContext, id, {
     terms: APPLICATION_REGISTRATION_TERMS,

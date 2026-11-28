@@ -3,11 +3,6 @@ import { ACL, ACP } from '@janeirodigital/interop-utils'
 import { acrContext } from './context.ts'
 import type { AgentAndClient } from './templates/types.ts'
 
-// ──────────────────────────
-// Access Control Resources (ACP) as JSON-LD
-// ──────────────────────────
-
-/** An `acp:Policy` with `acp:allow` modes and a single `acp:Matcher` (agent + client). */
 function acrPolicy(
   allow: Array<string>,
   { agent, client }: AgentAndClient
@@ -19,12 +14,6 @@ function acrPolicy(
   }
 }
 
-/**
- * Compacted JSON-LD document for an agent-registration ACR: the owner gets
- * full access, the peer read-only. The ACR document is at `<id>.acr` and its
- * root node at `<id>.acr#root` — the id `rewriteFullAdminAccess` expects. PUT
- * expanded via `putJsonLd`.
- */
 export function agentRegistrationAcrJsonLd({
   id,
   owner,
@@ -59,12 +48,6 @@ export function agentRegistrationAcrJsonLd({
   }
 }
 
-/**
- * Compacted JSON-LD document for the bootstrap registry-set ACR: the owner's
- * full access only — admins are added later by `rewriteFullAdminAccess`.
- * `templates/RegistrySet.ts` emits the same graph as TriG; the template test
- * asserts the two are isomorphic.
- */
 export function registrySetAcrJsonLd({
   id,
   owner,
@@ -92,12 +75,6 @@ export function registrySetAcrJsonLd({
   }
 }
 
-/**
- * Compacted JSON-LD document for an access-grant ACR. The owner always gets full
- * access; an optional delegating `grantor` and an optional `peer`/`client`
- * matcher get read-only access. `acr` is the ACR document IRI (the resource's
- * `acl` link), so the root and the controls live under `<acr>#…`.
- */
 export function accessGrantAcrJsonLd({
   acr,
   resource,
@@ -150,20 +127,6 @@ export function accessGrantAcrJsonLd({
 
 type ExpandedNode = Record<string, any>
 
-/**
- * Rewrite the `#fullAdminAccess` access control of an ACR (fetched as expanded
- * JSON-LD) from the given admin matchers. Removes the existing control (its
- * `acp:apply` policies and their `acp:anyOf` matchers) and its root node's
- * `acp:accessControl`/`acp:memberAccessControl` wiring, then adds a fresh
- * control + wiring. An empty `matchers` list removes the control entirely.
- *
- * The root is located by `${acrId}#root` — the id our builders and the
- * bootstrap template emit — or, for an ACR written elsewhere, by the
- * `acp:AccessControlResource` class. Only when neither matches is a `#root`
- * node created.
- *
- * Pure — the input document is cloned, never mutated.
- */
 export function rewriteFullAdminAccess(
   doc: unknown,
   acrId: string,
@@ -174,15 +137,10 @@ export function rewriteFullAdminAccess(
 
   const fullAdminAccess = `${acrId}#fullAdminAccess`
   const rootId = `${acrId}#root`
-  // our builders and the bootstrap template name the root node `${acrId}#root`;
-  // an ACR written elsewhere may use any node id, so fall back to the
-  // `acp:AccessControlResource` class (one per document). Without this the
-  // wiring lands on a fresh `#root` node while the real root stays untouched.
   const isRoot = (node: ExpandedNode): boolean =>
     node['@id'] === rootId ||
     (Array.isArray(node['@type']) && node['@type'].includes(ACP.AccessControlResource))
 
-  // transitive closure: #fullAdminAccess → acp:apply policies → acp:anyOf matchers
   const toRemove = new Set<string>([fullAdminAccess])
   let changed = true
   while (changed) {
@@ -205,7 +163,6 @@ export function rewriteFullAdminAccess(
 
   const kept = nodes.filter((node) => !toRemove.has(node['@id']))
 
-  // drop the root wiring to #fullAdminAccess
   for (const node of kept) {
     if (!isRoot(node)) {
       continue

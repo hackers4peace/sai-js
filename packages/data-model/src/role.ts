@@ -18,7 +18,6 @@ export type RoleId = {
 }
 
 export type RoleData = RoleId & {
-  /** language map — the untagged label under `@none`, translations under their tags */
   label: LanguageMap
   members: Array<string>
 }

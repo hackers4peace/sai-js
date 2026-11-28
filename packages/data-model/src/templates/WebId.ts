@@ -1,5 +1,3 @@
-// TODO: https://github.com/hackers4peace/sai-js/issues/91
-
 interface WebIdData {
   id: string
   document: string
