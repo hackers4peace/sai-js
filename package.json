@@ -18,7 +18,7 @@
     "@types/node": "^26.6.6",
     "husky": "^9.1.7",
     "jest-rdf": "^2.0.0",
-    "likec4": "^1.61.0",
+    "likec4": "^1.61.1",
     "lint-staged": "^17.6.1",
     "oxfmt": "^0.79.0",
     "oxlint": "^1.94.0",
@@ -41,6 +41,7 @@
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "check": "oxlint . && oxfmt --check .",
+    "patch:likec4": "node scripts/patch-likec4.mjs",
     "typecheck": "for p in utils lws-auth data-model application authorization-agent api-messages test-utils repl; do tsc --noEmit -p packages/$p/tsconfig.json || exit 1; done",
     "publish:npm": "turbo run publish:npm --filter='./packages/*' --concurrency=1"
   },

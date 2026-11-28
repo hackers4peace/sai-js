@@ -15,6 +15,12 @@ npm run preview
 
 `codegen:likec4` targets the `docs/` folder (parent of this package) so `architecture.c4` and related files are included. Regenerates `public/likec4-webcomponent.js` before dev/build; that bundle is generated, not committed (gitignored), and CI rebuilds it before publishing the site.
 
+### LikeC4 patch (temporary)
+
+LikeC4 hardcodes the sequence-outline sidebar at `clamp(30% of the canvas, 240–500px)` — on a 2560px screen that is 500px. That one number is also the inset used by the walkthrough auto-fit, so widening the panel with CSS leaves content fitted as if it were 500px wide. `precodegen:likec4` runs [`../../scripts/patch-likec4.mjs`](../../scripts/patch-likec4.mjs) first, rewriting the constant in `node_modules/likec4/react/index.mjs` to 35% / max 1600px; both `likec4 start` and the webcomponent build read that file. Remove the hook and the script once the upstream option lands.
+
+The hook only fires for `npm run …`; Turborepo runs task commands directly and skips pre/post scripts, so a build driven purely by `turbo run build` would not patch (nor regenerate the bundle). Where that matters, run `npm run patch:likec4` at the repo root first.
+
 Video list is kept in sync with [this YouTube playlist](https://www.youtube.com/playlist?list=PLXBho_YohPB09B_ecOsABoI8Dc67v1H4O); update `src/data/playlist.ts` when the playlist changes (e.g. list with `yt-dlp --flat-playlist --print "%(id)s|%(title)s" "<url>"`).
 
 ## OpenWiki (`/openwiki/`)

@@ -14,6 +14,7 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
+    "precodegen:likec4": "node ../../scripts/patch-likec4.mjs",
     "codegen:likec4": "likec4 codegen webcomponent .. -o public/likec4-webcomponent.js",
     "codegen:openwiki": "npx --yes openwiki@0.7.3 visualize ../../openwiki --export dist/openwiki",
     "predev": "npm run codegen:likec4",
@@ -25,7 +26,7 @@
     "clean": "rm -rf .astro dist node_modules/.vite"
   },
   "devDependencies": {
-    "likec4": "^1.61.0"
+    "likec4": "^1.61.1"
   },
   "dependencies": {
     "astro": "^7.4.13",
