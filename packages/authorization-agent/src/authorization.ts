@@ -7,9 +7,6 @@ import type {
   FinalDataAuthorizationData,
   RoleData,
 } from '@janeirodigital/interop-data-model'
-// (a2) the AuthorizationStructure/DataAuthorizationStructure canonical shapes
-// moved verbatim into data-model — re-exported here for source compatibility
-// (see the OpenWiki `data-model/entities.md`).
 export type {
   AuthorizationStructure,
   DataAuthorizationStructure,
@@ -25,7 +22,6 @@ import {
 } from './sparql.ts'
 import type { DataModelDependencies } from './types.ts'
 
-// Nesting is being used to capture inheritance before IRIs are available
 export type NestedDataAuthorizationData = DataAuthorizationData & {
   children?: Array<DataAuthorizationData>
 }
@@ -47,23 +43,12 @@ export interface DeniedAuthorization extends BaseAuthorization {
 
 export type AccessAuthorizationStructure = GrantedAuthorization | DeniedAuthorization
 
-// ──────────────────────────
-// Read side: "who has access" to a data instance
-// ──────────────────────────
-
-/** An agent whose authorization covers a resource. */
 export interface AgentWithAccess {
   agent: string
   dataAuthorization: string
   accessMode: Array<string>
 }
 
-/**
- * A role whose authorization covers a resource. `members` is the EXPANDED
- * bearer set (the grantee role's members): role membership is read at read
- * time, so it changes without the authorization being rewritten — the same
- * expansion `generateAccessGrants` does when it writes one grant per member.
- */
 export interface RoleWithAccess {
   role: string
   label?: LanguageMap
@@ -72,29 +57,16 @@ export interface RoleWithAccess {
   accessMode: Array<string>
 }
 
-/**
- * Who holds access to a resource. Agents granted DIRECTLY and roles granted
- * through an authorization are reported separately, never folded: an agent
- * can be both (a direct authorization AND membership in a role that was
- * granted), and both facts are visible to the caller.
- */
 export interface WhoHasAccess {
   agents: Array<AgentWithAccess>
   roles: Array<RoleWithAccess>
 }
 
-/** The role facts the scope rule needs (role IRI → label + members). */
 export interface RoleFacts {
   label?: LanguageMap
   members: ReadonlyArray<string>
 }
 
-/**
- * Facts the read-side scope rule needs, loaded ONCE per "who has access" read
- * by the caller (the session over its internal endpoint, components over
- * `/sparql-admin` in org context): `roles` marks which grantees/data owners
- * are roles and expands them, `authorizations` resolves `Inherited` scopes.
- */
 export interface ScopeFacts {
   roles: ReadonlyMap<string, RoleFacts>
   authorizations: ReadonlyMap<string, DataAuthorizationData>
@@ -105,7 +77,6 @@ export const EMPTY_SCOPE_FACTS: ScopeFacts = {
   authorizations: new Map(),
 }
 
-/** Build the `ScopeFacts` for a whole registry read (one pass, no extra queries). */
 export function scopeFacts(
   roles: ReadonlyArray<RoleData | undefined>,
   authorizations: ReadonlyArray<DataAuthorizationData>
@@ -126,28 +97,8 @@ export function scopeFacts(
   return { roles: byRole, authorizations: byIri }
 }
 
-/**
- * The instance facts the read-side scope rule and the share build need: the
- * instance IRI, its shape tree and its registration. A full
- * `DataInstanceData` satisfies this; callers that read the registration from
- * the context's own plane (org context: `/sparql-admin`) build just this,
- * without dereferencing the instance or its registration document.
- */
 export type DataInstanceFacts = Pick<DataInstanceData, 'id' | 'shapeTreeIri' | 'dataRegistration'>
 
-/**
- * Whether a data authorization grants access to the given data instance — the
- * shared scope-match rule (used by the session's `findWhoHasAccess` and
- * components' org-context read).
- *
- * - `AllFromRole`: the authorization covers the data of every member of the
- *   `dataOwner` role, so it covers `ownerWebId`'s resource only when
- *   `ownerWebId` is a member of that role (the same set
- *   `generateAccessGrants` iterates to decide source vs delegated grants).
- * - `Inherited`: a child authorization covers exactly what its parent
- *   (`inheritsFromAuthorization`) covers; the parent is resolved from the
- *   registry snapshot the caller loaded.
- */
 export function matchesScope(
   authorization: DataAuthorizationData,
   resource: DataInstanceFacts,
@@ -169,7 +120,6 @@ export function matchesScope(
       )
     case INTEROP.AllFromRole: {
       const role = authorization.dataOwner ? facts.roles.get(authorization.dataOwner) : undefined
-      // an unlisted role (peer registry, role deleted) can not be confirmed
       return role ? role.members.includes(ownerWebId) : false
     }
     case INTEROP.Inherited: {
@@ -190,12 +140,6 @@ export function matchesScope(
   }
 }
 
-/**
- * The `WhoHasAccess` of a resource over a whole authorization registry read.
- * Pure — callers load `authorizations`/`roles` (see `scopeFacts`) and decide
- * whether to filter the reported agents by their own registrations.
- * Entries are deduped per agent/role with the access modes unioned.
- */
 export function accessForResource(
   authorizations: ReadonlyArray<DataAuthorizationData>,
   resource: DataInstanceFacts,
@@ -243,17 +187,6 @@ export function accessForResource(
   return { agents: [...agents.values()], roles: [...roles.values()] }
 }
 
-// ──────────────────────────
-// Authorization structure (domain-shaped: the components adapter maps the
-// api-messages `Authorization` — scope short-names and RPC field naming — to
-// this; the rules below build the NestedDataAuthorizationData)
-// ──────────────────────────
-/**
- * Build the nested data authorizations for a granted authorization structure:
- * the SAI rules — scope → INTEROP mapping, `dataOwner` assignment (only for
- * scopes below All/Inherited), one-level inheritance wiring via
- * `inheritsFromNeed` — formerly components `buildDataAuthorizations`.
- */
 export function buildNestedDataAuthorizations(
   structure: AuthorizationStructure,
   accessNeedGroup: AccessNeedGroupData,
@@ -301,7 +234,6 @@ export function buildNestedDataAuthorizations(
     }
   }
   return parents.map((parentDataAuthorization) => {
-    // add children for each parent
     const inheritingDataAuthorizations = children.flatMap((childDataAuthorization) => {
       const accessNeed = accessNeedGroup.accessNeeds
         .flatMap((need) => [need, ...(need.children ?? [])])
@@ -318,17 +250,12 @@ export function buildNestedDataAuthorizations(
   })
 }
 
-/**
- * Build FinalDataAuthorizationData POJOs, assigning IRIs from the authorization
- * registry and wiring children via hasInheritingAuthorization.
- */
 export async function generateDataAuthorizations(
   dataAuthorizations: Array<NestedDataAuthorizationData>,
   grantedBy: string,
   authorizationRegistry: AuthorizationRegistryData,
   deps: DataModelDependencies
 ): Promise<Array<FinalDataAuthorizationData>> {
-  // don't create data authorization where grantee == dataowner
   const validDataAuthorizations = dataAuthorizations.filter(
     (dataAuthorization) => dataAuthorization.dataOwner !== dataAuthorization.grantee
   )
@@ -361,12 +288,6 @@ export async function generateDataAuthorizations(
   return result
 }
 
-/**
- * Delete the grantee's data authorization resources (parents and their
- * hasInheritingAuthorization children) whose IRI is not in irisToKeep.
- * Containment is server-managed (ldp:contains), so kept authorizations stay
- * linked to the registry without any client-side link management.
- */
 export async function replaceDataAuthorizationsForGrantee(
   registry: AuthorizationRegistryData,
   existingDataAuthorizations: Array<DataAuthorizationData>,
@@ -374,7 +295,6 @@ export async function replaceDataAuthorizationsForGrantee(
   fetch: WhatwgFetch
 ): Promise<void> {
   const keep = new Set(irisToKeep)
-  // children of kept parents must stay too (the kept parent still references them)
   for (const dataAuthorization of existingDataAuthorizations) {
     if (keep.has(dataAuthorization.id!)) {
       for (const child of dataAuthorization.hasInheritingAuthorization ?? []) {
@@ -385,7 +305,6 @@ export async function replaceDataAuthorizationsForGrantee(
   const irisToDelete = new Set(
     existingDataAuthorizations.flatMap((da) => [da.id!, ...(da.hasInheritingAuthorization ?? [])])
   ).difference(keep)
-  // Change back to Promise.all after the CSS bug is fixed.
   for (const iri of irisToDelete) {
     const response = await fetch(iri, { method: 'DELETE' })
     if (!response.ok) {
@@ -394,37 +313,11 @@ export async function replaceDataAuthorizationsForGrantee(
   }
 }
 
-/**
- * Create (and store) data authorizations for an authorization structure. The
- * registry's containment (ldp:contains) is server-managed: storing a data
- * authorization via PUT adds it to the registry, and deleting the resource
- * removes it.
- *
- * - granted: builds and stores FinalDataAuthorizationData POJOs (with reuse of
- *   existing data authorizations when extendIfExists), deletes existing data
- *   authorization resources which are not reused, returns the stored list.
- * - denied: deletes all of the grantee's existing data authorization resources,
- *   returns [].
- */
-/**
- * Store pre-built DataAuthorization resources at their embedded ids
- * (activity-first granting, authorization-granting.md Step 2) — find-first
- * idempotent (a retry/reconcile re-run sees the resource and skips). Each
- * member is created through the storage identifier strategy, so containment
- * and `lws:partOf` are recorded.
- */
 export async function storeDataAuthorizations(
   dataAuthorizations: Array<FinalDataAuthorizationData>,
   authorizationRegistry: AuthorizationRegistryData,
   deps: DataModelDependencies
 ): Promise<void> {
-  // Re-link children to parents BEFORE storage (the activity-first write
-  // path, authorization-granting.md): the FRAMED activity drops the
-  // parent's `@reverse` `hasInheritingAuthorization` (embedded nodes cannot
-  // resolve reverse terms — activity-registry.test.ts documents the loss),
-  // so the parents arrive without their child list. The CHILD's forward
-  // `inheritsFromAuthorization` survives and is the re-link source — the
-  // "re-links them in the store" the write path always intended.
   const childrenByParent = new Map<string, Array<FinalDataAuthorizationData>>()
   for (const dataAuthorization of dataAuthorizations) {
     if (!dataAuthorization.inheritsFromAuthorization) {
@@ -461,17 +354,12 @@ export async function generateAuthorization(
   authorizationRegistry: AuthorizationRegistryData,
   deps: DataModelDependencies,
   extendIfExists: boolean,
-  /** Internal SPARQL endpoint of the session recording the authorization. */
   sparqlEndpoint: string
 ): Promise<Array<FinalDataAuthorizationData>> {
   if (extendIfExists && !authorization.granted) {
     throw new Error('Previous denied authorizations can not be extended')
   }
 
-  // the grantee's existing data authorizations via the shared SPARQL listing
-  // (same query as the org-context "who has access" read) instead of the
-  // HTTP sweep; AdminAuthorizations in the same container are framed
-  // tolerantly and filtered out by type
   const transport = localSparqlTransport(sparqlEndpoint)
   const containedIris = await listContained(transport, authorizationRegistry.id)
   const contained = await Promise.all(
@@ -481,33 +369,24 @@ export async function generateAuthorization(
     .filter((da) => da.type.includes(INTEROP.DataAuthorization))
     .filter((da) => da.grantee === authorization.grantee)
 
-  // TODO: agent has and access authorization, with data authorization (SelectedFromRegistry) which does not include this data instance
-  // do we need to check access modes? (if same extend data authorization, if different create a new one)
   const dataAuthorizationsToReuse: Array<string> = []
   if (extendIfExists && authorization.granted) {
-    // start with reusing all existing data authorizations
     dataAuthorizationsToReuse.push(...existingDataAuthorizations.map((da) => da.id!))
 
-    // TODO: case when new doesn't have inheriting but matching had inheriting access grant, create additional data authorization instead of replacing
-    // check if some of existing data authorizations overlap for a registry
     for (const existingDataAuthorization of existingDataAuthorizations) {
       const matchingDataAuthorization = authorization.dataAuthorizations.find(
         (da) => existingDataAuthorization.hasDataRegistration === da.hasDataRegistration
       )
       if (matchingDataAuthorization) {
-        // TODO: should we handle it differently
         if (matchingDataAuthorization.scopeOfAuthorization !== INTEROP.SelectedFromRegistry) {
           throw new Error(`unexpected scope: ${matchingDataAuthorization.scopeOfAuthorization}`)
         }
 
-        // copy over selected instances from existing data authorization
-        // TODO: check for duplicates (make it a set?)
         matchingDataAuthorization.hasDataInstance = [
           ...(matchingDataAuthorization.hasDataInstance ?? []),
           ...(existingDataAuthorization.hasDataInstance ?? []),
         ]
 
-        // exclude from data authorization to reuse
         const irisToExclude = [
           existingDataAuthorization.id!,
           ...(existingDataAuthorization.hasInheritingAuthorization ?? []),
@@ -531,8 +410,6 @@ export async function generateAuthorization(
       deps
     )
 
-    // Store data authorizations at their pre-minted identifiers through the
-    // storage identifier strategy (creation plan per member).
     for (const dataAuthorization of dataAuthorizations) {
       await createResource(
         authorizationRegistry.id,
@@ -543,7 +420,6 @@ export async function generateAuthorization(
       )
     }
 
-    // delete the grantee's existing data authorization resources which are not reused
     await replaceDataAuthorizationsForGrantee(
       authorizationRegistry,
       existingDataAuthorizations,
@@ -551,7 +427,6 @@ export async function generateAuthorization(
       deps.fetch
     )
   } else {
-    // denied authorization: delete all of the grantee's existing data authorization resources
     await replaceDataAuthorizationsForGrantee(
       authorizationRegistry,
       existingDataAuthorizations,

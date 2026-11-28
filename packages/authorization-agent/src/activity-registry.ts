@@ -32,11 +32,6 @@ import { graphDoc, listContained } from './sparql.ts'
 import type { SparqlTransport } from './sparql.ts'
 import type { DataModelDependencies } from './types.ts'
 
-/**
- * The activity document's own wire terms — the frame's property list. Exactly
- * the fields the decode reads: the parties, the timestamp, the target and the
- * class's object.
- */
 const ACTIVITY_TERMS = [
   'target',
   'createdAt',
@@ -46,17 +41,11 @@ const ACTIVITY_TERMS = [
   'grantee',
 ] as const
 
-/**
- * `AuthorizationGranted` frames the activity and every embedded
- * DataAuthorization in ONE call, so the frame needs the union of both term
- * sets (each matched node keeps only the terms it has).
- */
 const AUTHORIZATION_GRANTED_TERMS: ReadonlyArray<string> = [
   ...ACTIVITY_TERMS,
   ...DATA_AUTHORIZATION_TERMS,
 ]
 
-/** The activity resources currently in the registry (`lws:contains` listing). */
 export async function getActivityIris(
   data: ActivityRegistryData,
   transport: SparqlTransport
@@ -64,14 +53,6 @@ export async function getActivityIris(
   return listContained(transport, data.id)
 }
 
-/**
- * Create an activity resource in the Activity Registry: the storage identifier
- * strategy mints the IRI, then materializes it with the strategy's creation
- * plan so the store records containment on the activity registry.
- * The typed class tuple (`type: ['Activity', '<Class>', <as:*>]`) and the flat
- * plain-IRI/literal fields + the `as:object` forms serialize directly — no
- * `activityType`, no JSON-string `payload`.
- */
 export async function createActivity(
   data: ActivityRegistryData,
   deps: DataModelDependencies,
@@ -83,15 +64,6 @@ export async function createActivity(
   return { ...activity, id: iri } as ActivityData
 }
 
-// ──────────────────────────
-// Frame + normalization helpers
-// ──────────────────────────
-
-/** Whether the fetched activity document carries the given interop class as
- * one of its `@type`s. Sniffs the RAW wire doc (expanded or compacted form)
- * before any framing/compaction with `dataModelContext` — `@type` values are
- * full IRIs, or the compacted term name when the doc embeds `dataModelContext`
- * (test fixtures), so both are matched. */
 function docHasClass(doc: unknown, classIri: string): boolean {
   const term = classIri.split(/[#/]/).pop()
   const nodes = Array.isArray(doc) ? doc : [doc]
@@ -102,28 +74,11 @@ function docHasClass(doc: unknown, classIri: string): boolean {
   })
 }
 
-/** The need-based classes embed their request SNAPSHOT (never live links). */
 const NEED_BASED_CLASSES = [
   INTEROP.NeedBasedAccessRequestSent,
   INTEROP.NeedBasedAccessRequestReceived,
 ]
 
-/**
- * Frame an activity as a single document (the pinned single-doc read), with
- * the model's own wire terms as the `@explicit` frame list.
- *
- * CLASS-GATED `as:object` handling (`AuthorizationGranted` is decoded before
- * this by `authorizationGrantedActivity`, which frames the activity and its
- * objects together):
- * - need-based classes — the DEEP frame: the request SNAPSHOT embeds with
- *   its COMPLETE group (sparql.md: the activity graph is self-contained;
- *   its needs incl. inherited children ride the graph, or the approval
- *   cannot resolve the group).
- * - every other class — the wildcard `@embed: '@always'`: snapshot objects
- *   embed from the same document (no cross-graph read); a live-link object
- *   is not in the document and stays a plain-IRI string (the framer never
- *   dereferences absent nodes).
- */
 async function frameActivity(doc: unknown, id: string): Promise<Record<string, unknown>> {
   if (NEED_BASED_CLASSES.some((cls) => docHasClass(doc, cls))) {
     return frameNode(doc, dataModelContext, id, {
@@ -164,7 +119,6 @@ function asString(value: unknown): string {
   return ''
 }
 
-/** Normalize a framed (possibly scalar-or-array) node value to a string. */
 function asStringArray(value: unknown): Array<string> {
   if (value === undefined || value === null) {
     return []
@@ -172,13 +126,6 @@ function asStringArray(value: unknown): Array<string> {
   return (Array.isArray(value) ? value : [value]).map(asString)
 }
 
-/**
- * The embedded snapshot's label. With the language-map container now in the
- * shared context, the embedded value frames as a language map already — pass
- * it through unchanged. (Older callers may still pass a plain string or a
- * `{ '@value', '@language' }` value object if the doc carried its own scalar
- * context.)
- */
 function embeddedLabel(value: unknown): LanguageMap {
   if (isLanguageMap(value)) {
     return value
@@ -199,7 +146,6 @@ function embeddedLabel(value: unknown): LanguageMap {
   return map
 }
 
-/** A framed language map (`@none` and/or bare language-tag string entries). */
 function isLanguageMap(value: unknown): value is LanguageMap {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
     return false
@@ -214,11 +160,8 @@ function isLanguageMap(value: unknown): value is LanguageMap {
   )
 }
 
-/** The ASV activity types ride the `type` tuple beside the interop class. */
 const ASV_ACTIVITY_TYPES = new Set(['as:Accept', 'as:Create', 'as:Add', 'as:Update'])
 
-/** The activity classes the decode knows — the discriminator is looked up in
- * this set, so an unknown extra type never shadows the real class. */
 const ACTIVITY_CLASSES = new Set([
   'InvitationAccepted',
   'InvitationCreated',
@@ -239,75 +182,36 @@ const ACTIVITY_CLASSES = new Set([
   'ActivityCompleted',
 ])
 
-/**
- * Storage vocabulary types the plane read picks up from `meta:<iri>` (the CSS
- * LWS metadata graph types the resource `ldp:Resource`; `graphDoc` unions the
- * resource and meta graphs, while the HTTP document carries only the
- * resource's own types). Never an activity class.
- */
 const STORAGE_TYPE_PREFIXES = ['http://www.w3.org/ns/ldp#', 'https://www.w3.org/ns/lws#']
 
-/**
- * The activity class — the `type` tuple element that is neither the generic
- * `Activity`, an ASV type, nor a storage type. JSON-LD `@type` is an
- * UNORDERED set (the SPARQL store may frame it back in any order), so the
- * class is found by set membership, never by position.
- */
 function activityClass(type: Array<string>): string {
   const known = type.find((t) => ACTIVITY_CLASSES.has(t))
   if (known) {
     return known
   }
-  // an unrecognised activity class: surface it so the decode fails loudly
-  // instead of silently mis-decoding it
   return (
     type.find((t) => t !== 'Activity' && !ASV_ACTIVITY_TYPES.has(t) && !isStorageType(t)) ??
     'Activity'
   )
 }
 
-/** Storage metadata types are never activity types. */
 function isStorageType(type: string): boolean {
   return STORAGE_TYPE_PREFIXES.some((prefix) => type.startsWith(prefix))
 }
 
-/**
- * The activity's `type` tuple, normalized: `Activity` first, then the class,
- * then every other non-storage type the document carries — ASV types and any
- * unknown domain class, deduplicated. `rdf:type` is an unordered set (the
- * SPARQL store may return it in any order) and the storage metadata graph adds
- * `ldp:Resource`/`lws:*`; nothing else is dropped.
- */
 function activityType(type: Array<string>): Array<string> {
   const meaningful = type.filter((candidate) => !isStorageType(candidate))
   return [...new Set(['Activity', activityClass(meaningful), ...meaningful])]
 }
 
-/** Read an activity resource from the Activity Registry into an ActivityData
- * (discriminated on the framed `type`). Refs come back as plain IRIs
- * (storage law); snapshot objects embed their POJO projection. The returned
- * `type` tuple is canonicalized to `['Activity', '<Class>', <as:*>]` — the
- * write order — regardless of the order the store returned it in. */
 export async function loadActivity(id: string, fetch: WhatwgFetch): Promise<ActivityData> {
   return frameActivityData(await fetchJsonLd(id, fetch), id)
 }
 
-/** Activity body from its graph over the registry plane — the same framing as
- * `loadActivity`, one graph read instead of an HTTP GET. */
 export async function getActivity(transport: SparqlTransport, id: string): Promise<ActivityData> {
   return frameActivityData(await graphDoc(transport, id), id)
 }
 
-/**
- * `AuthorizationGranted` — ONE frame per activity.
- *
- * The class carries its `DataAuthorization`s embedded at real ids, and a
- * `DataAuthorization`'s `hasInheritingAuthorization` is a `@reverse` term: an
- * embedded child does not resolve `@reverse` (Framing §2.3.1), while a
- * multi-`@id` frame returns every match TOP-LEVEL and does. So the activity and
- * its objects are framed together and each object is projected with the shared
- * decoder — no re-framing of the same document per object id.
- */
 async function authorizationGrantedActivity(doc: unknown, id: string): Promise<ActivityData> {
   const objectIds = objectIris(doc, id)
   const framed = await frameNodes(
@@ -334,22 +238,14 @@ async function authorizationGrantedActivity(doc: unknown, id: string): Promise<A
     createdAt: asString(node.createdAt),
     type: activityType(node.type ?? []) as ['Activity', 'AuthorizationGranted'],
     actor: asString(node.actor),
-    // the owner-span close — optional, direct approvals carry none
     satisfiesAccessRequest:
       node.satisfiesAccessRequest === undefined ? undefined : asString(node.satisfiesAccessRequest),
-    // declaration order, not frame order
     object: objectIds.map((objectId) =>
       DataAuthorizationFromFramedNode(byId.get(objectId) as unknown as FramedDataAuthorization)
     ),
   }
 }
 
-/**
- * The `as:object` IRIs of the activity node in the RAW document — read before
- * framing, because the frame's `@id` list needs them. Handles the expanded form
- * (`{'@id'}` references under the full IRI) and a compacted one (the `object`
- * term, test fixtures).
- */
 function objectIris(doc: unknown, id: string): Array<string> {
   const nodes = (Array.isArray(doc) ? doc : [doc]) as Array<Record<string, unknown>>
   const node = nodes.find((candidate) => (candidate['@id'] ?? candidate.id) === id) ?? nodes[0]
@@ -357,8 +253,6 @@ function objectIris(doc: unknown, id: string): Array<string> {
 }
 
 async function frameActivityData(doc: unknown, id: string): Promise<ActivityData> {
-  // `AuthorizationGranted` decodes from ONE multi-`@id` frame (activity + its
-  // embedded DataAuthorizations); every other class frames the activity alone
   if (docHasClass(doc, INTEROP.AuthorizationGranted)) {
     return authorizationGrantedActivity(doc, id)
   }
@@ -378,8 +272,6 @@ async function frameActivityData(doc: unknown, id: string): Promise<ActivityData
         createdAt: asString(node.createdAt),
         type: type as ['Activity', 'InvitationAccepted', 'as:Accept'],
         actor,
-        // the urn:uuid snapshot — fields normalized (a single rdf:type
-        // frames as a scalar string; the embedded POJOs type it as string[])
         object: {
           id: asString((node.object as EmbeddedSocialAgentInvitation)?.id),
           type: asStringArray((node.object as EmbeddedSocialAgentInvitation)?.type),
@@ -408,9 +300,6 @@ async function frameActivityData(doc: unknown, id: string): Promise<ActivityData
         },
       }
     case 'NeedBasedAccessRequestSent': {
-      // forwards it to the data owner's access request endpoint; the access
-      // need group rides the object — the request snapshot (urn:uuid id, the
-      // embedded
       const embedded = node.object as EmbeddedNeedBasedAccessRequest | undefined
       const group = embedded?.hasAccessNeedGroup
       return {
@@ -424,9 +313,6 @@ async function frameActivityData(doc: unknown, id: string): Promise<ActivityData
           grantee: asString(embedded?.grantee),
           grantedBy: asString(embedded?.grantedBy),
           dataOwner: asString(embedded?.dataOwner),
-          // the framed group node is NORMALIZED like the other embedded
-          // objects — a single rdf:type frames as a scalar, so `type`
-          // goes through asStringArray (no shape assertion)
           hasAccessNeedGroup: {
             id: asString(group),
             type: asStringArray(group?.type),
@@ -436,7 +322,6 @@ async function frameActivityData(doc: unknown, id: string): Promise<ActivityData
       }
     }
     case 'NeedBasedAccessRequestReceived': {
-      // the owner-side workflow PUTs the AccessRequest resource there // the request-to-be as a REAL-ID embedded projection at the minted id; // minted half — `target` = the AccessRequest registry; the object is
       const embedded = node.object as EmbeddedNeedBasedAccessRequest | undefined
       const group = embedded?.hasAccessNeedGroup
       return {
@@ -476,9 +361,6 @@ async function frameActivityData(doc: unknown, id: string): Promise<ActivityData
         },
       }
     case 'AdminAuthorizationGranted':
-      // target dropped (step 5) — the AdminAuthorization-to-be (real-id
-      // embedded projection at the pre-minted id) rides the object; the
-      // addAdmin workflow PUTs the resource at object.id
       return {
         id,
         createdAt: asString(node.createdAt),
@@ -495,9 +377,6 @@ async function frameActivityData(doc: unknown, id: string): Promise<ActivityData
         },
       }
     case 'AdminAuthorizationRevoked':
-      // target dropped (step 6) — the existing AdminAuthorization (real-id
-      // embedded projection at its id, alive at write) rides the object; the
-      // removeAdmin workflow DELETEs the resource at object.id
       return {
         id,
         createdAt: asString(node.createdAt),
@@ -514,16 +393,12 @@ async function frameActivityData(doc: unknown, id: string): Promise<ActivityData
         },
       }
     case 'AuthorizationDenied': {
-      // decline — no `target`; the request-structure snapshot (urn:uuid)
-      // carrying `grantee` rides the object; cast once per object
       const embedded = node.object as EmbeddedAuthorization | undefined
       return {
         id,
         createdAt: asString(node.createdAt),
         type: type as ['Activity', 'AuthorizationDenied'],
         actor,
-        // the owner-span close (see the OpenWiki `services/activity-lifecycle.md`) — optional,
-        // direct declines without a request carry none
         satisfiesAccessRequest:
           node.satisfiesAccessRequest === undefined
             ? undefined
@@ -539,10 +414,6 @@ async function frameActivityData(doc: unknown, id: string): Promise<ActivityData
       }
     }
     case 'AccessRequestGranted': {
-      // requester-side resolution (see the OpenWiki `services/activity-lifecycle.md`) — the
-      // light `{ id, type }` ref of the Sent activity's SNAPSHOT id (the
-      // grant landed — written by the detectGrantedRequests child). No
-      // `target`, no `ActivityCompleted` (terminal resolution).
       const embedded = node.object as EmbeddedAccessRequestRef | undefined
       return {
         id,
@@ -556,9 +427,6 @@ async function frameActivityData(doc: unknown, id: string): Promise<ActivityData
       }
     }
     case 'AccessRequestArchived': {
-      // requester-side user close (see the OpenWiki `services/activity-lifecycle.md`) — the
-      // light `{ id, type }` ref of the Sent activity's SNAPSHOT id (the
-      // archiveAccessRequest RPC). No `target`, no `ActivityCompleted`.
       const embedded = node.object as EmbeddedAccessRequestRef | undefined
       return {
         id,
@@ -572,9 +440,6 @@ async function frameActivityData(doc: unknown, id: string): Promise<ActivityData
       }
     }
     case 'AuthorizationRevoked': {
-      // refs + routing key (C2): the producer expands the inheritance closure
-      // at write time; the DA resources may already be gone when the activity
-      // is read, so the grantee is a flat field, not dereferenced
       const refs = (Array.isArray(node.object) ? node.object : [node.object])
         .map((ref) => ({
           id: asString(ref),
@@ -591,9 +456,6 @@ async function frameActivityData(doc: unknown, id: string): Promise<ActivityData
       }
     }
     case 'RoleCreated':
-      // target dropped (step 9) — the role-to-be (real-id embedded
-      // projection at the PRE-MINTED id) rides the object; the workflow
-      // PUTs the role at object.id
       return {
         id,
         createdAt: asString(node.createdAt),
@@ -602,15 +464,11 @@ async function frameActivityData(doc: unknown, id: string): Promise<ActivityData
         object: {
           id: asString((node.object as RoleData)?.id),
           type: asStringArray((node.object as RoleData)?.type),
-          // the decode surfaces the picked plain string — re-wrap it into the
-          // language map the RoleData type carries
           label: embeddedLabel((node.object as RoleData)?.label),
           members: asStringArray((node.object as RoleData)?.members),
         },
       }
     case 'RoleMembershipChanged':
-      // target dropped (step 2) — the role-to-be (real-id embedded
-      // projection) rides the object; the workflow PATCHes the role to it
       return {
         id,
         createdAt: asString(node.createdAt),
@@ -619,15 +477,11 @@ async function frameActivityData(doc: unknown, id: string): Promise<ActivityData
         object: {
           id: asString((node.object as RoleData)?.id),
           type: asStringArray((node.object as RoleData)?.type),
-          // the decode surfaces the picked plain string — re-wrap it into the
-          // language map the RoleData type carries
           label: embeddedLabel((node.object as RoleData)?.label),
           members: asStringArray((node.object as RoleData)?.members),
         },
       }
     case 'RoleDeleted':
-      // target dropped (step 3) — the role-to-be-deleted (real-id embedded
-      // projection, alive at write) rides the object; the workflow DELETEs it
       return {
         id,
         createdAt: asString(node.createdAt),
@@ -636,8 +490,6 @@ async function frameActivityData(doc: unknown, id: string): Promise<ActivityData
         object: {
           id: asString((node.object as RoleData)?.id),
           type: asStringArray((node.object as RoleData)?.type),
-          // the decode surfaces the picked plain string — re-wrap it into the
-          // language map the RoleData type carries
           label: embeddedLabel((node.object as RoleData)?.label),
           members: asStringArray((node.object as RoleData)?.members),
         },
@@ -656,13 +508,6 @@ async function frameActivityData(doc: unknown, id: string): Promise<ActivityData
   }
 }
 
-/**
- * Record the completion of an activity: create a minimal `activityCompleted`
- * activity whose `target` is the completed activity's IRI. Activity resources
- * are never mutated — 'done' is represented by the existence of a completion,
- * not by a status change. Uses a random IRI like any other activity; duplicate
- * completions (concurrent completers) are accepted for now.
- */
 export async function createCompletion(
   data: ActivityRegistryData,
   deps: DataModelDependencies,
@@ -678,12 +523,6 @@ export async function createCompletion(
   await createResource(data.id, iri, deps, false, doc)
 }
 
-/**
- * Completion rows of the activity registry: the `activityCompleted` activity
- * and the IRI it completes (`as:target`) — one listing + one typed SELECT over
- * the plane, no per-activity body read. Completions are terminal and never
- * reference each other, so no transitive closure is needed.
- */
 export async function getActivityCompletions(
   data: ActivityRegistryData,
   transport: SparqlTransport
@@ -706,11 +545,6 @@ export async function getActivityCompletions(
   }))
 }
 
-/**
- * IRIs of all completed activities — the `target`s of every
- * `activityCompleted` activity in the registry. Used by the pending filters
- * and by tests.
- */
 export async function getCompletedActivityIris(
   data: ActivityRegistryData,
   transport: SparqlTransport

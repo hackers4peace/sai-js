@@ -4,7 +4,6 @@ export * from './grant-chain.ts'
 export * from './revocation.ts'
 export * from './authorization.ts'
 export * from './sparql.ts'
-// domain behaviors relocated from data-model (components consume via this package)
 export * from './agent-registration.ts'
 export * from './social-agent-registration.ts'
 export * from './social-agent-invitation.ts'

@@ -14,10 +14,6 @@ import {
   reliableDescriptionLanguages as needReliableDescriptionLanguages,
 } from './access-need.ts'
 
-/**
- * Load an access need group with its access needs resolved recursively (the
- * composed read formerly `AuthorizationAgentFactory.accessNeedGroup`).
- */
 export async function accessNeedGroup(
   id: string,
   fetch: WhatwgFetch,
@@ -30,19 +26,11 @@ export async function accessNeedGroup(
   return group
 }
 
-/**
- * Fetch the access need group description for the given language, or undefined
- * when the group's document has no description set for that language.
- */
 export async function getDescription(
   group: AccessNeedGroupData,
   lang: string,
   fetch: WhatwgFetch
 ): Promise<AccessNeedGroupDescriptionData | undefined> {
-  // the need group's document lives on a data pod — read it through
-  // `fetchJsonLd` (LWS JSON-LD profile, plain-`ld+json` fallback for servers
-  // without it); a bare `Accept: application/ld+json` is not the supported
-  // storage Accept
   const doc = await fetchJsonLd(group.id, fetch)
   const dataset = await parseJsonld(JSON.stringify(doc), group.id)
   const descriptionSetIri = findInLanguage(dataset, lang)
@@ -56,10 +44,6 @@ export async function getDescription(
   )
 }
 
-/**
- * Languages for which every access need in the group (and its shape tree) has
- * descriptions.
- */
 export async function reliableDescriptionLanguages(
   group: AccessNeedGroupData,
   fetch: WhatwgFetch

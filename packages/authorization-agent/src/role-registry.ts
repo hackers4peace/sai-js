@@ -11,22 +11,10 @@ import type { LanguageMap, WhatwgFetch } from '@janeirodigital/interop-utils'
 
 import type { DataModelDependencies } from './types.ts'
 
-// ──────────────────────────
-// Write path: RoleData → JSON-LD
-// ──────────────────────────
-
-/** Update an existing role (its IRI is already contained in the registry). */
 export async function putRole(data: RoleData, fetch: WhatwgFetch): Promise<void> {
-  // the shared context carries the `label` language-map container so the map
-  // expands to proper literals on the wire
   await putJsonLd(data.id, fetch, withContext(dataModelContext, data))
 }
 
-/**
- * Materialize a role at its PRE-MINTED flat IRI: POST + `Slug` to the role
- * registry (the store records `lws:contains`/`lws:partOf`), idempotent under
- * workflow retries (an existing role is left alone).
- */
 export async function createRoleAt(
   data: RoleRegistryData,
   fetch: WhatwgFetch,
@@ -38,10 +26,6 @@ export async function createRoleAt(
   }
   await createResource(data.id, role.id, { fetch }, false, withContext(dataModelContext, role))
 }
-
-// ──────────────────────────
-// Behavior functions (replacing class methods)
-// ──────────────────────────
 
 export async function createRole(
   data: RoleRegistryData,

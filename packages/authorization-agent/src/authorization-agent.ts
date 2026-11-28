@@ -25,8 +25,6 @@ import type {
   SocialAgentRegistrationData,
   WebIdProfileData,
 } from '@janeirodigital/interop-data-model'
-// re-export so package consumers (components services, tests) keep importing
-// it from '@janeirodigital/interop-authorization-agent'
 export type { ShareDataInstanceStructure } from '@janeirodigital/interop-data-model'
 const loadRegistrySet = loader(RegistrySet.fromJsonLd)
 const loadWebIdProfile = loader(WebIdProfile.fromJsonLd)
@@ -84,26 +82,18 @@ import type { SparqlTransport } from './sparql.ts'
 interface AuthorizationAgentDependencies {
   fetch: WhatwgFetch
   randomUUID: () => string
-  /** Internal SPARQL endpoint the session reads registry data from (org-context-sparql.md §2.3). */
   sparqlEndpoint: string
-  /**
-   * Owner-scoped endpoint allowlist from the internal account storage
-   * (`podUrl -> endpoint`, the session owner's records). The session may only
-   * read pods in this map; anything else is denied.
-   */
   sparqlEndpoints?: Map<string, string>
 }
 
 export type { AgentWithAccess, RoleWithAccess, WhoHasAccess } from './authorization.ts'
 
-/** How a role is used across authorizations (findRoleUsage). */
 export interface RoleUsage {
   usedAsGrantee: boolean
   affectedGrantees: Array<AgentOrRoleId>
   authorizations: Array<DataAuthorizationId>
 }
 
-/** Authority-relevant fields of a grant removed by a revocation. */
 export interface RevokedGrant {
   iri: string
   dataOwner: string
@@ -111,49 +101,22 @@ export interface RevokedGrant {
   grantee: string
 }
 
-/**
- * Validate and compute the revocation closure over an explicit transport +
- * grant registry — the context-aware core of `AuthorizationAgent.revokeGrants`.
- * The class method binds the session's own registry, so an org admin revokes in
- * the org's registry instead of their personal one (B1). Returns the listed
- * grants plus the C1 dependent closure; already-removed grants are absent
- * (idempotent tolerance).
- *
- * Authority is per grant, checked before any mutation (C4): the grantor
- * (`grantedBy`) or the data owner. Grantee self-revocation is deliberately not
- * offered (D17): grants are projections of authorizations, so the grantee's
- * way out is a future shadowing / need-based revocation request, never a
- * direct grant delete. Refusals are typed `RevocationError`s (D11).
- *
- * Ownership and registry membership come from the **loaded grant data**, never
- * from the shape of the requested IRI: a grant that does not exist is an
- * idempotent echo, existing grants from several owners fail as a whole (B2),
- * and an existing grant outside this registry is `wrong-data-owner`.
- */
 export async function revokeGrantsClosure(
   transport: SparqlTransport,
   grantRegistryIri: string,
   grants: Array<string>,
   requesterWebId?: string
 ): Promise<Array<RevokedGrant>> {
-  // Ownership comes from the grant bodies, not from the IRI shape. A requested
-  // IRI with no body is already gone and stays an idempotent echo (regardless
-  // of where its path would have placed it).
   const loaded = await getGrantsAuthority(transport, grants)
   if (loaded.size === 0) {
     return []
   }
 
-  // B2: existing grants must all agree on one data owner; a request mixing
-  // owners fails as a whole before any authority check or mutation.
   const dataOwners = new Set([...loaded.values()].map((grant) => grant.dataOwner))
   if (dataOwners.size > 1) {
     throw new RevocationError('mixed-owner', grants, 'all grants must have the same dataOwner')
   }
 
-  // Registry membership is also data, not path: the grant must be contained in
-  // the target registry. This accepts any existing member IRI shape while still
-  // rejecting an existing grant from another registry.
   const registryGrants = await getRegistryGrants(transport, grantRegistryIri)
   const registryGrantIris = new Set(registryGrants.map((grant) => grant.id))
   const foreign = [...loaded.keys()].filter((iri) => !registryGrantIris.has(iri))
@@ -165,7 +128,6 @@ export async function revokeGrantsClosure(
     )
   }
 
-  // authority per grant, before any deletion: grantor (grantedBy) or data owner
   for (const [iri, grant] of loaded) {
     const isGrantor = requesterWebId === grant.grantedBy
     const isDataOwner = requesterWebId === grant.dataOwner
@@ -178,11 +140,6 @@ export async function revokeGrantsClosure(
     }
   }
 
-  // C1 dependent closure: load the whole registry and remove every grant that
-  // was valid before the operation and fails the rooted-validity predicate
-  // once the listed grants are treated as absent, plus the same-request
-  // inheriting children. Grants already invalid before the operation are not
-  // swept (they belong to the sweep).
   const invalid = invalidGrantsAfterRemoval(registryGrants, [...loaded.keys()])
 
   const closure = new Map<string, RevokedGrant>()
@@ -200,11 +157,6 @@ export async function revokeGrantsClosure(
   return [...closure.values()]
 }
 
-/**
- * The context registry's roles (label + members), the facts the read-side
- * scope rule needs for `AllFromRole` and role grantees. Roles are few; an
- * unlisted role (peer registry) simply can not be confirmed.
- */
 async function readRoles(
   transport: SparqlTransport,
   registrySet: RegistrySetData
@@ -218,53 +170,27 @@ async function readRoles(
   return roles.filter((role): role is RoleData => Boolean(role))
 }
 
-/**
- * Pre-read inputs for a share build on a CONTEXT whose data pods sit outside
- * the session's own endpoint allowlist (org context: the admin's session
- * holds no grants on the org's data pods, so reads go through
- * `/sparql-admin`). Passed by the caller that owns the context plane;
- * without them the build resolves the instance, its registration and the
- * existing access through the session's own pods.
- */
 export type ShareContextFacts = {
-  /** the instance + its registration, read from the context's data pod */
   dataInstance: DataInstanceFacts
-  /** everyone who already holds access: direct grantees and role members */
   agentsWithAccess: Iterable<string>
-  /**
-   * child shape tree → the context's registration for it. Required when the
-   * share selection carries `children` — the map is authoritative, so a miss
-   * fails instead of falling back to the session's pods.
-   */
   registrations?: ReadonlyMap<string, DataRegistrationData>
 }
 
 export class AuthorizationAgent {
   fetch: WhatwgFetch
 
-  /** UUID generator used by client-mintable identifier strategies. */
   randomUUID: () => string
 
-  /** Storage identifier strategies and their discovery cache (per session). */
   identifierStrategies: IdentifierStrategyResolver
 
-  /** Internal SPARQL endpoint (shared store) this session reads registry data from. */
   sparqlEndpoint: string
 
-  /** Owner-scoped endpoint allowlist (`podUrl -> endpoint`) from the account storage. */
   sparqlEndpoints: Map<string, string>
 
   webIdProfile!: WebIdProfileData
 
   registrySet!: RegistrySetData
 
-  /**
-   * Registry sets keyed by webId (C2 of org-admin-feature.md): the session's
-   * own is eager-loaded into `registrySet`; every other context's is
-   * lazy-resolved on demand via `getRegistrySet` and cached here. Sessions are
-   * short-lived (one per request / temporal activity), so this map needs no
-   * cross-request invalidation.
-   */
   registrySets: Map<string, RegistrySetData> = new Map()
 
   webId: string
@@ -289,7 +215,6 @@ export class AuthorizationAgent {
     this.sparqlEndpoints = dependencies.sparqlEndpoints ?? new Map()
   }
 
-  /** Mint a new member identifier through the parent storage's strategy. */
   public async mintIdentifier(parent: string, isContainer = false): Promise<string> {
     return mintResource(
       parent,
@@ -302,7 +227,6 @@ export class AuthorizationAgent {
     )
   }
 
-  /** Create a resource at a pre-minted identifier through its storage strategy. */
   public async createIdentifierResource(
     parent: string,
     identifier: string,
@@ -318,11 +242,6 @@ export class AuthorizationAgent {
     )
   }
 
-  /**
-   * Resolve a resource/pod IRI to an endpoint the session is allowed to use —
-   * longest pod-URL prefix over the account-storage allowlist. `undefined`
-   * when the IRI is not under any of the owner's pods (isolation).
-   */
   public resolveEndpoint(iri: string): string | undefined {
     let best: string | undefined
     for (const podUrl of this.sparqlEndpoints.keys()) {
@@ -333,7 +252,6 @@ export class AuthorizationAgent {
     return best ? this.sparqlEndpoints.get(best) : undefined
   }
 
-  /** A transport restricted to the session's own pods; throws when not allowed. */
   public sparqlTransportFor(iri: string): SparqlTransport {
     const endpoint = this.resolveEndpoint(iri)
     if (!endpoint) {
@@ -342,13 +260,6 @@ export class AuthorizationAgent {
     return localSparqlTransport(endpoint)
   }
 
-  /**
-   * The context registry's registration of application `registeredAgent`,
-   * via the shared SPARQL query — list-and-scan over the application
-   * registry's server-managed `ldp:contains` (docs/sparql.md step 3);
-   * served per client-id by `AgentIdHandler`. Same query the services'
-   * org-context counterpart runs against `/sparql-admin`.
-   */
   public async findApplicationRegistration(iri: string, registrySet?: RegistrySetData) {
     return findApplicationRegistrationFromSparql(
       localSparqlTransport(this.sparqlEndpoint),
@@ -357,13 +268,6 @@ export class AuthorizationAgent {
     )
   }
 
-  /**
-   * The context registry's registration of `registeredAgent`, via the shared
-   * SPARQL query — the session reads its own registry through the internal
-   * endpoint (docs/sparql.md). The services' org-context counterpart
-   * (`findSocialAgentRegistrationInContext` in components) runs the same
-   * query against `/sparql-admin`.
-   */
   public async findSocialAgentRegistration(registeredAgent: string, registrySet?: RegistrySetData) {
     return findRegistrationFromSparql(
       localSparqlTransport(this.sparqlEndpoint),
@@ -372,13 +276,6 @@ export class AuthorizationAgent {
     )
   }
 
-  /**
-   * The context registry's registration of `iri` — application first, then
-   * social agent — over the registry plane: the same `lws:contains` listing +
-   * one graph read per candidate the two typed lookups above run
-   * (docs/sparql.md step 3). The plane counterpart of the former HTTP
-   * `AgentRegistry.findRegistration` list-and-scan.
-   */
   public async findRegistration(
     iri: string,
     registrySet: RegistrySetData = this.registrySet
@@ -389,22 +286,10 @@ export class AuthorizationAgent {
     )
   }
 
-  /**
-   * Role by IRI — a single graph read (the role's own graph, keyed by its
-   * IRI) via the shared SPARQL query, replacing the previous container
-   * scan. The IRI targets the graph directly.
-   */
   public async findRole(iri: string): Promise<RoleData | undefined> {
     return getRoleFromSparql(localSparqlTransport(this.sparqlEndpoint), iri)
   }
 
-  /**
-   * The invitation with `capabilityUrl` in the context's agent registry, via
-   * the shared SPARQL query — the `lws:contains` listing + one graph read per
-   * invitation (docs/sparql.md, invitations candidate; served by
-   * `InvitationHandler`). Same query the services run against
-   * `/sparql-admin` in org context.
-   */
   public async findSocialAgentInvitation(capabilityUrl: string) {
     return findInvitationFromSparql(
       localSparqlTransport(this.sparqlEndpoint),
@@ -413,20 +298,10 @@ export class AuthorizationAgent {
     )
   }
 
-  /**
-   * The context's data registration for `shapeTree` in `dataRegistryIri` —
-   * via the registry plane (docs/sparql.md step 4): `listContained` (the
-   * data registry's `lws:contains` listing) + one `getDataRegistration`
-   * graph read per registration. The container IRI targets the graph
-   * directly.
-   */
   public async findDataRegistration(
     dataRegistryIri: string,
     shapeTree: string
   ): Promise<DataRegistrationData | undefined> {
-    // A data registry is a data pod: its registrations live in that pod's
-    // dataset, not in the session's registry-pod dataset. Fall back to the
-    // session endpoint for setups with a single shared store.
     const transport = localSparqlTransport(
       this.resolveEndpoint(dataRegistryIri) ?? this.sparqlEndpoint
     )
@@ -441,12 +316,6 @@ export class AuthorizationAgent {
     return dataRegistration
   }
 
-  /**
-   * Loads a data instance. The containing registration comes from the
-   * instance's own response — `Link: rel="up"` (LWS, §Containment; the
-   * storage's stored `lws:partOf`), not from a transport and not from the IRI
-   * path: flat storage allocates members as UUIDs under the storage root.
-   */
   private async loadDataInstance(id: string, descriptionLang?: string): Promise<DataInstanceData> {
     return loadDataInstance(id, this.fetch, undefined, descriptionLang)
   }
@@ -458,19 +327,6 @@ export class AuthorizationAgent {
     }
   }
 
-  /**
-   * Resolve the RegistrySet for a webId. The session's own registry set is
-   * returned directly; any other webId's is discovered through that agent's
-   * authorization-agent (agent-id) document — fetched with this session's
-   * (authenticating agent's) fetch — via the admin-only
-   * `Link: <registrySet>; rel="interop:hasRegistrySet"` response header
-   * (served by AgentIdHandler), then loaded and cached per session.
-   *
-   * Federated case: the org's authorization agent may live on a different
-   * server than the caller's — the org's AA serves the registry-set link and
-   * the caller's fetch carries its own credentials, so the link is
-   * authoritative across servers.
-   */
   public async getRegistrySet(webId: string): Promise<RegistrySetData> {
     if (webId === this.webId) {
       return this.registrySet
@@ -501,22 +357,12 @@ export class AuthorizationAgent {
     agentId: string,
     registrySetId: string,
     dependencies: AuthorizationAgentDependencies
-    // TODO: reorder argumets
   ): Promise<AuthorizationAgent> {
     const instance = new AuthorizationAgent(webId, agentId, dependencies, registrySetId)
     await instance.bootstrap()
     return instance
   }
 
-  /*
-  /*
-   * Sincle solid doesn't provide atomic transactions we should follow this order
-   * 1. Create Data Authorizations (or reuse existing when possible)
-   * 2. Update Authorization Registry in single request
-   *   * a) Remove reference to prior Data Authorizations for the grantee
-   *   * b) Add reference to new Data Authorizations
-   * TODO: reuse existing Data Authorizations wherever possible - see Data Authorization tests
-   */
   public async recordAccessAuthorization(
     authorization: AccessAuthorizationStructure,
     extendIfExists = false
@@ -535,16 +381,6 @@ export class AuthorizationAgent {
     )
   }
 
-  // ──────────────────────────
-  // Grant/role match semantics (Phase 4 — moved from temporal activities)
-  // ──────────────────────────
-
-  /**
-   * The grantees whose authorizations cover `peerId`: authorizations where the
-   * peer is the data owner (delegation) and — without `roleId` — All-scope
-   * authorizations; grantees equal to the peer are excluded. Deduped and typed
-   * (may include roles).
-   */
   public async findAffectedGrantees(
     peerId: string,
     roleId?: string
@@ -578,7 +414,6 @@ export class AuthorizationAgent {
     return grantees
   }
 
-  /** How a role is used across authorizations (single scan). */
   public async findRoleUsage(roleId: string): Promise<RoleUsage> {
     const transport = localSparqlTransport(this.sparqlEndpoint)
     let usedAsGrantee = false
@@ -615,7 +450,6 @@ export class AuthorizationAgent {
     return { usedAsGrantee, affectedGrantees, authorizations }
   }
 
-  /** Route a grantee by type: Role → its members, agent types → as-is. */
   public async getGrantees(grantee: AgentOrRoleId): Promise<Array<AgentId>> {
     if (grantee.type.includes(INTEROP.Role)) {
       const role = await this.findRole(grantee.id)
@@ -627,9 +461,6 @@ export class AuthorizationAgent {
     return [grantee]
   }
 
-  /**
-   * Type an agent registration as an AgentId (Application vs SocialAgent).
-   */
   private agentIdFromRegistration(
     registration: ApplicationRegistrationData | SocialAgentRegistrationData
   ): AgentId {
@@ -641,13 +472,6 @@ export class AuthorizationAgent {
     }
   }
 
-  /**
-   * Type a grantee IRI as `AgentOrRoleId` (agent via the agent registry —
-   * social and application registrations — over the registry plane, else role
-   * via `getRole`). Public since the payload-contract flip: activity objects
-   * carry plain-IRI parties (`authorizationGrantee`/`grantee`), whose kind is
-   * resolved here in the store — never baked into the activity.
-   */
   public async typeGrantee(iri: string): Promise<AgentOrRoleId> {
     const transport = localSparqlTransport(this.sparqlEndpoint)
     const socialIris = await listContained(transport, this.registrySet.hasSocialAgentRegistry.id)
@@ -674,18 +498,6 @@ export class AuthorizationAgent {
     throw new Error('agent or role registration for the grantee does not exist')
   }
 
-  // ──────────────────────────
-  // Revocation core
-  // ──────────────────────────
-
-  /**
-   * Validate and compute the revocation closure for the given grants: all must
-   * belong to this session's grant registry (one data owner), the requester
-   * must be each grant's grantor (`grantedBy`) or the data owner, and the
-   * listed grants plus their C1 dependent closure are returned.
-   * Already-removed grants are absent (idempotent tolerance). Refusals are
-   * typed `RevocationError`s. Grantee self-revocation is not offered (D17).
-   */
   public async revokeGrants(
     grants: Array<string>,
     requesterWebId?: string
@@ -706,8 +518,6 @@ export class AuthorizationAgent {
     const dataAuthorizations = await Promise.all(
       dataAuthorizationIris.map((iri) => getDataAuthorizationFromSparql(transport, iri))
     )
-    // data pods from the account-storage allowlist (the registry pod is not a
-    // data registry) — the data registrations live in these per-pod datasets
     const dataPodEndpoints = new Map(
       [...this.sparqlEndpoints].filter(([podUrl]) => podUrl !== this.registrySetId)
     )
@@ -725,15 +535,6 @@ export class AuthorizationAgent {
     )
   }
 
-  // ──────────────────────────
-  // AdminAuthorizations (org-admin markers, R1)
-  // ──────────────────────────
-
-  /**
-   * Record an AdminAuthorization in the given AuthorizationRegistry through
-   * the storage identifier strategy. Defaults to the session's own
-   * authorization registry.
-   */
   public async recordAdminAuthorization(
     adminAuthorization: Pick<
       AdminAuthorizationData,
@@ -756,18 +557,12 @@ export class AuthorizationAgent {
     return data
   }
 
-  /**
-   * The AdminAuthorizations in the given AuthorizationRegistry (type-filtered
-   * over the `contains` listing; used by the admin RPCs and the syncAdminAcr
-   * workflow).
-   */
   public async adminAuthorizations(
     registry: AuthorizationRegistryData = this.registrySet.hasAuthorizationRegistry
   ): Promise<Array<AdminAuthorizationData>> {
     return getAdminAuthorizationsFromSparql(localSparqlTransport(this.sparqlEndpoint), registry.id)
   }
 
-  /** The AdminAuthorization for a grantee in the given registry, if any. */
   public async findAdminAuthorization(
     grantee: string,
     registry: AuthorizationRegistryData = this.registrySet.hasAuthorizationRegistry
@@ -779,7 +574,6 @@ export class AuthorizationAgent {
     )
   }
 
-  /** Delete an AdminAuthorization resource from the org's AuthorizationRegistry. */
   public async deleteAdminAuthorization(id: string): Promise<void> {
     const response = await this.fetch(id, { method: 'DELETE' })
     if (!response.ok) {
@@ -787,14 +581,6 @@ export class AuthorizationAgent {
     }
   }
 
-  // ──────────────────────────
-  // Reciprocal registration discovery (peer leg)
-  // ──────────────────────────
-
-  /**
-   * Discover the peer's reciprocal registration IRI: the registered agent's
-   * authorization agent, then its registration of this agent.
-   */
   public async discoverReciprocal(data: SocialAgentRegistrationData): Promise<string | null> {
     const authrizationAgentIri = await discoverAuthorizationAgent(data.registeredAgent, this.fetch)
     if (!authrizationAgentIri) {
@@ -803,7 +589,6 @@ export class AuthorizationAgent {
     return (await discoverAgentRegistration(authrizationAgentIri, this.fetch)) ?? null
   }
 
-  /** Discover the reciprocal registration and patch the link onto the registration. */
   public async discoverAndUpdateReciprocal(data: SocialAgentRegistrationData): Promise<void> {
     const reciprocalRegistrationIri = await this.discoverReciprocal(data)
     if (!reciprocalRegistrationIri) {
@@ -826,10 +611,6 @@ export class AuthorizationAgent {
   }
 
   public async findAuthorizationsForAgent(peerId: string): Promise<Array<DataAuthorizationData>> {
-    // The session's own registry (personal context). The exported
-    // `findAuthorizationsForGrantee` is the same read with an explicit
-    // registry set + transport — the components service uses the context's
-    // registry and `/sparql-admin` transport for org contexts.
     return findAuthorizationsForGrantee(
       localSparqlTransport(this.sparqlEndpoint),
       this.registrySet,
@@ -842,25 +623,11 @@ export class AuthorizationAgent {
     ownerWebId = this.webId,
     registrySet = this.registrySet
   ): Promise<Array<AgentWithAccess>> {
-    // direct agent grantees only: role-granted access is reported by
-    // `findWhoHasAccess` and expanded to its members there (a role is not a
-    // social agent registration)
     const access = await this.findWhoHasAccess(dataInstanceIri, ownerWebId, registrySet)
     const registered = await this.registeredSocialAgents(registrySet)
     return access.agents.filter(({ agent }) => registered.has(agent))
   }
 
-  /**
-   * Who has access to a data instance, split into DIRECT agent grantees and
-   * ROLE grantees with their members expanded — an agent can legitimately be
-   * in both lists (a direct authorization AND membership in a granted role).
-   *
-   * One `lws:contains` listing per registry settles scope coverage, role
-   * membership (`AllFromRole`, and role grantees of any scope) and
-   * `Inherited` chains (`inheritsFromAuthorization` inside the same
-   * snapshot) — the same read the org context makes over `/sparql-admin`
-   * (`services/ShareResource.ts` calls the shared `accessForResource`).
-   */
   public async findWhoHasAccess(
     dataInstanceIri: string,
     ownerWebId = this.webId,
@@ -881,7 +648,6 @@ export class AuthorizationAgent {
     )
   }
 
-  /** `findWhoHasAccess` projected to its agent grantees. */
   public async findAgentsWithAccess(
     dataInstanceIri: string,
     ownerWebId = this.webId,
@@ -890,7 +656,6 @@ export class AuthorizationAgent {
     return (await this.findWhoHasAccess(dataInstanceIri, ownerWebId, registrySet)).agents
   }
 
-  /** WebIDs the context holds a social-agent registration for. */
   private async registeredSocialAgents(registrySet = this.registrySet): Promise<Set<string>> {
     const transport = localSparqlTransport(this.sparqlEndpoint)
     const iris = await listContained(transport, registrySet.hasSocialAgentRegistry.id)
@@ -900,13 +665,6 @@ export class AuthorizationAgent {
     return new Set(registrations.map((registration) => registration.registeredAgent))
   }
 
-  /**
-   * Every bearer of existing access to a resource: direct agent grantees the
-   * context holds a registration for AND the expanded members of granted
-   * roles. Role membership counts because a role grant is materialized as one
-   * grant per member (`generateAccessGrants`), so re-sharing with such a member
-   * would duplicate the access.
-   */
   private async agentsWithAccessTo(
     dataInstanceIri: string,
     ownerWebId: string,
@@ -930,20 +688,15 @@ export class AuthorizationAgent {
     const dataAuthorization: NestedDataAuthorizationData = {
       type: [INTEROP.DataAuthorization],
       grantee: agent,
-      // the CONTEXT owner is the grantor/data owner — the session may be an
-      // admin acting for it (org context)
       grantedBy: ownerWebId,
       registeredShapeTree: dataInstance.dataRegistration!.registeredShapeTree,
       scopeOfAuthorization: INTEROP.SelectedFromRegistry,
-      dataOwner: ownerWebId, // TODO: delegated authorizations and trusted agents
+      dataOwner: ownerWebId,
       hasDataRegistration: dataInstance.dataRegistration!.id,
       accessMode: details.accessMode,
       hasDataInstance: [dataInstance.id],
       children: await Promise.all(
         details.children.map(async (child) => {
-          // the caller that owns the context's data plane already read the
-          // registrations (`facts`); otherwise read them from the session's
-          // pods through the instance's `lws:partOf` registry
           let dataRegistration: DataRegistrationData | undefined
           if (facts) {
             dataRegistration = facts.registrations?.get(child.shapeTree)
@@ -965,7 +718,7 @@ export class AuthorizationAgent {
             grantedBy: ownerWebId,
             registeredShapeTree: child.shapeTree,
             scopeOfAuthorization: INTEROP.Inherited,
-            dataOwner: ownerWebId, // TODO: delegated authorizations and trusted agents
+            dataOwner: ownerWebId,
             hasDataRegistration: dataRegistration.id,
             accessMode: child.accessMode,
           }
@@ -980,29 +733,18 @@ export class AuthorizationAgent {
     }
   }
 
-  /*
-   * Authorizes access to a specific Data Instance to multiple agents
-   * TODO: support delegated authorization
-   */
   public async shareDataInstance(
     details: ShareDataInstanceStructure,
     ownerWebId?: string
   ): Promise<Array<FinalDataAuthorizationData>> {
-    // ensure owner doesn't grant acces for oneself (class-C fix: filter the
-    // *context owner*, not the session's webId)
-    // TODO: reconsider for TrustedGrants grantees, compare with data instance owner instead
     const owner = ownerWebId ?? this.webId
     const requestedAgents = details.agents.filter((agent) => agent !== owner)
-    // filter out agents who already have access
-    // TODO: do we need to adjust once we handle access modes? or require separate operation for such change
     const agentsWithAccess = await this.agentsWithAccessTo(
       details.resource,
       owner,
       this.registrySet
     )
     const agents = requestedAgents.filter((agent) => !agentsWithAccess.has(agent))
-
-    // TODO: ensure all agents have social agent registrations, throw error
 
     const dataInstance = await this.loadDataInstance(details.resource)
     const authorizations = await Promise.all(
@@ -1014,36 +756,13 @@ export class AuthorizationAgent {
     return authorizations.flat()
   }
 
-  /**
-   * The build half of `shareDataInstance` (activity-first step 3,
-   * authorization-granting.md): compute the DataAuthorizations-to-be for a
-   * share selection WITHOUT writing — owner-excluded, already-have-access
-   * filtered, ids PRE-MINTED (`generateDataAuthorizations`). The RPC embeds
-   * them as one `AuthorizationGranted` per deduped grantee; the
-   * `processAuthorizationGranted` workflow materializes them with the
-   * context/org session (`getSession(ctx.webId)`) — fixing the org-context
-   * debt (`shareDataInstance` wrote against the SESSION's own registry set).
-   * `ownerWebId`/`registrySet` are the CONTEXT (the owner), not the session.
-   *
-   * `facts` supplies the read side when the context's data pods are outside
-   * the session's own allowlist (org context: the admin holds no grants on the
-   * org's pods) — the caller reads the instance's registration, the child
-   * registrations and the existing access through the context's plane
-   * (`/sparql-admin`). Without it the session reads its own pods.
-   */
   public async buildShareDataAuthorizations(
     details: ShareDataInstanceStructure,
     ownerWebId: string,
     registrySet: RegistrySetData = this.registrySet,
     facts?: ShareContextFacts
   ): Promise<Array<FinalDataAuthorizationData>> {
-    // ensure owner doesn't grant access for oneself (the context owner, not
-    // the session's webId)
     const requestedAgents = details.agents.filter((agent) => agent !== ownerWebId)
-    // filter out agents who already have access — evaluated from the CONTEXT
-    // owner's perspective in the CONTEXT registry. On the context's data plane
-    // (`facts`) the caller already read them; otherwise the session reads its
-    // own registries.
     const agentsWithAccess = facts
       ? new Set(facts.agentsWithAccess)
       : await this.agentsWithAccessTo(details.resource, ownerWebId, registrySet)

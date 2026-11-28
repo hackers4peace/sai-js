@@ -17,10 +17,6 @@ import {
 } from '@janeirodigital/interop-utils'
 import type { WhatwgFetch } from '@janeirodigital/interop-utils'
 
-// ──────────────────────────
-// Behavior functions (replacing class methods)
-// ──────────────────────────
-
 export async function setAcr(
   data: AgentRegistrationData,
   fetch: WhatwgFetch,
@@ -72,12 +68,6 @@ export async function removeAllAccessGrants(
   await Promise.all(iris.map((iri) => removeAccessGrant(data, fetch, iri)))
 }
 
-/**
- * Replace the registration's hasDataGrant links in a single PATCH: removes
- * the links to grants no longer in the set and adds the new ones, so the
- * registration emits exactly one Update notification. `grantIris` is the FULL
- * new set (may be []). No-op (no PATCH) when the set is unchanged.
- */
 export async function replaceAccessGrants(
   data: AgentRegistrationData,
   fetch: WhatwgFetch,

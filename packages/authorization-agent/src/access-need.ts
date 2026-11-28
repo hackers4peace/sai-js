@@ -8,14 +8,9 @@ import type { WhatwgFetch } from '@janeirodigital/interop-utils'
 
 import { findInLanguage, loadDescriptions } from './access-description-set.ts'
 
-/**
- * Load an access need with its inheriting needs resolved recursively (the
- * composed read formerly `AuthorizationAgentFactory.accessNeed`).
- */
 export async function accessNeed(
   id: string,
   fetch: WhatwgFetch,
-  // oxlint-disable-next-line oxc/only-used-in-recursion -- reserved for future per-need language filtering
   descriptionLang?: string
 ): Promise<AccessNeedData> {
   const need = await loadAccessNeed(id, fetch)
@@ -27,18 +22,11 @@ export async function accessNeed(
   return need
 }
 
-/**
- * Fetch the access need description for the given language, or undefined when
- * the need's document has no description set for that language.
- */
 export async function getDescription(
   need: AccessNeedData,
   lang: string,
   fetch: WhatwgFetch
 ): Promise<AccessNeedDescriptionData | undefined> {
-  // the need's document lives on a data pod — read it through `fetchJsonLd`
-  // (LWS JSON-LD profile, plain-`ld+json` fallback); a bare
-  // `Accept: application/ld+json` is not the supported storage Accept
   const doc = await fetchJsonLd(need.id, fetch)
   const dataset = await parseJsonld(JSON.stringify(doc), need.id)
   const descriptionSetIri = findInLanguage(dataset, lang)
@@ -50,9 +38,6 @@ export async function getDescription(
   return accessNeedDescriptions.find((description) => description.hasAccessNeed === need.id)
 }
 
-/**
- * Languages for which both the need and its shape tree have descriptions.
- */
 export async function reliableDescriptionLanguages(
   need: AccessNeedData,
   fetch: WhatwgFetch
