@@ -12,10 +12,6 @@ const { postWebhook } = proxyActivities<typeof activities>({
   },
 })
 
-/**
- * Delivers one webhook notification. Network and 5xx failures retry; permanent
- * 4xx responses stop immediately.
- */
 export async function deliverWebhook(payload: activities.PostWebhookInput): Promise<void> {
   await postWebhook(payload)
 }

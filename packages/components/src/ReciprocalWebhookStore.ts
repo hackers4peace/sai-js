@@ -17,11 +17,6 @@ export const RECIPROCAL_WEBHOOK_STORAGE_DESCRIPTION = {
   channel: 'string',
 } as const
 
-/**
- * A store using a {@link AccountLoginStorage} to store
- * webhook channels for reciprocal social agent registrations.
- * Needs to be initialized before it can be used.
- */
 export class ReciprocalWebhookStore extends Initializer {
   private readonly logger = getLoggerFor(this)
 
@@ -30,13 +25,11 @@ export class ReciprocalWebhookStore extends Initializer {
   }>
   private initialized = false
 
-  // Wrong typings to prevent Components.js typing issues
   public constructor(storage: AccountLoginStorage<Record<string, never>>) {
     super()
     this.storage = storage
   }
 
-  // Initialize the type definitions
   public async handle(): Promise<void> {
     if (this.initialized) {
       return

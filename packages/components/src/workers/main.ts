@@ -30,7 +30,6 @@ async function connectWithRetry() {
 }
 async function run() {
   const connection = await connectWithRetry()
-  // no-op unless an OTLP endpoint is set
   const otelSdk = await initNodeTracing('sai-worker')
   const pluginConfig = temporalPluginConfig()
   const plugins = pluginConfig ? [new OpenTelemetryPlugin(pluginConfig)] : []
@@ -50,8 +49,6 @@ async function run() {
       connection,
       taskQueue: 'reciprocal-registration',
       workflowsPath: fileURLToPath(new URL('../temporal/workflows/reciprocal.js', import.meta.url)),
-      // markActivitiesDone (from grants) is called by establishReciprocal — it
-      // must be registered on the queue that workflow runs on
       activities: { ...reciprocalActivities, ...grantsActivities },
       plugins,
     })
@@ -72,9 +69,6 @@ async function run() {
       workflowsPath: fileURLToPath(
         new URL('../temporal/workflows/create-grants.js', import.meta.url)
       ),
-      // grants + org-admin + activity-first invitation activities — the
-      // combined workflow module calls names from all three (the admin
-      // workflows also use markActivitiesDone)
       activities: {
         ...grantsActivities,
         ...adminActivities,
@@ -85,15 +79,9 @@ async function run() {
       plugins,
     })
 
-    // Run all workers simultaneously
     await Promise.all([forward.run(), reciprocal.run(), grants.run(), webhook.run()])
   } finally {
-    // flush pending spans before the process exits (dagger kills the service
-    // right after the test exec)
     await otelSdk?.shutdown()
-    // only close once every worker is done — while a worker still holds the
-    // connection close() throws IllegalStateError, which must not mask the
-    // actual worker failure below
     try {
       await connection.close()
     } catch (error) {

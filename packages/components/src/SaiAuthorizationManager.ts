@@ -27,22 +27,10 @@ export class SaiAuthorizationManager implements AuthorizationManager {
     return storage.path
   }
 
-  /**
-   * Required by the policy-engine `AuthorizationManager` interface. SAI never
-   * resolves a parent from the URI path: flat storage keeps containment in
-   * `lws:partOf` metadata, and a missing parent must deny. Kept as a stub so
-   * the interface stays satisfied without re-introducing a path fallback.
-   */
   public getParent(_id: string): string | undefined {
     return undefined
   }
 
-  /**
-   * With per-pod datasets the grants live in the storage owner's **registry
-   * pod** dataset, not the data pod's. Resolve it from the pod's owner WebID;
-   * returns `undefined` (no grants, deny) when the owner is unknown, and
-   * propagates a store outage (fail-closed).
-   */
   private async resolveRegistryEndpoint(storageUrl: string): Promise<string | undefined> {
     const pod = await this.podStore.findByBaseUrl(storageUrl)
     if (!pod) {
@@ -61,7 +49,6 @@ export class SaiAuthorizationManager implements AuthorizationManager {
     try {
       storage = await this.storageStrategy.getStorageIdentifier({ path: id })
     } catch {
-      // not under any pod — no grants, deny
       return undefined
     }
     const endpoint = await this.resolveRegistryEndpoint(storage.path)
@@ -99,10 +86,6 @@ export class SaiAuthorizationManager implements AuthorizationManager {
         const grantQuads = await arrayifyStream<Quad>(grantsStream)
         data = data.concat(grantQuads)
       }
-      // AdminGrants carry `storage` too (the Read-only DataRegistry-scoped
-      // ones) — they ride along in the same dataset. The storage exchange
-      // policy consumes them by type/scope/policy assignee when it mints
-      // `scope: admin`; the request-time engine never matches them.
       return data
     } catch (error) {
       if (NotFoundHttpError.isInstance(error)) {

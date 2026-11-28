@@ -43,10 +43,6 @@ const buildDataRegistry = async (
   descriptionsLang: string,
   ctx: ResolvedContext
 ) => {
-  // the data registry's container + registration graphs live in the data pod's
-  // own dataset, not the registry pod's — the registry transport would list
-  // nothing (the per-pod split). Resolve the pod-specific endpoint through the
-  // context allowlist (personal: session, org: `/sparql-admin?pod=`).
   const transport = sparqlTransportForPod(ctx, registry.id)
   const iris = await listContained(transport, registry.id)
   const registrations: Array<Schema.Type<typeof DataRegistration>> = []
@@ -68,9 +64,6 @@ const buildDataRegistry = async (
   }
   return DataRegistrySchema.make({
     id: IRI.make(registry.id),
-    // the registry label is its storage root, resolved through the LWS
-    // storage description; a pod that does not advertise one falls back to the
-    // registry IRI (label only — nothing is stored with it)
     label: (await lwsStorageRoot(registry.id, ctx.session.fetch)) ?? registry.id,
     registrations,
   })
@@ -125,13 +118,6 @@ function indexFromGrants(accessGrants: Array<GrantData>): Record<string, Array<G
   )
 }
 
-/**
- * The access grants linked from a mirrored reciprocal registration — two queries
- * per registration (link set + all linked bodies) instead of the previous
- * 1 + N. Both contexts go through
- * `sparqlTransportFor`: personal → internal endpoint, org → `/sparql-admin`;
- * peer `.acr`s never grant the admin.
- */
 async function reciprocalGrants(
   ctx: ResolvedContext,
   reciprocalIri: string
@@ -139,15 +125,6 @@ async function reciprocalGrants(
   return getReciprocalGrants(sparqlTransportFor(ctx), reciprocalIri)
 }
 
-/**
- * The access grants the context has for `agentId` (peer branch): the reciprocal
- * of the context's registration of `agentId`, then its linked grants.
- *
- * Fallback scan (kept deliberately — it is load-bearing for delegated chains):
- * a grant naming `agentId` as `dataOwner` can arrive through *another* peer's
- * reciprocal (an onward delegated grant), when the context has no registration
- * of `agentId` at all. Only that per-registration batching was optimised.
- */
 async function accessGrantIndexForAgent(
   ctx: ResolvedContext,
   agentId: string
@@ -162,7 +139,6 @@ async function accessGrantIndexForAgent(
     return directIndex
   }
 
-  // fallback: scan every context registration's reciprocal grants for `dataOwner === agentId`
   const scanned: Array<GrantData> = []
   for (const registration of await listSocialAgentRegistrations(ctx)) {
     if (!registration.reciprocalRegistration) {
@@ -220,12 +196,6 @@ export const listDataInstances = async (
         )
       }
     } else {
-      // org context — the admin's session holds no grants on the org's data
-      // pod (isolation): membership comes from the context plane
-      // (`/sparql-admin?pod=`) and the instance content is read with the
-      // admin's own credential, which the org's storage exchange turns into
-      // the read-only `scope: admin` — the same read `GetResource` makes
-      // (`orgContextDataInstance`).
       const podUrl = contextPod(ctx, registrationId)
       if (!podUrl) {
         throw new Error(`data registration ${registrationId} is outside the context`)
@@ -245,9 +215,6 @@ export const listDataInstances = async (
     }
   } else {
     const socialAgentRegistration = await findSocialAgentRegistrationInContext(ctx, agentId)
-    // §2.4 known issue: peer *instance content* stays HTTP and 403s for
-    // non-owners; the reciprocal/grant list here resolves via SPARQL
-    // (personal: internal endpoint, org: `/sparql-admin`).
     const transport = sparqlTransportFor(ctx)
     const direct = socialAgentRegistration?.reciprocalRegistration
       ? await reciprocalGrants(ctx, socialAgentRegistration.reciprocalRegistration)
@@ -287,9 +254,6 @@ export const listDataInstances = async (
           )
         }
       } else {
-        // org context — the admin's session derefs no peer document (403);
-        // the context's storage fetch performs the read-only org impersonation
-        // for the grant's storage. Shape trees are public (admin-session fetch).
         const shapeTree = await loadShapeTree(grantShapeTree(accessGrant), ctx.session.fetch)
         for await (const instanceId of peerInstanceIris(ctx, accessGrant)) {
           if (seenInstances.has(instanceId)) {

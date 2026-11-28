@@ -32,11 +32,6 @@ import {
 
 import { buildSessionManager } from '../../builders/sessionManager.js'
 
-/**
- * AdminGrant payload — mirrors the §3.6 seed shapes: one RegistrySet-scoped
- * grant (the admin marker, linked on the registration) + one Read-only
- * DataRegistry-scoped grant per data registry in the RegistrySet.
- */
 export type AdminGrantData = {
   id?: string
   type: Array<string>
@@ -47,7 +42,6 @@ export type AdminGrantData = {
   scopeOfAdminGrant: string
 }
 
-/** Admin grants are read-only Storage-scoped ODRL agreements. */
 function adminAccess(assignee: string, storage: string, owner: string): Array<OdrlPolicy> {
   const policyId = `urn:uuid:${crypto.randomUUID()}`
   const permissionId = `urn:uuid:${crypto.randomUUID()}`
@@ -81,9 +75,7 @@ function adminAccess(assignee: string, storage: string, owner: string): Array<Od
 
 export interface AdminActivityInput {
   webId: SocialAgentId
-  /** the admin webId (typed SocialAgent) */
   admin: AgentId
-  /** IRI of the activity that triggered this workflow — marked done on success */
   activityId?: string
 }
 
@@ -92,14 +84,6 @@ export interface AdminGrantsData {
   dataRegistryGrants: Array<AdminGrantData>
 }
 
-/**
- * The activity-first addAdmin leg (step 5): PUT the AdminAuthorization at the
- * PRE-MINTED id with the context's own session. Find-first by the STABLE
- * pre-minted id — idempotent under retries/reconcile: a re-run after a crash
- * sees the resource already materialized and skips (the `If-None-Match: *`
- * PUT would 412 on the second attempt). The grantee rides the embedded
- * object; the type is the constant AdminAuthorization class.
- */
 export async function recordAdminAuthorizationAtId(payload: {
   webId: SocialAgentId
   authorization: EmbeddedAdminAuthorization
@@ -127,13 +111,6 @@ export async function recordAdminAuthorizationAtId(payload: {
   )
 }
 
-/**
- * The activity-first removeAdmin leg (step 6): DELETE the AdminAuthorization
- * at the EXISTING id with the context's own session. Find-first by the
- * STABLE id — idempotent under retries/reconcile: a retry after a crash
- * between the DELETE and the completion sees the resource already gone and
- * skips (must NOT throw — the affected set rides the embedded object).
- */
 export async function deleteAdminAuthorizationAtId(payload: {
   webId: SocialAgentId
   authorization: EmbeddedAdminAuthorization
@@ -149,12 +126,6 @@ export async function deleteAdminAuthorizationAtId(payload: {
   await session.deleteAdminAuthorization(payload.authorization.id)
 }
 
-/**
- * Build the admin's grant payloads in the org's GrantRegistry: the
- * RegistrySet-scoped admin marker first, then one Read-only DataRegistry-
- * scoped grant per data registry in the org's RegistrySet (the engine's
- * source for org-context data-registry iteration/labels).
- */
 export async function buildAdminGrants(payload: {
   webId: SocialAgentId
   admin: AgentId
@@ -189,7 +160,6 @@ export async function buildAdminGrants(payload: {
   return { registrySetGrant, dataRegistryGrants }
 }
 
-/** Create an AdminGrant in the org's GrantRegistry (org session) as a flat member. */
 export async function storeAdminGrant(grant: AdminGrantData): Promise<void> {
   const manager = buildSessionManager()
   const session = await manager.getSession(grant.dataOwner)
@@ -206,10 +176,6 @@ export async function storeAdminGrant(grant: AdminGrantData): Promise<void> {
   )
 }
 
-/**
- * ACR for an AdminGrant: org fullOwnerAccess (org + its UAS) + peerReadAccess
- * (the admin + their UAS) — same shape as the access-grant ACRs.
- */
 export async function createAdminGrantAcr(payload: { grant: AdminGrantData }): Promise<void> {
   const manager = buildSessionManager()
   const session = await manager.getSession(payload.grant.dataOwner)
@@ -245,7 +211,6 @@ export async function createAdminGrantAcr(payload: { grant: AdminGrantData }): P
   )
 }
 
-/** Set the admin's registration hasAdminGrant links to exactly `grantIds`. */
 export async function replaceAdminGrantLink(payload: {
   webId: SocialAgentId
   admin: AgentId
@@ -260,7 +225,6 @@ export async function replaceAdminGrantLink(payload: {
   await replaceAdminGrantLinks(registration, session.fetch, payload.grantIds)
 }
 
-/** The admin's AdminGrants in the org's GrantRegistry (by grantee). */
 export async function findAdminGrants(payload: {
   webId: SocialAgentId
   admin: AgentId
@@ -268,7 +232,6 @@ export async function findAdminGrants(payload: {
   const manager = buildSessionManager()
   const session = await manager.getSession(payload.webId.id)
   const registry = session.registrySet.hasGrantRegistry
-  // the grant registry over the plane (listing + one graph read per grant)
   const grants = await getRegistryGrants(localSparqlTransport(session.sparqlEndpoint), registry.id)
   return grants
     .filter((grant) => grant.type.includes(CONTEXT.AdminGrant))
@@ -276,7 +239,6 @@ export async function findAdminGrants(payload: {
     .map((grant) => ({ id: grant.id, type: grant.type }))
 }
 
-/** Delete the admin's AdminGrant resources (and their ACRs); 404 is tolerated. */
 export async function deleteAdminGrants(payload: {
   webId: SocialAgentId
   grants: Array<{ id: string; type: Array<string> }>
@@ -301,19 +263,6 @@ export async function deleteAdminGrants(payload: {
   }
 }
 
-/**
- * Rewrite the registry-set `.acr` `#fullAdminAccess` access control from the
- * current admin list (idempotent derived rewrite; the AuthorizationRegistry
- * is the single source of truth). Also wires the control into the access
- * control resource's `#root` (`acp:accessControl`/`acp:memberAccessControl`)
- * so it applies to the registry set and its members — contexts whose seed
- * never wired it (e.g. a personal registry set) get the enforcement on the
- * first promotion. An EMPTY admin list is legitimate for the personal
- * context (Phase 5 — the owner remains the operator after demoting their
- * only admin): the rewrite then removes the `#fullAdminAccess` control
- * entirely. For orgs the RPC last-admin guard prevents reaching this state
- * through the UI.
- */
 export async function syncAdminAcr(payload: { webId: SocialAgentId }): Promise<void> {
   const manager = buildSessionManager()
   const session = await manager.getSession(payload.webId.id)
@@ -334,8 +283,6 @@ export async function syncAdminAcr(payload: { webId: SocialAgentId }): Promise<v
     throw new Error(`no acl link on registry set: ${session.registrySet.id}`)
   }
 
-  // idempotent remove-then-add of the #fullAdminAccess control (and its #root
-  // wiring) — an empty admin list removes the control entirely
   const doc = await fetchJsonLd(acrId, session.fetch)
   await putJsonLd(acrId, session.fetch, rewriteFullAdminAccess(doc, acrId, matchers))
 }

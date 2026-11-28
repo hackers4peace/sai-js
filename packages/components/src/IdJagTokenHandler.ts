@@ -36,14 +36,8 @@ import type { IdJagIssuer } from './IdJagIssuer.js'
 import { sharedTracer } from './tracing/otel-state.js'
 import { isWithinBaseUrl } from './util/url.js'
 
-/** The grant type of OAuth 2.0 Token Exchange (RFC 8693), the only one this endpoint supports. */
 export const ID_JAG_GRANT_TYPE = 'urn:ietf:params:oauth:grant-type:token-exchange'
 
-/**
- * An OAuth 2.0 error, as described in Section 5.2 of RFC 6749.
- *
- * Local copy: CSS keeps its own `OAuthError` private to `LwsTokenHttpHandler`.
- */
 class OAuthError extends Error {
   public readonly error: string
 
@@ -54,70 +48,16 @@ class OAuthError extends Error {
 }
 
 export interface IdJagTokenHandlerArgs {
-  /** Issues the ID-JAGs. */
   issuer: IdJagIssuer
-  /** Validates the subject token (a DPoP-bound access token or an incoming ID-JAG). */
   verifier: SubjectTokenVerifier
-  /**
-   * The storages this UAS issues ID-JAGs for, as hostnames (`data`) or origins
-   * (`https://data.docker`). The `audience` parameter must name one of them,
-   * otherwise a client could ask for a grant "for" any URL.
-   */
   storageOrigins: Array<string>
-  /**
-   * Authorization servers/UASs that may be the `audience` of an ID-JAG. C2 uses
-   * this for the first hop (Bob's UAS -> YoYo's UAS) before the final storage
-   * exchange.
-   */
   authorizationServerOrigins?: Array<string>
-  /**
-   * Optional independent UAS check of an incoming delegated claim. The auth
-   * server wires the grant-registry-backed validator; package tests can inject
-   * a stub or omit it.
-   */
   claimValidator?: AccessClaimValidator
-  /**
-   * The requested `scope` value that selects read-only admin impersonation
-   * (`urn:sai:params:oauth:scope:admin-impersonation:read`). Unset disables it.
-   */
   adminImpersonationScope?: string
-  /**
-   * Authority check and organization claim derivation for admin impersonation.
-   * Required when {@link adminImpersonationScope} is set.
-   */
   adminImpersonationAuthority?: AdminImpersonationRequestAuthority
-  /**
-   * The path of the token endpoint, relative to this server's base URL. Used to
-   * verify the `htu` claim of DPoP proofs. Defaults to `.well-known/lws/token`.
-   */
   tokenPath?: string
 }
 
-/**
- * The token endpoint of the SAI User Authorization Server (`auth`): exchanges
- * the user's authentication credential for an **ID-JAG** restricted to one
- * resource authorization server.
- *
- * ```http
- * POST /.well-known/lws/token HTTP/1.1
- * Content-Type: application/x-www-form-urlencoded
- *
- * grant_type=urn:ietf:params:oauth:grant-type:token-exchange
- * &requested_token_type=urn:ietf:params:oauth:token-type:id-jag
- * &audience=https://data/
- * &subject_token=<DPoP-bound access token>
- * &subject_token_type=urn:ietf:params:oauth:token-type:access_token
- * ```
- *
- * The subject token is verified by a {@link SubjectTokenVerifier}; a
- * sender-constrained token (`cnf.jkt`) is only accepted together with a `DPoP`
- * proof for that key, which is what lets the self-issued suite credential keep
- * working while the outgoing grants are plain audience-constrained bearer JWTs.
- *
- * This is deliberately not CSS's `LwsTokenHttpHandler`: that one only accepts
- * `resource` values that are storages *hosted by the same server*, and it only
- * issues `at+jwt` access tokens. See `openwiki/architecture/id-jag-access-claims.md`.
- */
 export class IdJagTokenHandler extends HttpHandler {
   protected readonly logger = getLoggerFor(this)
 
@@ -144,9 +84,6 @@ export class IdJagTokenHandler extends HttpHandler {
   }
 
   public async handle({ request, response }: HttpHandlerInput): Promise<void> {
-    // Not `startActiveSpan`: it ends the span as soon as the async callback
-    // returns its promise, so every attribute set while awaiting would be
-    // discarded. The span is passed to `exchange` explicitly instead.
     const span = sharedTracer('sai-lws').startSpan('sai.lws.issue-id-jag')
     try {
       const body = await this.exchange(request, span)
@@ -167,9 +104,6 @@ export class IdJagTokenHandler extends HttpHandler {
     }
   }
 
-  /**
-   * Validates the token request and issues the ID-JAG.
-   */
   protected async exchange(request: HttpRequest, span: Span): Promise<Record<string, unknown>> {
     const contentType = request.headers['content-type']
     if (!contentType || parseContentType(contentType).value !== APPLICATION_X_WWW_FORM_URLENCODED) {
@@ -201,10 +135,6 @@ export class IdJagTokenHandler extends HttpHandler {
     const audience = this.getParameter(params, 'audience')
     const subjectToken = this.getParameter(params, 'subject_token')
     const subjectTokenType = this.getParameter(params, 'subject_token_type')
-    // The first hop accepts only a DPoP-bound access token (or an incoming
-    // ID-JAG at an impersonation hop). A regular ID token is not a mediated
-    // credential and is explicitly rejected, even if a verifier would accept
-    // its claims.
     if (subjectTokenType !== ID_JAG_TOKEN_TYPE && subjectTokenType !== TOKEN_TYPE_ACCESS_TOKEN) {
       throw new OAuthError(
         'invalid_request',
@@ -253,9 +183,6 @@ export class IdJagTokenHandler extends HttpHandler {
     span.setAttribute('sai.lws.subject_id', subject.subject)
     span.setAttribute('sai.lws.subject_issuer', subject.issuer)
 
-    // The client only names the storage; the UAS adds the grants the user has
-    // for that storage and client. A client-supplied `access` claim bypasses
-    // derivation and is validated against the assigner's grant registry below.
     const requestedScope = new Set((params.get('scope') ?? '').split(/\s+/u).filter(Boolean))
     const impersonationRequested =
       this.adminImpersonationScope !== undefined && requestedScope.has(this.adminImpersonationScope)
@@ -272,24 +199,15 @@ export class IdJagTokenHandler extends HttpHandler {
       !(await this.isRegistryStorage(resource)) &&
       !this.deriving.has(resource)
     ) {
-      // The registry bootstrap asks this same UAS for a registry ID-JAG while
-      // deriving a data claim. The guard keeps that second request claimless
-      // even if the storage description is temporarily unavailable.
       this.deriving.add(resource)
       try {
         derivedAccess = await this.claimValidator?.find?.({
           subject: subject.subject,
           client: subject.client,
           storage: resource,
-          // A storage audience gets a token that serves every read in it; an
-          // authorization-server audience is a delegation hop, where the claim
-          // must stay within one edge the receiving UAS can back.
           forStorage: this.matchesOrigin(this.storageOrigins, audience),
         })
       } catch (error: unknown) {
-        // A registry outage must not turn the UAS into a 500; an identity-only
-        // ID-JAG still reaches the owner/admin/public paths, and a data
-        // exchange will reject a claimless non-owner/non-admin token.
         this.logger.warn(
           `could not derive an access claim for ${resource}: ${(error as Error).message}`
         )
@@ -326,8 +244,6 @@ export class IdJagTokenHandler extends HttpHandler {
       span.setAttribute('sai.lws.impersonation', true)
       span.setAttribute('sai.lws.impersonation.org', org)
       issuedSubject = org
-      // The organization's UAS is the client of the re-issued ID-JAG, exactly
-      // as on the C2 impersonation hop; the admin is dropped from here on.
       issuedClient = this.issuer.issuer
       issuedAccess = {
         ...claim,
@@ -377,8 +293,6 @@ export class IdJagTokenHandler extends HttpHandler {
 
       issuedSubject = this.visibleSubject(incoming, assigner, subject.subject, subject.client)
 
-      // Impersonation is the only flow: the outgoing client is this UAS and
-      // the hidden subject/client are dropped.
       issuedClient = this.issuer.issuer
 
       issuedAccess = {
@@ -396,14 +310,9 @@ export class IdJagTokenHandler extends HttpHandler {
         )
       }
       this.verifyClaimIdentity(issuedAccess, subject.subject, subject.client)
-      // A client-supplied claim is grant-backed, exactly like an incoming
-      // ID-JAG's claim. A claim derived from the user's registries needs no
-      // second lookup here; the next UAS validates it on the wire.
       if (access !== undefined && this.claimValidator) {
         await this.validateClaim(issuedAccess, subject.subject, subject.client)
       }
-      // The first ID-JAG never exposes the grant assigner; the claim is bound
-      // to its subject and the policy engine no longer matches identity fields.
       issuedAccess = {
         ...issuedAccess,
         access: setAccessClaimAssignee(issuedAccess.access, issuedSubject),
@@ -436,7 +345,6 @@ export class IdJagTokenHandler extends HttpHandler {
     }
   }
 
-  /** Rejects a malformed admin-impersonation request (not an unauthorized one). */
   private assertImpersonationRequest(input: {
     resource: string | undefined
     subjectTokenType: string
@@ -468,7 +376,6 @@ export class IdJagTokenHandler extends HttpHandler {
     input.span.setAttribute('sai.lws.admin_impersonation', true)
   }
 
-  /** The organization whose authority the request invokes. */
   private impersonationOrg(params: URLSearchParams): string {
     const org = params.get(SAI_IMPERSONATE_PARAM)
     if (!org) {
@@ -492,7 +399,6 @@ export class IdJagTokenHandler extends HttpHandler {
     return org
   }
 
-  /** Validates the claim of an incoming ID-JAG and binds it to the requested storage. */
   private async incomingClaim(
     access: unknown,
     context: string,
@@ -506,12 +412,6 @@ export class IdJagTokenHandler extends HttpHandler {
     }
   }
 
-  /**
-   * The visible actor of an impersonation hop is the assigner of the grant that
-   * backs the incoming claim (YoYo). New ID-JAG claims carry no assigner, so
-   * the validator supplies it from the matched grant. The incoming subject/client
-   * must still be the delegatee the claim was issued to.
-   */
   private visibleSubject(
     claim: VerifiedAccessClaim,
     assigner: string | undefined,
@@ -543,11 +443,6 @@ export class IdJagTokenHandler extends HttpHandler {
     return visible
   }
 
-  /**
-   * Validates a client-supplied claim against the assigner's grant registry.
-   * The form field is kept for clients that already hold a grant; derivation
-   * via `resource` is the normal app flow.
-   */
   private async validateClaim(
     claim: VerifiedAccessClaim,
     subject: string,
@@ -574,12 +469,6 @@ export class IdJagTokenHandler extends HttpHandler {
     }
   }
 
-  /**
-   * Parses and validates the optional ODRL `access` request parameter. The
-   * parameter is a JSON-encoded array of compact ODRL policies, using the
-   * bundled ID-JAG context. A request without it keeps the identity-only
-   * ID-JAG shape unless `resource` lets the UAS derive a grant-backed claim.
-   */
   private async accessClaim(params: URLSearchParams): Promise<VerifiedAccessClaim | undefined> {
     const values = params.getAll('access')
     if (values.length === 0) {
@@ -601,11 +490,6 @@ export class IdJagTokenHandler extends HttpHandler {
     }
   }
 
-  /**
-   * C1 self-issued claims must be assigned by the subject (or be a delegated
-   * grant to the subject, which is the first C2 hop). The assignee always has
-   * to be the authenticated client or subject.
-   */
   private verifyClaimIdentity(claim: VerifiedAccessClaim, subject: string, client: string): void {
     if (claim.assignees.some((assignee) => assignee !== client && assignee !== subject)) {
       throw new OAuthError(
@@ -613,9 +497,6 @@ export class IdJagTokenHandler extends HttpHandler {
         'The access claim needs to be assigned to the authenticated client or subject.'
       )
     }
-    // C1 self-issued claims are assigned by the subject. C2 also accepts a
-    // delegated grant to the subject (assigner = hidden delegator, assignee =
-    // subject) as the first hop towards the assigner's UAS.
     if (
       claim.assigners.some((assigner) => assigner !== subject) &&
       !claim.assignees.every((assignee) => assignee === subject)
@@ -627,10 +508,6 @@ export class IdJagTokenHandler extends HttpHandler {
     }
   }
 
-  /**
-   * Verifies the DPoP proof of the request, if there is one, and returns the
-   * thumbprint of its key.
-   */
   private async verifyProof(request: HttpRequest): Promise<string | undefined> {
     const proof = request.headers.dpop
     if (proof === undefined) {
@@ -646,9 +523,6 @@ export class IdJagTokenHandler extends HttpHandler {
     }
   }
 
-  /**
-   * Reads a required request parameter that must have exactly one value.
-   */
   private getParameter(params: URLSearchParams, name: string): string {
     const values = params.getAll(name)
     if (values.length !== 1) {
@@ -660,12 +534,6 @@ export class IdJagTokenHandler extends HttpHandler {
     return values[0]
   }
 
-  /**
-   * Requires the requested audience to be one this server may issue ID-JAGs for:
-   * a known storage/UAS base URL, a `.sai` interaction URL under this auth
-   * service, or a `.sai` URL of a configured peer UAS. An `aud` a client can
-   * pick freely would make the grant as replayable as the credential it replaced.
-   */
   private async verifyAudience(audience: string): Promise<void> {
     let url: URL
     try {
@@ -680,7 +548,6 @@ export class IdJagTokenHandler extends HttpHandler {
       throw new OAuthError('invalid_target', `${audience} needs to be an https audience URL.`)
     }
 
-    // Storage and authorization-server base URLs (the existing exact set).
     if (url.pathname === '/') {
       if (
         url.search === '' &&
@@ -698,8 +565,6 @@ export class IdJagTokenHandler extends HttpHandler {
       )
     }
 
-    // `.sai` interaction URLs: under this auth service, or on a configured peer
-    // UAS. Agent discovery uses the peer UAS base URL (the branch above).
     if (
       url.pathname.startsWith('/.sai/') &&
       (isWithinBaseUrl(audience, this.issuer.issuer) ||
@@ -714,19 +579,11 @@ export class IdJagTokenHandler extends HttpHandler {
     )
   }
 
-  /**
-   * A registry storage advertises `sai:RegistryStorage` in its public LWS
-   * storage description. Its exchange is claimless by design (ACP authorizes
-   * registry resources), so the UAS must not derive an ODRL claim for it.
-   * This is open-world: no deployment-local origin list is involved.
-   */
   protected async isRegistryStorage(storage: string): Promise<boolean> {
     try {
       const description = await fetchLwsStorageDescription(storage, fetch)
       return !!description && descriptionHasStorageType(description, SAI.RegistryStorage)
     } catch (error: unknown) {
-      // An unavailable description is an unknown storage: try the normal
-      // grant derivation; the `deriving` guard still breaks the registry loop.
       this.logger.warn(
         `could not read the storage description of ${storage}: ${(error as Error).message}`
       )
@@ -734,7 +591,6 @@ export class IdJagTokenHandler extends HttpHandler {
     }
   }
 
-  /** Whether the IRI belongs to one of the configured origins (URLs or bare hosts). */
   private matchesOrigin(origins: Array<string>, iri: string): boolean {
     let url: URL
     try {
@@ -746,7 +602,6 @@ export class IdJagTokenHandler extends HttpHandler {
       try {
         return new URL(origin).host === url.host
       } catch {
-        // configured as a bare hostname, e.g. `data`
         return origin === url.host
       }
     })

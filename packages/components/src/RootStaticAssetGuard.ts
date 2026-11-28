@@ -2,27 +2,6 @@ import { HttpHandler, NotImplementedHttpError, parseForwarded } from '@solid/com
 import type { HttpHandlerInput } from '@solid/community-server'
 import { getLoggerFor } from 'global-logger-factory'
 
-/**
- * Wraps CSS's `StaticAssetHandler` and refuses to serve the **root** static
- * asset on a pod subdomain.
- *
- * The data server combines the `static-root` init (no root container to
- * persist) with the **subdomain** identifier strategy: the base host
- * (`data.docker`) serves the static landing page, while every pod root is the
- * *path* `/` on a subdomain (`alice-home.data.docker/`). CSS's
- * `StaticAssetHandler` matches on the path only, so without this guard it
- * shadows every pod root container with the landing page — a bug that only
- * shows up on subdomain servers, never on path-based ones (where pod roots are
- * `/pod/`, not `/`).
- *
- * Only the exact root path is blocked; every other static asset (styles,
- * favicon, `.well-known` files) still falls through to the wrapped handler on
- * all hosts. A blocked request raises `NotImplementedHttpError` so the
- * surrounding `StatusWaterfallHandler` continues to the LDP handler, which
- * resolves the pod and serves its actual container. Requests without a
- * resolvable subdomain host (e.g. an internal `Host` header) keep the previous
- * behaviour.
- */
 export class RootStaticAssetGuard extends HttpHandler {
   protected readonly logger = getLoggerFor(this)
   private readonly baseHost: string
@@ -47,12 +26,6 @@ export class RootStaticAssetGuard extends HttpHandler {
     return this.handler.handle(input)
   }
 
-  /**
-   * True when the request targets `/` on a subdomain of the server's base host
-   * (`alice-home.data.docker` for base host `data.docker`). Uses the same host
-   * resolution as CSS's `OriginalUrlExtractor` (`Forwarded` / `X-Forwarded-Host`
-   * first) so a reverse proxy in front of the server does not hide the pod host.
-   */
   private isPodRootRequest({ request }: HttpHandlerInput): boolean {
     const [path] = (request.url ?? '').split('?')
     if (path !== '/') {
@@ -68,7 +41,6 @@ export class RootStaticAssetGuard extends HttpHandler {
   }
 }
 
-/** Hosts are case-insensitive and may carry a trailing root dot. */
 function normalizeHost(host: string): string {
   return host.toLowerCase().replace(/\.$/u, '')
 }

@@ -93,17 +93,6 @@ async function resolveRegistrations(
   return resolved
 }
 
-/**
- * Resolve the plain LWS ODRL target to the SAI need scope using the owner's
- * data view:
- *
- * - `Asset` → each `source` instance's registration + shape tree,
- * - `AssetCollection` + `DataRegistration` → the registration's shape tree,
- * - `AssetCollection` + `ShapeTree` → the shape tree.
- *
- * Container/storage targets cannot be mapped to a shape tree and are rejected;
- * the SAI request profile requires per-resource or registration scope.
- */
 export function plainLwsTargetResolver(sai: AuthorizationAgent): PlainLwsTargetResolver {
   return async (target) => {
     if (targetHasType(target.type, 'Asset', ODRL_ASSET)) {

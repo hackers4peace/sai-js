@@ -27,7 +27,6 @@ export class S3DataAccessor implements DataAccessor {
   private readonly s3: S3mini
   public constructor(args: S3DataAccessorArgs) {
     this.s3 = new S3mini({
-      // s3mini derives the bucket from the endpoint URL path
       endpoint: `${args.endpoint.replace(/\/$/, '')}/${args.bucket}`,
       accessKeyId: args.accessKeyId,
       secretAccessKey: args.secretAccessKey,

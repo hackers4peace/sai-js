@@ -30,12 +30,10 @@ export class PostgresKeyValueStorage<T> extends Initializer implements KeyValueS
     }
   }
 
-  /** Ensures the database exists. Idempotent. */
   async ensureDatabase(): Promise<void> {
     const url = new URL(this.connectionString)
-    const databaseName = url.pathname.slice(1) // without leading '/'
-    // Connect to the maintenance DB to check/create the target DB
-    url.pathname = '/postgres' // system database
+    const databaseName = url.pathname.slice(1)
+    url.pathname = '/postgres'
     const adminSql = postgres(url.toString(), { max: 1 })
 
     await adminSql`SELECT pg_advisory_lock(hashtext(${databaseName}))`
@@ -52,7 +50,6 @@ export class PostgresKeyValueStorage<T> extends Initializer implements KeyValueS
     }
   }
 
-  /** Ensures the storage table exists. Idempotent. */
   async ensureTable() {
     await this.sql`SELECT pg_advisory_lock(hashtext(${this.tableName}))`
     try {
@@ -101,23 +98,18 @@ export class PostgresKeyValueStorage<T> extends Initializer implements KeyValueS
     return (result.count ?? 0) > 0
   }
 
-  /** Async iterator of all entries */
   async *entries(): AsyncIterableIterator<[string, T]> {
-    // cursor() exists at runtime, but types are incomplete → cast to any
     const cursor: any = this.sql`
       SELECT key, value FROM ${this.sql(this.tableName)}
     `.cursor(50)
 
     try {
-      // the cursor yields batches of row objects (`{ key, value }`)
       for await (const rows of cursor as AsyncIterableIterator<Array<any>>) {
         for (const row of rows) {
           yield [row.key as string, JSON.parse(row.value) as T]
         }
       }
     } finally {
-      // postgres@3.x cursors expose no `close()` (only an async iterator whose
-      // `return()` is the cancel path, invoked by `for await` on early exit)
       if (typeof cursor.close === 'function') {
         await cursor.close()
       }

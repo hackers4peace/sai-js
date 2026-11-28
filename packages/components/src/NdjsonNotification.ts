@@ -26,17 +26,12 @@ import type {
 import { PERMISSIONS } from '@solidlab/policy-engine'
 import { getLoggerFor } from 'global-logger-factory'
 
-/** Media type of the NDJSON notification streams (one expanded JSON-LD object per line). */
 export const NDJSON_MEDIA_TYPE = 'application/x-ndjson'
 
 const AS = 'https://www.w3.org/ns/activitystreams#'
 const NOTIFY_NS = 'http://www.w3.org/ns/solid/notifications#'
 const XSD_DATETIME = 'http://www.w3.org/2001/XMLSchema#dateTime'
 
-/**
- * The compacted `Notification` object CSS's generators emit
- * (`@context: [activitystreams, notification/v1]`).
- */
 export interface CompactedNotification {
   id: string
   type: string
@@ -46,14 +41,6 @@ export interface CompactedNotification {
   published: string
 }
 
-/**
- * Expand a CSS notification object into JSON-LD with **pinned IRIs**. The
- * `https://www.w3.org/ns/solid/notification/v1` context is not publicly
- * resolvable, so `jsonld.expand` is not viable; the IRIs come from CSS's
- * vendored `templates/contexts/{notification,activitystreams}.jsonld`:
- * `type` → `as:<Type>`, `object`/`target` → `as:{object,target}` node refs,
- * `published` → `as:published` `xsd:dateTime`, `state` → `notify:state`.
- */
 export function expandNotification(
   notification: CompactedNotification
 ): Array<Record<string, unknown>> {
@@ -77,12 +64,6 @@ export function expandNotification(
   return [node]
 }
 
-/**
- * Serializes a notification as a single NDJSON line of expanded JSON-LD.
- * Replaces CSS's `ConvertingNotificationSerializer` (its RepresentationConverter
- * has no NDJSON target) and ignores `channel.accept` — the format is always
- * NDJSON.
- */
 export class NdjsonNotificationSerializer extends NotificationSerializer {
   public async handle({
     notification,
@@ -96,12 +77,6 @@ export class NdjsonNotificationSerializer extends NotificationSerializer {
   }
 }
 
-/**
- * Streaming HTTP request handler that advertises `application/x-ndjson`.
- * Reimplements CSS's `StreamingHttpRequestHandler` — its `generateChannel`
- * hardcodes `accept: 'text/turtle'` and is a plain function, not injectable —
- * keeping the same credentials/permission/authorizer flow.
- */
 export class NdjsonStreamingHttpRequestHandler extends OperationHttpHandler {
   protected readonly logger = getLoggerFor(this)
 
@@ -124,7 +99,6 @@ export class NdjsonStreamingHttpRequestHandler extends OperationHttpHandler {
     const encodedUrl = operation.target.path.replace(this.route.getPath(), '')
     const topic = decodeURIComponent(encodedUrl)
 
-    // Verify if the client is allowed to connect
     const credentials = await this.credentialsExtractor.handleSafe(request)
     await this.authorize(credentials, topic)
 
@@ -140,7 +114,6 @@ export class NdjsonStreamingHttpRequestHandler extends OperationHttpHandler {
       accept: NDJSON_MEDIA_TYPE,
     }
 
-    // Send the initial notification
     try {
       const notification = await this.generator.handle({ channel, topic: { path: topic } })
       const representation = await this.serializer.handleSafe({ channel, notification })

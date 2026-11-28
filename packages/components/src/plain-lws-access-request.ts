@@ -4,12 +4,6 @@ import { BadRequestHttpError } from '@solid/community-server'
 import { accessModes, values } from './need-based-access-request.js'
 import type { NeedBasedAccessRequestInput } from './need-based-access-request.js'
 
-/**
- * Plain LWS ODRL access request (issue w3c/lws-protocol#303 shape):
- * `AccessRequest` + `Request` policies, `permission[]`, and
- * `Asset`/`AssetCollection` targets. It carries none of the SAI access-need
- * extensions (`accessNeedGroup`, `inheritsFromNeed`, `registeredShapeTree`).
- */
 export interface PlainLwsTarget {
   type: Array<string>
   source: Array<string>
@@ -22,7 +16,6 @@ export interface PlainLwsResolvedTarget {
   hasDataInstance?: Array<string>
 }
 
-/** Resolves one LWS target to SAI need scope using the owner's registry view. */
 export type PlainLwsTargetResolver = (
   target: PlainLwsTarget
 ) => Promise<Array<PlainLwsResolvedTarget>>
@@ -70,10 +63,6 @@ function rejectConstraints(
   }
 }
 
-/**
- * Whether a document is the plain LWS ODRL request (no SAI
- * `NeedBasedAccessRequest` type, not a delegation/revocation request).
- */
 export function isPlainLwsAccessRequest(value: unknown): value is Record<string, unknown> {
   if (typeof value !== 'object' || value === null) {
     return false
@@ -119,12 +108,6 @@ function candidateKey(candidate: Candidate): string {
   ].join('\u0000')
 }
 
-/**
- * Map a plain LWS ODRL request to the embedded need-based request. The owner
- * side resolves each target to a shape tree/registration/instance set (plain
- * LWS does not itself know shape trees); permissions with the same resolved
- * scope and action set become one access need.
- */
 export async function plainLwsAccessRequestToNeedBased(
   message: Record<string, unknown>,
   requesterWebId: string,
@@ -148,8 +131,6 @@ export async function plainLwsAccessRequestToNeedBased(
       if (permission.assignee !== requesterWebId) {
         throw new BadRequestHttpError('invalid grantedBy/grantee')
       }
-      // a plain LWS request is a self-request through the requester's UAS;
-      // `assigner` is optional in the LWS ODRL profile
       if (permission.assigner !== undefined && permission.assigner !== requesterWebId) {
         throw new BadRequestHttpError('invalid requester')
       }

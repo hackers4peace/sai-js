@@ -17,20 +17,6 @@ import type {
 import type { ObjectEndpointRecord, PodEndpointStore } from './PodEndpointStore.js'
 import { S3DataAccessor } from './S3DataAccessor.js'
 
-/**
- * Routes binary LDP reads/writes to the object (S3) bucket of the resource's
- * data pod (openwiki/architecture/storage-isolation.md).
- *
- * Mirrors {@link RoutedSparqlDataAccessor}: `StorageLocationStrategy` yields
- * the pod base URL, which is the `objectEndpoint` registry's key, so a single
- * `findObjectByPodUrl` resolves the pod's bucket and credentials. There is
- * **no shared/default bucket** — a non-pod identifier (no storage) is a 404
- * and a pod without an object record fails closed with a 500, so a storage
- * outage or a missing record can never silently widen the scope.
- *
- * Delegates to a cached {@link S3DataAccessor} per `(endpoint, bucket)`. The
- * S3 service endpoint is bucket-less; the delegate appends the bucket.
- */
 export class RoutedS3DataAccessor implements DataAccessor {
   private readonly accessors = new Map<string, S3DataAccessor>()
 
@@ -61,9 +47,6 @@ export class RoutedS3DataAccessor implements DataAccessor {
     try {
       podUrl = (await this.storageStrategy.getStorageIdentifier(identifier)).path
     } catch {
-      // Not under any pod (e.g. the server root, or an ancestor ACL/ACR read
-      // that walks up to it). This is not a storage misconfiguration — there
-      // simply is no such resource: surface 404.
       throw new NotFoundHttpError()
     }
     const record = await this.endpointStore.findObjectByPodUrl(podUrl)
@@ -73,10 +56,6 @@ export class RoutedS3DataAccessor implements DataAccessor {
     return record
   }
 
-  /**
-   * Binary-only gate, independent of the endpoint. Mirrors
-   * `S3DataAccessor.canHandle` without needing a resolved pod.
-   */
   public async canHandle(representation: Representation): Promise<void> {
     if (!representation.binary) {
       throw new UnsupportedMediaTypeHttpError('Only binary data is supported.')
@@ -103,9 +82,6 @@ export class RoutedS3DataAccessor implements DataAccessor {
     return this.accessorFor(await this.recordFor(identifier)).deleteResource(identifier)
   }
 
-  // The object plane is binary-only — metadata and containers live in the
-  // SPARQL plane (`HybridDataAccessor` routes them there and never calls these
-  // on the binary accessor). Same contract as S3DataAccessor.
   public async getMetadata(): Promise<RepresentationMetadata> {
     throw new NotImplementedHttpError('RoutedS3DataAccessor does not support getMetadata')
   }

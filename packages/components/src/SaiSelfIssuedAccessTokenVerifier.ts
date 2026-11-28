@@ -14,32 +14,14 @@ import {
 } from '@solid/community-server'
 import { decodeProtectedHeader, importJWK, jwtVerify } from 'jose'
 
-/** Protected header `typ` of a self-issued LWS access token (RFC 9068). */
 const ACCESS_TOKEN_JWT_TYPE = 'at+jwt'
 
 export interface SaiSelfIssuedAccessTokenVerifierArgs {
-  /** The UAS identifier; it has to be the token's `iss` and an `aud` value. */
   issuer: string
-  /** The UAS key generator that verifies the signature. */
   jwkGenerator: JwkGenerator
-  /** Allowed clock skew in seconds. Defaults to 60. */
   clockTolerance?: number
 }
 
-/**
- * Verifies the **first-hop** SAI authentication credential: the self-issued
- * `at+jwt` the agent's own UAS mints for its token endpoint.
- *
- * This verifier is deliberately local and minimal:
- * - `typ` is `at+jwt`, `iss` is this UAS, and `aud` includes this UAS;
- * - the signature is verified with the local `JwkGenerator` public key;
- * - `sub` and `client_id` are HTTPS identifiers;
- * - `cnf.jkt` must equal the DPoP proof key thumbprint.
- *
- * There is no OIDC discovery, no subject document, no WebID/Solid-OIDC claim,
- * and no CID key lookup. Those belong to incoming ID-JAG verification, not to
- * the credential the UAS itself issued.
- */
 export class SaiSelfIssuedAccessTokenVerifier extends SubjectTokenVerifier {
   private readonly issuer: string
   private readonly jwkGenerator: JwkGenerator

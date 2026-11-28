@@ -15,9 +15,7 @@ export class HybridDataAccessor implements DataAccessor {
     private converter: RepresentationConverter
   ) {}
 
-  public async canHandle(): Promise<void> {
-    // can handle everything since it falls back to binaryAccessor
-  }
+  public async canHandle(): Promise<void> {}
 
   public async getData(identifier: ResourceIdentifier): Promise<Guarded<Readable>> {
     const metadata = await this.getMetadata(identifier)
@@ -55,7 +53,6 @@ export class HybridDataAccessor implements DataAccessor {
       }
       throw new Error('Conversion did not result in internal/quads')
     } catch {
-      // pass only contentType to binaryAccessor (for file extension)
       const fileMetadata = new RepresentationMetadata({ [CONTENT_TYPE]: metadata.contentType })
       await this.binaryAccessor.writeDocument(identifier, data, fileMetadata)
       await this.sparqlAccessor.writeMetadata(identifier, metadata)
@@ -71,29 +68,16 @@ export class HybridDataAccessor implements DataAccessor {
     identifier: ResourceIdentifier,
     metadata: RepresentationMetadata
   ): Promise<void> {
-    // If content-type is internal/quads, preserve the original content-type from the main resource
     if (metadata.contentType === INTERNAL_QUADS) {
-      try {
-        const originalMetadata = await this.getMetadata(identifier)
-        if (originalMetadata.contentType) {
-          metadata.contentType = originalMetadata.contentType
-        }
-      } catch {
-        // Ignore - proceed with internal/quads
+      const originalMetadata = await this.getMetadata(identifier).catch(() => undefined)
+      if (originalMetadata?.contentType) {
+        metadata.contentType = originalMetadata.contentType
       }
     }
     await this.sparqlAccessor.writeMetadata(identifier, metadata)
   }
   public async deleteResource(identifier: ResourceIdentifier): Promise<void> {
-    try {
-      await this.binaryAccessor.deleteResource(identifier)
-    } catch {
-      // Ignore if not found in binary store
-    }
-    try {
-      await this.sparqlAccessor.deleteResource(identifier)
-    } catch {
-      // Ignore if not found in sparql store
-    }
+    await this.binaryAccessor.deleteResource(identifier).catch(() => undefined)
+    await this.sparqlAccessor.deleteResource(identifier).catch(() => undefined)
   }
 }

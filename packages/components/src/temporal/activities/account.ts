@@ -1,16 +1,3 @@
-/**
- * Account-bootstrap activities (openwiki/architecture/storage-isolation.md): the
- * I/O half of account creation, moved out of the synchronous
- * `AccountService.bootstrapAccount` so the whole flow runs as a Temporal
- * workflow with find-first retries and compensation.
- *
- * The workflow (temporal/workflows/account.ts) receives the derived IRIs
- * (`webId`, `docId`, `registrySet`, `dataRegistry`, …) from the starter
- * (`AccountService.startBootstrapAccount` on the auth server) and calls these
- * activities in order. Everything environment-specific (Fuseki admin, Garage
- * admin, S3 endpoint, Postgres) is read from the worker's `process.env` —
- * the worker is not a CSS server, so `CSS_`-prefixed names are fine.
- */
 import {
   dataRegistryTemplate,
   registrySetTemplate,
@@ -22,27 +9,19 @@ import postgres from 'postgres'
 import { GarageAdminClient } from '../../GarageAdminClient.js'
 import { getSharedEndpointStore } from '../../SessionManager.js'
 
-/** Input to the account-bootstrap workflow/activities (all IRIs pre-derived). */
 export interface BootstrapAccountInput {
   accountId: string
   handle: string
   webId: string
   docId: string
-  /** the WebID's SAI authorization agent (client-id document) */
   uas: string
-  /** owner-scoped access request service */
   accessRequests: string
-  /** owner-scoped access grant service */
   accessGrants: string
-  /** the solid:oidcIssuer for the WebID profile (the auth base URL) */
   issuer: string
-  /** the registry-set IRI (`https://<regOrigin>/<handle>/`) */
   registrySet: string
-  /** the data-registry IRI (`https://<handle>.<dataOrigin>/`) */
   dataRegistry: string
 }
 
-/** Credentials the data server uses to reach its pod's bucket. */
 export interface ObjectCredentials {
   endpoint: string
   bucket: string
@@ -50,14 +29,8 @@ export interface ObjectCredentials {
   secretAccessKey: string
 }
 
-/** The id service's WebID-profile dataset (a single global dataset). */
 const ID_DATASET = 'id'
 
-/**
- * Dataset name for a pod — must match `packages/test-utils/src/fuseki.ts`
- * (`reg-<handle>` / `data-<pod>`). Kept inline so `components` does not depend
- * on the test-utils package.
- */
 function datasetName(podUrl: string, kind: 'registry' | 'data'): string {
   const url = new URL(podUrl)
   const segment = url.pathname.split('/').filter(Boolean)[0] ?? url.hostname.split('.')[0]
@@ -72,7 +45,6 @@ function fusekiBaseUrl(): string {
   return url.replace(/\/$/, '')
 }
 
-/** POST a TriG payload to a Fuseki Graph Store Protocol endpoint. */
 async function postTrig(endpoint: string, trig: string): Promise<void> {
   const response = await fetch(endpoint, {
     method: 'POST',
@@ -84,12 +56,6 @@ async function postTrig(endpoint: string, trig: string): Promise<void> {
   }
 }
 
-/**
- * Best-effort dataset creation via the Fuseki admin API. Fixture pods are
- * pre-declared in `fuseki.config.ttl`; new signups need Fuseki Full with a
- * Shiro service account (`CSS_FUSEKI_ADMIN=user:password`). An "already
- * exists" response is not an error — the subsequent GSP POST is the real gate.
- */
 async function ensureFusekiDataset(origin: string, name: string): Promise<void> {
   const admin = process.env.CSS_FUSEKI_ADMIN
   const response = await fetch(
@@ -100,8 +66,6 @@ async function ensureFusekiDataset(origin: string, name: string): Promise<void> 
     }
   ).catch(() => undefined)
   if (response && !response.ok) {
-    // 500 is how Fuseki reports "already exists"; anything else will surface at
-    // the GSP POST below (and the activity retry is the safety net)
     const body = await response.text().catch(() => '')
     if (!body.includes('already exists')) {
       console.warn(`[account] Fuseki dataset ${name} not created: ${response.status} ${body}`)
@@ -109,10 +73,6 @@ async function ensureFusekiDataset(origin: string, name: string): Promise<void> 
   }
 }
 
-/**
- * Ensure the three datasets of a new account exist: the registry pod, the data
- * pod and the shared `id` (WebID-profile) dataset. Find-first at Fuseki.
- */
 export async function createFusekiDatasets(input: BootstrapAccountInput): Promise<void> {
   const origin = fusekiBaseUrl()
   const names = [
@@ -141,16 +101,6 @@ function s3Endpoint(): string {
   return endpoint
 }
 
-/**
- * Provision the data pod's own bucket and a key scoped to it
- * (`read`/`write`/`owner`), returning the credentials for the objectEndpoint
- * record. Record-driven find-first: if the pod already has an endpoint record,
- * reuse it and touch nothing. Otherwise find-first the bucket (a retry reuses
- * it) and *replace* any key with the pod's name — a key's secret is only
- * readable at creation, so a retry must mint a fresh one rather than reuse an
- * unrecoverable old one. On failure the freshly minted key (and a bucket this
- * call created) are best-effort deleted.
- */
 export async function createObjectBucket(input: BootstrapAccountInput): Promise<ObjectCredentials> {
   const store = await getSharedEndpointStore()
   const existing = await store.findObjectByPodUrl(input.dataRegistry)
@@ -202,11 +152,6 @@ export async function createObjectBucket(input: BootstrapAccountInput): Promise<
   }
 }
 
-/**
- * Write the pod's internal endpoint records (registry + data SPARQL, data
- * object) through the typed {@link PodEndpointStore}. Find-first per pod so a
- * workflow retry does not duplicate records.
- */
 export async function writeEndpointRecords(
   input: BootstrapAccountInput,
   credentials: ObjectCredentials
@@ -240,11 +185,6 @@ export async function writeEndpointRecords(
   console.info(`[account] endpoint records ready for ${input.handle}`)
 }
 
-/**
- * Post the bootstrap TriG: the WebID profile into the `id` dataset, the
- * registry set into the registry dataset and the data registry into the data
- * dataset. GSP POST is additive, so a retry is safe.
- */
 export async function postBootstrapTriG(input: BootstrapAccountInput): Promise<void> {
   const origin = fusekiBaseUrl()
   const registryDataset = datasetName(input.registrySet, 'registry')
@@ -288,11 +228,6 @@ function getSql(): ReturnType<typeof postgres> {
   return sqlClient
 }
 
-/**
- * Write the account's pod/owner/WebID-link records (the "existing blob"): the
- * data pod, its owner and the reverse WebID link, plus their account indexes.
- * Find-first: an account that already has a `**webIdLink**` is bootstrapped.
- */
 export async function writeAccountRecords(input: BootstrapAccountInput): Promise<void> {
   const sql = getSql()
   const key = cssKv.accountData(input.accountId)
@@ -301,9 +236,6 @@ export async function writeAccountRecords(input: BootstrapAccountInput): Promise
     throw new Error(`account ${input.accountId} does not exist`)
   }
   const accountData = JSON.parse(rows[0].value)
-  // CSS's storage initializes every child container to `{}` when the account
-  // is created, so `**webIdLink**` is always present — it is only *bootstrapped*
-  // once it has an entry.
   if (Object.keys(accountData['**webIdLink**'] ?? {}).length > 0) {
     return
   }

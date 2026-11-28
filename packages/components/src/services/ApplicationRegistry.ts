@@ -16,31 +16,18 @@ const buildApplicationProfile = async (
   ctx: ResolvedContext,
   registration: ApplicationRegistrationData
 ) => {
-  // Design B: the registration resource is single-node — name/logo/accessNeedGroup/
-  // callbackEndpoint come from the client ID document (the canonical source)
   const clientIdDocument = await loadClientIdDocument(
     registration.registeredAgent,
     ctx.session.fetch
   )
-  // TODO (angel) data validation and how to handle when the applications profile is missing some components?
   return Application.make({
     id: IRI.make(registration.registeredAgent),
     name: clientIdDocument.clientName,
     logo: clientIdDocument.logoUri,
-    //authorizationDate: registration.registeredAt!.toISOString(),
-    //lastUpdateDate: registration.updatedAt?.toISOString(),
     accessNeedGroup: clientIdDocument.hasAccessNeedGroup,
     callbackEndpoint: clientIdDocument.callbackEndpoint,
   })
 }
-/**
- * Returns all the registered applications for the context's application
- * registry — via SPARQL over its server-managed `ldp:contains` listing
- * (docs/sparql.md step 3): personal context reads the session's internal
- * endpoint, org context the org's `/sparql-admin` (`sparqlTransportFor`).
- * The per-app profile still dereferences the client-id document over HTTP
- * (webid/client-id profiles stay data-plane).
- */
 export const getApplications = async (ctx: ResolvedContext) => {
   const transport = sparqlTransportFor(ctx)
   const iris = await listContained(transport, ctx.registrySet.hasApplicationRegistry.id)
@@ -54,9 +41,6 @@ export const getApplications = async (ctx: ResolvedContext) => {
   return profiles
 }
 
-/**
- * Returns the application profile of an application that is _not_ registered for the given agent
- */
 export const getUnregisteredApplication = async (agent: AuthorizationAgent, id: IRI) => {
   const { name, logo, callbackEndpoint, accessNeedGroup } = await loadClientIdDocument(
     id,
@@ -64,7 +48,6 @@ export const getUnregisteredApplication = async (agent: AuthorizationAgent, id: 
   ).then((doc) => ({
     name: doc.clientName,
     logo: doc.logoUri,
-    // the app's `hasAuthorizationCallbackEndpoint` — where it waits for the grant
     callbackEndpoint: doc.callbackEndpoint,
     accessNeedGroup: doc.hasAccessNeedGroup,
   }))

@@ -17,12 +17,6 @@ export const ACTIVITY_WEBHOOK_STORAGE_DESCRIPTION = {
   channel: 'string',
 } as const
 
-/**
- * A store using an {@link AccountLoginStorage} to store webhook channels for
- * the main agent's Activity Registry subscription (one per account, keyed by
- * the topic = the agent's own Activity Registry container).
- * Needs to be initialized before it can be used.
- */
 export class ActivityWebhookStore extends Initializer {
   private readonly logger = getLoggerFor(this)
 
@@ -31,13 +25,11 @@ export class ActivityWebhookStore extends Initializer {
   }>
   private initialized = false
 
-  // Wrong typings to prevent Components.js typing issues
   public constructor(storage: AccountLoginStorage<Record<string, never>>) {
     super()
     this.storage = storage
   }
 
-  // Initialize the type definitions
   public async handle(): Promise<void> {
     if (this.initialized) {
       return

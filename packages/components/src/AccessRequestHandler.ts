@@ -28,7 +28,6 @@ import {
 import { plainLwsTargetResolver } from './plain-lws-target-resolver.js'
 import type { SessionManager } from './SessionManager.js'
 
-/** The JSON-LD media type the access request endpoint requires. */
 const LD_JSON_MEDIA_TYPE = 'application/ld+json'
 
 const ENDPOINT_PREFIX = '/.sai/access-requests/'
@@ -36,7 +35,6 @@ const ENDPOINT_PREFIX = '/.sai/access-requests/'
 type Credentials = Awaited<ReturnType<CredentialsExtractor['handleSafe']>>
 type HandlerOperation = OperationHttpHandlerInput['operation']
 
-/** Request headers forwarded to the registry's regular LWS reader. */
 const FORWARDED_HEADERS = [
   'accept',
   'accept-language',
@@ -46,19 +44,6 @@ const FORWARDED_HEADERS = [
   'range',
 ] as const
 
-/**
- * Owner-scoped access request endpoint:
- * `/.sai/access-requests/<base64url(owner)>`.
- *
- * `POST` dispatches only need-based access requests. Delegation and revocation
- * are projections in the issuing agent's own context and are not handled here.
- *
- * `GET`/`HEAD` are a facade over the owner's `AccessRequestRegistry`: the
- * owner's credentials are checked, then the endpoint target is rewritten to
- * the corresponding registry container/member and fetched with the owner's
- * session. The registry's regular LWS reader remains the source, so container
- * listing, member reads, and content negotiation stay intact.
- */
 export class AccessRequestHandler extends OperationHttpHandler {
   protected readonly logger = getLoggerFor(this)
 
@@ -92,7 +77,6 @@ export class AccessRequestHandler extends OperationHttpHandler {
   ): Promise<ResponseDescription> {
     const credentials = await this.requireCredentials(request)
     if (!credentials.client?.clientId) {
-      // missing credentials is an AUTHENTICATION failure — 401, not 403
       throw new UnauthorizedHttpError()
     }
     this.requireJsonLd(operation)
@@ -112,11 +96,6 @@ export class AccessRequestHandler extends OperationHttpHandler {
       )
     }
     if (isPlainLwsAccessRequest(message)) {
-      // plain LWS ODRL request (w3c/lws-protocol#303 shape): map its
-      // Asset/AssetCollection targets to the embedded need model. The SAI
-      // preconditions stay in force — requester's UAS client and a registered
-      // social agent — because LWS permits additional server authorization
-      // policy.
       const sai = await this.sessionManager.getSession(owner)
       const registration = await sai.findSocialAgentRegistration(credentials.agent.webId)
       if (!registration) {
@@ -146,8 +125,6 @@ export class AccessRequestHandler extends OperationHttpHandler {
     remainder: string
   ): Promise<ResponseDescription> {
     const credentials = await this.requireCredentials(request)
-    // The request registry is owner-private; the facade performs the check
-    // the normal LWS authorization layer would perform on the registry ACL.
     if (credentials.agent.webId !== owner) {
       throw new ForbiddenHttpError()
     }
@@ -181,7 +158,6 @@ export class AccessRequestHandler extends OperationHttpHandler {
   ): Promise<Credentials> {
     const credentials = await this.credentialsExtractor.handleSafe(request)
     if (!credentials.agent?.webId) {
-      // missing credentials is an AUTHENTICATION failure — 401, not 403
       throw new UnauthorizedHttpError()
     }
     return credentials
@@ -208,12 +184,6 @@ export class AccessRequestHandler extends OperationHttpHandler {
     return registry
   }
 
-  /**
-   * Parse `/.sai/access-requests/<base64url(owner)>[/<registry-relative-path>]`.
-   * The member path is resolved against the owner's registry set so both flat
-   * members (`https://registry/<owner>/<uuid>`) and conventional nested
-   * registry members address correctly.
-   */
   private parseTarget(path: string): { owner: string; remainder: string } {
     let pathname: string
     try {
@@ -254,11 +224,6 @@ function ensureContainerPath(iri: string): string {
   return iri.endsWith('/') ? iri : `${iri}/`
 }
 
-/**
- * The registry set is the owner's storage root; access-request registry members
- * live there directly in the current flat LWS storage, and traditionally under
- * the `access-request/` container prefix in a nested storage.
- */
 function resolveFromRegistrySet(
   sai: AuthorizationAgent,
   registryId: string,

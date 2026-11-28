@@ -5,10 +5,6 @@ import type { AlgJwk, JwkGenerator } from '@solid/community-server'
 import { exportJWK, importJWK } from 'jose'
 import type { AsymmetricSigningAlgorithm } from 'oidc-provider'
 
-/**
- * Uses the private key from environment
- * The public key is determined based on the private key and then also stored in memory.
- */
 export class EnvJwkGenerator implements JwkGenerator {
   private privateJwk?: AlgJwk
   private publicJwk?: AlgJwk
@@ -35,7 +31,6 @@ export class EnvJwkGenerator implements JwkGenerator {
     const publicKey = createPublicKey(privateKey as unknown as KeyObject)
 
     const publicJwk = { ...(await exportJWK(publicKey)) } as AlgJwk
-    // These fields get lost during the above proces
     publicJwk.alg = privateJwk.alg
 
     this.publicJwk = publicJwk

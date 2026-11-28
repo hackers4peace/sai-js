@@ -1,7 +1,3 @@
-/**
- * The base every minted identifier is built on. Required: an unset base would
- * mint a relative IRI (`undefined.sai/...`), which the JSON-LD layer rejects.
- */
 function baseUrl(): string {
   const base = process.env.CSS_BASE_URL
   if (!base) {
@@ -10,7 +6,6 @@ function baseUrl(): string {
   return base
 }
 
-// TODO: make a class to use vars from config
 export function agentId(webId: string): string {
   return `${baseUrl()}.sai/agents/${Buffer.from(webId).toString('base64url')}`
 }

@@ -32,9 +32,6 @@ import { discoverAuthorizationAgent, toStore } from '@janeirodigital/interop-uti
 
 import type { ResolvedContext } from '../Context.js'
 
-// The transport abstraction + registry queries live in the
-// authorization-agent package (it owns `sparqlEndpoint`); this module adds
-// the org-context `/sparql-admin` transport and the context dispatch.
 export {
   getAccessGrantsForGrantee,
   getOpenAccessRequestsOnRegistry,
@@ -60,17 +57,6 @@ export {
 }
 export type { SparqlTransport }
 
-// ──────────────────────────
-// SPARQL admin transport (org context)
-// ──────────────────────────
-
-/**
- * Send a SPARQL query to the org's `/sparql-admin` endpoint via HTTP
- * `QUERY`, authenticated as the admin (the caller's own session — the only
- * session the admin's server holds). `QUERY` is the safe, read-only method
- * (draft-ietf-httpapi-safe-methods-wg); the request is authenticated with the
- * session's ID-JAG (Bearer), not DPoP.
- */
 async function adminSparqlQuery(
   adminSession: AuthorizationAgent,
   orgWebId: string,
@@ -89,8 +75,6 @@ async function adminSparqlQuery(
   const url = new URL(
     `${new URL(orgAA).origin}/.sai/sparql-admin/${Buffer.from(orgWebId).toString('base64url')}`
   )
-  // the org's pod the query targets; the handler restricts it to the org's
-  // account-storage records (defaults to the registry pod)
   if (podUrl) {
     url.searchParams.set('pod', podUrl)
   }
@@ -108,7 +92,6 @@ async function adminSparqlQuery(
   return response
 }
 
-/** W3C SPARQL JSON-results term → minimal RDF/JS-style term. */
 function termFromJson(term: Record<string, string>): SparqlBindingTerm {
   switch (term.type) {
     case 'uri':
@@ -143,11 +126,6 @@ function termFromJson(term: Record<string, string>): SparqlBindingTerm {
   }
 }
 
-/**
- * Query runner against the org's `/sparql-admin` endpoint
- * (`AdminSparqlHandler`: SELECT → `application/sparql-results+json`,
- * CONSTRUCT → `application/ld+json`; updates rejected).
- */
 function adminSparqlTransport(
   adminSession: AuthorizationAgent,
   orgWebId: string,
@@ -180,38 +158,18 @@ function adminSparqlTransport(
   )
 }
 
-/**
- * The registry-plane transport for a resolved context: personal context
- * reads the user's own store via the session's internal endpoint; org
- * context queries the org's `/sparql-admin` over HTTP as the admin
- * (cross-server in real deployments, same-origin in the single-server
- * dev/test env — the shared store makes both resolve the org's graphs).
- * Same queries on both transports (docs/sparql.md).
- */
 export function sparqlTransportFor(ctx: ResolvedContext): SparqlTransport {
   return ctx.webId === ctx.userWebId
     ? localSparqlTransport(ctx.session.sparqlEndpoint)
     : adminSparqlTransport(ctx.session, ctx.webId)
 }
 
-/**
- * Transport for a specific pod of the context: personal reads the owner's own
- * dataset directly (restricted to the session's account-storage allowlist);
- * org context queries the org's pod through `/sparql-admin` (the handler
- * verifies the pod belongs to the org). Used by the data-plane reads, which
- * target data pods rather than the registry pod.
- */
 export function sparqlTransportForPod(ctx: ResolvedContext, podUrl: string): SparqlTransport {
   return ctx.webId === ctx.userWebId
     ? ctx.session.sparqlTransportFor(podUrl)
     : adminSparqlTransport(ctx.session, ctx.webId, podUrl)
 }
 
-/**
- * The context pod a resource belongs to — longest pod-URL prefix over the
- * context's endpoint allowlist (isolation: only the context's own pods).
- * `undefined` when the IRI is outside the allowlist.
- */
 export function contextPod(ctx: ResolvedContext, iri: string): string | undefined {
   let podUrl: string | undefined
   for (const url of ctx.endpoints.keys()) {
@@ -222,12 +180,6 @@ export function contextPod(ctx: ResolvedContext, iri: string): string | undefine
   return podUrl
 }
 
-/**
- * The container a resource belongs to, read from the pod's `lws:partOf`
- * metadata. Flat LWS storage does not encode the parent in the URI path, so
- * this resolves e.g. the data registration of a data instance. Only pods in
- * the context's endpoint allowlist are queried.
- */
 export async function containingContainer(
   ctx: ResolvedContext,
   resourceIri: string

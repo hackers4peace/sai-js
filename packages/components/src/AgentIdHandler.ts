@@ -90,11 +90,6 @@ export class AgentIdHandler extends OperationHttpHandler {
         const link = `<${info.agent}>; anchor="${info.registration}"; rel="${INTEROP.registeredAgent}"`
         addHeader(response, 'Link', link)
 
-        // phase-2 org context: an admin of the org gets a second link exposing
-        // the org's RegistrySet IRI (only when requesting a doc that is not
-        // their own — the social-agent branch above). The header is
-        // evaluated against request credentials, so the admin-only link stays
-        // private while the body remains public.
         if (!isOwner) {
           const adminGrantIris = getAdminGrantIris(registration as SocialAgentRegistrationData)
           if (adminGrantIris.length > 0) {

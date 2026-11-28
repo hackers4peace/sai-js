@@ -7,17 +7,6 @@ const ACCOUNT_COOKIE_EXPIRATION = DataFactory.namedNode(
   'urn:npm:solid:community-server:http:accountCookieExpiration'
 )
 
-/**
- * Writes the account cookie as `SameSite=None; Secure`.
- *
- * A unified deployment can serve the authorization UI from another site than
- * the auth service (`https://ui.auth` and `https://auth` in the Dagger stack).
- * The UI then reaches `/.sai/api` and the `.account` interaction API with
- * cross-site requests, which neither store nor send a `SameSite=Lax` cookie.
- * Every SAI deployment is HTTPS, so `Secure` is always valid.
- *
- * Replaces CSS's `CookieMetadataWriter`, which hardcodes `SameSite=Lax`.
- */
 export class AccountCookieMetadataWriter extends MetadataWriter {
   public constructor(private readonly cookieName: string) {
     super()

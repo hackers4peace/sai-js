@@ -15,7 +15,6 @@ import {
 
 import type { SessionManager } from './SessionManager.js'
 
-/** The request-to-be, before the owner mints its real id. */
 export type NeedBasedAccessRequestInput = Omit<EmbeddedNeedBasedAccessRequest, 'id'>
 
 export function values(value: unknown): Array<string> {
@@ -33,7 +32,6 @@ function record(value: unknown): Record<string, unknown> | undefined {
     : undefined
 }
 
-/** Normalize the compact action terms the frozen payload may carry. */
 const ACTION_ALIASES: Record<string, string> = {
   read: ACCESS_ACTIONS.read,
   modify: ACCESS_ACTIONS.modify,
@@ -49,7 +47,6 @@ const ACTION_ALIASES: Record<string, string> = {
 
 const KNOWN_ACTIONS = new Set<string>(Object.values(ACCESS_ACTIONS))
 
-/** Normalize and validate the access actions of one or more permissions. */
 export function accessModes(value: unknown): Array<string> {
   const actions = values(value)
   if (actions.length === 0) {
@@ -65,10 +62,6 @@ export function accessModes(value: unknown): Array<string> {
   return [...new Set(modes)]
 }
 
-/**
- * Match a target type by its compact term, prefixed term, or full IRI. The
- * LWS/source payloads mix `Asset`, `odrl:Asset`, and the ODRL IRI.
- */
 export function targetHasType(types: ReadonlyArray<string>, term: string, iri: string): boolean {
   return types.some(
     (value) =>
@@ -111,7 +104,6 @@ function permissionsOf(policy: Record<string, unknown>): Array<Record<string, un
   })
 }
 
-/** ODRL constraints have no SAI needs representation yet. */
 function rejectConstraints(
   policy: Record<string, unknown>,
   permissions: ReadonlyArray<Record<string, unknown>>
@@ -309,10 +301,6 @@ function parsePolicy(
   }
 }
 
-/**
- * Narrow a request body to the frozen ODRL needs request:
- * `AccessRequest` + `NeedBasedAccessRequest` with ODRL `access[]` policies.
- */
 export function isOdrlNeedBasedAccessRequest(value: unknown): value is Record<string, unknown> {
   if (typeof value !== 'object' || value === null) {
     return false
@@ -324,13 +312,6 @@ export function isOdrlNeedBasedAccessRequest(value: unknown): value is Record<st
   )
 }
 
-/**
- * Map the frozen needs request policies back to the embedded need-group
- * representation the owner-side activity and workflow materialize. Need IDs,
- * shape trees, requested instances/registrations, and inherited children ride
- * the ODRL policies; the wire does not carry envelope-level
- * `grantee`/`grantedBy`/`dataOwner`.
- */
 export function needBasedAccessRequestFromOdrl(
   message: Record<string, unknown>,
   requesterWebId: string,
@@ -388,18 +369,9 @@ export function needBasedAccessRequestFromOdrl(
 }
 
 export interface AcceptNeedBasedAccessRequestOptions {
-  /** LWS requires a `Location` header on a successful request POST. */
   location?: boolean
 }
 
-/**
- * Accept an embedded need-based access request: validate the self-request and
- * owner registration, pre-mint the request id in the OWNER's
- * `AccessRequestRegistry`, write the `NeedBasedAccessRequestReceived`
- * activity, and return the empty `202` the frozen contract requires.
- *
- * `expectedDataOwner` is the owner encoded in the owner-scoped endpoint.
- */
 export async function acceptNeedBasedAccessRequest(
   sessionManager: SessionManager,
   message: NeedBasedAccessRequestInput,
@@ -407,26 +379,17 @@ export async function acceptNeedBasedAccessRequest(
   expectedDataOwner?: string,
   options: AcceptNeedBasedAccessRequestOptions = {}
 ): Promise<ResponseDescription> {
-  // the client-is-requester's-UAS check ran in the handler (403);
-  // self-requests only — grantee === grantedBy === the authenticated agent
   if (message.grantedBy !== message.grantee || message.grantedBy !== requesterWebId) {
     throw new BadRequestHttpError('invalid grantedBy/grantee')
   }
   if (expectedDataOwner && message.dataOwner !== expectedDataOwner) {
     throw new BadRequestHttpError('invalid dataOwner')
   }
-  // the requester must be registered with the data owner (403)
   const sai = await sessionManager.getSession(message.dataOwner)
   const registration = await sai.findSocialAgentRegistration(requesterWebId)
   if (!registration) {
     throw new ForbiddenHttpError('agent is not registered with the data owner')
   }
-  // the received half (authorization-granting.md §6.2): pre-mint the
-  // request id in the OWNER's AccessRequestRegistry and write the
-  // `NeedBasedAccessRequestReceived` activity (real-id embedded projection
-  // at the minted id, `target` = the registry) — the owner-side workflow
-  // PUTs the AccessRequest resource there (find-first idempotent). The 202
-  // is sent IMMEDIATELY — it awaits nothing beyond the activity write.
   const requestRegistry = sai.registrySet.hasAccessRequestRegistry
   if (!requestRegistry) {
     throw new Error('access-request registry not found in registry set')

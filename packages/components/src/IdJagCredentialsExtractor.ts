@@ -7,19 +7,6 @@ import {
 
 import { ID_JAG_TOKEN_TYPE } from './IdJagIssuer.js'
 
-/**
- * Extracts the agent's credentials from a `.sai` request authenticated with an
- * ID-JAG.
- *
- * The ID-JAG travels as a plain Bearer token: DPoP is only used at the first
- * exchange that mints it, not on `.sai` requests. The audience is checked by
- * the verifier against the auth service's base URL prefix (one-time interaction
- * URLs and target UAS base URLs), while the request itself never has to match
- * the exact URL.
- *
- * A request without a Bearer token is left to the `PublicCredentialsExtractor`
- * fallback, so anonymous agent discovery keeps working.
- */
 export class IdJagCredentialsExtractor extends CredentialsExtractorBase {
   public constructor(
     private readonly verifier: SubjectTokenVerifier,

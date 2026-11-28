@@ -23,21 +23,14 @@ const GRANT_SCOPES = new Set<string>([
 ])
 
 export interface VerifiedAccessClaim {
-  /** The compact JSON-LD policies exactly as they go into the token. */
   access: Array<unknown>
-  /** The JSON-LD context of {@link access}. */
   context: string
-  /** The single storage every target of the claim is bound to. */
   storage: string
-  /** Legacy `odrl:assigner` values; ID-JAG claims no longer carry one. */
   assigners: Array<string>
-  /** Every `odrl:assignee` of the claim (the token subject for an ID-JAG). */
   assignees: Array<string>
 }
 
-/** Options for {@link verifyAccessClaim}. */
 export interface VerifyAccessClaimOptions {
-  /** Expected assignee; an ID-JAG passes its `sub` here. */
   assignee?: string
 }
 
@@ -61,20 +54,6 @@ function iriValues(store: Store, subject: Term, predicate: string, what: string)
   return values.map((term) => term.value)
 }
 
-/**
- * Verifies the ODRL `access` claim of an ID-JAG / access token.
- *
- * Only the `access` subtree is expanded as JSON-LD — the surrounding JWT
- * payload contains OAuth claims that are not RDF terms. The context has to be
- * the bundled {@link ODRL_ID_JAG_CONTEXT}, so verification never fetches a
- * remote context, and the claim has to describe exactly one storage: an
- * ID-JAG is valid for one storage and carries no `resource` claim.
- *
- * @param access - Compact JSON-LD ODRL policies.
- * @param context - Top-level `@context` claim of the token.
- * @param expectedStorage - The storage a RAS is trading the grant for, when known.
- * @param options - Expected assignee, if the claim is bound to a token subject.
- */
 export async function verifyAccessClaim(
   access: unknown,
   context: unknown,
@@ -115,8 +94,6 @@ export async function verifyAccessClaim(
   const assignees = new Set<string>()
   const targets = new Set<string>()
   for (const permission of permissions) {
-    // `odrl:assigner` is no longer part of an ID-JAG claim. Keep accepting it
-    // on legacy claims, but never require it here.
     const permissionAssigners = store.getObjects(permission, namedNode(ODRL.assigner), null)
     if (permissionAssigners.length > 1) {
       badRequest('odrl:assigner needs at most one IRI value.')
@@ -151,13 +128,9 @@ export async function verifyAccessClaim(
     const types = new Set(
       store.getObjects(namedNode(target), namedNode(RDF.type), null).map((term) => term.value)
     )
-    // Every target is scoped to a shape tree, including the AllFromAgent
-    // party target; a shape-tree target names it as its source instead.
     if (!types.has(SHAPETREES.ShapeTree)) {
       oneIri(store, namedNode(target), INTEROP.registeredShapeTree, 'interop:registeredShapeTree')
     }
-    // A selected instance target names its registration explicitly;
-    // AssetCollection + DataRegistration targets use the source.
     if (types.has(ODRL.Asset)) {
       oneIri(store, namedNode(target), INTEROP.hasDataRegistration, 'interop:hasDataRegistration')
     }
@@ -179,7 +152,6 @@ export async function verifyAccessClaim(
   }
 }
 
-/** Fields that identify the hidden delegation edge rather than the permission. */
 const freshId = (): string => `urn:uuid:${crypto.randomUUID()}`
 
 const HIDDEN_CLAIM_FIELDS = new Set([
@@ -191,11 +163,6 @@ const HIDDEN_CLAIM_FIELDS = new Set([
   'hasInheritingGrant',
 ])
 
-/**
- * Remove grant/node identifiers and hidden claim fields from a claim subtree.
- * Used by the impersonation hop: the final token must not expose the hidden
- * delegatee or resolvable grant references.
- */
 function sanitizeClaimNode(value: unknown): unknown {
   if (Array.isArray(value)) {
     return value.map(sanitizeClaimNode)
@@ -228,12 +195,6 @@ function cloneClaimNode(value: unknown): unknown {
   )
 }
 
-/**
- * Remove every `assigner` and make the claim assigned to `assignee`, keeping
- * the grant/node identifiers. Used for the first ID-JAG, where the claim is
- * still the grant-derived policy but the wire shape must not expose an
- * assigner.
- */
 export function setAccessClaimAssignee(access: Array<unknown>, assignee: string): Array<unknown> {
   return access.map((raw) => {
     const policy = cloneClaimNode(raw) as Record<string, unknown>
@@ -251,17 +212,7 @@ export function setAccessClaimAssignee(access: Array<unknown>, assignee: string)
   })
 }
 
-/**
- * Re-issue an ODRL access claim under the visible subject: the claim has no
- * `assigner` and its `assignee` is the outgoing token subject. Permission,
- * target, action, and scope stay unchanged. External grant ids and any `act`
- * chain are dropped; internal parent/child links between claim policies are
- * remapped to the fresh policy ids (C2 strict hiding).
- */
 export function rewriteAccessClaim(access: Array<unknown>, assignee: string): Array<unknown> {
-  // Parent/child links inside the claim reference the parent policy's local
-  // id/uid. Allocate the fresh ids first so a child can be remapped to its
-  // parent without exposing the hidden grant IRIs.
   const entries = access.map((raw) => {
     const policy = raw as Record<string, unknown>
     const inherited = Array.isArray(policy.inheritsFromGrant)
@@ -289,9 +240,6 @@ export function rewriteAccessClaim(access: Array<unknown>, assignee: string): Ar
 
   return entries.map(({ raw, newId, inherited }) => {
     const policy = sanitizeClaimNode(raw) as Record<string, unknown>
-    // Keep the policy-level convenience target/action out of the re-issued
-    // claim; the permission is the graph the policy engine evaluates. Fresh
-    // ids replace the hidden grant ids (targets must stay IRI nodes).
     delete policy.target
     delete policy.action
     delete policy.assigner

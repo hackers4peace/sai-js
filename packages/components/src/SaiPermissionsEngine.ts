@@ -39,16 +39,13 @@ enum TargetType {
   Resource = 'Resource',
 }
 
-/** The token-carried credential fields of the LWS access-claim profile. */
 type AccessClaimCredentials = Credentials & {
   access?: unknown
   accessContext?: string
   storage?: string
-  /** Storage authority minted by this server's exchange (`owner`/`admin`). */
   scope?: Array<string>
 }
 
-/** The grant identity a registry lookup matches; public grants use ACP's public actors. */
 interface GrantIdentity {
   agent: string
   client: string
@@ -72,27 +69,17 @@ export class SaiPermissionsEngine implements PolicyEngine {
     private readonly endpointStore: PodEndpointStore
   ) {}
 
-  /** The dataset that holds the resource's own graph (data pod). */
   private async resolvePodEndpoint(resourceId: string): Promise<string | undefined> {
     let podUrl: string
     try {
       podUrl = (await this.storageStrategy.getStorageIdentifier({ path: resourceId })).path
     } catch {
-      // not under any pod — no data pod to query
       return undefined
     }
     const record = await this.endpointStore.findSparqlByPodUrl(podUrl)
     return record?.endpoint
   }
-  /**
-   * Returns the granted and denied permissions for the given input.
-   *
-   * @param target - Identifier of the targeted resource.
-   * @param credentials - Credentials identifying who or what is trying to access the target resource.
-   */
   async getPermissions(target: string, credentials: Credentials): Promise<PermissionMap> {
-    // A claim always wins over a scope: an owner/admin who presents a narrower
-    // claim gets exactly that claim, never the broad scope.
     const claimData = await this.findAccessClaimData(target, credentials)
     if (claimData !== undefined) {
       return this.getClaimPermissions(target, credentials, claimData)
@@ -107,26 +94,17 @@ export class SaiPermissionsEngine implements PolicyEngine {
     if (scope.has('owner')) {
       return this.permissionMap(Object.values(ACCESS_ACTIONS))
     }
-    // Admin access is read-only; writing needs a normal access claim.
     if (scope.has('admin')) {
       return this.permissionMap([ACCESS_ACTIONS.read])
     }
-    // Claimless, scopeless tokens are never issued for a data storage. Deny
-    // rather than falling back to registry or public matching (D10/D22).
     return this.permissionMap([])
   }
 
-  /**
-   * Public grants are credential-independent (D24) and read-only. They are
-   * evaluated in `PublicPermissionReader`, never as a fallback for a claim or a
-   * scope.
-   */
   async getPublicPermissions(target: string): Promise<PermissionMap> {
     let data: Awaited<ReturnType<SaiAuthorizationManager['getAuthorizationData']>>
     try {
       data = await this.manager.getAuthorizationData(target)
     } catch (error: unknown) {
-      // Fail closed on a registry-store outage.
       this.logger.warn(`could not read public grants for ${target}: ${(error as Error).message}`)
       return this.permissionMap([])
     }
@@ -139,17 +117,11 @@ export class SaiPermissionsEngine implements PolicyEngine {
     )
   }
 
-  /**
-   * Only granted modes are reported. A `false` would be an explicit denial in
-   * `UnionPermissionReader` and would veto the credential-independent public
-   * reader; an absent mode is denied by the LDP authorization by default.
-   */
   private permissionMap(rawModes: Array<string>): PermissionMap {
     const modes = new Set(rawModes.map((mode) => asAccessModeTerm(mode) ?? mode))
     const permissions: PermissionMap = {}
     if (modes.has(CONTEXT.create)) {
       permissions[PERMISSIONS.Create] = true
-      // LDP POST on a container asks for Append, which is separate from Create.
       permissions[PERMISSIONS.Append] = true
     }
     if (modes.has(CONTEXT.read)) {
@@ -164,13 +136,6 @@ export class SaiPermissionsEngine implements PolicyEngine {
     return permissions
   }
 
-  /**
-   * The token-carried ODRL claim, converted to the same `lws:access` graph the
-   * registry path evaluates. Returns `undefined` when the credentials have no
-   * claim, and an empty graph when the claim is malformed or for another
-   * storage — a token with an `access` claim never falls back to broad registry
-   * matching (D10).
-   */
   private async findAccessClaimData(
     target: string,
     credentials: Credentials
@@ -194,12 +159,6 @@ export class SaiPermissionsEngine implements PolicyEngine {
         return []
       }
 
-      // The registry evaluator looks up policies through an `lws:access` edge;
-      // the token claim is just the policy graph. Give every policy its own
-      // synthetic grant root so a match reads only that policy's actions, and
-      // mirror `inheritsFromGrant` onto the root for `findInheritedModes`.
-      // Claim-internal parent references point at policy ids; remap them to the
-      // parent policy's synthetic root so inheritance stays in the claim graph.
       const claimPolicies = [...store.getSubjects(namedNode(ODRL.permission), null, null)]
       const rootByPolicy = new Map<string, string>()
       claimPolicies.forEach((policy, index) => {
@@ -229,13 +188,6 @@ export class SaiPermissionsEngine implements PolicyEngine {
     }
   }
 
-  /**
-   * Claim evaluation: the access token was issued by this server's AS after
-   * verifying the ID-JAG, so the claim is the only authority. Identity fields
-   * are not re-matched here; target/scope/action are checked, including
-   * inheritance among policies carried by the token. No admin grant, registry
-   * fallback, or public fallback applies.
-   */
   private async getClaimPermissions(
     target: string,
     credentials: Credentials,
@@ -246,7 +198,6 @@ export class SaiPermissionsEngine implements PolicyEngine {
     )
   }
 
-  /** Evaluate one grant graph (a token claim or a public registry grant). */
   private async evaluateTarget(
     target: string,
     data: Array<Quad>,
@@ -260,11 +211,6 @@ export class SaiPermissionsEngine implements PolicyEngine {
         modes = await this.findRegistrationModes(data, target, identity)
         break
       case TargetType.Registration: {
-        // An Inherited grant covers its registration too: creating a new
-        // member (POST to the registration container) happens *before* the
-        // parent instance links it, so the parent-instance gate of
-        // `findInheritedModes` can not apply here — the grant's access modes
-        // on the registration are what authorizes the append.
         const inheritedGrant = await this.findGrant(data, target, INTEROP.Inherited, identity)
         modes = [
           ...new Set([
@@ -295,10 +241,6 @@ export class SaiPermissionsEngine implements PolicyEngine {
     return this.permissionMap(modes)
   }
 
-  /**
-   * Returns the granted and denied permissions for the given input.
-   * This also generates a report describing why permissions were granted or denied.
-   */
   getPermissionsWithReport(): Promise<PermissionReport> {
     throw new Error('do not use')
   }
@@ -321,7 +263,6 @@ export class SaiPermissionsEngine implements PolicyEngine {
       .filter((item): item is NonNullable<typeof item> => Boolean(item))
   }
 
-  // Inherited is the same as AllFromRegistry here
   async findGrant(
     data: Array<Quad>,
     id: string,
@@ -364,7 +305,6 @@ export class SaiPermissionsEngine implements PolicyEngine {
       sources: [store],
     })
     const grantBindings = await grantBindingsStream.toArray()
-    // TODO: handle multiple valid grants
     return grantBindings[0]?.get('s')?.value
   }
 
@@ -410,7 +350,6 @@ export class SaiPermissionsEngine implements PolicyEngine {
     if (!parentGrantId) {
       throw new Error(`parent not found for Inherited grant: ${grantId}`)
     }
-    // TODO: consider multi parent, and parents of different types
     const parentResourceId = await this.findParentResource(data, grantId, parentGrantId, resourceId)
     if (!parentResourceId) {
       return []
@@ -477,7 +416,6 @@ export class SaiPermissionsEngine implements PolicyEngine {
     const childTarget = await this.findGrantTarget(data, childGrantId)
     const parentShapeTreeId = parentTarget.shapeTree
     const childShapeTreeId = childTarget.shapeTree
-    // A missing shape tree is a malformed grant, not a reason to throw a 500.
     if (!parentShapeTreeId || !childShapeTreeId) {
       return undefined
     }
@@ -503,18 +441,14 @@ export class SaiPermissionsEngine implements PolicyEngine {
         `
     )
     const results = await arrayifyStream<IBindings>(bindingsStream)
-    // TODO: ensure only in proper registration
     const parentId = results[0]?.['s'].value
     if (!parentId) {
       return undefined
     }
-    // check if in parent registration: selected Asset targets name it
-    // explicitly, collection targets use the registration as their source
     const parentRegistrationId = parentTarget.registration ?? parentTarget.source
     if (!parentRegistrationId) {
       return undefined
     }
-    // TODO: not needed if query only in proper registration
     const actualParent = await this.getRegistrationId(parentId)
     if (!actualParent || actualParent !== parentRegistrationId) {
       return undefined
@@ -522,17 +456,10 @@ export class SaiPermissionsEngine implements PolicyEngine {
     return parentId
   }
 
-  /**
-   * The registration that contains a data instance, from the data pod's
-   * `lws:partOf` metadata. Flat storage does not encode containment in the URI
-   * path, and hierarchical pods are out of scope: an unavailable parent means
-   * deny, never a path guess.
-   */
   private async getRegistrationId(id: string): Promise<string | undefined> {
     return this.getParentFromStore(id)
   }
 
-  /** Reads `lws:partOf` from the target's metadata graph in its data pod. */
   private async getParentFromStore(id: string): Promise<string | undefined> {
     const endpoint = await this.resolvePodEndpoint(id)
     if (!endpoint) {
@@ -547,7 +474,6 @@ export class SaiPermissionsEngine implements PolicyEngine {
     return bindings[0]?.parent.value
   }
 
-  /** The RDF types of a resource, read from its data pod. */
   private async getResourceTypes(id: string): Promise<Array<string>> {
     const endpoint = await this.resolvePodEndpoint(id)
     if (!endpoint) {
@@ -571,8 +497,6 @@ export class SaiPermissionsEngine implements PolicyEngine {
     if (types.includes(INTEROP.DataRegistration)) {
       return TargetType.Registration
     }
-    // Flat storage: the registration is the `lws:partOf` parent, not the path
-    // parent. Registry members are flat too, so containment is metadata-only.
     const parent = await this.getParentFromStore(id)
     if (parent === storage) {
       return TargetType.Registration
@@ -583,8 +507,6 @@ export class SaiPermissionsEngine implements PolicyEngine {
         return TargetType.Resource
       }
     }
-    // Unknown or auxiliary resource (e.g. `.lws/...`): return Resource so the
-    // permission check denies instead of throwing.
     return TargetType.Resource
   }
 }

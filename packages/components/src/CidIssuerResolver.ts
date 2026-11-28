@@ -11,10 +11,8 @@ import type { JWTVerifyGetKey } from 'jose'
 import { createRemoteJWKSet } from 'jose'
 import type { Quad } from 'n3'
 
-/** The CID 1.0 service terms used by controlled identifier documents. */
 const CID_SERVICE = 'https://www.w3.org/ns/cid/v1#service'
 const CID_SERVICE_ENDPOINT = 'https://www.w3.org/ns/cid/v1#serviceEndpoint'
-/** The DID service terms used by the SAI id service's derived CID document. */
 const DID_SERVICE = 'https://www.w3.org/ns/did#service'
 const DID_SERVICE_ENDPOINT = 'https://www.w3.org/ns/did#serviceEndpoint'
 const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type'
@@ -31,26 +29,10 @@ function sameIssuer(first: string, second: string): boolean {
 }
 
 export interface CidIssuerResolverArgs {
-  /** Parses RDF controlled identifier documents (Turtle, JSON-LD, …). */
   converter: RepresentationConverter
-  /** Underlying fetch, injectable for tests. */
   fetch?: WhatwgFetch
 }
 
-/**
- * Resolves the trust chain of a federated ID-JAG issuer through the subject's
- * LWS Controlled Identifier document:
- *
- * 1. dereference `sub`;
- * 2. require the document `id` to equal `sub`;
- * 3. find a service with type `https://www.w3.org/ns/lws#OpenIdProvider`;
- * 4. require its endpoint to designate `iss`;
- * 5. find the issuer's JWKS (OIDC discovery, with the LWS metadata as fallback).
- *
- * There is deliberately no `solid:oidcIssuer` fallback: SAI does not add
- * WebID or Solid-OIDC support to the SAI path. Any missing or malformed
- * document/JWKS fails closed.
- */
 export class CidIssuerResolver {
   private readonly converter: RepresentationConverter
   private readonly fetch: WhatwgFetch
@@ -78,9 +60,6 @@ export class CidIssuerResolver {
 
     const contentType = response.headers.get('content-type') ?? ''
     const body = await response.text()
-    // Compact CID documents are `application/cid` (or plain JSON); JSON-LD
-    // profiles and Turtle go through RDF parsing. The id service prefers
-    // `application/ld+json` when it is offered, so this distinction matters.
     const isCompactJson =
       contentType.includes('application/cid') ||
       (contentType.includes('json') && !contentType.includes('ld+json'))
@@ -158,11 +137,6 @@ export class CidIssuerResolver {
     })
   }
 
-  /**
-   * Finds the keys of the issuer. OpenID Connect Discovery is the LWS
-   * OpenID Provider suite's key discovery mechanism; the LWS authorization
-   * server metadata is a fallback for LWS-only issuers.
-   */
   public async getKeySet(issuer: string): Promise<JWTVerifyGetKey> {
     const cached = this.keySets.get(issuer)
     if (cached) {
@@ -178,42 +152,64 @@ export class CidIssuerResolver {
   private async discoverJwksUri(issuer: string): Promise<string> {
     const base = trimTrailingSlashes(issuer)
 
-    try {
-      const response = await this.fetch(`${base}/.well-known/openid-configuration`, {
+    const openidJwksUri: string | undefined = await this.fetch(
+      `${base}/.well-known/openid-configuration`,
+      {
         headers: { accept: 'application/json' },
-      })
-      if (response.ok) {
-        const configuration = (await response.json()) as unknown
-        if (
-          isJsonObject(configuration) &&
-          typeof configuration.issuer === 'string' &&
-          sameIssuer(configuration.issuer, issuer) &&
-          typeof configuration.jwks_uri === 'string'
-        ) {
-          return configuration.jwks_uri
-        }
       }
-    } catch {
-      // Fall through to the LWS metadata.
+    )
+      .then(async (response): Promise<string | undefined> => {
+        if (!response.ok) {
+          return undefined
+        }
+        const configuration = (await response.json()) as unknown
+        if (!isJsonObject(configuration)) {
+          return undefined
+        }
+        const configurationIssuer: unknown = configuration.issuer
+        const jwksUri: unknown = configuration.jwks_uri
+        if (
+          typeof configurationIssuer === 'string' &&
+          sameIssuer(configurationIssuer, issuer) &&
+          typeof jwksUri === 'string'
+        ) {
+          return jwksUri
+        }
+        return undefined
+      })
+      .catch(() => undefined)
+    if (openidJwksUri) {
+      return openidJwksUri
     }
 
-    try {
-      const response = await this.fetch(`${base}/.well-known/lws-configuration`, {
+    const lwsJwksUri: string | undefined = await this.fetch(
+      `${base}/.well-known/lws-configuration`,
+      {
         headers: { accept: 'application/json' },
-      })
-      if (response.ok) {
-        const metadata = (await response.json()) as unknown
-        if (
-          isJsonObject(metadata) &&
-          typeof metadata.issuer === 'string' &&
-          sameIssuer(metadata.issuer, issuer) &&
-          typeof metadata.jwks_uri === 'string'
-        ) {
-          return metadata.jwks_uri
-        }
       }
-    } catch {
-      // Fail closed below.
+    )
+      .then(async (response): Promise<string | undefined> => {
+        if (!response.ok) {
+          return undefined
+        }
+        const metadata = (await response.json()) as unknown
+        if (!isJsonObject(metadata)) {
+          return undefined
+        }
+        const metadataIssuer: unknown = metadata.issuer
+        const jwksUri: unknown = metadata.jwks_uri
+        if (
+          typeof metadataIssuer === 'string' &&
+          sameIssuer(metadataIssuer, issuer) &&
+          typeof jwksUri === 'string'
+        ) {
+          return jwksUri
+        }
+        return undefined
+      })
+      .catch(() => undefined)
+    if (lwsJwksUri) {
+      return lwsJwksUri
     }
 
     throw new BadRequestHttpError(`Unable to discover the keys of ${issuer}.`)

@@ -16,16 +16,6 @@ import { Temporal } from './temporal/client.js'
 import { WEBHOOK_DELIVERY_TASK_QUEUE } from './temporal/queues.js'
 import { deliverWebhook } from './temporal/workflows/webhook-delivery.js'
 
-/**
- * Webhook emitter that hands each notification to the `webhook-delivery`
- * Temporal queue. If the enqueue fails, it falls back to the direct POST that
- * CSS's stock emitter performs.
- *
- * The webhook handlers use `sendTo` as a capability URL and do not verify the
- * DPoP token that CSS's `WebhookEmitter` sends. This emitter therefore sends
- * no `Authorization` or `DPoP` headers. Add them here if a receiver starts
- * verifying the sender.
- */
 export class DurableWebhookEmitter extends NotificationEmitter {
   protected readonly logger = getLoggerFor(this)
   private readonly temporal = new Temporal()

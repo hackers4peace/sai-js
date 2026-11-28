@@ -25,11 +25,6 @@ import { createSelfIssuedCredentialWithJwk } from './util/selfIssuedCredential.j
 import { agentId, registryId } from './util/uriTemplates.js'
 import { isSaiUrl, isWithinBaseUrl, saiAudience } from './util/url.js'
 
-/**
- * Shared lazy endpoint store for contexts without config injection (the worker
- * and the test harness `buildSessionManager()`). Built once so the many
- * `buildSessionManager()` call sites don't each open a Postgres pool.
- */
 let sharedEndpointStorePromise: Promise<PodEndpointStore> | undefined
 
 export function getSharedEndpointStore(): Promise<PodEndpointStore> {
@@ -48,9 +43,7 @@ export function getSharedEndpointStore(): Promise<PodEndpointStore> {
 
 export class SessionManager {
   private endpointStore?: PodEndpointStore
-  /** Cached impersonation fetch per (admin, organization, peer storage). */
   private readonly impersonationFetches = new Map<string, Promise<WhatwgFetch>>()
-  /** Cached storage-scoped fetch per (agent, storage). */
   private readonly storageFetches = new Map<string, Promise<WhatwgFetch>>()
 
   public constructor(
@@ -63,19 +56,10 @@ export class SessionManager {
     this.endpointStore = endpointStore
   }
 
-  /**
-   * The endpoint registry is injected by the CSS config on the auth server. In
-   * the worker and the test harness `buildSessionManager()` constructs the
-   * manager without one, so fall back to the shared lazy store (and the env-var
-   * endpoint if even that is unavailable).
-   */
   private async resolveEndpointStore(): Promise<PodEndpointStore | undefined> {
     if (this.endpointStore) {
       return this.endpointStore
     }
-    // Worker/test: the lazy shared store is unavailable when postgres is not
-    // configured — that is the only tolerated failure. A query against an
-    // available store must surface instead of silently falling back.
     try {
       return await getSharedEndpointStore()
     } catch {
@@ -91,18 +75,10 @@ export class SessionManager {
       subject: webid,
       clientId: agentId(webid),
       jwkGenerator: this.jwkGenerator,
-      // `expiration` is in minutes, the token lifetime in seconds.
       lifetime: this.expiration * 60,
     })
   }
 
-  /**
-   * A fetch for one storage that presents the agent's own credential, minting
-   * `scope: owner` (the owner) or `scope: admin` (a DataRegistry admin) at that
-   * storage. Used for the org context's **own** pods: the admin's own token is
-   * read-only there, unlike an in-process org session, which the storage AS
-   * would treat as the owner (`scope: owner`, all modes).
-   */
   public async storageFetch(webid: string, storage: string): Promise<WhatwgFetch> {
     const key = `${webid}\n${storage}`
     const cached = this.storageFetches.get(key)
@@ -118,22 +94,6 @@ export class SessionManager {
     return created
   }
 
-  /**
-   * Read-only admin impersonation of an organization for one peer storage
-   * (org context). Both token hops happen here, server-side:
-   *
-   * 1. the admin's own UAS mints an identity-only ID-JAG for the organization's
-   *    UAS, with the admin-impersonation `scope` and the peer storage as
-   *    `resource`;
-   * 2. the organization's UAS checks the admin grant, derives the
-   *    organization's claim for that storage, narrows it to `read`, and issues
-   *    an ID-JAG as the organization;
-   * 3. the storage's authorization server trades that ID-JAG for an access
-   *    token (through `createLwsFetch`, which caches it and retries a `401`).
-   *
-   * The admin is dropped at hop 2: neither the organization's ID-JAG nor the
-   * access token names the admin, and neither reaches the caller's UI.
-   */
   public async impersonationFetch(
     adminWebId: string,
     orgWebId: string,
@@ -152,9 +112,6 @@ export class SessionManager {
       const adminTokenEndpoint = await this.uasTokenEndpoint(this.baseUrl)
       const organizationTokenEndpoint = await this.uasTokenEndpoint(organizationUas)
 
-      // Hop 1: the admin's own UAS mints an identity-only ID-JAG for the
-      // organization's UAS. No scope here — the request scope is only
-      // meaningful at the organization's UAS (hop 2).
       const idJag = await requestIdJag({
         uas: this.baseUrl,
         tokenEndpoint: adminTokenEndpoint,
@@ -165,8 +122,6 @@ export class SessionManager {
         clientId,
         dpopKeyPair: credential.dpopKeyPair,
       })
-      // Hop 2: the organization's UAS checks the admin grant, derives the
-      // organization's claim for this storage and narrows it to `read`.
       const impersonated = await requestIdJag({
         uas: organizationUas,
         tokenEndpoint: organizationTokenEndpoint,
@@ -190,7 +145,6 @@ export class SessionManager {
     return created
   }
 
-  /** The token endpoint an LWS authorization server advertises in its metadata. */
   private async uasTokenEndpoint(uas: string): Promise<string> {
     const metadata = await fetchLwsAuthorizationServerMetadata(uas, fetch)
     if (!metadata) {
@@ -199,7 +153,6 @@ export class SessionManager {
     return metadata.tokenEndpoint
   }
 
-  /** The organization's own UAS origin (its authorization agent's origin). */
   private async organizationUas(orgWebId: string): Promise<string> {
     const agent = await discoverAuthorizationAgent(orgWebId, fetch).catch(() => undefined)
     return agent ? `${new URL(agent).origin}/` : this.baseUrl
@@ -208,10 +161,6 @@ export class SessionManager {
   public async getSession(webid: string, registrySetId?: string): Promise<AuthorizationAgent> {
     const credential = await this.buildCredential(webid)
 
-    // per-pod endpoint registry (openwiki/architecture/storage-isolation.md): the
-    // owner's records from the internal account storage are the session's
-    // endpoint allowlist; the registry pod URL is the registry-set IRI. There
-    // is no shared/default endpoint — a missing registry record fails closed.
     const registryPodUrl = registrySetId ?? registryId(webid)
     const store = await this.resolveEndpointStore()
     const records: Array<SparqlEndpointRecord> = store ? await store.findSparqlByWebId(webid) : []
@@ -223,13 +172,6 @@ export class SessionManager {
       throw new Error(`no registry-pod SPARQL endpoint for ${webid} (${registryPodUrl})`)
     }
 
-    // `.sai` requests are authenticated with an ID-JAG (D34); data and
-    // registry storages accept only ID-JAG subject tokens, so their requests go
-    // through the two-step LWS chain: the self-issued DPoP-bound access token
-    // becomes one ID-JAG per storage authorization server, and the storage
-    // exchanges it for a bearer access token (C6). The worker is the owner's
-    // own UAS, so a claimless data exchange can mint `scope: owner`; the
-    // registry exchange is claimless and authorized by ACP.
     const authorizationFetch = createIdJagFetch({ credential, audience: saiAudience })
     const lwsFetch = createLwsAuthFetch({
       credential,

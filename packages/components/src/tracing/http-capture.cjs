@@ -1,40 +1,9 @@
 'use strict'
 
-/**
- * Generic HTTP payload capture for traces: request/response bodies and parsed
- * JWKS, on top of the header capture the instrumentations already do.
- *
- * Opt-in (`OTEL_CAPTURE_BODIES=true`, set by the Dagger `--tempo-endpoint` run):
- * buffering payloads costs memory and bodies can carry credentials, so only a
- * collector we control should receive them.
- *
- * Both ends of the LWS chain are covered:
- *  - client: `globalThis.fetch` is wrapped, so every outgoing request body and
- *    incoming response body is recorded — including requests made inside
- *    third-party code (jose's JWKS fetch, oauth4webapi's token requests);
- *  - server: `ServerResponse` is patched, so responses of the CSS services are
- *    recorded without their handlers cooperating.
- *
- * Server-side *request* bodies are deliberately not captured: tapping
- * `IncomingMessage` means putting the stream in flowing mode, which would steal
- * data from the handler that is supposed to read it. The client-side span of the
- * same request carries that payload instead (same trace).
- *
- * Plain CommonJS with no dependencies: it is loaded by `preload.cjs` (`--require`,
- * CSS servers) and by the ESM bootstrap through `createRequire` (worker, /test),
- * i.e. from both module graphs.
- *
- * JWTs are redacted unless `OTEL_CAPTURE_RAW_TOKENS=true`; the cap keeps one
- * large payload from bloating a trace. `sai.jwks.*` carries the parsed key set
- * (public material only), so a trace shows *which* keys verified a token
- * without needing the raw document.
- */
-
 const CAPTURED = Symbol.for('sai.otel.httpCapture')
 const MAX_BODY_BYTES = 64 * 1024
 const JWT_PATTERN = /\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g
 
-/** Content types worth recording; anything else is skipped as binary or streamed. */
 function isCapturableContentType(contentType) {
   if (typeof contentType !== 'string' || contentType.length === 0) {
     return false
@@ -43,8 +12,6 @@ function isCapturableContentType(contentType) {
   if (value.includes('octet-stream')) {
     return false
   }
-  // Long-lived stream formats: cloning/buffering their body stalls the client
-  // fetch until the stream ends (notification streams never do).
   if (value.includes('x-ndjson') || value.includes('event-stream')) {
     return false
   }
@@ -167,7 +134,7 @@ function installFetchCapture(options) {
         }
       }
     } catch {
-      // body capture is best-effort
+      return response
     }
     return response
   }
@@ -186,7 +153,7 @@ function installServerResponseCapture(options) {
     try {
       captureResponseChunk(this, chunk)
     } catch {
-      // never break the response
+      return originals.write.call(this, chunk, ...rest)
     }
     return originals.write.call(this, chunk, ...rest)
   }
@@ -199,9 +166,6 @@ function installServerResponseCapture(options) {
         const { trace } = require('@opentelemetry/api')
         const span = trace.getActiveSpan()
         record(span, 'http.response.body', truncate(options.redact(state.body)))
-        // The verifier fetches a JWKS through jose, which captures `fetch` at
-        // import time and so bypasses the client wrapper above; the serving side
-        // still sees the document and can parse it here.
         const jwks = parseJwks(this.getHeader('content-type'), this.req && this.req.url, state.body)
         if (jwks) {
           record(span, 'sai.jwks.url', jwks.url)
@@ -210,16 +174,12 @@ function installServerResponseCapture(options) {
         }
       }
     } catch {
-      // never break the response
+      return originals.end.call(this, chunk, ...rest)
     }
     return originals.end.call(this, chunk, ...rest)
   }
 }
 
-/**
- * Installs the capture hooks once per process. Reads `OTEL_CAPTURE_BODIES` and
- * `OTEL_CAPTURE_RAW_TOKENS` (the latter disables redaction, local debugging only).
- */
 function installHttpCapture() {
   if (globalThis[CAPTURED]) {
     return

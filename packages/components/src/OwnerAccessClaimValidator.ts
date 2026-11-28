@@ -14,17 +14,6 @@ import type { SaiAuthorizationManager } from './SaiAuthorizationManager.js'
 // oxlint-disable-next-line typescript/unbound-method -- n3's DataFactory methods never read `this`
 const { namedNode } = DataFactory
 
-/**
- * Storage-AS claim check: the final ID-JAG claim must stay within a grant the
- * data owner issued for the requested storage. This is the exchange-time
- * counterpart of `SaiPermissionsEngine`'s registry path; it reuses the same
- * `SaiAuthorizationManager.getAuthorizationData` query instead of introducing
- * another grant lookup.
- *
- * Unlike the UAS validator, the owner does not validate a delegation edge. It
- * only closes the claim over its own source grant: a claim narrowed at any
- * upstream hop is valid as long as every policy is covered by the owner grant.
- */
 export class OwnerAccessClaimValidator implements AccessClaimValidator {
   public constructor(private readonly manager: SaiAuthorizationManager) {}
 
@@ -55,7 +44,7 @@ export class OwnerAccessClaimValidator implements AccessClaimValidator {
       try {
         grants.push(await Grant.fromJsonLd(doc, iri))
       } catch {
-        // an unframable graph is not a usable grant; keep evaluating the rest
+        continue
       }
     }
 

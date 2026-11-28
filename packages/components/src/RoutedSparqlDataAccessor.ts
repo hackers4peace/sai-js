@@ -18,20 +18,6 @@ import type {
 
 import type { PodEndpointStore } from './PodEndpointStore.js'
 
-/**
- * Routes LDP reads/writes to the SPARQL dataset of the resource's pod
- * (openwiki/architecture/storage-isolation.md).
- *
- * `StorageLocationStrategy.getStorageIdentifier` yields the pod base URL for
- * both server shapes: a subdomain pod on the data server, the first container
- * on the path-based registry server. The pod URL is the endpoint registry's
- * key, so a single `findSparqlByPodUrl` resolves the dataset. There is **no
- * shared/default endpoint**: an identifier with no storage (e.g. the root
- * container) or no endpoint record fails closed, so a storage outage or a
- * missing record can never silently widen the scope.
- *
- * Delegates to a cached {@link SparqlDataAccessor} per endpoint.
- */
 export class RoutedSparqlDataAccessor implements DataAccessor {
   private readonly accessors = new Map<string, SparqlDataAccessor>()
 
@@ -55,10 +41,6 @@ export class RoutedSparqlDataAccessor implements DataAccessor {
     try {
       podUrl = (await this.storageStrategy.getStorageIdentifier(identifier)).path
     } catch {
-      // Not under any pod (e.g. the server root, or an ancestor ACL/ACR read
-      // that walks up to it). This is not a storage misconfiguration, there
-      // simply is no such resource: surface it as 404 so authorization treats
-      // the root as having no ACL/ACR.
       throw new NotFoundHttpError()
     }
     const record = await this.endpointStore.findSparqlByPodUrl(podUrl)
@@ -68,10 +50,6 @@ export class RoutedSparqlDataAccessor implements DataAccessor {
     return record.endpoint
   }
 
-  /**
-   * Content-type gate, independent of the endpoint. Mirrors
-   * `SparqlDataAccessor.canHandle` without needing a resolved pod.
-   */
   public async canHandle(representation: Representation): Promise<void> {
     if (representation.binary || representation.metadata.contentType !== INTERNAL_QUADS) {
       throw new UnsupportedMediaTypeHttpError('Only Quad data is supported.')

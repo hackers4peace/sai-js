@@ -25,26 +25,6 @@ const ENDPOINT_PREFIX = '/.sai/grants/'
 
 type Credentials = Awaited<ReturnType<CredentialsExtractor['handleSafe']>>
 
-/**
- * Read-only owner-scoped access grant view:
- * `/.sai/grants/<base64url(owner)>`.
- *
- * The owner is the assigner/data owner whose grant registry is read. Mirrored
- * peer grants are not included:
- *
- * - authorization-agent/UAS clients see every grant in that registry where the
- *   authenticated user is the assignee or assigner;
- * - any other client sees only grants whose assignee is that client and whose
- *   assigner is the authenticated user.
- *
- * Only grants issued by the registry owner's agent are exposed. Delegated
- * grants in this registry remain visible even though their `target.owner` is a
- * peer.
- *
- * No POST/PUT/DELETE: grant creation and deletion remain owner-workflow
- * operations. A role grant is already materialized per member, so this handler
- * never expands roles.
- */
 export class AccessGrantHandler extends OperationHttpHandler {
   protected readonly logger = getLoggerFor(this)
 
@@ -77,8 +57,6 @@ export class AccessGrantHandler extends OperationHttpHandler {
     const grants = await getRegistryGrants(localSparqlTransport(sai.sparqlEndpoint), registry.id)
     const isUas = await this.isAuthorizationAgent(credentials)
     const visible = grants.filter((grant) => {
-      // Only grants issued by the registry owner. Never expose a
-      // peer-owned/mirrored grant through this view.
       if (grantAssigner(grant) !== owner) {
         return false
       }

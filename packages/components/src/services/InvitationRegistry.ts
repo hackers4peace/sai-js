@@ -27,19 +27,11 @@ function buildSocialAgentInvitation(
   return SocialAgentInvitation.make({
     id: IRI.make(socialAgentInvitation.id),
     capabilityUrl: socialAgentInvitation.capabilityUrl,
-    // the stored label is a language map — surface the plain string for the
-    // preferred language (untagged `@none` as the fallback)
     label: pickLanguage(socialAgentInvitation.label, lang) ?? '',
     note: socialAgentInvitation.note,
   })
 }
 
-/**
- * The context's social-agent invitations via SPARQL over the invitation
- * registry's server-managed `ldp:contains` listing (docs/sparql.md,
- * invitations candidate) — personal context reads the session's internal
- * endpoint, org context the org's `/sparql-admin` (`sparqlTransportFor`).
- */
 export async function getSocialAgentInvitations(ctx: ResolvedContext, lang: string) {
   const transport = sparqlTransportFor(ctx)
   const invitations: Array<ReturnType<typeof buildSocialAgentInvitation>> = []
@@ -52,14 +44,6 @@ export async function getSocialAgentInvitations(ctx: ResolvedContext, lang: stri
   return invitations
 }
 
-/**
- * Activity-first (see the OpenWiki `services/rpc-and-services.md`): the RPC only
- * mints the invitation id through the storage identifier strategy and writes
- * the `invitationCreated` activity — the `createInvitation` workflow creates
- * the invitation resource at the minted id and generates the capabilityUrl
- * there (unknowable before the workflow runs, so the pending ack echoes only
- * label/note + the minted id).
- */
 export async function createInvitation(
   ctx: ResolvedContext,
   base: { label: string; note?: string },
@@ -71,9 +55,6 @@ export async function createInvitation(
     throw new Error('activity registry not found in registry set')
   }
   const invitationId = await ctx.session.mintIdentifier(invitationRegistry.id)
-  // the invitation-to-be — full POJO projection minus capabilityUrl (the
-  // workflow generates it) at the pre-minted id; the label is tagged with the
-  // preferred language (untagged under `@none` when no language is given)
   const object: CreateInvitationPojo = {
     id: invitationId,
     type: [INTEROP.SocialAgentInvitation],
@@ -83,8 +64,6 @@ export async function createInvitation(
   const activity: Omit<InvitationCreated, 'id'> = {
     type: ['Activity', 'InvitationCreated', 'as:Create'],
     actor: ctx.webId,
-    // no target — the changed record's id rides object.id (the embedded
-    // invitation-to-be); the changed container is not consumed
     object,
     createdAt: new Date().toISOString(),
   }
@@ -102,7 +81,6 @@ export async function createInvitation(
     id: IRI.make(invitationId),
     label: base.label,
     note: base.note,
-    // the uniform UI claim anchor — bindClaim matches the stream event by id
     activityId: IRI.make(created.id),
   })
 }

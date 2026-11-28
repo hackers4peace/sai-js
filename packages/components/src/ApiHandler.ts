@@ -63,17 +63,13 @@ export class ApiHandler extends OperationHttpHandler {
     operation,
     request: httpRequest,
   }: OperationHttpHandlerInput): Promise<ResponseDescription> {
-    // Manual active RPC span: the outgoing client spans (CID / data /
-    // registry / shapetrees hops) nest under it. No-op when tracing is off.
     return withSpan('sai-components', 'sai.rpc.handle', async (span) => {
-      // Determine account
       const cookie = operation.body.metadata.get(SOLID_HTTP.terms.accountCookie)?.value
       if (!cookie) {
         throw new ForbiddenHttpError()
       }
       const accountId = await this.cookieStore.get(cookie)
       if (!accountId) {
-        // TODO: find better error
         throw new InternalServerError('no accountId')
       }
       span.setAttribute('sai.account', accountId)

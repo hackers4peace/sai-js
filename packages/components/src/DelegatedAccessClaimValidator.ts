@@ -13,44 +13,22 @@ import { verifyAccessClaim } from './access-claim.js'
 import { buildSessionManager } from './builders/sessionManager.js'
 import { grantCoversClaim } from './grant-policy.js'
 
-/** Input of one independent UAS validation of an incoming delegated claim. */
 export interface AccessClaimValidationInput {
-  /** Legacy visible assigner; new ID-JAG claims omit it and the grant supplies it. */
   assigner?: string
-  /** Hidden delegatee subject of the incoming ID-JAG (Bob). */
   subject: string
-  /** Client of the incoming ID-JAG (Bob's UAS/client). */
   client: string
-  /** Compact ODRL policies from the incoming ID-JAG. */
   access: Array<unknown>
-  /** JSON-LD context of `access`. */
   context: string
-  /** Storage bound by the claim. */
   storage: string
 }
 
-/** The subject/client/storage an ID-JAG access claim has to cover. */
 export interface AccessClaimLookupInput {
-  /** The authenticated user (the subject of the credential/ID-JAG). */
   subject: string
-  /** The client the claim is issued to. */
   client: string
-  /** The storage the claim is for. */
   storage: string
-  /**
-   * Whether the ID-JAG is issued for the storage itself (its `audience` is a
-   * storage origin) rather than for another authorization server (a delegation
-   * hop). Defaults to `true` for direct callers.
-   *
-   * A storage ID-JAG is exchanged for a storage access token that serves every
-   * read in the storage, so its claim must not be narrowed to a single asset. A
-   * delegation-hop claim has to stay within one edge the receiving UAS can back
-   * with its own grant.
-   */
   forStorage?: boolean
 }
 
-/** Narrower grant scopes win when the user has several grants for one storage. */
 const SCOPE_RANK: Record<string, number> = {
   [CONTEXT.SelectedFromRegistry]: 3,
   [CONTEXT.Inherited]: 2,
@@ -64,29 +42,10 @@ function grantEdgeRank(batch: Array<GrantData>): number {
   )
 }
 
-/**
- * Whether an edge grants access at registration level. A
- * `SelectedFromRegistry` grant covers one asset, not the registration that
- * holds it, so it cannot back the storage-scoped read of a registration.
- */
 function isRegistrationLevelEdge(batch: Array<GrantData>): boolean {
   return batch.some((grant) => asScopeTerm(grant.scopeOfGrant) !== CONTEXT.SelectedFromRegistry)
 }
 
-/**
- * One ID-JAG carries one delegation edge (one assigner), so pick the most
- * specific grant edge the user has for the storage. All grants of that edge are
- * kept, in a deterministic order, so the claim is stable.
- *
- * A storage-audience ID-JAG (the final hop) yields a token that serves every
- * read in the storage, so an asset-only edge from one assigner must not shadow
- * a registration-level edge from another: the token would cover only that
- * asset, and a storage-scoped read outside it (a registration's `contains`, for
- * example) would be denied. Asset-only edges therefore win only when they are
- * all the user has. A delegation-hop ID-JAG (`forStorage === false`) keeps the
- * narrowest edge, which the receiving UAS can back with its own grant (the
- * Bob → YoYo → ACME chain).
- */
 function mostSpecificGrantEdge(grants: Array<GrantData>, forStorage: boolean): Array<GrantData> {
   const byAssigner = new Map<string, Array<GrantData>>()
   for (const grant of grants) {
@@ -117,19 +76,8 @@ function mostSpecificGrantEdge(grants: Array<GrantData>, forStorage: boolean): A
   return best ? best[1] : []
 }
 
-/** A UAS-side source and validator of delegated access claims. */
 export interface AccessClaimValidator {
-  /**
-   * Validates the incoming claim against the assigner's grant registry and
-   * returns the assigner of the matched grant. New ID-JAGs have no assigner in
-   * the claim, so this is where the visible actor is recovered.
-   */
   validate(input: AccessClaimValidationInput): Promise<string | undefined>
-  /**
-   * Finds the grants in the subject's plane for one client and storage and
-   * turns them into the compact ODRL claim an ID-JAG carries. Optional so
-   * package tests can inject a validator-only stub.
-   */
   find?(input: AccessClaimLookupInput): Promise<VerifiedAccessClaim | undefined>
 }
 
@@ -138,10 +86,6 @@ function usableGrants(grants: Array<GrantData>): Array<GrantData> {
   return grants.filter((grant) => !grant.inheritsFromGrant || ids.has(grant.inheritsFromGrant))
 }
 
-/**
- * Intersect the assigners of the grants matching every policy of the claim.
- * The claim may omit the assigner; the candidate grant supplies it.
- */
 function matchingAssigners(
   access: Array<unknown>,
   grants: Array<GrantData>,
@@ -169,37 +113,12 @@ function matchingAssigners(
   return matches ?? new Set()
 }
 
-/**
- * C4 item 4: each intermediate UAS independently checks that an incoming
- * delegated claim is backed by a grant the UAS itself issued and stores in its
- * own grant registry.
- *
- * New ID-JAG claims omit the assigner and are assigned to their subject. The
- * grant edge is recovered from the subject's visible grants, then every claim
- * policy must be covered by a grant in the assigner's own registry (semantic
- * fields, scope/target/action subset; ids excluded). Full chain validity is
- * intentionally not used here: the upstream source grant belongs to the data
- * owner's registry and is not expected to be present in the assigner's local
- * registry.
- */
 export class DelegatedAccessClaimValidator implements AccessClaimValidator {
-  /**
-   * Derives an access claim from the grants the subject's UAS can see (its own
-   * grant registry plus reciprocal mirrors). Only one storage is selected; an
-   * app-specific grant (the user -> the client) wins over a delegated grant the
-   * user received for that storage.
-   */
   public async find(input: AccessClaimLookupInput): Promise<VerifiedAccessClaim | undefined> {
     const relevant = await this.visibleGrants(input.subject, input.client, input.storage)
     const appSpecific = relevant.filter(
       (grant) => grantAssigner(grant) === input.subject && grantGrantee(grant) === input.client
     )
-    // A user can hold several grants for one storage from several assigners
-    // (the owner's grant plus an intermediate delegation). Pick one edge: the
-    // app-specific grant if there is one, otherwise the narrowest delegation.
-    // A storage-audience ID-JAG prefers registration-level edges (asset-only
-    // edges only as a fallback); a delegation hop keeps the narrowest edge the
-    // receiving UAS can back.
     const received = relevant.filter((grant) => grantGrantee(grant) === input.subject)
     const selected =
       appSpecific.length > 0
@@ -209,11 +128,6 @@ export class DelegatedAccessClaimValidator implements AccessClaimValidator {
       return undefined
     }
 
-    // The claim must preserve the parent/child relation between selected
-    // grants: the policy engine evaluates inheritance from the claim alone.
-    // Link the child policy to the parent policy's local id (not the hidden
-    // grant IRI); the impersonation rewrite remaps those ids to fresh opaque
-    // ids.
     const byId = new Map(selected.map((grant) => [grant.id, grant]))
     const policies = selected.flatMap((grant) => {
       const parent = grant.inheritsFromGrant ? byId.get(grant.inheritsFromGrant) : undefined
@@ -229,7 +143,6 @@ export class DelegatedAccessClaimValidator implements AccessClaimValidator {
   }
 
   public async validate(input: AccessClaimValidationInput): Promise<string | undefined> {
-    // A legacy claim still names its assigner: check only that user's registry.
     if (input.assigner) {
       const grants = await this.assignerGrants(input.assigner)
       if (
@@ -240,11 +153,6 @@ export class DelegatedAccessClaimValidator implements AccessClaimValidator {
       return input.assigner
     }
 
-    // New claims omit the assigner. Find the grant edge in the subject's plane
-    // first, then independently confirm that edge in the assigner's registry.
-    // A broad source grant may also cover a narrower delegated claim; prefer
-    // the most specific matching edge (Selected > Inherited > AllFromRegistry
-    // > AllFromAgent), as the derivation does.
     const visible = await this.visibleGrants(input.subject, input.client, input.storage)
     const assignees = [input.subject, input.client]
     const candidates = [...new Set(visible.map((grant) => grantAssigner(grant)))]
@@ -271,7 +179,6 @@ export class DelegatedAccessClaimValidator implements AccessClaimValidator {
     throw new Error('no grant in the assigner registry covers the delegated claim')
   }
 
-  /** Load the grants visible to a subject for one client and storage. */
   private async visibleGrants(
     subject: string,
     client: string,
@@ -288,9 +195,6 @@ export class DelegatedAccessClaimValidator implements AccessClaimValidator {
     }
 
     const transport = localSparqlTransport(session.sparqlEndpoint)
-    // The mirrored recipient side is not a grant-registry member, so query the
-    // whole registry-pod dataset by grantee (the shared dev/test endpoint makes
-    // peer grants visible; the mirror backfills them in a split deployment).
     const [subjectGrants, clientGrants] = await Promise.all([
       getAccessGrantsForGrantee(transport, subject),
       getAccessGrantsForGrantee(transport, client),
@@ -311,7 +215,6 @@ export class DelegatedAccessClaimValidator implements AccessClaimValidator {
     return grants.filter((grant) => grantStorage(grant) === storage)
   }
 
-  /** Load all grants in one assigner's own grant registry. */
   private async assignerGrants(assigner: string): Promise<Array<GrantData>> {
     let session: Awaited<ReturnType<ReturnType<typeof buildSessionManager>['getSession']>>
     try {

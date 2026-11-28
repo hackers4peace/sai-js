@@ -7,13 +7,6 @@ import { Temporal } from '../temporal/client.js'
 import { bootstrapAccount } from '../temporal/workflows/account.js'
 import { accessGrantsUrl, accessRequestsUrl, agentId } from '../util/uriTemplates.js'
 
-/**
- * The auth server's account service. `checkHandle` is a synchronous lookup;
- * `startBootstrapAccount` only derives the account's IRIs and starts the
- * account-bootstrap Temporal workflow (the worker owns the Fuseki/Garage/
- * record I/O — openwiki/architecture/storage-isolation.md), returning the WebID
- * immediately.
- */
 export class AccountService {
   private sql: any
 
@@ -40,12 +33,6 @@ export class AccountService {
     return !result[0].exists
   }
 
-  /**
-   * Derive the account's IRIs, start the bootstrap workflow and return the
-   * WebID. The workflow id is stable per account, so a duplicate RPC (a retry,
-   * or a double submit) reuses the in-flight/previous execution instead of
-   * bootstrapping twice.
-   */
   async startBootstrapAccount(accountId: string, handle: string): Promise<string> {
     const webId = `https://${handle}.${this.idOrigin}`
     const input: BootstrapAccountInput = {

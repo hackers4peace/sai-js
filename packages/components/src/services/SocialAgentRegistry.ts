@@ -26,14 +26,6 @@ import {
   sparqlTransportFor,
 } from './queries/org.js'
 
-/**
- * Whether the peer's registration of us carries an admin marker (`adminOf`) —
- * a single link query over the mirrored reciprocal, without framing the whole
- * registration. Personal context hits the
- * session's internal endpoint, org context the org's `/sparql-admin`
- * (`sparqlTransportFor`); peer `.acr`s grant the org/registered agent, never the
- * admin, which is why the mirrored copy is the only source.
- */
 async function reciprocalAdminMarkers(
   ctx: ResolvedContext,
   registration: SocialAgentRegistrationData
@@ -49,15 +41,6 @@ async function reciprocalAdminMarkers(
   return links.length > 0
 }
 
-/**
- * The social-agent registrations of the *context* social-agent registry, via
- * SPARQL over its server-managed `ldp:contains` listing: personal context
- * reads the session's internal endpoint, org context the org's
- * `/sparql-admin` (`sparqlTransportFor`). Seeded registration resources
- * carry own `.acr`s that never grant the admin (registered-agent/org only,
- * org-context-sparql.md §3.0/3b), so HTTP reads 403 for them — SPARQL
- * sidesteps dereferencing entirely.
- */
 async function listSocialAgentRegistrations(
   ctx: ResolvedContext
 ): Promise<Array<SocialAgentRegistrationData>> {
@@ -68,12 +51,6 @@ async function listSocialAgentRegistrations(
 
 export { listSocialAgentRegistrations }
 
-/**
- * Find the context registry's registration of `webId` (match on
- * `registeredAgent`) via SPARQL — personal context hits the session's
- * internal endpoint, org context the org's `/sparql-admin` (see
- * `listSocialAgentRegistrations`).
- */
 export const findSocialAgentRegistrationInContext = async (
   ctx: ResolvedContext,
   webId: string
@@ -85,31 +62,10 @@ export const findSocialAgentRegistrationInContext = async (
   )
 }
 
-/** The owner's OPEN access requests keyed by grantee — the approval entries
- *  (see the OpenWiki `services/activity-lifecycle.md` — the request IRIs open the
- *  authorization screen). */
 export type AccessRequestsByGrantee = Map<string, Array<string>>
 
-/** The requester's OPEN sent requests keyed by dataOwner — the archive
- *  targets (see the OpenWiki `services/activity-lifecycle.md` — the snapshot ids). */
 export type SentAccessRequestsByDataOwner = Map<string, Array<string>>
 
-/**
- * Build the UI profile of a social agent from its registration.
- *
- * Two distinct admin markers (§2.2 asymmetry + Phase 5 of
- * org-admin-feature.md):
- * - `admin` — the DIRECT marker: the context's registration of the agent
- *   carries a non-empty `hasAdminGrant` — the agent administers the current
- *   context's registry set. Read from the org's registration of the agent in
- *   an org context, from the signed-in user's OWN registration of the agent
- *   in the personal context (Phase 5 — a regular user promotes/demotes their
- *   own admins, so the direct marker is the toggle-admin state everywhere);
- * - `adminOf` — the RECIPROCAL marker: the agent's registration of the user
- *   (reached via `reciprocalRegistration`) carries a non-empty
- *   `hasAdminGrant` — the signed-in user is an admin of the agent. Only
- *   meaningful in the personal context; the context switcher source.
- */
 export const buildSocialAgentProfile = async (
   registration: SocialAgentRegistrationData,
   ctx: ResolvedContext,
@@ -118,28 +74,13 @@ export const buildSocialAgentProfile = async (
   accessRequestsByGrantee: AccessRequestsByGrantee = new Map(),
   sentAccessRequestsByDataOwner: SentAccessRequestsByDataOwner = new Map()
 ) => {
-  // Phase 5: the direct marker is read the same way in BOTH contexts — from
-  // the context's registration of the agent (org: the org's registration;
-  // personal: the user's own registration — the owner's admins)
   const admin = getAdminGrantIris(registration).length > 0
-  // the reciprocal marker — the agent's registration of the user (the
-  // "orgs I administer" discovery flag; the switcher source, §2.2). Only the
-  // link presence matters, so it is one query rather than a framed registration
   const adminOf = await reciprocalAdminMarkers(ctx, registration)
 
-  // TODO (angel) data validation and how to handle when the social agents profile is missing some components?
   return SocialAgent.make({
     id: IRI.make(registration.registeredAgent),
-    // the stored label is a language map — surface the plain string for the
-    // preferred language (untagged `@none` as the fallback)
     label: pickLanguage(registration.label, lang) ?? '',
     note: registration.note,
-    //authorizationDate: registration.registeredAt!.toISOString(),
-    //lastUpdateDate: registration.updatedAt?.toISOString(),
-    // see the OpenWiki `services/activity-lifecycle.md` — the open-request collections:
-    // incoming (owner side — approval entries) / outgoing (requester side —
-    // archive targets); granted/denied/archived drop the entries, so these
-    // finally clear (the "never clears" cause)
     accessRequestsReceived: (accessRequestsByGrantee.get(registration.registeredAgent) ?? []).map(
       (id) => IRI.make(id)
     ),
@@ -148,8 +89,6 @@ export const buildSocialAgentProfile = async (
     ),
     admin,
     adminOf,
-    // the grantor-side registration's hasDataGrant: the grants WE issued to
-    // this agent — first grant IRI; absent → the SocialAgentList warning badge
     accessGrant: getAccessGrantIris(registration)[0],
   })
 }
@@ -159,8 +98,6 @@ export const getSocialAgents = async (ctx: ResolvedContext, lang: string) => {
   const transport = sparqlTransportFor(ctx)
   const registrations = await listSocialAgentRegistrations(ctx)
 
-  // the owner's OPEN access requests (grantee → request IRIs) — the approval
-  // entries (`accessRequestsReceived`, §6.8 — resolved requests excluded §3.1)
   const openAccessRequests = ctx.registrySet.hasAccessRequestRegistry
     ? await getOpenAccessRequestsOnRegistry(transport, ctx.registrySet.hasAccessRequestRegistry.id)
     : []
@@ -171,9 +108,6 @@ export const getSocialAgents = async (ctx: ResolvedContext, lang: string) => {
     accessRequestsByGrantee.set(request.grantee, list)
   }
 
-  // the requester's OPEN sent access requests (dataOwner → snapshot ids) —
-  // the archive targets + the "request access" card gate. Only meaningful in
-  // the personal context; org contexts don't send requests.
   const openSentAccessRequests =
     personal && ctx.registrySet.hasActivityRegistry
       ? await getOpenSentAccessRequests(transport)
@@ -204,8 +138,6 @@ export const getSocialAgents = async (ctx: ResolvedContext, lang: string) => {
     if (!registration.reciprocalRegistration) {
       continue
     }
-    // only the owners matter here: one query per peer instead of framing every
-    // linked grant
     const owners = await getLinkedGrantOwners(transport, registration.reciprocalRegistration)
     for (const owner of owners) {
       const ownerIri = IRI.make(owner)
@@ -213,24 +145,14 @@ export const getSocialAgents = async (ctx: ResolvedContext, lang: string) => {
         continue
       }
       seenIds.add(ownerIri)
-      let label = owner
-      try {
-        const profile = await loadWebIdProfile(ownerIri, ctx.session.fetch)
-        // the profile's label is a language map — picked for the requested
-        // language; absent profile/label falls back to the owner IRI
-        label = pickLanguage(profile.label, lang) ?? owner
-      } catch {
-        /* fallback to IRI */
-      }
+      const profile = await loadWebIdProfile(ownerIri, ctx.session.fetch).catch(() => undefined)
+      const label = pickLanguage(profile?.label, lang) ?? owner
       profiles.push(
         SocialAgent.make({
           id: ownerIri,
           label,
-          // no registration in this registry — nothing to approve for, and
-          // the owner-of-grants has no sent request from us here
           accessRequestsReceived: [],
           accessRequestsSent: [],
-          // no registration in this registry — no admin marker can be read
           admin: false,
           adminOf: false,
         })
@@ -241,15 +163,6 @@ export const getSocialAgents = async (ctx: ResolvedContext, lang: string) => {
   return profiles
 }
 
-/**
- * Record the acceptance and let the acceptor's own workflow perform the
- * cross-AA legs — the capabilityUrl is opaque here (see the OpenWiki
- * `temporal/workflows.md`: “activity-first, both contexts”). The `invitationAccepted` activity
- * lands in the acceptor's Activity Registry (own for personal, the org's for
- * admin context); `ActivityWebhookHandler` dispatches the acceptor's
- * `acceptInvitation` workflow, which POSTs the opaque capabilityUrl as the
- * acceptor and builds the acceptor → inviter registration.
- */
 export async function acceptInvitation(
   ctx: ResolvedContext,
   invitation: { capabilityUrl: string; label: string; note?: string },
@@ -259,20 +172,13 @@ export async function acceptInvitation(
   if (!activityRegistry) {
     throw new Error('activity registry not found in registry set')
   }
-  // urn:uuid snapshot — the acceptor has no owning container to mint an
-  // invitation id in; the full invitation projection embeds inline (the
-  // singly-fetched activity doc already contains the node, never dereferenced)
   const activity: Omit<InvitationAccepted, 'id'> = {
     type: ['Activity', 'InvitationAccepted', 'as:Accept'],
     actor: ctx.webId,
-    // no target — the object is a self-contained urn:uuid snapshot (the
-    // acceptor has no owning container to mint a real id in)
     object: {
       id: `urn:uuid:${ctx.session.randomUUID()}`,
       type: [INTEROP.SocialAgentInvitation],
       capabilityUrl: invitation.capabilityUrl,
-      // the snapshot's label is tagged with the preferred language
-      // (untagged under `@none` when no language is given)
       label: lang ? { [lang]: invitation.label } : { '@none': invitation.label },
       note: invitation.note,
     },
@@ -287,8 +193,5 @@ export async function acceptInvitation(
     },
     activity
   )
-  // the activity id is the uniform UI claim anchor — the snapshot object
-  // carries nothing the UI knows, so bindClaim matches the stream event by
-  // the echoed activity IRI exactly
   return InvitationAcceptedMessage.make({ accepted: true, activityId: IRI.make(created.id) })
 }
