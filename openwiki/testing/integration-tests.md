@@ -62,18 +62,22 @@ sources:
     resource: repo://test/invitation.test.ts
   - id: openwiki-source-6996f47c4d119fbaf101afe4
     resource: repo://test/roles.test.ts
+  - id: openwiki-source-7ad586a19dd87e7248c02404
+    resource: repo://test/seed.ts
   - id: openwiki-source-11c141224a72985968f722ac
     resource: repo://test/setup.ts
   - id: openwiki-source-681173e11e9e253d0432fde4
     resource: repo://test/share.test.ts
   - id: openwiki-source-8ecd23b5249188459642af00
     resource: repo://test/specific-instance-access-request.test.ts
+  - id: openwiki-source-a84c119989783f13df4024fa
+    resource: repo://test/temporal-idle.ts
   - id: openwiki-source-44922de4c3997ca2d1d53cd9
     resource: repo://test/util.ts
-generated: { by: "pi", at: "2026-11-21T19:19:35.660Z" }
+generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-21T19:19:35.660Z
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # Integration test suite
@@ -113,15 +117,20 @@ inspector port map are in the repository's `dagger` skill
 registrations, ACRs, and the Alice↔Kim reciprocal pair and YoYo admin marker
 reused by tests; `environments/data/kv.json` seeds CSS's Postgres key-value
 store with accounts, cookies, and pre-wired `activityWebhook`/`reciprocalWebhook`
-channels. At module load, `test/setup.ts` maps the fixture per pod
-(`fixturePodDatasets` + `splitFixtureByPod`) and provisions one Garage bucket
-and key per data pod with `seedObjectEndpoints`, merging the generated
-`objectEndpoint` records into the fixture. Its `beforeEach` then re-seeds the
-key-value store (`pg.seedKeyValue`) and **every per-pod Fuseki dataset**
-(`seedFusekiDataset`, which runs `DROP ALL` first) — every test starts from the
-pristine seed, wiping leftover state and pending activities. The client-id
-document is PUT/DELETEd directly in the test-client bucket in
-`beforeAll`/`afterAll`. The fixture split also backfills reciprocal mirrors at
+channels. `test/seed.ts` (`prepareTestSeed`) maps the fixture per pod
+(`fixturePodDatasets` + `splitFixtureByPod`), provisions one Garage bucket
+and key per data pod with `seedObjectEndpoints`, and merges the generated
+`objectEndpoint` records into the fixture. `test/setup.ts` calls it at module
+load; its `beforeEach` first waits for Temporal to go idle
+(`waitForTemporalIdle` in `test/temporal-idle.ts`) and then re-seeds the
+key-value store and **every per-pod Fuseki dataset** (`seedFusekiDataset`,
+which runs `DROP ALL` first). The Temporal barrier matters because a workflow
+or webhook delivery started by the previous test can still write, and the seed
+must not race it. Every test then starts from the pristine seed, wiping
+leftover state and pending activities. The client-id document is PUT/DELETEd
+directly in the test-client bucket in `beforeAll`/`afterAll`. The runner also
+opens one root OpenTelemetry span per test, and shuts the SDK down in
+`afterAll` so the tail export is flushed. The fixture split also backfills reciprocal mirrors at
 seed time (`applyReciprocalMirrors`): for every pod whose registration graph
 carries a `reciprocalRegistration` link it copies the peer's registration and
 the grants linked from it into that pod's dataset. That models a **federation
@@ -137,6 +146,25 @@ parent) — and does not synthesise parent links; a parent body may still carry
 reverse `inheritsFromGrant` edges. Seeded **delegated child** generation is
 therefore not exercised; source-tree reuse reads the grantor's own registry,
 where the child body is present.
+
+## Browser e2e
+
+`ui/authorization/e2e` drives the real console in Chromium. The Playwright
+config runs one worker serially against the dev stack (`make up`) at
+`https://ui.auth.docker`; expect timeouts are 20 s because the first screen of a
+run hits cold registry and data pods, and traces, screenshots and video are on
+for every test (the report is published as the "journeys" page). The specs
+cover access requests, authorizations, invitation acceptance, and the
+vuejectron share flow; `e2e/support.ts` and `e2e/fixtures.ts` hold the shared
+browser and seeding helpers.
+
+Run it under Dagger so the stack is provisioned in the same pipeline:
+`dagger call playwright [--grep="<title regex>"]` fails on a red test, while
+`playwright-report` runs the same suite, never fails, and returns the HTML
+report plus `test-results`. Export it with `--wipe` because `export` merges into
+a reused host directory. The e2e fixtures re-seed through
+`node /sai/test/seed.ts --serve` before each test, the same seed the vitest
+suite uses.
 
 ## Race prevention
 

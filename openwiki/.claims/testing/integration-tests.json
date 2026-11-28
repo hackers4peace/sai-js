@@ -1,28 +1,32 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4afaf8b9c28b15516858f55bf17974070bb4b7292cb9f391fbd5d6f278386605",
+  "pageVersion": "sha256:25fcadb10628a2dd207201c2641d7d1b4b570f8e9a221d7a3cfdecf270bddec1",
   "claims": [
     {
       "id": "claim_5965c5e97fbd4467b278f92b3397d866",
       "statement": "The integration suite runs under Dagger via npm run dagger:test = vitest run --no-file-parallelism, executing one test file at a time in the test container.",
       "evidence": [
         {
-          "resource": "repo://.dagger/src/index.ts",
-          "version": "repo-file-v1:sha256:d66152824f6fa9422d2c5fbf88dad5d808cf47371155cefbc4a95b2c58962eb0"
+          "resource": "repo://.dagger/src/index.ts#L614-L680",
+          "version": "repo-lines-v1:sha256:d18ac77b90db0c519e7ddd28203c9c784d7f11e39e96c95aed4ad2d905172d2b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1N2I0OGVkYjdjNjZiZjkwM2ZmMWMxMzZjOGY2YTNkMGM1ZjkzZjI1NDJjMTk2ZDMzN2FkYTU5NzJhMmY3MDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYTcxNzAwNWI5OTViYjllMDUwNGMyZTcxNmIwNmE2OWMzZjM4ZDA2MTc5N2M4MzY2NThhMDNhYzBkMWYzNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MjM4NThhNTA2ZjUwZTc0OTA2ZGZmZGU0ZWI0ZWVkNTQ3MDU1Yzc1N2M4MTJkMTI1MjlhZWY4NGFlYjE1N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5NjI1ZGE5ZmUyMDE0OWJlZWRhMGNkODQ4OWRjYWYzOTNjODA3MWUyZWYwYzVhNGMyYzY1OWQ4YTk1NDVhNmMifQ"
         }
       ]
     },
     {
       "id": "claim_8aab63797b664c829e1bc57e38588ee8",
-      "statement": "test/setup.ts provisions per-pod storage at module load (fixturePodDatasets/splitFixtureByPod for one Fuseki dataset per pod and seedObjectEndpoints for one Garage bucket/key per data pod) and re-seeds the Postgres key-value store plus every per-pod Fuseki dataset in a beforeEach, so every test starts from the pristine environments/data seed.",
+      "statement": "test/seed.ts provisions per-pod storage at setup time (fixturePodDatasets/splitFixtureByPod for one Fuseki dataset per pod and seedObjectEndpoints for one Garage bucket/key per data pod), and test/setup.ts before each test first waits for Temporal to go idle and then re-seeds the Postgres key-value store plus every per-pod Fuseki dataset, so every test starts from the pristine environments/data seed.",
       "evidence": [
         {
-          "resource": "repo://test/setup.ts#L136-L143",
-          "version": "repo-lines-v1:sha256:4d103aae88e2d33d382936ce5651543dc6ef26fe825783edddc8cee62b0fb588:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVlMDgwYzEzODJmNmY0YzliOWRiNmQ5OTViODA0N2ZhNDliNWU2OTY2ODI4ZjY5NGU5MmJjYTBjMDIxMTA4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODU4MGI3NjUxOGRhZTk3OWZhZWJkMDIzNjdhMjkyOTJhNTBkOTc2MDkyMjUxYTM4YTZjZTMwODgwYmE0MjgyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDE1MGE4MDBlYjNkNmI3NTJjM2NiOTEzMjRlMmUzMDkxN2NhNjhkZDQyN2IwNDg1MjFjOWQ1MzI1YzE3OGFiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://test/seed.ts#L1-L70",
+          "version": "repo-lines-v1:sha256:734e5d18f5adb8c3d5f09e7b90d03cdb5194c25f7e7d1946bb0a57ba4bfbb3c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3YzU3OTYxMDFkZGUzZWEyZjQ0YmYyMWQ5MTQxMjA1MWVjMTYzYjRmMTkzYTY5MDk5ZWIzM2I0YzlhNzRlZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxOGM4MzUyZDAxODk3NjFlOGZjZTEwZWI0MjNlMDAxMWUwNTgzOWJlMjAyMWM2MjFjZjhjZTRmNmIzYzlmMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0MzQ0Y2I4OTc5MmM3ODczN2FhZDU2MzVjZDc0ZTZmZmE3MDc0MDk2MGUxNTFiZGRhYTc1NWE4MzBjNTQ4Y2EifQ"
         },
         {
-          "resource": "repo://test/setup.ts#L88-L105",
-          "version": "repo-lines-v1:sha256:24bb25606f07bb45a456d738b117daa8a1ee162c0bd104ed28385857caff33c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkNTQ3YjM5MjRjMmY0N2QyOTM5MWVhMjI3NTYwYWY3MTYwM2VmYmZhZTAxYTA1NTY4NTNhYzBkMjU4YzAwZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyYWYyMGU1OTkwZmM0NzZlYmUxYjMwZGIxODBmMDA0ZjhmODA1MDgwNzFkNzA5ZTZhNzg5YzkxNTJmODA5MGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliYmE3ZjNjZWExN2ExZmVjMzVlZTFkNTNmMmFkM2QwOWYzYzc4OGI0NDZkODc4ZWY5NDkwMDJiMmM2NmRjYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlZTQyNGIzM2UxZDEyY2JhODMwMjdhNGNiMGY5ZjcxMWQ1NWY1ZmM1NmUxODBhYjI5MzNhOWZkNDI0M2MwMDAifQ"
+          "resource": "repo://test/setup.ts#L82-L92",
+          "version": "repo-lines-v1:sha256:fef759a7979087c38c712c5229ace374d94fb0674d1cd42c04d464583819279e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwN2M2OTc4MjNhZTBlODEzNzA1ZWUyNzZhZjdiNzAzZGEyOGY0MTc3YzQyZmViZTEyZDRjYTA3NmVlZjY0MmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmOGFkNThmMTg3N2IzYTg4NjZkY2M1NDgwZjQ0ZmIzMjQwMDE0Nzg3NzI1MzAyNTkzYWZmYmI0NTgyZjYzODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUifQ"
+        },
+        {
+          "resource": "repo://test/temporal-idle.ts#L1-L45",
+          "version": "repo-lines-v1:sha256:2e1600ed8eee7d4e089e5f734326edeba46f0a550c0651f6bf1c4a31c359edb0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMmQ3MmMyNjk0Y2MwMDlmNzI5MjJlNGU4MjhkOGNmOTc0NjAwNzc3ZTI3OGZiNWJiYWRkMjE4OWI2OGI2OTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMDM4ZjgxNzZkOGZlMWVmMmQ1ZDZkMzBhZDk0ZTI4MGE0MDE4YjdlMGI0NTZjYTE3NzlhODVjZjA2MzRiNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0Njk0NDZjYWRiOTc2ODIxMzZkNWE4OTMxOTFjMjhkOWNjMTk2ZjA3ZTgwZTg5M2NiY2NiZWE1MzBmZTJmYTUifQ"
         }
       ]
     },
@@ -32,11 +36,11 @@
       "evidence": [
         {
           "resource": "repo://environments/data/registry.trig",
-          "version": "repo-file-v1:sha256:21ea742c103e616321fcb69787da022798fe31d1c9a90e5f886762ae41a3fae9"
+          "version": "repo-file-v1:sha256:f72b90c19531b42243b8b028eca9fb05fcb2dba1e78e74f57d4e2c72e08b7c1d"
         },
         {
-          "resource": "repo://test/setup.ts",
-          "version": "repo-file-v1:sha256:987289a1f8bbde8783854a22c41af71a04e52ec2ccaa7c93aba306fb72f8caa4"
+          "resource": "repo://test/seed.ts#L1-L45",
+          "version": "repo-lines-v1:sha256:e7cc76b5403d19cadb68fd9fad70466a174590ddbf31dd2c1d79dec80b6da4ab:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3YzU3OTYxMDFkZGUzZWEyZjQ0YmYyMWQ5MTQxMjA1MWVjMTYzYjRmMTkzYTY5MDk5ZWIzM2I0YzlhNzRlZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkZDI0NDU4MmI2ZmIwM2QyM2I4NDE1YWJlY2QzNDZiMGM5ZjQ2NmI2Zjc1MmIwNjgxODljZTdlOWEyZGMzNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViOWIyY2RmZGNhZmI2YzcxOTc5NmVkOWJiYWJjNjNhYTVmY2UyYTMxMWIyMzg2Y2QxM2U1NTU4OGEyZTM0YTUifQ"
         }
       ]
     },
@@ -45,8 +49,8 @@
       "statement": "waitForQuiescence waits until none of the webIds has pending activities for two consecutive polls, treating a transient registry 500 (unreadable listing) as unsettled.",
       "evidence": [
         {
-          "resource": "repo://test/util.ts#L431-L472",
-          "version": "repo-lines-v1:sha256:0c785e44dccb6535a5e4d25222d475dd1a6ef711da1ff30d711b376ff0723f85:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZDg2YzlkYzEwY2U0NjZkNDAwYzU3ZjhiNjA2YWRlZmEyZTQwOGJjNzY0NTE3NzNmZDJjNDRlMzM4MzMxMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyMDU3ZjZmOGI1YWUzYTEwMzIxYzMwMTRhMTE0YWM0ZGUxMmE5NWY0YmRmZGRkZTA1M2VmZTVmOWM2NmY1NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4ZDAyNTU1Y2M1Y2IyODI0MjRhMGZlOWU0M2MzNWJmMTRhMGZmODg1Zjg2MzJkYzcxYmZlMGZiN2Q5OTg0MzkifQ"
+          "resource": "repo://test/util.ts#L479-L535",
+          "version": "repo-lines-v1:sha256:54815cc0d50ba545657f573299db59f2a3cc038a4590019e947a1a19d92c7b0b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZDg2YzlkYzEwY2U0NjZkNDAwYzU3ZjhiNjA2YWRlZmEyZTQwOGJjNzY0NTE3NzNmZDJjNDRlMzM4MzMxMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNjYxN2FjOTE2NGQ2YWIxNDNlNmEyMjkwY2ZjODRiZjQ5OGVlZThlNDNmMTY5ODU1OGMyYzQyYzJmNDc2OWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyMDU3ZjZmOGI1YWUzYTEwMzIxYzMwMTRhMTE0YWM0ZGUxMmE5NWY0YmRmZGRkZTA1M2VmZTVmOWM2NmY1NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NjNkMzRkNDIzZDFlNTkyZGM4NWRkNTRmMzIwOGFmZDhhZmJkMWIwYzMzOTQ5ZGFjODc4OGE3YzNhODg3OWEifQ"
         }
       ]
     },
@@ -55,8 +59,8 @@
       "statement": "awaitGrantCompletion is the listen-first barrier: it opens the registration notification stream, runs one RPC trigger, awaits the registration Update, then waits for quiescence because the Update fires mid-chain before the parent workflow's completion tail.",
       "evidence": [
         {
-          "resource": "repo://test/util.ts#L485-L499",
-          "version": "repo-lines-v1:sha256:e1b08cd5303499cda169cda607ac490afbec9d413863eacc4510c952247dff78:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZGY5NGI2Zjk1M2M0YmViYzYzMTJjMGVkNDFiYTY3ZjkwMGRjYWU0ZDlhMmMyOTIwZTliYzc5NzUxYWU0NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2NTI2NjNhZDlkNTY0NjJmZmVjZTBhOTVhMGRjYzU2ZWZmY2JjYzY0NjJjMWQzMzI4MzJjMGIwY2IyNTc0MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1MzljZjY4NWU5OGIzZGQyZGY2YTZhZTk2NjJhNWRmNWQ0YjJjODM3ZjQ2ZWM1OGU3NmMxNDUxMzAzODBiZTUifQ"
+          "resource": "repo://test/util.ts#L537-L560",
+          "version": "repo-lines-v1:sha256:555ed545a404813a0421e650639972198091b6b274b1951b386b7e76d7bdade2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZGY5NGI2Zjk1M2M0YmViYzYzMTJjMGVkNDFiYTY3ZjkwMGRjYWU0ZDlhMmMyOTIwZTliYzc5NzUxYWU0NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExMjlkOTJkY2JhYWY0YzYwOTc0NTdmYTYzNjRjMzZlMjk2OTIyNDFmNjMzYmFiNjgwN2Y4ZjcwMDlkZTAxNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4ODI0M2MwZTRlMWI4NjNhZTdmZWJiMWRmNzcxYzhjYjkwZTI1YTgwMjQyNzY3YmQ5OTUxM2NlMDQ3YmI3MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1ZDFiMDkwZjAzODY1ZWY3NmZlNTBhNDM1ODkyYTUyMzk2MTY0YTc0MjVjZjQ4YjhjZTNjM2U1MmQ2OGJkODgifQ"
         }
       ]
     },
@@ -72,11 +76,15 @@
     },
     {
       "id": "claim_a380c538d2ef4593baf579d5997f2338",
-      "statement": "Integration tests observe changes through listen-first NDJSON streams: openNotificationStream reads the CSS streaming notification channel, whose lines are expanded JSON-LD, and must be opened before the triggering action because there is no replay.",
+      "statement": "Integration tests observe changes through listen-first NDJSON streams: openNotificationStream reads the CSS streaming notification channel, whose lines are expanded JSON-LD, and openEventsStream reads /.sai/events; both must be opened before the triggering action because there is no replay.",
       "evidence": [
         {
-          "resource": "repo://test/util.ts",
-          "version": "repo-file-v1:sha256:0fa7d8239e753f1fd73a60419ce59e4c7b74ea3e463e852fdbb14f64e72b9244"
+          "resource": "repo://test/util.ts#L285-L330",
+          "version": "repo-lines-v1:sha256:d72463a71f64dff559b2640a5d18c9ed906b6cd4173df10231fabd9b434020c3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2OWVhZjJiOTU2ZjNkOTAwYjU0M2RhYWM5ZGU4YjkwZWMyOWNhYTU4ODRjOTQwYzE0NDA5YTQwZTg0NDVkMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4NmVmMWZlZjg2YWJjODNjZmY2MTRlMDhmZDU2Njc3NDlkY2ZhZDE3YTM0MGMzYmZkMjhhNDJmZGI3YzJjZmEifQ"
+        },
+        {
+          "resource": "repo://test/util.ts#L704-L740",
+          "version": "repo-lines-v1:sha256:47c1b4d8ca34bba9595cc2bea6facbc645458c487dbe70e10c132f749aa68d5c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMTRkYjRlMzIxOTU3MWIyOGI2MjQwYjU5YjRiZDg5NmRlM2IzYjhiZDQ4YjFiNTI4MjhkMzljNGI4NWI4MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmYzE2MjcyYmI0NThiNjkyNzgxODRlOWRlMzg5ZWNkMWU0ZTRhYzNmYzk5MDZhZTM3Y2I5MTQ0ZDIxNGMwOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0ZmVkMmViYWNjNGEyODUzZTRhMDQwMTY5MmZjOTU5ZDY0OGM3MmM4OTk3YjhmMWJhNTFjMTNiNzkwNjNmZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwMjM5YzEwNjg1MzQ1OWNlMmJkNjBjM2RmOTRjNjk2MjlmNTUyZWQ4ZTYzZGE4ZmRiZDRhMWMyYjU5NDhiNDcifQ"
         }
       ]
     },
@@ -85,8 +93,12 @@
       "statement": "The Dagger registry and data service factories bind Temporal, and the test command runs a Temporal-reachability wait before vitest.",
       "evidence": [
         {
-          "resource": "repo://.dagger/src/index.ts",
-          "version": "repo-file-v1:sha256:d66152824f6fa9422d2c5fbf88dad5d808cf47371155cefbc4a95b2c58962eb0"
+          "resource": "repo://.dagger/src/index.ts#L614-L680",
+          "version": "repo-lines-v1:sha256:d18ac77b90db0c519e7ddd28203c9c784d7f11e39e96c95aed4ad2d905172d2b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1N2I0OGVkYjdjNjZiZjkwM2ZmMWMxMzZjOGY2YTNkMGM1ZjkzZjI1NDJjMTk2ZDMzN2FkYTU5NzJhMmY3MDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYTcxNzAwNWI5OTViYjllMDUwNGMyZTcxNmIwNmE2OWMzZjM4ZDA2MTc5N2M4MzY2NThhMDNhYzBkMWYzNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MjM4NThhNTA2ZjUwZTc0OTA2ZGZmZGU0ZWI0ZWVkNTQ3MDU1Yzc1N2M4MTJkMTI1MjlhZWY4NGFlYjE1N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5NjI1ZGE5ZmUyMDE0OWJlZWRhMGNkODQ4OWRjYWYzOTNjODA3MWUyZWYwYzVhNGMyYzY1OWQ4YTk1NDVhNmMifQ"
+        },
+        {
+          "resource": "repo://.dagger/src/index.ts#L62-L80",
+          "version": "repo-lines-v1:sha256:76e7a8dd9ada9e1a776f5c68b2f24958a106ebc2d1115846c175ed3ba432c26f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjYWNkYzM3YzNlNjA4MmE4ZTRiZmRiZDNjNmMyOGVhZWNlMTU5MzkyYjFlMTlmYTVlMjJlNzkxZDRlNmIzZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmNWEwYjNiOTgyMzNiMjJmNDM2Y2ZmMDE5ODdjYTczN2VlOTNhYzZjOWEwY2NmYjk1ZjgxN2M1Njk0ZjhhZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4YzhkYWY1Y2JlY2VkMzEyNDFjMzIxNDczZjJlNDU1MWRkZjVkYjNkZmNjZGQyMTQ0YWRjOWIyY2MzZDAwNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1ZDc5YmI4NjRiZmYyOGU2OTU4ZTZhNzFjODBhNzVmMWI5MTJlOWI1M2FlNzU5Yzg4ZTY2ZThkNTllOTQ5M2UifQ"
         }
       ]
     },
@@ -96,11 +108,11 @@
       "evidence": [
         {
           "resource": "repo://test/roles.test.ts",
-          "version": "repo-file-v1:sha256:c3b18de44eead6104ee846e59f6e2e13e0285239dd49295889ac657bea34974b"
+          "version": "repo-file-v1:sha256:215f450519815aad9bef0544ed116887b9f86b4a66cc8a4ced951b22641fefbb"
         },
         {
           "resource": "repo://test/share.test.ts",
-          "version": "repo-file-v1:sha256:bab917598e09316f774c37e9426789723aaa660dd742853756e63a2ab67d3613"
+          "version": "repo-file-v1:sha256:ed7dd81416e20434df82a392ce2c52063735b204610843f5d1e4b288c6c2e426"
         }
       ]
     },
@@ -109,8 +121,8 @@
       "statement": "packages/components/test/durable-webhook-emitter.test.ts covers emitter enqueue arguments and fallback, postWebhook status classification, and 410 from both webhook handlers for an unknown sendTo.",
       "evidence": [
         {
-          "resource": "repo://packages/components/test/durable-webhook-emitter.test.ts#L35-L140",
-          "version": "repo-lines-v1:sha256:3111da8faf6fe8fde7f1d6eacae4f2eae7c899f4b0aa22da0bb18d0962f1742c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0ZDkzYzgzMzQ1Y2UxZTNiNDg4NDQ4ZTQwM2MzYzZmZGIxMzYzODU5ZjAxZWNjMDZmOGU1ZDc4YTM5NmQ2NDIwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiMjM1MjU4OWMzNGQzYzYwNjg1OTMxYjZlY2M0ZDUwOTkxYTdjNTZjOGZiYTI4OTQxMTQ2NTc2OTAyNzJjYWMzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiYzdiM2FhN2YxMWJjMzVmNDA4ZDQ3MjVmZDY5Njg5YzhjYzM5MDQ1ZDk3YzczODRmNTk5MWQ3MmZjNjUxYjkwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MSwiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4NTgwYjc2NTE4ZGFlOTc5ZmFlYmQwMjM2N2EyOTI5MmE1MGQ5NzYwOTIyNTFhMzhhNmNlMzA4ODBiYTQyODI1In0"
+          "resource": "repo://packages/components/test/durable-webhook-emitter.test.ts#L35-L141",
+          "version": "repo-lines-v1:sha256:710930ee5bbdce59a0794ccb91e104f77b8a72aa9aa1f5c3e3e03e4c6234798e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0ZDkzYzgzMzQ1Y2UxZTNiNDg4NDQ4ZTQwM2MzYzZmZGIxMzYzODU5ZjAxZWNjMDZmOGU1ZDc4YTM5NmQ2NDIwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4NTgwYjc2NTE4ZGFlOTc5ZmFlYmQwMjM2N2EyOTI5MmE1MGQ5NzYwOTIyNTFhMzhhNmNlMzA4ODBiYTQyODI1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiYzdiM2FhN2YxMWJjMzVmNDA4ZDQ3MjVmZDY5Njg5YzhjYzM5MDQ1ZDk3YzczODRmNTk5MWQ3MmZjNjUxYjkwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
@@ -137,8 +149,8 @@
       "statement": "The fixture splitter backfills reciprocal mirrors at seed time for every pod whose registration graph carries a reciprocalRegistration link, modelling a federation that already exists rather than exercising runtime replication; it copies only hasDataGrant targets (children only when the registration links them) and does not synthesise parent-side links.",
       "evidence": [
         {
-          "resource": "repo://packages/test-utils/src/fuseki.ts#L95-L134",
-          "version": "repo-lines-v1:sha256:97c030b8f167482962d6384992a79e54a48a87dc1582abab7d06729e3ff13848:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MzUxYTRkYTMzZDBhNDJhMTViMGJjNDk2ZTk4OTcyYTc4N2YwMWNmOGM2YTMwNzRiMDlkNGNlODBiNDk3ZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3N2RmZTU4Njc5MTkzYThiNmU0OGRmNzFjODJhM2YzMTQ3ZWVmYjNhZjg4NWQ1Y2VhMTRkYTc5ZTNjZjIzZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzZmQ1OWM5ZTlmNGI0NTJiYmEyMTRjYmU1NGY3ZmU4ODEzMGRlMGIzNjczNTc2NDgwMWM3YTczMzlhMTdjNDYifQ"
+          "resource": "repo://packages/test-utils/src/fuseki.ts#L95-L160",
+          "version": "repo-lines-v1:sha256:2c457ca8b12ce19ea5b1a63f464da5c497f49d98cb74ad3ee2593e8a8a1a14e9:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3YWJiMTVmZmU4NjQ5YTQzMWQ0NWVhYmQyOGNlMWVmNmNkZTUyOTY0ZWQ3YzJkOGVkYTQwNjRhZWU0YzQzYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxY2QwOTk5ZmJiZDA1ZWVmYWNmZjI3MTI0MWY2NmNmMDM3MTEzNWZiM2Y5NGEyNTc5OGRiNmY4ODE3NWI3MzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4NzUzYzQ4NzU4OGE1NmI0MTIzMjNkMjIzNzQyZWJiYmUyNmVkMGZkMGMxYTAxYzI2YjljZThjZmZmNTI5MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkNzIxZjJlNDE3MzIyNGYwMzVjZWE4MDg3NmJiOWUzMGViMzEyNWQwMjllODM3MDJjZjEzNTE3YWY2NDQwMTIifQ"
         }
       ]
     },
@@ -151,7 +163,7 @@
           "version": "repo-lines-v1:sha256:e7a4e0f7ff66eb84013f61c1cccbec7a179034ee0244ac61107d86ee715c6c39:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNTVhMjY3YjVhZGNiOTNiYjRiNTc5OTFhMjg0YzdlNzg4ZWEzZjg5ZGI3MjYxYjE2ZGY1ZDlkN2EzYzhmNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1Njc0NWQ3MTIwYWJkODM2YWIzNzc0ZGQxOTM1N2MwOTRkZjgyNWExY2VjMWYyMDI4ZmZmZmI2ODA0ZDdlNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhZDViYTE0ODUxMjUzMDc3OTMzYTdmMDgyMDMxNjNmZDRmOWUxNTdhNjlmNmE0MDg1NWVkN2QzMjVkZTQxMDUifQ"
         },
         {
-          "resource": "repo://test/util.ts#L223-L237",
+          "resource": "repo://test/util.ts#L245-L259",
           "version": "repo-lines-v1:sha256:3e378041f78c53deece58a0fcd3cab47f90246f803c89ab39e6a13f065776667:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MDhlM2Y4NGUyODJlNTZjNmQ0MWExMTliZDQ2MzUyNzk1OWU1ODkyMGQ5YWQ5MDc4NjQyNWYyYjVhOWFlYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0ZWQ3OTY3YWY4N2NkMDczZDVjNmI1M2Q5NmYyYzI5ZTRiYzZmMDVmZmQyZWZjZjFkNzRiNGE3MWEyMTQwNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4YzYzOTg3Yjk3MTZmOGYxNzZhNmY0MTA4MzhmOTI0MTJlYzczZDJjMzU3MTI1MmRjN2FhMzlkYWZjMjIxYzUifQ"
         }
       ]
@@ -172,7 +184,7 @@
       "evidence": [
         {
           "resource": "repo://packages/components/test/delegated-grants.test.ts",
-          "version": "repo-file-v1:sha256:3537a918a4d63b7d5d96d17a4bd11563e659088c282ec0f6d8321714df96d1d7"
+          "version": "repo-file-v1:sha256:891983de62cdf34948ad4ab8305b2e6750994665b316d3bf2e53067f48ebce05"
         }
       ]
     },
@@ -181,7 +193,7 @@
       "statement": "reciprocal-mirror.test.ts drives the mirror writer against a scripted mirror: the oracle reads the resource graph and its meta: twin, an absent-but-linked grant is re-fetched while present ones are skipped, drops cover the meta: twins, and the no-op guard writes nothing when the link set and bodies are unchanged.",
       "evidence": [
         {
-          "resource": "repo://packages/components/test/reciprocal-mirror.test.ts#L122-L205",
+          "resource": "repo://packages/components/test/reciprocal-mirror.test.ts#L131-L214",
           "version": "repo-lines-v1:sha256:649d5691a89ad724171063ebb0d1d251b47828e08039591cc457e14725f4220e:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlZGE1MDA4MzNiMjg5MTEyOWJlYWI4MDIyMWY1YjBhZWMzNmE1NWM4NjFhNDYwNjFjMzljMzkyZTdhZTk0ZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlOTFiMTA1MmE2YTIzMGVkMWJkYzk1ZmVhNjY3MDBjMThhYjlkNTk0OGEwOWZjOGUyZThjMThlY2I0NzM4NTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4ZjkzZWMwYWRjOWE4N2E5NWVlMGVhODgwODIyZmU5MzM0NTdkNjU1ZGIyZTY2OWUyZGE4NzczYmU0M2EzZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxYjIwODJhZGQ5YTI5ZTA2MmU2MGQ0NmRiYTFlMWY3YzUzYTBlMDUwYjg4MTE4YzExMDIxOGJjY2UwNTUyZDAifQ"
         }
       ]
@@ -192,7 +204,7 @@
       "evidence": [
         {
           "resource": "repo://packages/authorization-agent/test/grant-generation.test.ts",
-          "version": "repo-file-v1:sha256:bc35c2f118eb1e8d7416ec58f5cea7aa9b0eb96ab22f90c9fc9363398c8dc338"
+          "version": "repo-file-v1:sha256:216b526d763eb76a9b58c10cbac40c8460434572924d31aedbd5294514ea58c5"
         }
       ]
     },
@@ -202,7 +214,7 @@
       "evidence": [
         {
           "resource": "repo://test/federation-mirror.test.ts",
-          "version": "repo-file-v1:sha256:e46d359262606ca9fe57980f79bc3694e574d237b43ccf32a67413ad11d2c130"
+          "version": "repo-file-v1:sha256:8da1bda0feaa6ef01b79165e9a69e082c74ca93b1e61add231a5864cbeb42a5b"
         }
       ]
     },
@@ -211,8 +223,8 @@
       "statement": "test/util.ts provides the shared black-box helpers rpcCall (unwraps the Effect RPC envelope: HTTP 200 plus Success) and localMirror (resolves the peer's registration of session.webId through the reading side's own SPARQL plane, so a missing mirror fails loudly).",
       "evidence": [
         {
-          "resource": "repo://test/util.ts",
-          "version": "repo-file-v1:sha256:0fa7d8239e753f1fd73a60419ce59e4c7b74ea3e463e852fdbb14f64e72b9244"
+          "resource": "repo://test/util.ts#L204-L280",
+          "version": "repo-lines-v1:sha256:3de15398d046465c7e64a55d9cf298ad28ab276a6ae57e80835aca4a7d82482f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmZDJlMDNiZTIyOTg5ODAzYTY1ODc2NTM0NzM0ZGYwNDE5OGI5NDE5N2E4YTFiZjU1YTA0ZjQ3MzFiOGVhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwM2IwNWVhNDE1MzE4YTAyNzIzODYyZDQzZDBmNDNhYmNmNzgxOGE3NWRkMjE3ZjI5NzFlNmVhYzY2Zjc4YTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0ZGM5ZTg1YzhkZGNkOWJjNzI5MGQ0NTkzNzMyZjRlMTQzNzc1NzE0ZWQ0NDA2ZTgyNjQ4M2E2MzYyMDZlNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3ZDRjNWI4MjE4NzY5MDQ0ODY5OGUzMGFhOWQxNmVkMjE2NzY0MGRjM2ZhYjY3M2E5OTVjZmRkZTNmZjljMzYifQ"
         }
       ]
     },
@@ -232,11 +244,11 @@
       "evidence": [
         {
           "resource": "repo://packages/authorization-agent/test/get-reciprocal-grants.test.ts",
-          "version": "repo-file-v1:sha256:307d6439dc8c0fc72a1ceb7a8b0706a83f5b0881a048a606a697753f394d7ea3"
+          "version": "repo-file-v1:sha256:24f72c426026764db9e7430cba56a901063ada3907c8735eda4b4bca34908f63"
         },
         {
           "resource": "repo://packages/authorization-agent/test/registration-links.test.ts",
-          "version": "repo-file-v1:sha256:a3e88b28058739c86e7a3d13bcbc9b065ac8610504532be1db33bd67cf5c610c"
+          "version": "repo-file-v1:sha256:268a3e03c935b59ccef0920279606bb8a6fb8291714d69e3ea2260387594726f"
         }
       ]
     },
@@ -246,7 +258,7 @@
       "evidence": [
         {
           "resource": "repo://test/check-equivalence.test.ts",
-          "version": "repo-file-v1:sha256:95512cedc7e83900a9e3474faf5ae4aadbd85fceacafde52a79e04f2e705cc40"
+          "version": "repo-file-v1:sha256:6d9b62be6e273251bdc3cff3749e64398da4541ba6d15139c41c5ffeac80ed50"
         }
       ]
     },
@@ -256,15 +268,15 @@
       "evidence": [
         {
           "resource": "repo://packages/components/test/check-equivalence-activity.test.ts",
-          "version": "repo-file-v1:sha256:e6591628a1a2f8591df920b7f73d6a10f6973a01629332f9813618643634f24b"
+          "version": "repo-file-v1:sha256:115d66f6560c6014061fc42d2216cd5de2c26ad914103b94e9778525e8a84598"
         },
         {
           "resource": "repo://packages/components/test/check-equivalence.test.ts",
-          "version": "repo-file-v1:sha256:6b9be44d0d7977285093641d91db6865665bd72c5c5e1e690d7989313756dcfd"
+          "version": "repo-file-v1:sha256:73834d741974fbc26b56bddc851df20c92588648678bf435f2b4fe1ac80a80c4"
         },
         {
           "resource": "repo://packages/components/test/grants-workflow.test.ts",
-          "version": "repo-file-v1:sha256:c1feeee17c857070c536bac1bb965db7c826dc2bcf481dae5ca427320b1f4db2"
+          "version": "repo-file-v1:sha256:99ddc461747a6199b7fd9f5e98fa06f30cc8ec10a1d1caf8ac078eccc432a95a"
         }
       ]
     },
@@ -274,7 +286,7 @@
       "evidence": [
         {
           "resource": "repo://packages/components/test/authorization-revocation-workflow.test.ts",
-          "version": "repo-file-v1:sha256:1fdb48f144bb8db93c10cc20fc570ce04eb5904c13175129fa74dff4d33b9018"
+          "version": "repo-file-v1:sha256:7ef9a7b40a524a830748764a9c1447f7052d5ec06fd7b3e29e1325fc796002bd"
         }
       ]
     },
@@ -284,7 +296,7 @@
       "evidence": [
         {
           "resource": "repo://test/authorization-revocation.test.ts",
-          "version": "repo-file-v1:sha256:4ff94fb39bbcd8fe1738b240fbd50581d9ef20135ef6b836cb1650e8ab1861df"
+          "version": "repo-file-v1:sha256:27a71a2db5856580fd60f3cdcafc90dd2dca095ab067f11d8b4320dc6a1a4ac2"
         }
       ]
     },
@@ -304,11 +316,11 @@
       "evidence": [
         {
           "resource": "repo://.agents/skills/dagger/SKILL.md#L1-L30",
-          "version": "repo-lines-v1:sha256:9797c6225a738c31b3fcdce2ae04122cedc47d08842023ef0a8fed505c0231cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiODI0YWU5MTUzNjIxOWYzMGQ3Nzg5N2E1MzA4ZDIwNDBkZWFlMzc3ZmI3ODYzODU1YWFjM2Y2NTIyZTU5NmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1NDA2MWFiN2E3ODY3NGI1ODFjY2YxNjU3NjdhYjliMjlmYmUwZjYxNTFmNjZiY2VlYzljMDEzNzY1MmIzZTkifQ"
+          "version": "repo-lines-v1:sha256:042e172835739201db77f582dda824beae2cae4b0ae4c450f7d4dabb3c90486e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkZTJmNTMyOGVlNmU4MDUwZThhYWZkOGRjODY5YTA2OWNkOTU4NGVkYWFmNTRmZTU4OWQ3M2MzYjdkY2Q3OTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkMjU0N2EyZmQzMzcwYzgxM2U4MjE3YzUyZTZiNTRlZTlhZjY0MjA3YWUwOTM4NmMzYTY1ZDIwMGMxZGNkMjEifQ"
         },
         {
-          "resource": "repo://.dagger/src/index.ts",
-          "version": "repo-file-v1:sha256:d66152824f6fa9422d2c5fbf88dad5d808cf47371155cefbc4a95b2c58962eb0"
+          "resource": "repo://.dagger/src/index.ts#L614-L660",
+          "version": "repo-lines-v1:sha256:31446061200f302c903d25b7a9fa0fcf760699abb3a6acafa604da7d746b0d9c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1N2I0OGVkYjdjNjZiZjkwM2ZmMWMxMzZjOGY2YTNkMGM1ZjkzZjI1NDJjMTk2ZDMzN2FkYTU5NzJhMmY3MDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MjM4NThhNTA2ZjUwZTc0OTA2ZGZmZGU0ZWI0ZWVkNTQ3MDU1Yzc1N2M4MTJkMTI1MjlhZWY4NGFlYjE1N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4ZjBjODFiYmIzOTZjODdhMjAwYmQ2OWZkOGU1NDQwYTkzZGY3OGM0NTVmNjE2YTg2OWRmMDc2OTM4NWFmNGYifQ"
         }
       ]
     },
@@ -331,12 +343,12 @@
       "statement": "CID issuer resolution is tested for both compact JSON and Turtle documents, the `lws:OpenIdProvider` endpoint match, OIDC-then-LWS JWKS discovery, and every fail-closed case; the URL helpers are tested against lookalike origins, sibling paths, and malformed URLs.",
       "evidence": [
         {
-          "resource": "repo://packages/components/test/cid-issuer-resolver.test.ts#L40-L188",
-          "version": "repo-lines-v1:sha256:c7f452fb50ee270c5893e788858bd82f577cd1e32e9b3c92355eef3d56e15deb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyN2U1Nzg4ZDVkOWQ3M2QyNGE4MWRiYzBhNWE3NGJmYTgyYzljM2IzYWY5OWU1MmFmNzk2ZTkwYjQ2OGE4YTNkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4NTgwYjc2NTE4ZGFlOTc5ZmFlYmQwMjM2N2EyOTI5MmE1MGQ5NzYwOTIyNTFhMzhhNmNlMzA4ODBiYTQyODI1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhOWJlNTRiYTc4NDg4NDkxMTZmNzU1NjYxYWEyZTliNjYyYjY3YmY1NDhlYjM2MTdhOGM5OWYyM2Y1OTY3YzQ0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://packages/components/test/cid-issuer-resolver.test.ts#L1-L188",
+          "version": "repo-lines-v1:sha256:a2fecbd54b773e4ed50559b52163853be5cca25a8526e9c929ca7795c300b503:eyJzZWxlY3RlZExpbmVDb3VudCI6MTg4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4OWQ3MDI2MTg5ZTc0NDdhNjZmZTBjZDQxZThmZTI5OWExNmMzOGYyNzlmY2Q5MjMwOTVmZDJhZjBkMTZiNzFjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4NTgwYjc2NTE4ZGFlOTc5ZmFlYmQwMjM2N2EyOTI5MmE1MGQ5NzYwOTIyNTFhMzhhNmNlMzA4ODBiYTQyODI1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         },
         {
-          "resource": "repo://packages/components/test/url.test.ts#L1-L50",
-          "version": "repo-lines-v1:sha256:2595086735eddb5e0746ea1ec1e2e62b44726ef0795985f6025a9d4f7cdbb3f9:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MGE2N2Y0OWQ5Mzk3MTA0MmRjNTk1YzA5ZjMyMWNjNzZlZTE5NjNiNTkyNWFiNzMxNDQ3N2EzM2M0ZDhjM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMzUyNTg5YzM0ZDNjNjA2ODU5MzFiNmVjYzRkNTA5OTFhN2M1NmM4ZmJhMjg5NDExNDY1NzY5MDI3MmNhYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUifQ"
+          "resource": "repo://packages/components/test/url.test.ts#L1-L51",
+          "version": "repo-lines-v1:sha256:2de6f188bf0f2fa8599624536393b6f3290f29533bb58b75929c8a0d458425e3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MGE2N2Y0OWQ5Mzk3MTA0MmRjNTk1YzA5ZjMyMWNjNzZlZTE5NjNiNTkyNWFiNzMxNDQ3N2EzM2M0ZDhjM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -345,7 +357,7 @@
       "statement": "Token-handler tests cover the `.sai` audience policy: this auth base URL and its interaction URLs, configured peer UAS `.sai` URLs, and rejection of unknown peers and lookalike origins.",
       "evidence": [
         {
-          "resource": "repo://packages/components/test/id-jag.test.ts#L270-L325",
+          "resource": "repo://packages/components/test/id-jag.test.ts#L272-L327",
           "version": "repo-lines-v1:sha256:313f66b5bd735ed18a16fd9cbe203c108d86fbfa4afd483b4dc312a84b99df75:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1YTQxZmE5MDEyMTNmNzI1NWE3OTgzOWNjYjNkMzE1YzBkNWNkY2IxYWY1MTAwZjQyM2QzYzk2NWIxMTU3OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmNDNhMzQyOTQxNGY1N2E0ODgyNjNlOWU5OGQyZjdjOGNiOGNjZTNmNWJhZWY5NWJhNjg1ZDQzNDAxNjI3YmUifQ"
         }
       ]
@@ -355,18 +367,14 @@
       "statement": "specific-instance-access-request.test.ts drives an instance-scoped request end to end: the stored need keeps hasDataInstance/hasDataRegistration, the approval view receives the requested instances, the recorded authorization and generated grant stay limited to exactly those instances, the requester detects the granted request, and the plain LWS Asset POST returns a Location header.",
       "evidence": [
         {
-          "resource": "repo://test/specific-instance-access-request.test.ts#L247-L294",
-          "version": "repo-lines-v1:sha256:9be54e422566c06779eb25d416b0866985c61338a1058d01a293482bec64539a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjOGIwNmEzYjkzZTA0Y2FjNzkxY2JkZWQyNWU0NTlkODVlNTcwNjA4OTMyOWM4YmM1YzMwNjViNjFiMzBjMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlZjBiOWRjMmI1ZTFiOWFiZWNiZjJmMTAxNWE0NTIzY2IyYTc1MWVlZDgyNDQyYTBhNzA4ODBmZmNhZjliZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        },
-        {
-          "resource": "repo://test/specific-instance-access-request.test.ts#L86-L200",
-          "version": "repo-lines-v1:sha256:55ef711faf0f96bef1c8381873da7dcece1ee58fd5506788a0d3527bb871fa32:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5Zjk1OTY3NjI1NDRiMTlhOTEwOGRhMzg1ZGMwNTZkZTllMjUwODk5NGEyNDQ3YzZmMzI4MzExODQ1YTUzOWU0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1MTIyM2IwMjI0NWVjOTA2NWQ4ODYxM2RmZTA5MzA1ZTg5NWU0MzFmZGQyMDFmYzg3NzhiNTM1ZjExYzQ1MzEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmZWI0YWI5NmMzMzg3YTEwYjk0M2EzZjc0NzFjODYwYzIyNWRmZjQ2Y2VhM2NkMTRiMDY3OWJiNjNkOTdjNjBmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1MjdlNTZiZGU5NTg5ODk0NTg5YzM4ODcxN2FmZGQzYzdjOGI2NzczOTdmNzhmNDU3Y2E2OTZlMmViZDY2OGYxIn0"
+          "resource": "repo://test/specific-instance-access-request.test.ts#L86-L294",
+          "version": "repo-lines-v1:sha256:9d3e2765f9691c39a14d52fba4da8b97adacfcf48c13e3dd713c5c23852125be:eyJzZWxlY3RlZExpbmVDb3VudCI6MjA5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmYjViZjllOTIzZmMyNWEwZDVkZWQ4N2FmNTY4ZjFlYjRhMDNlNDdjMGMwMjk1YmJiMWVjNmEyYWJkMTUxODQxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2NDc1ZTk0YTkwNGFjNDliMzE1NGQ0NjcyYTY2ZTg2MjliODZkYWM3NGUzZTI5MzdiZTY5MjdhZTNkYTExYzUzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5YWZhYjQ0MzhlYmUzZjJhY2NmNWQ2ZjczODZlNzk0ZGU0ODIzMDI1ZWEzY2M1MzNlMzUwN2QxNDRmMjAzMTg5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4MmQzNjUzY2U4MWQyNTZmOTU3ZTQ4ZTgzMjM1MTg1Y2Q1YzM4NGZlZmFkZjM0ZWI1MzViN2ZkYjhkMDJlZGM5In0"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-21T19:19:35.660Z"
+    "at": "2026-11-28T14:19:28.935Z"
   }
 }

@@ -38,10 +38,10 @@ sources:
     resource: repo://packages/components/test/delegated-grants.test.ts
   - id: openwiki-source-81127af59080ceff3a2cde89
     resource: repo://packages/data-model/src/index.ts
-generated: { by: "pi", at: "2026-11-19T00:32:33.147Z" }
+generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-19T00:32:33.147Z
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # Temporal workflows and activities
@@ -191,7 +191,7 @@ idempotent, and the activity's own completion is the barrier.
   to the affected grantees (members for a role, the agent itself otherwise).
 - **Registration invariant** — grantees are always registered: grant
   generation relies on it (the registration "is guaranteed to exist"), and
-  `replaceDataGrantsOnRegistration` throws if no registration is found; for
+  `replaceAccessGrantsOnRegistration` throws if no registration is found; for
   applications `ensureApplicationRegistration` maintains it.
 - **Sandbox rule** — workflow modules run in the Temporal sandbox and avoid
   runtime imports; `grants.ts` defines local IRI constants and a sandbox-safe
@@ -214,7 +214,7 @@ every pending activity by class (re-running `processAuthorizationRevoked` for
 `DelegatedGrantsUpdated`, and so on), repairs locally incomplete reciprocal
 mirrors, then re-derives every registered grantee's projection with
 `reconcileGrantsForGrantee`. There is no separate desired-vs-existing
-comparison: unchanged trees are reused and `replaceDataGrants` is a no-op when
+comparison: unchanged trees are reused and `replaceAccessGrants` is a no-op when
 the link set is unchanged, so a no-op sweep writes nothing. `reconcilePeerMirrors`
 is the slower peer-freshness pass over reciprocal-linked pairs; both paths go
 through the per-peer consumer so they serialize with webhook-driven syncs.

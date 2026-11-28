@@ -3,9 +3,6 @@ type: architecture
 title: Org-context data plane
 description: How an admin reads an organization's registries and peers' granted data — the context-selected SPARQL transport, the /sparql-admin HTTP-QUERY endpoint with its pod ownership gate, read-only admin impersonation for peer reads, and the ACP non-cascade constraint.
 tags: [org-context, sparql, admin, impersonation, architecture]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-19T00:32:33.147Z
 sources:
   - id: openwiki-source-81f61b66ae2ead4432d4358a
     resource: repo://packages/authorization-agent/src/sparql.ts
@@ -20,6 +17,9 @@ sources:
   - id: openwiki-source-d5d71ad8cddece4a004d0065
     resource: repo://packages/components/src/services/queries/org.ts
 generated: { by: "pi", at: "2026-11-19T00:32:33.147Z" }
+verified:
+  - by: openwiki/0.7.3
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # Org-context data plane

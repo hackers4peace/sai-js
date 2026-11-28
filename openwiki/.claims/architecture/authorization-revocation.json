@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:edecccb08cc49bdd1fcb162f2454842c5dfa75f56d94560312073a8a27715b49",
+  "pageVersion": "sha256:f188566e762e577ccb76b314521985a60ea090083cc44f038ef9fc2934b35f7c",
   "claims": [
     {
       "id": "claim_c55129069ec1448bae5d78111b8133f9",
       "statement": "Grant enforcement resolves the storage owner's registry pod and reads every grant graph whose policy target points at the requested storage, so a grant that still exists confers access even when no registration links it.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/SaiAuthorizationManager.ts#L58-L100",
-          "version": "repo-lines-v1:sha256:f9e4949df0978f41e2f3bfcb35163011d7e5f54b0f3af99377380d726233b743:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNWZmYTlmOGEwYzU2MmJiYWY4YTNlZWUxNWM1YWNiNzAzMzA2NWNlMGY5NjA0OTA4ZTcwZmFjMDQ0NmRkNzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3MzYwYmQyNzMyY2QzMGFiNGQzNWQ2NjJmOGVhNWIyOWYwNDljOGQ2NjJjNDU5ZDk4N2ZiYTQ5NjQyMzE5OTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkZDM5ZmQwZmM1NWE2YmM2OTkzMTZiZGNhNjY1MGFkODIzMDMxOWJmOTRhNTYwNGNhMjMyMTJiMzRmYmJjNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxNjJjNWUyYjc0MDgyYTI4NWRiZTExOGNlNzU1NjE4N2MxMzY2ZDc3MmJlZGY1YTY5OWRlYjllNDViNmNjMGIifQ"
+          "resource": "repo://packages/components/src/SaiAuthorizationManager.ts#L40-L114",
+          "version": "repo-lines-v1:sha256:1af8f8128809f2b1536a3124fd0c6db6b261e318b9263d7a74d2f06d224278ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMmEyZjk5NmYwOGU2ODBiZDI5MjEzNWE2ZmE0OTc4YmRhMjZlNjAyZDg0ZjMzY2IxZDU5NDc3NWQ0MzA0YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3YjU0NGZkODUxMWFlNGMyOTFjMzNjNWU0NjFhNDQ1ZDczZGM3OGJmMzBkOTBhYjM5OGNiNDljZTgwMjNiZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -17,12 +17,12 @@
       "statement": "Revocation is authored as DataAuthorization deletion: the RevokeAuthorizations producer validates the selected authorizations and writes an AuthorizationRevoked activity, and the UI claims that activity instead of ever sending grant IRIs.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/services/Authorization.ts#L508-L585",
-          "version": "repo-lines-v1:sha256:6582bc5aa630544cccc3967aa700aae779a266eb8548e6d864140d188f49142f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YmFmYmEzOTZmZDZiNGI5NTYwYzhmNTViOWJhYzcxODQ4YzNiYzc4YjJkODU2NTUyZTQ4OWU0MDlkZTYzODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2ZTcxMTk0NWJmNTAwMTdhODllZWM5Nzg4OWNjODU3ZjQ4NTM5ZTgyZWU1MzQzODIzNjI3ZGQwMjNjZjU1MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTNjMjg1NzQ3N2E1MGQ5YWE0YmYzNTFhOTExZTljYTA0YmU2NmJiYzY2ZWQ4ODRiYTFlNWJiYzJhMjg1OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1M2EyYmNiNmYzMjg1NTExMDVjMmYxMTI4NGY1NmNjYWY2MjllMzZkZDBlMjc0NzgxOGZkMDIyMzFmOWY4ZWYifQ"
+          "resource": "repo://packages/components/src/services/Authorization.ts#L535-L621",
+          "version": "repo-lines-v1:sha256:c3d094e0b04d60aab3a7ffe7a9bf7268a4b0940fa0229e3d3f76b2a6eb33383f:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YmFmYmEzOTZmZDZiNGI5NTYwYzhmNTViOWJhYzcxODQ4YzNiYzc4YjJkODU2NTUyZTQ4OWU0MDlkZTYzODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTNjMjg1NzQ3N2E1MGQ5YWE0YmYzNTFhOTExZTljYTA0YmU2NmJiYzY2ZWQ4ODRiYTFlNWJiYzJhMjg1OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkZmY5NzljNzUyNGNiNTY4NzM3ZWYzZmY2MmRlM2M3ZWQ5YWI0NjgyNTE1OTAwN2NhYzVhNjdmY2YyN2U3NDgifQ"
         },
         {
-          "resource": "repo://ui/authorization/src/store/app.ts#L350-L356",
-          "version": "repo-lines-v1:sha256:cdb8f8afe9b11c8bd9f6b1cc3b608e2af2be2c08656028f67fa4853261ebf483:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhlNTQ5OWZjYjBhZjY4ZjA1MDRiM2RmNGEzMzlkZTBhMDIyYzkzZjQ4NTFmY2RhNWNmY2UyOTQ4NWY4MWJkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTVlMDI0OGU4ZGIxMzllMTA2YjBhMTdmYTE1ZjA4MjhmMWFlNzJkNDM5M2RmM2U4YWI5OTk5ZWI3ZTAxZDRjZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQ2NGJlNGNjODMxMWY0MDI0ZGM1NGQ5YjExZGEwMTllODkwMjA5ODA0NGQ4ZmE2MDk0MjViMTY4MWUyZjQ4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2ZmOTBjNDI5NDA5Y2U3N2VjZmI2NTQxODdlODE0OTIyMGJkZWI4Y2Y0ZDViNDRiODVkY2Y5MjRjOWQ4YzA3NiJ9"
+          "resource": "repo://ui/authorization/src/store/app.ts#L360-L375",
+          "version": "repo-lines-v1:sha256:b9ec48893837e7db9f610874059cf19ab99c3800ba354222cef0a51055b5e667:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNGNmYmU0YmMxNGUyN2QxZjc5ZWI1ZDUzNGZmMmI1YzVmNmQyMjg2OWM1Y2I0Zjk0YTc3ZmIxMTRmNDkxZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NmVmZWUyYTI4MWRiOGMzNjYyMDk0ZjA0NmJjY2EzNzQ2ZjAxOGZkNDQwZGVjZjg0MDJjYmMyYzJmZjZlYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNmZlOWVhZDJmM2Q3ZmI3MGZiYzYxMTM2M2U4ZTIyMmQ2MDk4MzNjZmIzMzQ5Nzg3ZmU3MDExN2MwYzA1M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmOGI3ZGEzOGQxMzg4NWZhNzRiNDAyOTdmYmE3MjVlNWIzODI0ZTIxZTJmN2E3Mzc4OTY4NmI4NGYwZTYyYzgifQ"
         }
       ]
     },
@@ -31,12 +31,12 @@
       "statement": "The authorization reader lists the context's authorization registry, includes DataAuthorizations granted directly or through a role the grantee belongs to, and the list service resolves shape-tree labels with an IRI fallback and sorts the rows by data owner, shape tree, and id.",
       "evidence": [
         {
-          "resource": "repo://packages/authorization-agent/src/sparql.ts#L615-L665",
-          "version": "repo-lines-v1:sha256:63b0d836b41d741d81ad95e6cc65e3c7bbd97aede54d8a5accfcbc5cef1bd7c3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MGIyZjYxODA3MzMxNWMxYWYwMmFmOGIzZDFjZmY5OGRiZTFkY2Y4MDE4M2I4NjkzN2ZiMjUxYWFkOTFmNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkOGM4ZjY4NzFjYWZlMzVmMzM1NmQ0YWNlMDgxNjA0ZTliNDkzZmEzYjI5NjFhMmViMDdmMzg4Y2VhYWY1YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4ZDc1Y2ZlZGI4OWZjYzhmYTc4MDUzMDBjNjhkYmZmZDg1MmYzYzc5Mjc4ODkyOTgyNThiZWEzYjU1MzAyNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhMDIzNGQxOGM0Y2MxM2YwOGY4ZTI4NWIzMDc3Mjk3N2IyYjI1Zjk1NzU0MWNhMTUzMmYyMzJjYmI5MTUxNDEifQ"
+          "resource": "repo://packages/authorization-agent/src/sparql.ts#L697-L716",
+          "version": "repo-lines-v1:sha256:a3a8cdf4d0162a700aa9515fd0ad0634e83f5f56cefbfd009878e58646bd1fd0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MGIyZjYxODA3MzMxNWMxYWYwMmFmOGIzZDFjZmY5OGRiZTFkY2Y4MDE4M2I4NjkzN2ZiMjUxYWFkOTFmNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhZjVkNzk2MjVlNzY0ODI0NDVlNWU3ZTA2YmY0NmM3ZWY1MzExY2IxYTNjYTUyYWRiZDFlYWRlM2M2MjQwZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4ZDc1Y2ZlZGI4OWZjYzhmYTc4MDUzMDBjNjhkYmZmZDg1MmYzYzc5Mjc4ODkyOTgyNThiZWEzYjU1MzAyNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0MGM1ZDNkYzNhNzczMDc5M2M4OTI3OTQ4YjU1OTY2NDIwN2Y3OWJhODc3NzNjMjE1MDA0NDMxOTYyZmQ0ODgifQ"
         },
         {
-          "resource": "repo://packages/components/src/services/Authorization.ts#L387-L450",
-          "version": "repo-lines-v1:sha256:f79d73a720f72e6e506e9d083192a5cb554dea01075fae3b12cc95757e53d00d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2NmQzZmE1MTg3MzFhZmVkZDE3MzEyMGNkN2YwMTNiZmExNTI1YjE0YmYxY2E1ZWMzMWEwZTliM2YzMTI5ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZWFhZWI4OTQyNDRkMjBjYzkwMmVmZGU1MzE0NTQwODQ1NTA1ODU5YmUxZmE5YTkyMTVjNjIzM2ZmOTRjMjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlZjg1ZWZkOWRlZGM1Zjk4NTEyNzdkY2ZjN2RjMGVjZWNmMTY3OTBkMTFkMmI1YTJkZGE4MTMyNDg5OTg5ZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyMTg4YzI0YzEwNWNjNjEwNzFkMDQyM2E1NzJkMWJlZGNhNGUxOTU2NGM0Yjc2YjYwZDFkY2FiNWVjNjEzOTMifQ"
+          "resource": "repo://packages/components/src/services/Authorization.ts#L420-L486",
+          "version": "repo-lines-v1:sha256:45b52fbd5edf5a97035007dcd5aeb5508ee1d4e53d4b8ea4d362e56e70dcd6ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxNGY0NWZiNjMzYmY2ZDNlYmNhOGRjODFhMjJlYTY3MGQyNWVhZWE2NGJlZDY0NzgxMzVjNGNmNTg0NDkzYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmODA3MDZlYWNiNjZlMDFlYmZkZDM3ZmZiMGY2ZTVjMjY5NmRhMmZkMjg2ODQ0M2RiOTI1ZmFmYWRlZjkwYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3MmQ0YmFjNzhhYmI5ZTJjNDYwNTAxM2VmZDdmZjNjZmI2MTBhNTU5YWY5ZWZkNDVhMGQwMDYwODZlZDM2NTcifQ"
         }
       ]
     },
@@ -45,11 +45,11 @@
       "statement": "ListAuthorizations has failure S.Never and returns an AuthorizationList of RecordedDataAuthorization rows carrying the resolved shapeTreeLabel; RevokeAuthorizations declares the typed AuthorizationRevocationFailure union (unauthorized, empty-selection, not-a-data-authorization, mixed-grantee) and returns an optional activityId plus the expanded authorization IRIs.",
       "evidence": [
         {
-          "resource": "repo://packages/api-messages/src/effect.ts#L1062-L1086",
+          "resource": "repo://packages/api-messages/src/effect.ts#L1064-L1088",
           "version": "repo-lines-v1:sha256:6ffc5ccf32c8ed19605ec0864389d9687cc0b50bfdc04b80af96a7d1ae7107d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMDFlMjQ5MjhkMDQwODg3ODcyNWJkY2I0ZTZlYTRjNjRjZTMwY2Y4YWQ3MTJiMmZiNmZjNzUyODcyZDI2MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ODJjNWM1MmUzODEyMWE1ZTg2MWUxOTVhMGE5ODFkYTc4N2ZjODcxMDEyMGNiMzJhNzI0ZTkxYzhkYzNjOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlYjMzZjBjYmRmMTI4YzBjOWIyZThmY2VhMzE0NjA5OGE5NTM2NzQ1YzkzMDFiMGI4NTA4ZDJlMWZiY2IxOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2ODQ2OWY5YzE0NGI4ZmEwZWRhZTliNmUwZTAwZmNkNGY3ZThlYTc3YmY0Yjc5N2I0ZDFjOGFmYjA2Nzc0NzYifQ"
         },
         {
-          "resource": "repo://packages/api-messages/src/effect.ts#L779-L799",
+          "resource": "repo://packages/api-messages/src/effect.ts#L781-L801",
           "version": "repo-lines-v1:sha256:14249730ac053eeb5f5bf280e8125afb285b77aca4d1a8071bd623dd865db984:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkZWEyYTQyN2IwOGI5NzJkNTBiYzAyOGRhNmE4YTZhM2MyNjU5ZThhM2QxZGIzYjcwNTcwYTE0YzRiNTRhYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0ZmViYTg5YTEwMDRmYTAwZjQ3YzU2NTE4MDUyYTIyZGNmZjhhMjJjMWI2ZjFkYjFmNDZiNGM1NDAzNDhmODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExNjY3ZTY4MWZkMjVmODE3ODA5NDE3N2Q4YWU2MjM2N2M2NDU4MTk5ZWMxOTExYmEwNTVhODJkMjA3YzI3ZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyNTI2NGYxYWI1ODc1Njc5ZWM2M2YxY2E0MTM4MDc2ZTk2Y2MyZWFjNzIwNzEwNjg2NWIyMjMyMjE0NDZlMTQifQ"
         }
       ]
@@ -59,8 +59,8 @@
       "statement": "The revocation producer rejects an empty selection, a non-DataAuthorization, and a mixed-grantee selection; treats an IRI no longer contained in the context's authorization registry as already removed; expands inheritsFromAuthorization descendants at write time; and returns a no-op success when nothing remains to revoke.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/services/Authorization.ts#L508-L585",
-          "version": "repo-lines-v1:sha256:6582bc5aa630544cccc3967aa700aae779a266eb8548e6d864140d188f49142f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YmFmYmEzOTZmZDZiNGI5NTYwYzhmNTViOWJhYzcxODQ4YzNiYzc4YjJkODU2NTUyZTQ4OWU0MDlkZTYzODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2ZTcxMTk0NWJmNTAwMTdhODllZWM5Nzg4OWNjODU3ZjQ4NTM5ZTgyZWU1MzQzODIzNjI3ZGQwMjNjZjU1MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTNjMjg1NzQ3N2E1MGQ5YWE0YmYzNTFhOTExZTljYTA0YmU2NmJiYzY2ZWQ4ODRiYTFlNWJiYzJhMjg1OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1M2EyYmNiNmYzMjg1NTExMDVjMmYxMTI4NGY1NmNjYWY2MjllMzZkZDBlMjc0NzgxOGZkMDIyMzFmOWY4ZWYifQ"
+          "resource": "repo://packages/components/src/services/Authorization.ts#L535-L621",
+          "version": "repo-lines-v1:sha256:c3d094e0b04d60aab3a7ffe7a9bf7268a4b0940fa0229e3d3f76b2a6eb33383f:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YmFmYmEzOTZmZDZiNGI5NTYwYzhmNTViOWJhYzcxODQ4YzNiYzc4YjJkODU2NTUyZTQ4OWU0MDlkZTYzODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2OTNjMjg1NzQ3N2E1MGQ5YWE0YmYzNTFhOTExZTljYTA0YmU2NmJiYzY2ZWQ4ODRiYTFlNWJiYzJhMjg1OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkZmY5NzljNzUyNGNiNTY4NzM3ZWYzZmY2MmRlM2M3ZWQ5YWI0NjgyNTE1OTAwN2NhYzVhNjdmY2YyN2U3NDgifQ"
         }
       ]
     },
@@ -69,8 +69,8 @@
       "statement": "AuthorizationRevoked carries {id, type} DataAuthorization references plus a plain-IRI grantee and drops target, so a retry or the sweep retains the routing key after the referenced authorizations are deleted.",
       "evidence": [
         {
-          "resource": "repo://packages/data-model/src/activities.ts#L407-L427",
-          "version": "repo-lines-v1:sha256:452bb3574b100b098f847e465395911b6bbea944ac5e46242b3f0e9d0a7b3246:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NmNhMmEwMzVkMzY1ZTY1MzhjMThkZjU4YWYyNzcxODk2MTJjZjdhZDliYTk2NmJjNmUyNWIyNjg0MGNiMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlNzU2MWExOWM2NGU0ZGQzNzE0YTQwOTMzMmU5M2Y2MjRjYjczMDVmNDlkNDdkY2U4MGRiYjg5YmFjZDRhOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkZDc2ZjQ4ODMzMDU5MmQ0NzIxNDZjMjFjZTZkZjI2MTk1YzI3YTFkODE4NmQ1ZTliOTE2MmU2ZmViZWQ3NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgifQ"
+          "resource": "repo://packages/data-model/src/activities.ts#L409-L429",
+          "version": "repo-lines-v1:sha256:99df58afb5a6fb96ed44f04dc166714f42969bdde2bc9652aae72c1b6a8360dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkZmM5ZjEzNDVhZWM1Nzc2NGVmYTk2ZWRjMmJmMDM5Y2QyMDhkNTcyY2NiMTFlMjM5NWJjYjE5MDkxYjFhZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmMDM3ZWNhMDg5YTI3YzMyZTc0OTdlMTU4ZjVmOThkNGQ0OTJhOTc3NDlkZDYzYzllNzhmZmFiYmJmMjAxMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1N2ExYzU2NWU3NDRkODFiNDI2OTk3ZTVhODVhMTg4ODUxZjhiZDM2MWExZDZiNjdjZDY2MjgxMjQxNjAxOGEifQ"
         }
       ]
     },
@@ -79,8 +79,8 @@
       "statement": "processAuthorizationRevoked deletes the carried authorizations first, resolves the grantee kind and expands a role to its members, reconciles each affected grantee through reconcileGrantsForGrantee, and only then marks the activity done.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L803-L818",
-          "version": "repo-lines-v1:sha256:9874d324ba28368c4b9f193e541a55e9b0f268473c120f3d23cce4e756c7b8e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhY2M0NTg4ZjQyMzA4MTYyZGExMmE3YThmNWVhZWFlMjA5YWY2OWMzYjM3ZGU3MDQyNjA2MjcxYzRiOWU2YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlZDczNjU1N2RmZjcwZmMxYzcyMjUwZjFiY2UzY2M1ZTA1NzQ5ZjI0OTAxYjFlOTI1MmIxYzNkYTIzOTdiNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L834-L849",
+          "version": "repo-lines-v1:sha256:c90593ed0bb7939c2344cb5cd95fa48201567c803bdb13f1fd4ee72f3c053a28:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhY2M0NTg4ZjQyMzA4MTYyZGExMmE3YThmNWVhZWFlMjA5YWY2OWMzYjM3ZGU3MDQyNjA2MjcxYzRiOWU2YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlZDczNjU1N2RmZjcwZmMxYzcyMjUwZjFiY2UzY2M1ZTA1NzQ5ZjI0OTAxYjFlOTI1MmIxYzNkYTIzOTdiNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://packages/components/test/authorization-revocation-workflow.test.ts#L79-L127",
@@ -93,18 +93,22 @@
       "statement": "reconcileGrantsForGrantee derives the desired grants from the remaining authorizations, unions the registration projection with an own-registry orphan scan, reuses equivalent local trees, removes the non-reused set through the owner-session revokeGrantClosure before creating replacements, and PATCHes the registration projection last; source and delegated grants are both stored in the context's own registry.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L714-L787",
-          "version": "repo-lines-v1:sha256:ce0d5b6b81caf52597c7b375e86805366fb3ccdbabe3505c4d1afa1fd5bde040:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDJlNGExYmNkMjJiMjdiZWUxYzY3NmVkODIyMjAxYjE1ZWMwMmZlYmFmMjcyOGIxOGQyNjk3MDQzY2NjNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyYzJkNWFlOTE5NjkxNTNhOGJjNDE1NjRiYTkwOTI3NThhYmM0MzRjZGIxNjc2NTliN2Q0ZDIyNjY1MGYxODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlYzg1Yzc1M2ExM2MwOTcyNjYxYWI3OWM0YWQ4YjU5OGUzNzY3YjMwNThiYjA3NmIzNTEyODRlNTkzOWIyZDEifQ"
+          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L739-L820",
+          "version": "repo-lines-v1:sha256:1d72d503f7285386848812a4b8b7264a1e9053ea85ec251185789e66d73d3c42:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDJlNGExYmNkMjJiMjdiZWUxYzY3NmVkODIyMjAxYjE1ZWMwMmZlYmFmMjcyOGIxOGQyNjk3MDQzY2NjNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhODI3ZmE0ZGE1ZDBkN2NhMjMzZTJkNDZmZGRmOWI5M2U5MzJkMjljNDBkYjMxODI3ZTI2YTBmOGQ4NzJkYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyYzJkNWFlOTE5NjkxNTNhOGJjNDE1NjRiYTkwOTI3NThhYmM0MzRjZGIxNjc2NTliN2Q0ZDIyNjY1MGYxODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjNzZmNmY1ZGE5YTg1YjM2ZTcwOGFlNjdlZTU3MzVkYzIzYzU1MTgzZTVmMzM0MTU4MzE1MmFkMzlmOWU0NjUifQ"
         }
       ]
     },
     {
       "id": "claim_0ac80f2d5683453693137040d0a848f4",
-      "statement": "Grant validity is a monotonic fixed point over match-based upstream coverage — same dataOwner, upstream grantee equal to the downstream grantedBy, same shape tree, registration and storage, plus scope, access-mode, creator-mode and instance coverage — so chains without a source grant stay invalid and mutual delegations cannot bootstrap a cycle.",
+      "statement": "Grant validity is a monotonic fixed point: a root grant (no inheritsFromGrant, grantedBy equal to dataOwner) starts valid; an inheriting child needs a valid structural parent (Inherited scope, same owner, assigner, grantee and storage), and a delegated child or non-inheriting delegated grant also needs a valid upstream whose coverage requires the same dataOwner and grantee orientation, same shape tree, registration and storage (registration exempt when either side is AllFromAgent), scope coverage, access-mode coverage and instance coverage for SelectedFromRegistry, so chains without a source grant stay invalid and mutual delegations cannot bootstrap a cycle.",
       "evidence": [
         {
-          "resource": "repo://packages/authorization-agent/src/grant-chain.ts#L172-L257",
-          "version": "repo-lines-v1:sha256:33b9d3c74f7f157a266d384e70f89aa47819cb1c7bf3cc00077b334169383cd1:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0YTgxMDNjNTRjZDY1ZjJiNzZhYjkwMDRhN2NjZjNkY2NjZTA2N2ZhNmJkNjEyMjk1NjY5NzQyYjA2Y2NjZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwZThlNWRkNjgwMGYwMmJjYmI2MjczYzBiMDg5NjM3YTg3NTk1OGNkZGMzNmYxYzc5OWQ2MzBjMmE4NDYxYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxN2U3ZjJiYWYzNTk3MTk1OWE2ZGUwMTYyZDhiZjgyNzYxNGU1MDU5YmZkYjczMTFiOTYyZjYzMDI3Mjk0NjUifQ"
+          "resource": "repo://packages/authorization-agent/src/grant-chain.ts#L171-L217",
+          "version": "repo-lines-v1:sha256:b57f9452e3dbd3a271e7cfb01e91315b7995847f8c012376786aa4bd1e13dc5b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNGNmN2Y4MGE2MTkwNmZkMWFkZTllMjBlNmJiMGQ4OWYzYzA3ZTE1OGQ1MDAzOTI1MGRiZTA4MzQ3NzRlMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYTEyMjlhYzE1NDg3NTk0NTMyMmVkNDgwZjk0MTA4MWY1MWVjZTYzZjRmMDZhYzY1ZWZmMjA2N2U4MzE5M2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2ZjZhZWI5NzUzOGQ5MTE3MjUxYzdlODY0M2NjZTMxYWMxZWViZjI2NzhiOTE1ZTdlZGM5Yzg5ODFjY2Y0ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0ODMzYTFmNmIxNWFmNzE2NzdhYWY3YTFhZGIzZmM0Y2Q1YTUwNzA1ZGFiMmYzOTYwNzk4NzEwNWYzYjI5NDgifQ"
+        },
+        {
+          "resource": "repo://packages/authorization-agent/src/grant-chain.ts#L219-L326",
+          "version": "repo-lines-v1:sha256:1fdefd6cddaf85e347a17222318ed318faed4688d69f0662a5b02e911f8d5b37:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxNGE4MTAzYzU0Y2Q2NWYyYjc2YWI5MDA0YTdjY2YzZGNjY2UwNjdmYTZiZDYxMjI5NTY2OTc0MmIwNmNjY2RkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlMDhjMTA2NGIzZTgzZTFmNjVjYWU2ZmJhMTM3ZmFiMzQxYmY4MDAwYjJmZTY1NjIxZDEyN2ZjMzUzMDMxNWMyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjMGU4ZTVkZDY4MDBmMDJiY2JiNjI3M2MwYjA4OTYzN2E4NzU5NThjZGRjMzZmMWM3OTlkNjMwYzJhODQ2MWFhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzMGU4NmU2NGQ5N2EyODI3OGIzMzc0YzJkZGE3ZWY1N2JhOTk1NThlOWE0MzRlNjkwN2FjY2RiMTQ4NzI2YjBlIn0"
         }
       ]
     },
@@ -113,8 +117,8 @@
       "statement": "invalidGrantsAfterRemoval returns the removed grants plus every grant that was valid before and invalid after the removal plus their inheritsFromGrant descendants, while leaving already-invalid grants and grants with an alternative valid upstream untouched.",
       "evidence": [
         {
-          "resource": "repo://packages/authorization-agent/src/grant-chain.ts#L267-L304",
-          "version": "repo-lines-v1:sha256:f28c1bb92833dc0b929dd8945c42917805cf15233427e2eafe03b2536045fcdf:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YjJjMDA0ZTYzNTU4NmUxZDYzMzM1ODJiM2VmM2Q2MTZmMDBkMGFmMjdlYTBlODA1MGVjMDc1OTVhYjNlMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNWJlMTU5YWUzZDY0NDlmNGExNmQ1ZDMxMWIyOTczMGM4YTlkYzA3ZTRhOGM0MDYwNWRhYjlhZTY0YjZjZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0ODEyZTJlMzIxNWNjNjY5NzVmOTkwZDA4ZGUwNjRjOGY4Y2FmMTQ4N2Q3YjZiODk1N2E5MjY1MDhkZDkzOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5NmEyNmU3NjcxNzY5YjE3ZTQ4NjliNzU2YmZlODJmZjI1MGI0OTZhYjNiOWY3ZGYwNjgwNzU4Y2ExZmM1MmEifQ"
+          "resource": "repo://packages/authorization-agent/src/grant-chain.ts#L328-L369",
+          "version": "repo-lines-v1:sha256:0c8cdfac6ac6dbffca4023b599899073e0925fb9c40300ae0944579618793355:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YjJjMDA0ZTYzNTU4NmUxZDYzMzM1ODJiM2VmM2Q2MTZmMDBkMGFmMjdlYTBlODA1MGVjMDc1OTVhYjNlMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNWJlMTU5YWUzZDY0NDlmNGExNmQ1ZDMxMWIyOTczMGM4YTlkYzA3ZTRhOGM0MDYwNWRhYjlhZTY0YjZjZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0ODEyZTJlMzIxNWNjNjY5NzVmOTkwZDA4ZGUwNjRjOGY4Y2FmMTQ4N2Q3YjZiODk1N2E5MjY1MDhkZDkzOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2YmRhODNjZGVlMDczYTBmZmViNGFmOGVhZGM4YjZlMzI0NjBkMDhmYmZjOGI4YzYxMjQ2ZTQyOWU4OTUyNDIifQ"
         }
       ]
     },
@@ -123,22 +127,22 @@
       "statement": "The authorization agent's revokeGrantsClosure checks mixed-owner on the requested grant set before loading, refuses a request outside the targeted registry as wrong-data-owner, validates grantor-or-owner authority per grant before any deletion, and derives the deletion set with invalidGrantsAfterRemoval over the whole registry.",
       "evidence": [
         {
-          "resource": "repo://packages/authorization-agent/src/authorization-agent.ts#L134-L195",
-          "version": "repo-lines-v1:sha256:1165cd66d6b2eb8f46a47d0aad3c7db7dad38f89942235c4fef82ffdc55f804f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NzUyOTYxMmQ3NzQ1NDkwZGVjMmE3ZWIxMGY1NDkzNTc3M2M0YTU4ZDM0NzQ2OTIxZDZlYTQxNzJkZjhhZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NzVlOTRhOTA0YWM0OWIzMTU0ZDQ2NzJhNjZlODYyOWI4NmRhYzc0ZTNlMjkzN2JlNjkyN2FlM2RhMTFjNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNGJjOGQyMzkwZjkzOTJhMjk2MjE3NjQ2NzI4M2U5M2Y1Mzg4YTJjNGIxMDI1MjE3NWU5OGY0YjE3ZjgyN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlYjYyZTFiYmNjODg1MzAxYjk3MzgyYjE3ZTM4YWRmYmRlYzlmZmIyZWY5NmYwN2EwMTA2YjEwYWI3Zjk0YjgifQ"
+          "resource": "repo://packages/authorization-agent/src/authorization-agent.ts#L133-L195",
+          "version": "repo-lines-v1:sha256:1547092e851dc780c1806ad58cd257049ae0da8d1e319a4ee5aeccf4bcde29aa:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NzUyOTYxMmQ3NzQ1NDkwZGVjMmE3ZWIxMGY1NDkzNTc3M2M0YTU4ZDM0NzQ2OTIxZDZlYTQxNzJkZjhhZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjNGQ4ZDkzZDcwMDkzNjUyNzg1NjJkZDhjY2Y3ZmI4ZDhlZmU3MTFiZmJjYjJmMjhjNzQxYmMwZmY2ODQ5MWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNGJjOGQyMzkwZjkzOTJhMjk2MjE3NjQ2NzI4M2U5M2Y1Mzg4YTJjNGIxMDI1MjE3NWU5OGY0YjE3ZjgyN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyODcwMDgzMDIxMmQxNTY1MWY2Yjk1YmU1ODg0NjA4MzhiYTNjYTFjMDFhMWRlMDEyNDRkZDdiOWUzNzc1ZjkifQ"
         }
       ]
     },
     {
       "id": "claim_01a9e9c59c5d459e8bd7d6379ec53bc2",
-      "statement": "reconcileActivities drains pending activities by class — re-running processAuthorizationRevoked for AuthorizationRevoked — then repairs locally incomplete reciprocal mirrors and re-derives every registered grantee's projection; a sweep with no differences writes nothing because replaceDataGrants returns early when the hasDataGrant set is unchanged.",
+      "statement": "reconcileActivities drains pending activities by class — re-running processAuthorizationRevoked for AuthorizationRevoked — then repairs locally incomplete reciprocal mirrors and re-derives every registered grantee's projection; a sweep with no differences writes nothing because replaceAccessGrants returns early when the hasDataGrant set is unchanged.",
       "evidence": [
         {
-          "resource": "repo://packages/authorization-agent/src/agent-registration.ts#L79-L89",
-          "version": "repo-lines-v1:sha256:cfe45e07e2a52f5f77069a71a3d4703d97805c9cd407e19bfd85b4bf4baf40b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MWFhZWI2MTk3OTBiNDIwZmQ1ZjU5ZTc2MTk2ZTBkNWRmMWRmMmU3NmRjOTBiMjQ4OWNlYmUyOWU5NDcyMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMWFjMjc5YmI2NTQyYzQ1YjRkNzAzOGIxZjYyNDI2MmMxMjEzYmM3YWZmYzg3NzAxNDc0MDE0YzFhNDg4NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5NTY1ZTczNGUyNTA5OTU1NGFjNTc2ZDRjNDM1MTU2ZGU5M2Y4MTZjYTI4NGQ0ZTFkNTMyNDA2MmNmYWFmYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhNGZiYjUwOGRmOGM0ZDU4ZWU0NmUyNjZlMTQzNGUxN2VkOWM4OWU5NWMxNGQ2MmIwMGJiY2Y1NmFiNTAyY2QifQ"
+          "resource": "repo://packages/authorization-agent/src/agent-registration.ts#L79-L95",
+          "version": "repo-lines-v1:sha256:b6779d103169dd0efebd21687b016bb98eaa22bea2c9ead363fc74286c74ce56:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZmRkMThkYjgxZGYwNGQ1YTdlZTRjZDI0YjFkYTk4OWZmMjBhZjY5ZjEzODA3NWFiMWQ4ZGRkYTUyMTc5ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjNTY1YjRjNWIxNDI3ZDNmNTA5MDViYTFlNWYwMjg5YjI1ODhhMTRkNDZhNTRmNDg2NDE0YmE5MGM0YTczMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmYmRmNDEwOTIwN2NhNDIxZWY3ZjVkZTEyY2E3YTFkODQ5MTNhMWU2ZjllNmQ0ODRiOTJlYjYwMTk2NGZmNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmNTU5MGE0MjY0MTU4MzljM2IxY2M0ZTExOTBlMGI0YmI3MDQxNDE3OGUyMzk1ODgyZmQwYTBhYzc5YjBmNDcifQ"
         },
         {
-          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L536-L705",
-          "version": "repo-lines-v1:sha256:72b405819868131992882d86be718dc3b6a20cace3032c66688ab812f635e6b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0ZTMzYWE3Mjc5NmQzOWRkZTE2MTk5NGM2YTlmZjNlNzQ5NmU0OWI4NTFlZTNjM2FmYTk0NWY3NjMxMjMzZmEwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjM2E1MjQzZTIxNjBjOWIxYTVmZmY5MmY0NGI5ZjY2MGQ2ZmM4ZTU3ODVhMzdjZmM5MTQ2YzIyZjE0MmExM2ZmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmNjI1MDAxM2ZkYzI5ZTBkZGVkZDFiZmM4ODRjOGNjMTk4ZGY5NzU2ZjMzYmEwNzk4N2UzN2Q4MGNjYzUwNzJjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjZGM0ZmIxMWU3ZDgxNzdmOTY4YjQzMjE4YTVhNTUxZjJjZTdiYzljZmZhNzU5MWY1NGFmNDE2MDQ4MDA5Yjk5In0"
+          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L559-L725",
+          "version": "repo-lines-v1:sha256:83061812768fc10a944e9109c3143929f98f6be28f80094f6d5cfd4fdd3382f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0ZTMzYWE3Mjc5NmQzOWRkZTE2MTk5NGM2YTlmZjNlNzQ5NmU0OWI4NTFlZTNjM2FmYTk0NWY3NjMxMjMzZmEwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2NDc1ZTk0YTkwNGFjNDliMzE1NGQ0NjcyYTY2ZTg2MjliODZkYWM3NGUzZTI5MzdiZTY5MjdhZTNkYTExYzUzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmNjI1MDAxM2ZkYzI5ZTBkZGVkZDFiZmM4ODRjOGNjMTk4ZGY5NzU2ZjMzYmEwNzk4N2UzN2Q4MGNjYzUwNzJjIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmYjU4MGU5NjRmODNhNDczZjQzZDQ0Mzg0NjI5NDlkNjhiNTYwMGZkYTc4N2YxNjM3NDVkMDBkZTg5Y2JmMzZhIn0"
         }
       ]
     },
@@ -147,12 +151,8 @@
       "statement": "Delegated-grant mirror freshness runs through the per-peer consumer: it replicates the mirror, regenerates delegated grants, and completes drained activities in that order; a peerGone result from the mirror sync skips regeneration and completes the batch, while other failures propagate for Temporal retries instead of revoking access.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L170-L224",
-          "version": "repo-lines-v1:sha256:d1953e46b0cd697f4e8745692ab7a4deccdcb2f50de0e9f7473d25d660b385be:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4N2ZlNGJhOGU0OTQ5MTU2MGI4MmM0MmEzNTlkMGI1M2ZkYTZiNGE5OTYxZmI2NmJkNmUxZWY2NGEwNjllZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmNDdiYjk5MGEyN2MzNmNmOGU1MzM0NGZmZWY3MzAyMWM4MGJjMjBiODUwNzcxNjg1ZWZmMDdiODE2ZjcwZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxN2E3ZmQwOTAwNWIwOTYyYWIyMGE4ZDAyYTA0NGMyMzhhYWE1OWRlNWU3NTEyZWRmMGEzMWZlYmUxZWRlNjkifQ"
-        },
-        {
-          "resource": "repo://packages/components/src/temporal/workflows/reciprocal.ts#L136-L148",
-          "version": "repo-lines-v1:sha256:0c6ed47a68c6587c204679fa176ff53099b15f8f09bd7361b5145acc311c6418:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0ZWFjMTQ3YWVmNzA2YzdlYTQxM2RhYTJiNDU4YzRmNDIyZmY1Mjc3MjJiYWMzNjBlYWE2MDhmYTBkMjNlOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5OTZmZjVlZGFkMzhlNTJhZjQ3ZDIzYWFhNTFkNzA5MjlkNDUyYmI3MTdhZDJjZmJjZjZiYTYwOTJiYmRmNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ODZhNGQxZWI1OTI2ZWE4ODQ0NzY0OWZjYjZlMDIzOTdjMWViYTk4YWFmMTdkNGIyMGIyNmEyZDNiOTIxZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L169-L221",
+          "version": "repo-lines-v1:sha256:d6a4efe0e9437926741411b46062d41ce486d1bc0c8be5a5260645d3139bd8b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYWYzMzI5ZWM1YmNjMjkwOThhMTJkZTFmY2M5ZTc1NzBlNjBkYTI4NDNiM2E1NGFjNTM3MzczYzY4NzZhYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyOTUzNzc4YWZhMWUzZWEzOTk1MmVjNTUxMjU5NWU2YTMyNzIxY2RlMTIxMmZhMDE3Y2UwOTEwYTM3YzE1ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ZWI0MWIxNjEyOWYzZDhkNDdjOTRiZmY5MWI0Zjc5MDE0ODNmNWM2NWNjMjUyYjgwYjM4NGUxMmQwNTc2NGIifQ"
         }
       ]
     },
@@ -161,18 +161,18 @@
       "statement": "Every ordinary source and delegated grant is stored in the context's own grant registry, so reconciliation deletes the whole dependent closure locally and no peer-owned grant deletion or issuer-side replica path exists.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/activities/grants.ts#L372-L395",
-          "version": "repo-lines-v1:sha256:b57bafae2d4e43440f387f41c0b7a7572613e3cae2d8224f0a88b73266362373:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNGU5OGFjMWQxYzNiOWUzYWYxYmNlMDVlNTRiYjkyYzY1OGQ0NWUyMGY5MDkxZDFkYTA3YzNkY2UwZjc2OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxZWI4ZDkyNjY4ZTljMjdmYzg4MzdjY2YxYjZiNjdjNjM5NDIyN2ZmZmUxYTEyMGVlYzRhOTI2NDkwMzcwMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzYWUzZjMzMmRlMzVmMmJkMGU2ODYxMzEyY2MzYjFlYzU3NDA5NGFmNDY1NDAyYzc5NDY4NDU1MjlmOWU1NDIifQ"
+          "resource": "repo://packages/components/src/temporal/activities/grants.ts#L494-L516",
+          "version": "repo-lines-v1:sha256:0b3f60366c42db2f605123ad7672315df33b55dffe658f6525b630a3e8316351:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ZWFlYTc2ZTNjMzNiOTc4OWVkMzJjZTJiNTI1MjJiOTJmNWRlZjZjNGZkYmRhYzhmNmRiNWNlNjkwNDc2ZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZDQ4ZWRkY2Y1NWE2MWNlY2RjMGU1ZDA1ZThmY2U4YTE5ZDBmYjdkOWFlZTEwZDc4NTg4OGY3NzgxZWE3MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NDJjZjFlOGQzYTQyY2Q3NWI5YWI3NzUzNjJhNTk2MDYxYjNmZDZkZDZhMzk2NjU1N2Y3NmEzYjNmYzQyOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiYWZmMGE2Mjg4NTJkNTFhYTE0ZmZjZWQ1ZTM5ODJkYmQ0NmM1MjdiOTliODk4ZmMzYzEyYTdmMjg0ZDYxY2YifQ"
         },
         {
-          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L760-L780",
-          "version": "repo-lines-v1:sha256:a4139e209148ad134c10c226bd913e942abce9570cff5140eb90907b5cc25ce7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YWJhM2UxMzE4MmRjNjFkNTY1YmJkYzlhYzE3OGNkMzRmMmZjMDA1ODVkMzRkNjBkYjVhNDQzMDEyYTAwOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5ZDhmNDJhN2VlNDA1MzQ3Y2ZiNzFjMzZkNWY2NzhhZDlkZWI0ZGI5NzM3ODc2N2ZkMDFlZWQ4OWEzMjc0ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkNjQxNmQwMmU2ZGVhNDkxYTk5N2VhNjc2YWFiZjk3NGRkYzJlNDJlYzliOWU1ZDZmMzkwNDU2YmY0ZGIzYmUifQ"
+          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L760-L790",
+          "version": "repo-lines-v1:sha256:ec96e9f29deb917a26af7b7e1cba78139305e6447a0bdd2fd3f0fc08979d7128:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNzAwM2Y0M2M1MzI1MDJjMWYzOTc2ZmQxODlmY2ZiN2FiNmY0NzlmOTlhZmZjNzg5MjI3MDM3NWQzZmQ0OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4OWUxYTRmOWRmNmI1NzcwZmRjZDY3ODg5YTgwZWM5MGI0YjdhZmJlYzE0ZDRlNDQyZmEzYzM0MDVjMzI0MmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyYzExZDU1NDMyOTVlNjM0ZjQ0ZWNlYjdhOTkwYjBkNzg4ZDU1NzVkMmVkZTk0ODc3MDEyZDY3NjJjZDk4N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjYjQ3MjYyNWYwYzZmNmYyNWNmNzFiNmEwZDNlZjMxZWEzMzRhZjI1NWJlMTMwM2Y5NTdkM2Y0Y2FlZmUwOTAifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-21T19:19:35.660Z"
+    "at": "2026-11-28T14:19:28.935Z"
   }
 }

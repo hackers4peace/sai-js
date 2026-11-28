@@ -10,6 +10,8 @@ sources:
     resource: repo://packages/authorization-agent/src/sparql.ts
   - id: openwiki-source-0b475136796d3c6391256850
     resource: repo://packages/components/config/overrides/emitter.json
+  - id: openwiki-source-c18acf0c50387f2e5ea026d1
+    resource: repo://packages/components/src/ActivityWebhookHandler.ts
   - id: openwiki-source-90c157df451973113a63b968
     resource: repo://packages/components/src/AdminImpersonationAuthority.ts
   - id: openwiki-source-d5b18f1bbc300c60de0dee27
@@ -41,7 +43,7 @@ sources:
 generated: { by: "pi", at: "2026-11-19T23:03:01.178Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-19T23:03:01.178Z
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # Federation constraints

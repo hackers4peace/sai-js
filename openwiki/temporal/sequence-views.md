@@ -21,7 +21,7 @@ sources:
 generated: { by: "pi", at: "2026-11-19T00:32:33.147Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-19T00:32:33.147Z
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # Sequence and discovery flows

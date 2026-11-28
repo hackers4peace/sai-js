@@ -3,9 +3,6 @@ type: architecture
 title: SAI endpoint authentication
 description: How `.sai` endpoints authenticate after the ID-JAG migration — the self-issued DPoP-bound access token mints an identity-only ID-JAG, `.sai` requests carry that grant as a Bearer token, audiences are route-specific and prefix-checked by the auth service, the extractor falls back to Public for anonymous discovery, and federated issuers are resolved through subject CID documents.
 tags: [architecture, authentication, id-jag, dpop, sessions, sai, audience, cid]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-19T23:03:01.178Z
 sources:
   - id: openwiki-source-f43abf593fa5899437adf71e
     resource: repo://packages/components/config/http/handler/default.json
@@ -32,6 +29,9 @@ sources:
   - id: openwiki-source-efe1f254f3d0645000dccc22
     resource: repo://packages/lws-auth/src/fetch.ts
 generated: { by: "pi", at: "2026-11-19T23:03:01.178Z" }
+verified:
+  - by: openwiki/0.7.3
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # SAI endpoint authentication

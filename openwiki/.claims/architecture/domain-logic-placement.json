@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1578f22a3cdc4a8ac5bf097bff24702b7990434bdf22a0a66efd6453e79deb50",
+  "pageVersion": "sha256:bd6b320ac8333d8d8e801f67bc391a9a6e9c18e98c3d13cf566d0c79f0eeedd8",
   "claims": [
     {
       "id": "claim_6e07f2bb67f240a78095fb19ff815b9d",
       "statement": "Activity-first flows keep HTTP/RPC handlers thin — they decode and write the activity — while processAuthorizationGranted materializes the embedded authorizations, fans out per grantee, and completes the activity in Temporal.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/ApiHandler.ts#L176-L199",
-          "version": "repo-lines-v1:sha256:f2a19a8bcfd2bb2393fca3ea53327259712866ef2ab427c79c1ff7a60ef2308d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MjQ4NTZjY2EwZTEwYTY1Mzk2MTZlOGJmYjk2ZmY3NjY1YTA5ZTU3ZTIxM2IzZDQ2YTgwYTBmYjJmODI2ZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2NDk1MDU4MjEwNzhkOTE2ZjcwYTQzMDNhYjg5YjQxYzUzMmU5MGM0NmRlYzMzZWYwMWFmNzA3OWYzNDE2ZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0MzUyMTEzNjFiZjVjNDA0NjUwYzY1NDQwMzY0YzU0YzQ2N2ExZTRlOGM2Y2RhYTcwMjdiOTY5OTQwOTM3MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4NGNlYzEwNGE0MTA0NzhmNGZkYjNjNGUxNGZlMTZiYmM0OWY1OTdkZTIyNDdhNTYzYWU2ZTRkYzlhMWQzOTkifQ"
+          "resource": "repo://packages/components/src/ApiHandler.ts#L210-L235",
+          "version": "repo-lines-v1:sha256:751496858b59a6d9426182ed45afec67c025b268be986653e48fe8da57fdd7e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMTBjNWJlYmM1YTQ2YjcwMzZiODJiZjcxODAzYzgxNzhhZDZjZmYzMWI3YzYyODI5ODY0M2M5ZWRkOGYxYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwNDZiMmJjZDFhYWIxOGNjNmVkYzI1OGVhN2Q5NDY3ZGI2NDBmZGE5NTY4NDkwNjUxMWJkODI1Yzk4NWFkNjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzMDJiNzNhNGIzMDE5NjJlMGZjMThjNDYyYTFkMjljNjk5Njc2MGMzNjE4NDlmYjBhODhmMzdiMjkyMGUwOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjYTgwYTUwZTNmMmJlZmUxOGJkZWQ4MGZmYjMyM2YxNTdmYjcxNjRiN2VhOTI2ZWM3N2QxOWMzMDEyMTI3MTcifQ"
         },
         {
-          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L303-L326",
-          "version": "repo-lines-v1:sha256:99bd658f030049ae77938d92c8ab83b553815357b6fe1dd21fb012b25da59ea9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0ZTdkYTM3ZmE4ZWYwMTIxMTEyM2JkOWNjNDM3YWM1Y2FjODI4NjNiODY2YmIyMmY2M2ZiYTZhOTNmYjM1NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyNjg1ZGNjZWUxYWU4NjEzNWNkYjJlNDc1ZGIwNDUyZGI3YjAxNmUzYjgzMWIzZmY4MjVmNjAxNjYyY2ZiYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3NzRkMTUxNmEzNWEzNTE3YTQwYTAwNmNjNTQwYzFkMjAxNmFlMzEzYzMxMjJkZmZjMGQ1NDk2M2U4YzVjYzkifQ"
+          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L312-L345",
+          "version": "repo-lines-v1:sha256:74ce9c8dddb3f90150d5a9bbcee45b1a181555298034f85c0a0cf36fd605a153:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0ZTdkYTM3ZmE4ZWYwMTIxMTEyM2JkOWNjNDM3YWM1Y2FjODI4NjNiODY2YmIyMmY2M2ZiYTZhOTNmYjM1NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwNzViMWFiYWNmYjYyYmUwN2M1ZjAyOWE5MDZlMjc2NjlkN2NkYjM5YWFiZjMxMTQxMWQ3ZDJiYzMzY2U5M2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyNjg1ZGNjZWUxYWU4NjEzNWNkYjJlNDc1ZGIwNDUyZGI3YjAxNmUzYjgzMWIzZmY4MjVmNjAxNjYyY2ZiYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxNmFlYjUyYTdmZmUwMGRjNGU0NTdlMTkzMDlkM2UwOWQ5MDlkNjAyYzY4ZjMxMjYwMDE2NTkxYThmMjRkNjEifQ"
         }
       ]
     },
@@ -21,12 +21,12 @@
       "statement": "The authorization-agent owns SAI scope and grant-generation rules (matchesScope, buildNestedDataAuthorizations, dataInstanceIrisForGrant and the generation chain), and components supplies data and transport without reimplementing those rules.",
       "evidence": [
         {
-          "resource": "repo://packages/authorization-agent/src/authorization.ts#L140-L200",
-          "version": "repo-lines-v1:sha256:209bd099a57f2f998539913551eab2509a3e740afc301129aa51ac7f67263e60:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMDUzZmY2ZThhMGJiMWYwY2JmZTNhNjcyY2NkYWFkNjZjYjE5OGNhYmYxYzJkNTkxYTU2ZDE0NTcwZjA0NjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhMzUxZWI4ODU2OWRmMzE4ZWRjYjRlMTdlMWJkZDljNWM0MDc1OTBlYTExNWRlZjM3ZmNkODRjNjA0OTllNWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhNTc1ZDVhZjEzYWZiY2EwYWI2NGY0YzhhYTNlNjUwZTM4ODBjYWE5OGNiOGZmZjI0ZmFhMGE4Mjg3ODY5MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1YzVkNWY5NjE0NzcyZTdkNDk5OTZiNzk5ZGVlM2M4OTY1MjE4NGYyMjY2YmUxOWZjYWMxMmNlNzAxYjk1YjUifQ"
+          "resource": "repo://packages/authorization-agent/src/authorization.ts#L151-L275",
+          "version": "repo-lines-v1:sha256:d5e41fad823b596083174d9ff17cc5742f34a898d45d24387a2619ae30d2b41f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2MGNlOTU2YmVjNjU5NDYxNjc1MDQ3MmI1NTE1ZDJjYjEyOWNkNGJjYWE1YjM5YTUwNDA1MDg4ZWI0MjNhOWM4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxYTBkMjNiYmI0ODIzMWY1NWRhZDU5MTc1ZTc1NTg4NWNjY2UzNDg2ZGYwYTA0Y2Y4M2M3NWUyYWZlMjI0YWU5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1ZjAxMzZkNDA5OWJmZDA2NmJiYzMyMThmMDkxZjdmNDM0NjM5ODI4NjAzOGY2NzkxZTQ3NmJlNmM2MzM5ZGU4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4MzZmNDdkMWI2MzhiMDdlNWU4OWE2MDVkOTkzNTg4NGNjODNkNWJhYTgwNWM0MWNhZDRhYzk0ZmY4ZWY5MWI1In0"
         },
         {
-          "resource": "repo://packages/authorization-agent/src/grant-generation.ts#L45-L65",
-          "version": "repo-lines-v1:sha256:d1e5da5c6e0b6f2b2c7806264e4e1453d54818487c4ea981074988097fa58b43:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTFiYjU3Y2IyMDk5OTMyYzI1NDZlN2RkYTQwNjc1NDE2YTRiNzYyMzhjYTFjYWRlNDljOTVmNzhjOTBhMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlMDNiY2Y4NTg4NDRjOWQ4ZGMwNGM4YzNkOGJhOGQxNTBkY2JjNTcxOTMyYjE3OTI5NDIxOTYyMzI0ZmY1N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5NmJkMDcyNzAzNjdmM2RiMDdmZjUzMmM5ZDU5NjQ5ZTc5NTIyYzNlMzQwNjNlNDljNzUwMzYxZGI5YjNlNzgifQ"
+          "resource": "repo://packages/authorization-agent/src/grant-generation.ts#L58-L100",
+          "version": "repo-lines-v1:sha256:658ff7206131f3240b0302267a2270c6477656f0400d3f54716ddfc511eaa74f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3OTA0MWMyYmI2OWRkYWM1MGVhZDk5YTIyNTVjMzU2OWNmMWEyNjAxZGIyNTIxYmI3ZTI4OGQ3MWQzMTJjODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1NDFiODFhZDk4YTNkNDI3ODcxNDg5ODBiYzNkYzAwM2RkMGJlMWNiZTM1NjY5N2IwNTk2YmVhN2JmZjFiN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1ODZhNTFjYTA4NjI3Y2ZmMTYwNzJmZGU3NWQzMWNjYmVlN2QxMzI3MDhlNzkyODAxNWI1MTNjNjExN2YzODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNDMwZTMzYjkzZDdlM2U5MWZhZDdjYTE4MDRkMThjY2RmZDZiYWFiNzNiZmRlN2IzZDRiYzBlNTAwYzA1ZGYifQ"
         }
       ]
     },
@@ -35,12 +35,12 @@
       "statement": "Registry CRUD and completion helpers still live in components, including markActivitiesDone and revokeGrantClosure, rather than being owned by the authorization-agent.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/activities/grants.ts#L481-L500",
-          "version": "repo-lines-v1:sha256:1e4653ca8db95bb55960716c5e12fecbcc3e954606c37fbd9cf9e0d8530676a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ZWFlYTc2ZTNjMzNiOTc4OWVkMzJjZTJiNTI1MjJiOTJmNWRlZjZjNGZkYmRhYzhmNmRiNWNlNjkwNDc2ZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NDJjZjFlOGQzYTQyY2Q3NWI5YWI3NzUzNjJhNTk2MDYxYjNmZDZkZDZhMzk2NjU1N2Y3NmEzYjNmYzQyOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5OTk2YzA3YjlhNDYxNWQxNjgwNjhjNzcxNjM3ODBhNzZlNzc0ZWY2Nzg5MzVhOGVjMjkyYWEyOWNjMTRiMjQifQ"
+          "resource": "repo://packages/components/src/temporal/activities/grants.ts#L494-L516",
+          "version": "repo-lines-v1:sha256:0b3f60366c42db2f605123ad7672315df33b55dffe658f6525b630a3e8316351:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ZWFlYTc2ZTNjMzNiOTc4OWVkMzJjZTJiNTI1MjJiOTJmNWRlZjZjNGZkYmRhYzhmNmRiNWNlNjkwNDc2ZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZDQ4ZWRkY2Y1NWE2MWNlY2RjMGU1ZDA1ZThmY2U4YTE5ZDBmYjdkOWFlZTEwZDc4NTg4OGY3NzgxZWE3MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NDJjZjFlOGQzYTQyY2Q3NWI5YWI3NzUzNjJhNTk2MDYxYjNmZDZkZDZhMzk2NjU1N2Y3NmEzYjNmYzQyOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiYWZmMGE2Mjg4NTJkNTFhYTE0ZmZjZWQ1ZTM5ODJkYmQ0NmM1MjdiOTliODk4ZmMzYzEyYTdmMjg0ZDYxY2YifQ"
         },
         {
-          "resource": "repo://packages/components/src/temporal/activities/grants.ts#L944-L960",
-          "version": "repo-lines-v1:sha256:269d5331779b2fbe217e561721f22cfc78dd41945795acf88c2b37199770222b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMGFhMTdjODgzODlhMmQxM2U1MmJlNDljY2E1YjA3OTU1YWIxNDNkMGM1Y2FiZjkyYmJkYzljNDE2Njc5MjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmOWU5ZWViMGYyNDdhNGNkYzdlODE5NDUxMGNlOGM4Nzg3OGI3OGZjYzQ1YzMwMDBjZTlhNTIyMGY2MjVjZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://packages/components/src/temporal/activities/grants.ts#L908-L996",
+          "version": "repo-lines-v1:sha256:6d3a505271731a581b2bc00c329a81d40713ad777a7121d87894e71f7228691d:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjgwNGJjYmE3ZWRjNjkxMTA0MmVmYmQ2ZDhhYWYzNzVkOTY4MGZiNGEyYzBlZTNlYTBlZTdhMjc2ZGJkZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3NmRmODgxZTIwZThkOGQyMWY4NjUxOTlmM2E4ZWVkZWM4ZWZhZDJkMGNmNmViY2I0ZDFlYWIyMmNjOWE3MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -49,8 +49,8 @@
       "statement": "The synchronous shareDataInstance session method remains in the authorization-agent but has no production caller; the activity-first workflow path is the live sharing implementation.",
       "evidence": [
         {
-          "resource": "repo://packages/authorization-agent/src/authorization-agent.ts#L957-L985",
-          "version": "repo-lines-v1:sha256:8925caa93ed215f63382c49fea9cac4954a1bc68b28ccf6ac71702f65a1cd751:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlOTA2NGE1NTYxMDFjMmI1YmVlZTMzMmZkMjA3MjFiODJlZTliZDg1NDNjZTBjNjcyMThiNzRiZmVjYWMxMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyNTNjMDI5OGI0ZGFiYzVjNjkxOWM4M2YzNTU5YTRhY2E5NWI3ZmY4NDZkYzViZmUwYWM0MWFkZjM4ODk0OTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkNGFjNGEyZmFmMTI3MDU5MjY1MDI2MGRjMDRjYTM1NzJkMWE0NmIzZTM1YjU0MzQ0NGE5ZGE2MmQwODcxZDIifQ"
+          "resource": "repo://packages/authorization-agent/src/authorization-agent.ts#L987-L1015",
+          "version": "repo-lines-v1:sha256:6a9a6ca52e3bd26e9827b10d5003333d031d8f032a468c30174df9ae4e147e53:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlOTA2NGE1NTYxMDFjMmI1YmVlZTMzMmZkMjA3MjFiODJlZTliZDg1NDNjZTBjNjcyMThiNzRiZmVjYWMxMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyNTNjMDI5OGI0ZGFiYzVjNjkxOWM4M2YzNTU5YTRhY2E5NWI3ZmY4NDZkYzViZmUwYWM0MWFkZjM4ODk0OTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkNGFjNGEyZmFmMTI3MDU5MjY1MDI2MGRjMDRjYTM1NzJkMWE0NmIzZTM1YjU0MzQ0NGE5ZGE2MmQwODcxZDIifQ"
         }
       ]
     },
@@ -59,29 +59,29 @@
       "statement": "SaiPermissionsEngine still implements the grant-evaluation predicates (findGrant, registration/resource/inherited modes, and the parent chain) inside components, while the authorization-agent owns only the sibling scope and validity rules.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/SaiPermissionsEngine.ts#L297-L370",
-          "version": "repo-lines-v1:sha256:e67683cff611e657f1d2e380495ab6759b908b54c7c4f30faffaf4c6f157d675:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNTg0ZDA1ZGJhYWM4NTU0Yjk2ZGYzMmEzMTU3MTQzNjY0NGZkNWMyZTkyNWU1ODM2ZTFlNmEzZDlkMTc4ZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3OWRkZGNiZDRjMDU3ZTkyMDNlMDYzNGZmMGNjMWQ1MzNhYjAzZmUwOTliMTQ3Njc0YzdkYmQyYWU1ZWU0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4N2Y3NGI4YmVlMzQ1OTI5NDZlNGFkMWFjYzJlZWMyNzA5OGI4OTAwZGQzMDliNzJmZWI2MGFjMGM1NmI1ODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzZDJjODI1YTA0YjZmMmE5OWFiMTliMDhiOTk1YjljNTllZWIwYzAwOGQ1Mjc3ODRhMmMxMmI5MjZiMmRhMmQifQ"
+          "resource": "repo://packages/components/src/SaiPermissionsEngine.ts#L255-L450",
+          "version": "repo-lines-v1:sha256:a0b386ed2934a258b36ed5884988d3edf26d1416eec8bfd46c722eef54777bff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTk2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwYTVlMGViYTFiYzViZGM4MWVjYjdmNzVmNGQzZmNlMmFjNDZhNzZlZDE5YzIwZWYzMTgyMTA1N2E4YzJmYzM0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1NGJkMTIxZDkzYjIwNGUwOGVkM2ZlZGZjMTdjNzk3ZWE5ZTA1ZGQzYTE4YzQ5NTM5YWViNjJlM2NiMzhiOTljIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4ZTcyMjg1ZmRhZDRiY2RjMmE3ZTc0OTBkN2IyMTRmNzNiMTQ4MWJmOTRjYmYzOGMwN2E5NDMxZmI4ZjhkZGFiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyNmE2Yzc2OTdjZGM4ZmIyZDE0NzI2MTQ0YWFlNDRjNjhiZWZiYWQ3ZWZkNzMzYTAzOGVjYTIzOWNjZGExNTgwIn0"
         }
       ]
     },
     {
       "id": "claim_2a8c50eefd7f4b0ca67a958401af8117",
-      "statement": "The hasAdminGrant admin-marker rule is implemented independently in Context.isAdminOf, adminGate.requireOrgAdmin, AgentIdHandler, and SocialAgentRegistry.buildSocialAgentProfile.",
+      "statement": "The hasAdminGrant marker check shares one predicate (getAdminGrantIris in the data-model) but is applied at four call sites with their own registration read: Context.isAdminOf (which queries the reciprocal registration's link itself), adminGate.requireOrgAdmin, AgentIdHandler, and SocialAgentRegistry.buildSocialAgentProfile.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/AgentIdHandler.ts#L95-L110",
-          "version": "repo-lines-v1:sha256:04b4d62debbf32f669092f46e91a58d4e5966d33194f655a13b351642713b122:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllYWEyODcwNmYyMDkyYWZkNzYzOWYyYzhmNWVjYjI5ZDhhY2Q0Nzk4MjMxMmRkNjAxODI4MDhhMDZmYmFlMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMWZjY2QzYjdhMmU5YWZkOWE4YzQ3ZWIzODMwN2RiYmYzMDUxZWExZGQ2MjA3OTFjNTJlMjA5NzAxYmE2YzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhYjNiMzA4MTRhYTU5NWNiYjFhNmQ2YTRjNjQxMzk5MjM4YzBlNTRjYTM0OWM1NjA2MWQ5MzAxYWMwNTQ0ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjZWVhOTAyN2ExNTBhNmQzN2E0YTUwZTIyZDAyZjA3YjUyNzc0MjMxY2RhY2I1ODFhYTk3MTgzOTQ5ZTQ5ODgifQ"
+          "resource": "repo://packages/components/src/AgentIdHandler.ts#L90-L110",
+          "version": "repo-lines-v1:sha256:6a1b0682a5ea0ef36664229b5c6df103298c15b9b600110e16fc833490888c3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMTY0N2Y1N2FlNmZkMDQxNmNkYmY3NDI3NzI1YWUzMTk1Njc2M2RlYzA3YTNkOTIxYjk4ODQwODEwMDg4NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZmE1OTQzMmQ1Y2IyYWRhZDZkYzY4MTllOWRkYjM5ZWNjZGY3ZmUxN2RkNmVlMzc4Y2RmOTVlNTkzNjk4NjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNDRjYzEzZjJkZmJlMjgyZjc2NDI3NjcwMWRiZjEwNDA3NzkzMDdiY2I3ZDFlYjg3OGFiNjRmYjNlMGFmZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0NTZjMGU0MTQ3NWUxYzEwMWMyNWUzNzhlYjFjNDIxZTk5YmJlNGM1YmYzYmNmODI3Y2MwYzc5N2VkNDkyNWUifQ"
         },
         {
-          "resource": "repo://packages/components/src/services/Context.ts#L72-L87",
-          "version": "repo-lines-v1:sha256:ffdd36c9efebbb2df6ba08f46ed2cdee04340a01518a0d59ef71fa265c3885ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwOGNiMzVlMzRkNThiZWIzNjA0NDIwODkwZmM2NDkzMGY0YjE4OTcxMzJkZDE5YzQ0YzhlYjM1N2ZlY2M4ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhYzk3MzE0ODQ4ZjAzMDdmNmJhNDI0M2QwYjc1YTEwN2MxZmQ3MGEzY2QwMWY2OTYzOTM4YzlhODNmMzhlYWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhY2NkMTg5YzFhYmI5MWM0NzUzZTA3MGMzNzRkYzEyYWI3Yjk4NWU5NGY0NjY5OTI5N2UyM2QxYzMyYWY4OWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NDNiOTBjMGY5ZmNiMWI0OWU2OTRjNjUzMTgwMGRiNGZkOWQzZDFkYTk2MjE0MWNjMzBlYWVhNzJlNWUyMmMifQ"
+          "resource": "repo://packages/components/src/services/Context.ts#L69-L90",
+          "version": "repo-lines-v1:sha256:83c9264b9cc8ee1174fec9daf7e32fa99ba31286533e31ada9a0d54b40a0ae8d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2ZGZiMjdiYTA5OTA0YTA4ODI0NjNkMDQyZWVmNzFlMTY2MDhkMmNmMjY1NGY5ZDUyNzE3N2FiNWZkYjQ0YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3OTQzMDAwNzdhZjNiNDg4NjIxOGFjNmEwZWFmNWM5YjUyMmMzYjM2YzBhMjZjMzc4NmVjODg1N2Q2ZGE2ZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlNTc5ODZlNDIwZDY2ODdmOGYzYTZjOTQwNjNiYjM4NzFkOWQ0MmZmNjI4MTYzZDZmZDAyYWUwYzhjZDY4ZjYifQ"
         },
         {
-          "resource": "repo://packages/components/src/services/SocialAgentRegistry.ts#L109-L145",
-          "version": "repo-lines-v1:sha256:f9595450a013593a038690308c5624781b51bb5261ac49d24310f69b3fa29d5e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMDZjOWI1NWQ1YTk2OTE0YTZjNDBlNjNiN2Q0Y2NhODg1ODk3ZGNiZmZjNTYxZDBhNTcxZjVmOTRiNGJiZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyOWZiZTcxMWYwYmVhYzgxNGVlYjRlNmMyNmE0ZmUyZjJkODg4NjI0YTY5Mzc1ZmEzZjhmMDkyY2Y2M2I5ODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyYThjOTM3ZGVjNGUyN2E2OWI4NzlkOWJhZDA3YmYwNjgyYjAxM2FiZDlkZmVlNjE2YmI3ODExMTczMGIxZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiM2JiMzlkYWU3Nzk0ZTBmYmY3YjZlNDBkMGEzODc1ODhkYmQyODYyNTg5YzExMDFkODJlYmJkMzY5ZDY1OTYifQ"
+          "resource": "repo://packages/components/src/services/SocialAgentRegistry.ts#L110-L135",
+          "version": "repo-lines-v1:sha256:c44f4e039a1befd6ab454c493f98537ed6371ad156925f2f8a599a9e694fa587:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ZmVlMjg0ODIyNzRhNjRjZDYzYTM0ZTczZTA4M2NlOGU5NjQxOGU2ZjEzODdjMjgwNzkyMjFmNzY1MzRlYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxYTQ2MzFhNTEyMjgzOGQzNjhjZTMzOTdlZjNlOWJiNTUxNDUzZTM2ZjVlOTU1ZTI1Y2EzZTU3YThjMDQ3NGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViYjE2MzYyYWRhMjMyYWM4YTRiZDBlYjBmODcyZWUwYTZlMWJkOWQ2ZTY5ZjMxNmE3MjhiNTMzNTgyMmVkNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkZmViZjZkMWUyNmQxMjMzNDEzNDkxN2YwODFiMDMwZjFlNmMyZDdkYzdjNjA3MGIwMTEzZmQwM2JlNWM1ZTUifQ"
         },
         {
-          "resource": "repo://packages/components/src/services/adminGate.ts#L37-L60",
+          "resource": "repo://packages/components/src/services/adminGate.ts#L35-L58",
           "version": "repo-lines-v1:sha256:a96a2a185e02e4c00bf0ae9b3df3f52bda6f79ef37f70eff0bda5953c7e27b92:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NmZiZTg4YWIwN2VhZWExMTliZGFjMjJhOTI0ZTA1OTQyZDc1ODhmMmFmYWI5ZGMyZGMwZjNhNjQ3YzZkMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1MGY2NGUwNDEzMTFlZDcyYTBhOWZkMGVlNmY4ZDkxMDczODQ1YTczYzNiODc4MTNhYmFjMzk4MTc5ZWI1NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -91,28 +91,28 @@
       "statement": "AdminGrant payload materialization (one RegistrySet marker plus one read-only DataRegistry grant per data registry) still lives in components' buildAdminGrants rather than in the authorization-agent's grant-generation layer.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/activities/admin.ts#L154-L187",
-          "version": "repo-lines-v1:sha256:702af0dd764f53ba1f78d86bf212c0d38ce85a9edc562e903a4d80d1238391e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyYTk4MzBkMmQ2NWNlOGUxNDc2ZjYxMTM3Mzg2ZmJmOWExMzk5N2ZhNzY5Njc0ZWI5MzFlZWYzMDI3YTcyYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyMjliYWI3ZThiNDc0NTlkMWZiOTIwYTgwM2Y1ODRjZmRhNTFjYjY1NjRjZThiYjAwNjFmMjNlOTQ4NWFkNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5ZjJhNjA5NmY3ZmQ2OGU5YzU5MzZjMzBjYzFhMTQyZTAyZjBmMzI4NGU1NWVkYmRhZjg5OGY3NTgzZTY2YjcifQ"
+          "resource": "repo://packages/components/src/temporal/activities/admin.ts#L158-L200",
+          "version": "repo-lines-v1:sha256:2fa862d24c1d1dbb5fc8d07dfbffcdd5f238218bcd30161a399394c4fb263b32:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyYTk4MzBkMmQ2NWNlOGUxNDc2ZjYxMTM3Mzg2ZmJmOWExMzk5N2ZhNzY5Njc0ZWI5MzFlZWYzMDI3YTcyYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3NDA5MjY4ZTliNWFlY2FmNjUwYjkyMjVhMmI3ZDQwZmUwNzEzMWNjMjk3Yzc4N2E3ZDQyNzRjZTRkNDBmYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyMjliYWI3ZThiNDc0NTlkMWZiOTIwYTgwM2Y1ODRjZmRhNTFjYjY1NjRjZThiYjAwNjFmMjNlOTQ4NWFkNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3YjI1OTBmNjkzNGExMTRkMzA1ZThlMzcyNzQwMmVjOWIwMWM5NDc1YjFlODVlYmNmOWE5NGNjNDE1OTNmYjMifQ"
         }
       ]
     },
     {
       "id": "claim_11068deba3c14ad4890f9a0a2fca2dfb",
-      "statement": "getExistingGrants and replaceAccessGrantsOnRegistration still resolve registrations through the HTTP AgentRegistry.findRegistration instead of the registry-plane session reader.",
+      "statement": "getExistingGrants and replaceAccessGrantsOnRegistration resolve registrations through the registry-plane session.findRegistration instead of the HTTP AgentRegistry.findRegistration, so the last HTTP list-and-scan registration read in components is gone.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/activities/grants.ts#L372-L395",
-          "version": "repo-lines-v1:sha256:b57bafae2d4e43440f387f41c0b7a7572613e3cae2d8224f0a88b73266362373:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNGU5OGFjMWQxYzNiOWUzYWYxYmNlMDVlNTRiYjkyYzY1OGQ0NWUyMGY5MDkxZDFkYTA3YzNkY2UwZjc2OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxZWI4ZDkyNjY4ZTljMjdmYzg4MzdjY2YxYjZiNjdjNjM5NDIyN2ZmZmUxYTEyMGVlYzRhOTI2NDkwMzcwMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzYWUzZjMzMmRlMzVmMmJkMGU2ODYxMzEyY2MzYjFlYzU3NDA5NGFmNDY1NDAyYzc5NDY4NDU1MjlmOWU1NDIifQ"
+          "resource": "repo://packages/components/src/temporal/activities/grants.ts#L386-L400",
+          "version": "repo-lines-v1:sha256:bdec80c9802cf85e6fcf89bac6ec8ae8cdf4b76abfa1b20429549c35e7cf7fa3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNGU5OGFjMWQxYzNiOWUzYWYxYmNlMDVlNTRiYjkyYzY1OGQ0NWUyMGY5MDkxZDFkYTA3YzNkY2UwZjc2OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMWFkNDFkZDBkZmIwNDgzNWIxMDIzOGEyYjBiNDFiMTIzNTQ1NWEzZjMyYTRjYzI5MmMwY2IwODI4MWU0MjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxZWI4ZDkyNjY4ZTljMjdmYzg4MzdjY2YxYjZiNjdjNjM5NDIyN2ZmZmUxYTEyMGVlYzRhOTI2NDkwMzcwMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkNGMzZjJmZjUyN2Y1YzgxOTJjNzQyODA3Nzg4N2MxYjg4NTE1NjUwMzNhN2I0NmI5Njk1MTdmNmNiOWJlNWUifQ"
         },
         {
-          "resource": "repo://packages/components/src/temporal/activities/grants.ts#L736-L745",
-          "version": "repo-lines-v1:sha256:f86803a459c71f27a3825d43420c6c6061ec09c0b98134ed06190c224811a4a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YTE0MzU1OTNhNTJhZjA1NDA3ZmY1YjJmZDM5ZmU1NmI2Njk4MjM1ZGMwOTQ1OGMxNTY0NTc4Y2JkM2UwNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOThlOTA2NjEyNGViYjkyYTg4Zjg0M2Q2NjAzMTM0Yjk2MjEwNzAwMDU0NWJmNzY2MjQwMjg5MjQ4NDRlODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZGI3MDg1Yjg2YWM3ZjBlNmQ4ZTI1Y2FkMGRhOTRlNjM5OWYyODdiZGEwZGEyZGMzMjEzNjVlMzI3ZWYxOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlODY5NmJmNmE4OTU3NTY1NDVhYjM4N2E0NjI4N2NlYmQxZDYyNTE2NmI4MjMxZmRiNTYxZWY4YzQ3NjVhYmEifQ"
+          "resource": "repo://packages/components/src/temporal/activities/grants.ts#L763-L775",
+          "version": "repo-lines-v1:sha256:33c2fc3e2b8b481a5e08435ea9d1268ef3363ad39d06f77ae9429ae0e0d3c90f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YTE0MzU1OTNhNTJhZjA1NDA3ZmY1YjJmZDM5ZmU1NmI2Njk4MjM1ZGMwOTQ1OGMxNTY0NTc4Y2JkM2UwNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMzU3ZmE5ZjIzNDE1OTNmNTIwOTdkYWIwZWM4ZmZmM2M0ZWQzYjBkY2IyOGI1YjNhZTJlNWQyNjMwZDI0YWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3ZGI3MDg1Yjg2YWM3ZjBlNmQ4ZTI1Y2FkMGRhOTRlNjM5OWYyODdiZGEwZGEyZGMzMjEzNjVlMzI3ZWYxOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2OTVkNDM5OTFkN2JkZWM4ZDQ0ZjFiZDM5NDQyOTRjYTMzM2ExZTdhYTdiOWRmZTg1MmU3MDkxZTA4MDI5ZmYifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-19T00:32:33.147Z"
+    "at": "2026-11-28T14:19:28.935Z"
   }
 }

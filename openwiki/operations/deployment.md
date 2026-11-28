@@ -26,12 +26,14 @@ sources:
     resource: repo://packages/components/src/temporal/queues.ts
   - id: openwiki-source-60ea044d0e14ab98032a8e8c
     resource: repo://packages/components/src/tracing/bootstrap.ts
+  - id: openwiki-source-f92336560088a330c716fcaa
+    resource: repo://packages/components/src/tracing/preload.cjs
   - id: openwiki-source-23ba2a7bbe5efb6e2d77954d
     resource: repo://packages/components/src/workers/main.ts
 generated: { by: "pi", at: "2026-11-19T00:32:33.147Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-19T00:32:33.147Z
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # Production deployment and observability

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9f830a187234e042793372440258f3b9bd8b5d4747f60f6a9dd8e1dfd3eabffd",
+  "pageVersion": "sha256:554425c1ca06577e472d114dc3ab6e62c7176282a12b375cf19a8c6cf4e277cf",
   "claims": [
     {
       "id": "claim_17f3a5d2a8d547da8addcf59bb200c31",
-      "statement": "`createLwsAuthFetch` performs the two-step LWS chain: a DPoP-bound request to the UAS token endpoint for one ID-JAG per storage authorization server (keyed by issuer, storage, and impersonation UAS), then a bearer ID-JAG exchange at the storage for an access token, then the storage request with one retry on `401`.",
+      "statement": "`createLwsAuthFetch` performs the two-step LWS chain: a DPoP-bound request to the UAS token endpoint, discovered from its LWS metadata, for one ID-JAG per storage authorization server (keyed by issuer, storage, and impersonation UAS), then a bearer ID-JAG exchange at the storage's discovered token endpoint for an access token, then the storage request with one retry on `401`.",
       "evidence": [
         {
-          "resource": "repo://packages/lws-auth/src/fetch.ts#L77-L205",
-          "version": "repo-lines-v1:sha256:ac0e3ff09201598aca0acd8d0ed70902ec1d69c72cffa8a830e67cf1a8079429:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI1MGQ2NjE1MzNiZjAwMmRhOWQ1NDkyNDRlZTgwOGFkOTk3ZDJhNjc1ODkzZmQyZjFkNjlkYjY2N2U0MTQxMTJkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2ODFhOGZhMTllMTM3ZDVjNjRlY2FiYTM2NGRiNzdmNzc2NTRkM2JlZGZhZmNjYzk5NmUxZmNmNDg5ZGY3YmM4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4YzFkMDRkZTZlODEwZGI4MDNkYzIwODE0MGJmY2IxN2I0MzkzNDYyY2JmZjAxNTA0MmVhMWEyNWZmZjM2NmE3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzY2E3NmQzZWZmOWE1MWU1NWM3ZGU4NGU5NGI4NjYyOTk2OGU4ZDQyOWZkMWVjY2I0MGU3OTY2YWViYjk0YmIyIn0"
+          "resource": "repo://packages/lws-auth/src/fetch.ts#L77-L225",
+          "version": "repo-lines-v1:sha256:9acf75d566a7838ac7654b08d09d5b7e4d8fb0c8693b8e119bf8d747b76a1722:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxMWVkYzI0MjJlYjdhMjE2NDQwNDJhZjQ0NzViOGY4ZTdhMzZhYThlMjliYTIwY2EyZDI3Nzc3NjVkZmY5MjY1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4Mjk0OTRmNGQyOTM1YzFiMjFlNTU0MzQ2NGQ5ODQ1YmQ3ZDEwYjRmYmMyYmQzMjE5NDQ3MmVlOTU0ZTdlYmFmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNzkyOWU5MWUwZjk5YzNlODI1ZGU2OWI0MzVmYjY0ODRkMWIwYTFkZjJmNDY1NjFhYmYxYTI5ZjA0MTg4Yjg4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyNzNhMDEyNWFlYzM1MGRlYTMwZjQyYzdjMDY5Y2VmODk2YmQ0ZDRjMzlhYTA0ZDQxYTYxMWQ5YTViZmEwMjJkIn0"
         }
       ]
     },
@@ -17,8 +17,12 @@
       "statement": "The ID-JAG cache is keyed by issuer, storage and impersonation UAS and renews 30 seconds before expiry; access tokens are cached per storage by createLwsFetch, and a storage 401 refreshes the token.",
       "evidence": [
         {
-          "resource": "repo://packages/lws-auth/src/fetch.ts#L107-L202",
-          "version": "repo-lines-v1:sha256:07584619ca16cd61e5109e019e165ce7da10a9938477037f99f6c6bcac72f2d6:eyJzZWxlY3RlZExpbmVDb3VudCI6OTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNTgyMGFkYmIxMTQ4ODliY2UxOGJlZTY5OTA4OWQ1MmMwYTYwZTk0MTUxODg1OGIxZWY1NWVjYmExNjM4NTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkZmFkOGU2ZGMxMGQxOTM3NDU2OTc4MmJlYzczN2E4MjI2NjRjMzA3NjI1NmFhYjEzNjU1ZmRkMzRlNTZlM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://packages/lws-auth/src/fetch.ts#L100-L225",
+          "version": "repo-lines-v1:sha256:f1bace9bd6e36e6aa42c7de8140675ae878c6a4a32296d2765bd11711bcd42ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiNDM5ZmQ0YjdlNzRmMmYxZmE5MWRjYzU5Y2NlNjIyODI0NzQ4MTNmOGY4NjBjMDZhYmVhZjUzYTY0YWZlNjg2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4Mjk0OTRmNGQyOTM1YzFiMjFlNTU0MzQ2NGQ5ODQ1YmQ3ZDEwYjRmYmMyYmQzMjE5NDQ3MmVlOTU0ZTdlYmFmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxM2M3ZWQxOTBmNzlkZWFiNTI4MWFkZWNiYjhiZDk2OWEwMzY5OTgzNzBlOWExZDdjN2FhZWFmNmI5Y2Y3Zjc2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyNzNhMDEyNWFlYzM1MGRlYTMwZjQyYzdjMDY5Y2VmODk2YmQ0ZDRjMzlhYTA0ZDQxYTYxMWQ5YTViZmEwMjJkIn0"
+        },
+        {
+          "resource": "repo://packages/utils/src/lws-auth.ts#L423-L445",
+          "version": "repo-lines-v1:sha256:60b36dc6be9be6edc5169c4757fa75569d9b164c0e12944e5f70a82eb679c8cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3Mjk2YmY0NWNjZmVmMzNiYTI4MGI5YTkwZGVhYzljOGNhMzkwM2IzNDQ1ODY4NzZmNmI4MDdlNjEyYjg5NzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3MWZhYWY2YzQxMTJiMjBkODFmMzkwMjgzNjJiNzllMjAyZTY0YzYwM2NkYTkwNTFjZmVlZjBmMTc2ZWFkNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU4OGY1ZDYyYjI1ZjdiMzk0NWExMjI2NDA2MDc1OTU1Y2Y3YzM1MWVkYTFiYjdhOTc2OGVhYTMyMGY0ODUxNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwMmViMmQ0ZjY5ODIyMzBlYzA5OWQ5N2IyYWM3NGY1YzdhOTY0YWE4NTQ1YTY2M2IxMzYxZTQ4Y2NlMWM1NTQifQ"
         }
       ]
     },
@@ -27,12 +31,12 @@
       "statement": "createBrowserSession implements redirect login with PKCE and optional DPoP, persists the session, refreshes the access token with a renewal margin, and retries a request once after refresh on 401.",
       "evidence": [
         {
-          "resource": "repo://packages/lws-auth/src/session.ts#L120-L220",
-          "version": "repo-lines-v1:sha256:8e3ecc77357c24ab5939e533d9877504989fb233b198536e3df579dcfb4743ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3ODYxZmNlMGFiNGM2N2U2YWE1YTk2OTUyMmY5ZTcwYjk4N2JiYjQzMDYyYTJlOTQ4YzI5ZTJhNDAyNzliN2NiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmMTdjMDIyN2Y3MzlhOWE0YzhmNTk2ZmZjMjQwNmE0Y2VhMzFhZWYxZGI2MDljNjdiNDY2M2M4OTZmOTEwOGY0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmZDAwY2JlMTFkOWJhYzhjYTViYjRkZjU5YWI3OGE0N2RmNTMwMTMyNDQ3YTI3NzQ1ZTlmZWJhMTY2ZTVhZmNmIn0"
+          "resource": "repo://packages/lws-auth/src/session.ts#L120-L230",
+          "version": "repo-lines-v1:sha256:c4969249398453b7480c618b03872aca31667b22bebb48977c5381eda5c5f1fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTExLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkZjUwNjA2ZGJhMzkwMGQ3OWY1MmQ1NmRjZDI4YmY3NjM3Y2I2NDYwYWE2MmU0NTQxYzM2OWExOTc4NGJlMjQwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlOWY0ODQ5ZjlmNzYxNzBmZWFiODY2NmNmYzk2N2UyYmJlOTdmNGE2NGZiNmY2OWQ1ZTZlZjM1YTY3NzUxMTk4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlMzI4YzMxODMwNjEyZGRiZjRjYTFkMTc2Yjk4YTU3MTI1ZWFiN2IzNmNkOWJiYmQzMTBlMzNjM2I2YjUxNTk1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzYTlhMTQ5MjRiZDFmMjE2Mzc1OTcyYWNlMmMxMjBmOWViNmY3NjE0ZjA5YjgwOWZhMmM2N2Y3YTRkZTRhNTgwIn0"
         },
         {
-          "resource": "repo://packages/lws-auth/src/session.ts#L300-L360",
-          "version": "repo-lines-v1:sha256:eb340ca6038807a8b6d045c5f109e2ac01075731c6f38dc5c86f11f2452a7b3e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZjFiMjVjMjdmYzY5YTQxMTQ3ZjE2ZjUzYmJhOGQxZjllOGJjNzY4NWU1MzM0ZWQyYTQwYjYxMmJlZmRhMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiNzg2YTgwZTg3Yjc4NDQyNjc2OGMwNDk0YmNmNWNkZDhmYjM1YzViY2ZlNjhhOWE2MzU1MWM0MTAzNmEyOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1NmJhMTc4NDE3M2FkZWI1MTZjMmYxYTU0ZmNhMDkyMjYyOTkxYzM1NTZkMDQ1NGM0MjNkZGZlOGE5Mjg4ZDgifQ"
+          "resource": "repo://packages/lws-auth/src/session.ts#L300-L400",
+          "version": "repo-lines-v1:sha256:56dfc956d9631773b7e8fc73a3c31610f9e8e7856ef453ceb997df022bead87c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNjAwZjRkNDFhZGI0ZjVkZTFmNjE3M2FmNmQ1N2YwYTY5YWQyOGYyOGUwMjViMzZkZGFjMDk1NWEwMDE3YzMyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmZDEwODE1MzE2ODY1YzYyMmU0NGVjMjllY2JhODkxMTMyYWVjMGIwYzJkY2RmODIwZGFiMzE5NWJmMjYzMDc2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2MTUyMjc0OTAzM2E0ZGIwYjNlNTdkN2U2NTc4YWZiZTI2NjZhMWY2MmU4Njc2MzY3N2E2ZmQ4MTUwNDVhNjA0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0YjAyM2ZjOGFjOTYxNTYyYTBiNTg2MTc5MTJiOTY2MDkwNmJmYjEwMmY0NDkyZjgwYTc2NGZjODYyMjM0MjkyIn0"
         }
       ]
     },
@@ -51,8 +55,8 @@
       "statement": "The LWS chain emits sai.lws.request-id-jag, issue-id-jag, exchange-access-token, and verify-id-jag spans, each carrying decoded token attributes under sai.token.<role>.* when token capture is enabled.",
       "evidence": [
         {
-          "resource": "repo://packages/utils/src/tracing/tokens.ts#L70-L130",
-          "version": "repo-lines-v1:sha256:ed7470db6225c8aa7a6ba252ccb7699998d5cdc9d668d083b769657df2f52f93:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MjY3OTM1ZmM2MzM0NjVkODQ4YjQwYTRlZDY5NjdlN2I3YTMyM2Y4MWNkNTNjMTEwYWUyMTAyOTY4N2FhMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkZTkwY2JlZGZlMGZkMmFkNmVlMTE4MGE3NmRiNWM5YTgzMmFmNGZiMWFjYWZlZGM5MTIyZGFhZDYwNzYyZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4ODA5YjQ5NmFiMjJhMzJmZWY1OWFhMDZhMjY4MWNkYTU1M2NmZDNjYTkzM2NmZjAzY2NhZDQ0MWUzY2FkODIifQ"
+          "resource": "repo://packages/utils/src/tracing/tokens.ts#L70-L170",
+          "version": "repo-lines-v1:sha256:be42be10bd6ac1ce57004c4ff2c62ac09d8e56836f1f63d3bf132ccda0f7ad0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1YTM4YWYwMGMzYjUxN2ExYmU2NWRjMDI1YTE5Y2Y5YWJiZDg3YTUyNzYxZDI0YmI5ODMyODFiZjI2Y2VmZWI3IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiZGU5MGNiZWRmZTBmZDJhZDZlZTExODBhNzZkYjVjOWE4MzJhZjRmYjFhY2FmZWRjOTEyMmRhYWQ2MDc2MmQzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkOTVjZTVmNWYxN2NlMzk2MGYwNzQwOWU2MGYwNmMyMTIzMDQ3M2FkYTI5MWViYzhmY2M4ZjkyN2Q2YmQzZjYwIn0"
         }
       ]
     },
@@ -61,8 +65,8 @@
       "statement": "HTTP body capture is opt-in through OTEL_CAPTURE_BODIES, raw JWTs require OTEL_CAPTURE_RAW_TOKENS, and captured bodies are capped and redacted by default.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/tracing/http-capture.cjs#L193-L215",
-          "version": "repo-lines-v1:sha256:84256fe568aefc2dd73f0191856e91bc2ebb59fdfe4fe1cc4f4c29790d025300:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://packages/components/src/tracing/http-capture.cjs#L190-L245",
+          "version": "repo-lines-v1:sha256:4ab63cd988f6aa7f0ab57c4a62c958494814053270349bbb293fac8bb062590e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4Mjc1YjYwZDdmOTJkYjYyOTM1YWM3MTk5ZWI3OGFhYTc4NTAwZmM4NzE0OTAzOGQ5OTgyNmNhZDY3ZTVmYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -81,8 +85,8 @@
       "statement": "`createIdJagFetch` mints one identity-only ID-JAG per resolved `.sai` audience (no `resource`, no `access` claim), sends it as a plain Bearer token, caches grants per audience until shortly before expiry, and on `401` discards the cached grant, mints a fresh one, and retries once with the cloned body.",
       "evidence": [
         {
-          "resource": "repo://packages/lws-auth/src/fetch.ts#L216-L298",
-          "version": "repo-lines-v1:sha256:c2ae67ba8719451c3938cd1f6c9161a23b0baf08b1d77fbda04317afee986bb1:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5ODVlMjc2MjNlNzI0YmM3ZDJmNTFlNDQzMTMxNjlhNmYyMzA0ZjQ5MDhjOGYzMWIyNDIzNTRlMTBkYmUxYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZWQzN2I4MzI3YTUwZjcyZTEwNjNhYTY3ZmFkODBhMDQxNTBjYzliYzdlZGYyYmMxYWJlOWMzZmE5NTEwNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://packages/lws-auth/src/fetch.ts#L254-L325",
+          "version": "repo-lines-v1:sha256:136049ad553971665990971fb9929712766b032ca92339b782f097f23f4976b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwMjRmZTUxODViYzBlMDIwMzQyNjkyYTEwNmZmMWMzODllZjg3OTAzMmM5YzNlMDNlNGRjMzcwNWMyZWFjMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -101,14 +105,14 @@
       "statement": "HTTP body capture skips `application/x-ndjson` and `text/event-stream` responses because buffering those long-lived streams would stall the client fetch until the stream ends.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/tracing/http-capture.cjs#L30-L50",
-          "version": "repo-lines-v1:sha256:84451c32b9a86562443f62cc8cdd26f0cb3361027eb46cbbc994138e7bde90c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhZGUwNjcxMjU1MzNjNzYzODlhNDIzYzkxMzM1ZDA3OTg3ZDY5MWQ0ZWU0MDVlMDkwYjRjOWMwMmQwZDA5YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3Mzc0ZjhiYjNjOWEzOGU5ZmYwZjg1ZjQ4ZDY3MzVmMzllMDkyOTk0MWQyMzFiNzg4Y2Y2MGUzMzM1ZDJkYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1Mzk1MzdhNzZhMWU5NmYxMDE5N2M5YmRiMTlkYjVkMmNmNzE3Yjg1N2IzZTIwZjQ5MDUzMTllZDhlYWJjZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5YjI2NTgzMzRiNzY4YjY5YzBhMjY5MTYyMjU0OTU4ZmRmNzEzZThkMDUxYjY4OGE0N2ZmZjlkNzYzNDU3NGYifQ"
+          "resource": "repo://packages/components/src/tracing/http-capture.cjs#L30-L55",
+          "version": "repo-lines-v1:sha256:6ac770086d54512eaa5738a0c8adbbaa87db6332ee57036890627f6b4c149735:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhZGUwNjcxMjU1MzNjNzYzODlhNDIzYzkxMzM1ZDA3OTg3ZDY5MWQ0ZWU0MDVlMDkwYjRjOWMwMmQwZDA5YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1Mzk1MzdhNzZhMWU5NmYxMDE5N2M5YmRiMTlkYjVkMmNmNzE3Yjg1N2IzZTIwZjQ5MDUzMTllZDhlYWJjZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0MzYyYzBiOTc2NDFmY2JlMzYzYzRmM2VmMmFlMWI5N2RjMWNhZWZjYjE2YzFjYWQ5YmQ2N2U1YWIyZjZlZDEifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-19T23:03:01.178Z"
+    "at": "2026-11-28T14:19:28.935Z"
   }
 }

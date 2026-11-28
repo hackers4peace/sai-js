@@ -3,9 +3,6 @@ type: architecture
 title: Social graph
 description: How systems of different peers connect — the reciprocal webhook and mirror, request/response endpoints (invitation and agent-id), authenticated pod accesses, the local delegated-grant projection, and the org↔admin edges.
 tags: [architecture, social-graph, federation, invitations, delegation, webhooks, grants]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-19T00:32:33.147Z
 sources:
   - id: openwiki-source-91b9eb868de58a18862849c3
     resource: repo://packages/authorization-agent/src/grant-chain.ts
@@ -31,7 +28,10 @@ sources:
     resource: repo://packages/data-model/src/grant.ts
   - id: openwiki-source-ffa35cc9379c0d10f59dfee0
     resource: repo://packages/utils/src/notifications.ts
-generated: { by: "pi", at: "2026-11-19T00:32:33.147Z" }
+generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
+verified:
+  - by: openwiki/0.7.3
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # Social graph
@@ -119,7 +119,7 @@ The old `.sai/grants` issuance route and
 
 Carried by the agent's session (`session.fetch`) against the relevant CSS — no
 endpoint of ours involved: `discoverReciprocal` (peer webId → their UAS → their
-registration of us), `storeGrantAndAcr` / `createAcr` on the **assigner's**
+registration of us), `storeAccessGrant` / `createAcr` on the **assigner's**
 registry pod, and label/profile/grant reads. The data owner's pod is read
 through the token-carried access paths, not by writing grants there.
 

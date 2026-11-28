@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8d2383abc15840dec4d8dfed69812e0d22958081044d1ea7003b2da420f4e75a",
+  "pageVersion": "sha256:9648205de1cea792203f26afd6a7a43f467b28f73f1222beccc4f748b731de7c",
   "claims": [
     {
       "id": "claim_0b97b522438c41f6b1d20f9ebba9164d",
@@ -17,8 +17,8 @@
       "statement": "The services/id `GET /:handle` route CONSTRUCTs every triple in the requested graph, returns 404 for an empty graph, and content-negotiates application/ld+json, text/turtle, and default application/cid.",
       "evidence": [
         {
-          "resource": "repo://services/id/server.ts#L46-L71",
-          "version": "repo-lines-v1:sha256:d9bfdeb028fee41677642ac9205a17f47964a5b843f95adb6503003b80c8f2bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MTFiZjA1YzcwZjRlM2Q2OGI1YWE4NjVhOTZiZTg0NDU2YmFlZTgzNDQyYjg0MjI5N2Y0MmFiYjg1NWNhZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4MDk5Mzk3NDJlNTIyZDEwMDE0OTg4MWU4YjkwY2VmMTZhMjlmYzg2NTliMTBkZWEzZjExNzg2NzBkZjQ4OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYTllM2I3MTBiOGZjNTNiYmRmMDk1OWQzMjJkMWQ3ZWU2MThmYjQ3NWE2Njg2MzNhNjQwODQ1OWU2YmRkZDUifQ"
+          "resource": "repo://services/id/server.ts#L53-L85",
+          "version": "repo-lines-v1:sha256:02c044b27d7ad81f9ee0d318c72f4463a60b8a53322f1c1e46997d54666a2a8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MTFiZjA1YzcwZjRlM2Q2OGI1YWE4NjVhOTZiZTg0NDU2YmFlZTgzNDQyYjg0MjI5N2Y0MmFiYjg1NWNhZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4MDk5Mzk3NDJlNTIyZDEwMDE0OTg4MWU4YjkwY2VmMTZhMjlmYzg2NTliMTBkZWEzZjExNzg2NzBkZjQ4OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhY2QzNTVjM2I0MDliZmM5OTEwOWU5MzZkYzRhYTMwNGQ2NTA2MDU0YzkwNjBlYWYzMWMzZGUyNzQ3OTIxODUifQ"
         }
       ]
     },
@@ -55,12 +55,12 @@
       "statement": "The shapetrees Cloudflare Pages worker serves shapes (ShEx) and trees (JSON-LD default plus Turtle) from static assets under https://shapetrees.hackers4peace.net via an onRequest handler that content-negotiates.",
       "evidence": [
         {
-          "resource": "repo://shapetrees/functions/%5Bcollection%5D/%5Bname%5D.js#L1-L28",
-          "version": "repo-lines-v1:sha256:3f0d6afc0807af48673d92f2e9d79ccb27e2987ca4ec689d8b8c9fc1bd0e2a2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZmJmZWQ0NTc5ZjYyNzdhNTQ1Y2Y3OTNmYmVhZTdmYjViYzRhMzM3OGQ4Y2RmOGFhYjJhMDRjOWY5MGI5ODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4MGNiM2ZiMmFiZTA0Yzg2MjUyYjQzOTI4MGNjYTE5MDliZjU1YmM5OTQ0YzczMWRlMDllNzQxNDM3NzNkYjYifQ"
+          "resource": "repo://shapetrees/functions/%5Bcollection%5D/%5Bname%5D.js#L1-L40",
+          "version": "repo-lines-v1:sha256:3d80663fed8e122258738e24358f7eda19cb9bdf4fba8285db339f1ef038fe01:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZmJmZWQ0NTc5ZjYyNzdhNTQ1Y2Y3OTNmYmVhZTdmYjViYzRhMzM3OGQ4Y2RmOGFhYjJhMDRjOWY5MGI5ODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwNjI3MWFmZTIyYjI4ZjJlODZkNmZkYjQ3OWMzN2VjY2NlMTY2OGQyMTYwZjM5YWFmYzI0MzE4MTE4ZjE2MjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkYzIxYmQ2ZGVhZGMxMmMxMzZhMGRjMDdiNTZmZjljNjZmNGY0ZTU4NTRhZWQxNGI0MmY5ZDczZGNhYjRkNGIifQ"
         },
         {
           "resource": "repo://shapetrees/functions/%5Bcollection%5D/%5Bname%5D.js#L107-L177",
-          "version": "repo-lines-v1:sha256:b89631ba1e826b3f61132f0032bd19cfb0dfa62a695f0d56bf3a6225cb088279:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ZDYwY2Q2ZWZkYTU4MzI3ZDIxMjU5ZGJhNTEwMTY1ZDRlMzY3N2ZkODM4Y2RmNDcxNDY5NDg4OWEyNGQ5MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMzUyNTg5YzM0ZDNjNjA2ODU5MzFiNmVjYzRkNTA5OTFhN2M1NmM4ZmJhMjg5NDExNDY1NzY5MDI3MmNhYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmY2NhZTk2ODQyNDJlYmEyYTAxODEwY2EwYzdlZDljOGJiMGY5OGY2ZjMyNjgwZGMwNDM5MzQwZWY2MTE5OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "version": "repo-lines-v1:sha256:327e90a8355e1e508d268e52b36d8842395af2837a22710f580923a669c0e018:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNGIyNzMwODU4NjY5MDI5MjgyNjU4YmQxYmUxMGY4N2VmZTczNTU2Y2Q0ODBiZWNkMzg4ZWViYWZkNmE3OGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiMTE1YzJmNmFkZWUzNjAwZDgxMzVlZmJkMDA4MjBjOWQ5N2RjMjE3NzIxM2RlNmEzZWNjOTI3ZGI0ZTMyMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2MjcwYjU0ZjUxYTA4OWE2MTcxNzA3YzUyOWNmMDY1Zjg2NTgyY2E0YWIzMThiZmU1MGM3NzJmZGRhMzM4NmIifQ"
         }
       ]
     },
@@ -69,12 +69,12 @@
       "statement": "The id service reads WebID profiles from the Fuseki `id` dataset via CSS_ID_SPARQL_ENDPOINT (dev compose sets it to http://fuseki:3030/id/sparql), separate from the per-pod registry/data datasets.",
       "evidence": [
         {
-          "resource": "repo://docker-compose.yaml#L432-L432",
-          "version": "repo-lines-v1:sha256:a7472e8ac3a7e4236d09320d459eee5f66ce4bb8ba5017789b19c08b81b2dafc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc0NzJlOGFjM2E3ZTQyMzZkMDkzMjBkNDU5ZWVlNWY2NmNlNGJiOGJhNTAxNzc4OWIxOWMwOGI4MWIyZGFmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc0NzJlOGFjM2E3ZTQyMzZkMDkzMjBkNDU5ZWVlNWY2NmNlNGJiOGJhNTAxNzc4OWIxOWMwOGI4MWIyZGFmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzZkMmFhNDFmODUxMjM0MTYyMDRlMDYzOGY4OGE5M2FkN2NiNGE4NWQ1ZjNkMTY1NzRhZWM2YTllMzFmZDRiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzM2MWEwNDIzYjM1MTNhMDM1M2ZlODUxOTAwOTRkZGUyNWI2ZjM3MjA5NzQwNDdlY2VmNDgyNjY1NWJmZmQ5YSJ9"
+          "resource": "repo://docker-compose.yaml#L430-L445",
+          "version": "repo-lines-v1:sha256:2f19a3c48416c70736bd2005a3faa205183acd9262acc69f4ca6ee7c8c053e2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMjI0NmJjM2NkOTA1MmEwOTA4Nzg0OWFmYjhkMjY5MjQxMjU0NGI2MjY0NTE4YjhhOWZkZTk2N2RlY2ZlN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMTM1OTQxMTc5M2EwZDUzMDU2YTJkYTAxNTYxMjQ1MDNlMzFiZTY1NTVkOTA1NmNiNTVlYWI0ZDQ2OTgwYWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1ZjllOWVjMGExN2I5OTAxM2FjMzVjNjAxNDY2YTAwZTA3NGFiNDQ2OGE5OWIxNzIxMzM2YWEwMDM0NGMyMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmZDMzMjExZDcyNGUzMTZmNTliMTRmYzE1MjUxMTBhMmUzNzI0MjAzZTc0NDU0YjM3ZTExYWRlODEwYmIyZDYifQ"
         },
         {
-          "resource": "repo://services/id/server.ts#L46-L60",
-          "version": "repo-lines-v1:sha256:29da76f87e24fb5e4321090af7172f0eba3b58352d02803586dd376bdafb440b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MTFiZjA1YzcwZjRlM2Q2OGI1YWE4NjVhOTZiZTg0NDU2YmFlZTgzNDQyYjg0MjI5N2Y0MmFiYjg1NWNhZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4MDk5Mzk3NDJlNTIyZDEwMDE0OTg4MWU4YjkwY2VmMTZhMjlmYzg2NTliMTBkZWEzZjExNzg2NzBkZjQ4OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkYzY1ZjFlZGNjOGQ2Yjk1YTA3NTdlOGI0YWYyZjA1YjJlYThjODg1ZDU3OTgwZGY3ZjhhY2JkM2Y0MzhmZDYifQ"
+          "resource": "repo://services/id/server.ts#L15-L35",
+          "version": "repo-lines-v1:sha256:d2a4eab2bdad9ecf6c5b80d7524d5e2ac59681f1164b8e7dab124d4799ac302d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2MjRhYmM0NjM0NmZlZjczNjhmNmY0YmM5OTI0NzNlMTQ2NTk1MzBkYTQ3MWNlNTFlZTAyMWRiNTlmYmNkNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMzUyNTg5YzM0ZDNjNjA2ODU5MzFiNmVjYzRkNTA5OTFhN2M1NmM4ZmJhMjg5NDExNDY1NzY5MDI3MmNhYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwZWY4OTNmNTlkNzczMzljYjFjMTEyOThjMTNjMTVhNjViMjI1OWE2OWQxYzM4NjM0Mzk5NGE2Y2RiMWJkY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxZDgxZDI5OGNhZDNiZWQ2MjkwMGFiNmNkYTUzZWQ0ZDZmOGJjNWE4ZTA4MTE2NzFkOWM2Y2QzNDQ5N2IzZjUifQ"
         }
       ]
     },
@@ -115,8 +115,8 @@
       "statement": "DurableWebhookEmitter serializes the notification once, starts deliverWebhook on the webhook-delivery queue, and falls back to a direct POST when enqueueing fails; it sends no Authorization or DPoP headers because sendTo is treated as a capability URL.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/DurableWebhookEmitter.ts#L20-L72",
-          "version": "repo-lines-v1:sha256:76601141dc47eff162c06c792fc764daa13271fef8570750bf564598848a8f4c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4MDQ3ZTg5ZGE3NWMyNTVmNmUxNzkxN2Q3OWVlMTljNTI3Y2U4ZTZhMTgxMTQxY2Q3OGM5YzMwMzdiMjVmNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1NGNmNGExM2FiYjAwODc5NzY1MzMxM2NhZDA4OWQzOTIxYjA4MTg0NDcyZTk5NzI3YTViZWZkNDQ0MGUzZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://packages/components/src/DurableWebhookEmitter.ts#L13-L70",
+          "version": "repo-lines-v1:sha256:3d45796bdcfb5e19f1474d5ffdd5e69bee223afffd816093c183577d15351deb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5MDJjZjcyNDY2OGU1ZGQ4YTk3YjI3NjAxMDcwMTU1M2NiMGI3YjVkYTBmNzFiYjBkNDQwYWU3ODI2YTNlYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2NWU3MzdkOTU0MjNmZjg0NmY2MTBmODk2ZmE2NzBjZTM1ZDMyOTI4OTBjY2RlYzY1YTU4ZmQ3YzU5NGVlNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxMzkyODdkZTE4NTQ5OTllYzNjMzhhZTYyZTNmYTY5NTlhNDJmMjFiNDUwMTBkNWI2YTFkM2UzYTQ5NDJlYzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwMGQyNTdhNjEwNTBmZWRhMWFiMDBlMGZkOWQwMGVhZmQwNzgzYTllMjFjZTQwY2I1ZmFjZjZhZDNkYjhlZjUifQ"
         },
         {
           "resource": "repo://packages/components/src/temporal/queues.ts#L1-L2",
@@ -142,7 +142,7 @@
         },
         {
           "resource": "repo://packages/components/config/identity/id-jag.json",
-          "version": "repo-file-v1:sha256:e3f7020c45dd931997209ae4bbb129b6d518c6ccae3ef6c1f5ee3f6c5617a18f"
+          "version": "repo-file-v1:sha256:7d2675a9a0f6d4ab250c62d1f5cd40956485185183f8258a4441b4263ca1e0ed"
         }
       ]
     },
@@ -187,6 +187,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-19T23:03:01.178Z"
+    "at": "2026-11-28T14:19:28.935Z"
   }
 }

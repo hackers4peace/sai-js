@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:46c92a96e22115c225e1e7872498dca311aba54e9bb5ebb5e55426c53c7bc2b7",
+  "pageVersion": "sha256:12cf5418e6f3df9a7ef68fb100ba785186ed067de3da60fb63da849a8cf858b0",
   "claims": [
     {
       "id": "claim_8c7199519a8143bcb06e138d401a49f2",
       "statement": "The local dev stack is defined in docker-compose.yaml and runs auth, registry, data, worker, ui, vuejectron, router (Traefik), dns (dnsmasq), postgresql, temporal (with admin-tools, create-namespace, and temporal-ui), fuseki, id, garage, tempo, and grafana services.",
       "evidence": [
         {
-          "resource": "repo://docker-compose.yaml",
-          "version": "repo-file-v1:sha256:112733bfaf4fedd45b2384ecbe1931cf81a5b7d2281d43645a2a5e107096a479"
+          "resource": "repo://docker-compose.yaml#L1-L540",
+          "version": "repo-lines-v1:sha256:d457165af7439b52f3e094f3acca969c9defdf341fc90ec98eb3df8d3a69e3da:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0OGI4NjFmZjUxOWE4YmIwNDNmZWVhN2E5MTBlZTc4NmE0OTM2YTdjMjNmZDRkNDIwMDY4ZjcyNDhkNjYxMzM2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhMjYxODc1NDA0MzFiZWExYmM1MjMwNTJhYWU5ZDdkMDc2NThjZGQ4ZGNiMTdmNjUxMjU4N2YxYmEyNzc5Njk5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
@@ -55,7 +55,7 @@
       "statement": "Seeding is a devbox script that runs node packages/repl/cmd.ts -- seed-env rather than a Make target.",
       "evidence": [
         {
-          "resource": "repo://devbox.json#L30-L38",
+          "resource": "repo://devbox.json#L35-L43",
           "version": "repo-lines-v1:sha256:73e240b849b5b150c484a4feb5f4a84f9a3f97b75662e7d8c240d67205505309:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTYyNGZhNjIwNDA0NzA3YmRkMTBkNjljZjU5YmJlMmYxNTNlOWJkNmIwMjY3MWZhZDU0ODBhZjI5MmZlNGIzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDg3MDAxZWM4NjE3ODIxM2JjMmFjMDZkMzI2ZjVmZmQ3MTBjY2ExMWE2NzQxYzg4MjdmNGMxZTNiMDg2MzMwMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIwZTkyYjMzMzI1Y2FiNjBmOTc3YmFhOGZhY2Q2OGI5MTk4NzFlMmFjZGJkZWI1NWQyNjM2MGVkNWMwZmNlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWY0YzIzNWExZWVmYWE2MzM2Mjk2N2YxMmRlMDk5NzI3MTRhMjQ1N2MzNTk2ZTBmMTkwZGI1YzhiNTFiZDU0NiJ9"
         }
       ]
@@ -83,8 +83,8 @@
       "statement": "The seed command splits the fixture per pod with splitFixtureByPod, provisions one Garage bucket and key per data pod through the admin API with seedObjectEndpoints, writes the resulting endpoint records and KV fixture to Postgres, and loads each per-pod dataset into Fuseki.",
       "evidence": [
         {
-          "resource": "repo://packages/repl/cmd.ts#L182-L230",
-          "version": "repo-lines-v1:sha256:e221b70f5f900d757d5d221c783e87a2845f206d27d83b71d2720e8c87fab69c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MGQ3YjkxMWNlODcyYWY3ZjIwYzkwYjlhYjA2MmIyMzUwYTliYjlkNGVjNzNlMDVkYTI3YWQ4YmVlZDkyYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MjY3OTM1ZmM2MzM0NjVkODQ4YjQwYTRlZDY5NjdlN2I3YTMyM2Y4MWNkNTNjMTEwYWUyMTAyOTY4N2FhMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZTU2MTEwYjEwZDFiZGU3ZDU0OGQ2ZjU1OTNjOGI3ZDllMmU3NGY4ZWFkNWM1OTgzZDcxZGVmMGFiZmM3YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5MzBlZjk2MjI4M2Y2OWUyMGQ3ZjMzYzY4N2JlYzE2ZWFiNDBhOGEwOWU0ZWI0NmQ5ZjgzNWI5Yjg3Zjc0OTYifQ"
+          "resource": "repo://packages/repl/cmd.ts#L150-L200",
+          "version": "repo-lines-v1:sha256:4e4e6828c2784d1ad2fa9a08508c44bd62ca9d08efe1fb64486a08251f42770f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkZmIxMzVkMDk1MmI3NzBkNTk0NzdjZjQzNDhmNjM5YjhjMmZlYTk5NGFkNjYyNmU1MWM0Zjg3ODVjMDViYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MzU1MmFiNTcxNDk0YjM5OWIxODE5OTYyMmRiZTNiMzgyNmViNjFmY2QxZjc0Y2ZiMTJhYmNmODhlNGY3MjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhOTE2NzNjMTE3OGRjOTEwNTFiNzRiOWE5ZmJkNWZhOTJiODFhOGUwM2RiMjRmMTQ3MWI3MDNhYWZmMjUxNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3YjViZTVjZjNkNDFmYzVkODU1OTI2ODZmMzg4ZDBjYTViMmM2MGIxZjZhODBlNTVjOGNiZjIyOWMzNzM5N2EifQ"
         }
       ]
     },
@@ -117,8 +117,12 @@
       "statement": "The Dagger registry and data service factories bind the Temporal service, and the test command waits for a reachable Temporal before running vitest.",
       "evidence": [
         {
-          "resource": "repo://.dagger/src/index.ts",
-          "version": "repo-file-v1:sha256:d66152824f6fa9422d2c5fbf88dad5d808cf47371155cefbc4a95b2c58962eb0"
+          "resource": "repo://.dagger/src/index.ts#L614-L660",
+          "version": "repo-lines-v1:sha256:31446061200f302c903d25b7a9fa0fcf760699abb3a6acafa604da7d746b0d9c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1N2I0OGVkYjdjNjZiZjkwM2ZmMWMxMzZjOGY2YTNkMGM1ZjkzZjI1NDJjMTk2ZDMzN2FkYTU5NzJhMmY3MDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MjM4NThhNTA2ZjUwZTc0OTA2ZGZmZGU0ZWI0ZWVkNTQ3MDU1Yzc1N2M4MTJkMTI1MjlhZWY4NGFlYjE1N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4ZjBjODFiYmIzOTZjODdhMjAwYmQ2OWZkOGU1NDQwYTkzZGY3OGM0NTVmNjE2YTg2OWRmMDc2OTM4NWFmNGYifQ"
+        },
+        {
+          "resource": "repo://.dagger/src/index.ts#L62-L80",
+          "version": "repo-lines-v1:sha256:76e7a8dd9ada9e1a776f5c68b2f24958a106ebc2d1115846c175ed3ba432c26f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjYWNkYzM3YzNlNjA4MmE4ZTRiZmRiZDNjNmMyOGVhZWNlMTU5MzkyYjFlMTlmYTVlMjJlNzkxZDRlNmIzZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmNWEwYjNiOTgyMzNiMjJmNDM2Y2ZmMDE5ODdjYTczN2VlOTNhYzZjOWEwY2NmYjk1ZjgxN2M1Njk0ZjhhZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4YzhkYWY1Y2JlY2VkMzEyNDFjMzIxNDczZjJlNDU1MWRkZjVkYjNkZmNjZGQyMTQ0YWRjOWIyY2MzZDAwNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1ZDc5YmI4NjRiZmYyOGU2OTU4ZTZhNzFjODBhNzVmMWI5MTJlOWI1M2FlNzU5Yzg4ZTY2ZThkNTllOTQ5M2UifQ"
         }
       ]
     },
@@ -141,22 +145,22 @@
       "statement": "The `/test` suite runs through Dagger from Devbox (`dagger call --tempo-endpoint=… test`), can be narrowed with `--testFile`/`--only`, and `--tempo-endpoint` must point at the Docker host gateway because Dagger containers cannot resolve the compose `tempo` service.",
       "evidence": [
         {
-          "resource": "repo://.agents/skills/dagger/SKILL.md#L1-L70",
-          "version": "repo-lines-v1:sha256:45bbd4a3caf69a22213c35d5e4c37b301221a6671a07fb3541b830617a467984:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyYWI1ZWM1MTlmNDY3M2RkYmY0OTE2ZDI1ZTg3OGY3OWZlZDVhODUwMTE2NmVjZGJiOWZmNDdjOGNlYTNmMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhNWEyZWQ3YjhiNjUxNjJlYjk4Y2E0NTNiMzMzMDk4OGIwMTg4ZGVjMDRkN2YzZDQ0MjgxOGUwN2FjYWEwYmQifQ"
+          "resource": "repo://.agents/skills/dagger/SKILL.md#L1-L48",
+          "version": "repo-lines-v1:sha256:fe4789661da7765499a315f69c5c8fcdac021164994010979db65c3c66cb38f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5OWI0Yzg2ZTY1NWQ3YTkyYWJiMGQ3MjZmMDJkZDhkM2Q4NDhiYzQxYTIzMzkyZTQ1YjBjNjQzMTQ4N2Y4ODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExYzk3ZTdmM2NjYTVkMTg1MWI1YTk5ZDE1MDY5NjBlNDgxZGY4MjJjMDc5YWE2ZjJkOWM0ZDkxNzBlMTVkMTgifQ"
         },
         {
-          "resource": "repo://devbox.json#L1-L54",
-          "version": "repo-lines-v1:sha256:fe3522a7bfa5d05ea453cadd18da16b7f97c73a45566af2859ce8dd4898d87d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://devbox.json#L1-L40",
+          "version": "repo-lines-v1:sha256:96c6f277d76b24ca0a132e9e0b7eb0e06dcfac3444e99a89e72f6d4a9a3543a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxOWJmMDBlYzgzMDliYmNmMjczMTRmMjM2MWMwN2RhYmVhZjdkNTBjMmY1ZTc2YjQ0Nzc5MWMwNGVkY2IyZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMWQwM2EzODY1MzQ1MGQyODk0YWFmOGI4M2RkZmQ1NjEzNjAxNGQ5MDJiZGJiYzY5ZGYwMTEwNGRjNTdjYzYifQ"
         }
       ]
     },
     {
       "id": "claim_33944a7c6be64afa84588b7067c0d402",
-      "statement": "The Dagger debugger proxy exposes inspector ports 9240 (vitest), 9229 (auth), 9230 (registry), 9231 (data), and 9235 (worker); the test runner starts with `--inspect-brk`, so it pauses before the suite runs.",
+      "statement": "The Dagger debugger proxy exposes inspector ports 9240 (vitest), 9229 (auth), 9230 (registry), 9231 (data), and 9235 (worker); the test runner starts with `--inspect-brk`, so it pauses before the suite runs, and alternate host ports are used when the compose stack already holds the originals.",
       "evidence": [
         {
-          "resource": "repo://.agents/skills/dagger/SKILL.md#L30-L78",
-          "version": "repo-lines-v1:sha256:223bc0c1bbf5aa5e57b62e42369a7f30f741db22be250e1469073ce458a73a38:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiODI0YWU5MTUzNjIxOWYzMGQ3Nzg5N2E1MzA4ZDIwNDBkZWFlMzc3ZmI3ODYzODU1YWFjM2Y2NTIyZTU5NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlZTM0ZWM5ZTM2NGRlYjczMGNlYTBmMDc0MTM5NGUxNTAzYzZiNWE4ZDIwNTFkMmFkMjRhY2RjYzQyNDU3NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlYjZjMDlhMDA0NjgxZjE2MDYyY2NlMTI1Mzc4ZGE1NTZjMDNkMzA4MThhM2U4MjQ5Mjk1NTAxMDRmMThkNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.agents/skills/dagger/SKILL.md#L50-L99",
+          "version": "repo-lines-v1:sha256:75dee3a7818ce9699b6ebcba04a937eda04dfe0b8ba6f3f3e14d0daf67efbbd6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxZDZkZDQ3Y2YyOWRiYTYyOWJiNjU4ODA1MThkMWE2NWUyZTE1MTQwY2VhYTFkNzg1MzE4NjQyMDQ4N2JmMmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1Y2RiOTRiOWFiNTdkNDA0M2M3MmFmMGRhMzU0NGM5YjM1MThmOTU4ODYwM2I1MWNmMGM2ZGRkMjhjZjRmNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczNTZiMWNmNmVjMDEwZTZjNWVkYzJmM2RlODFlYmYxNjFjMDYzODFjMDAwODBmNzJlYWVhZGU0ZGFhZTgzZDYifQ"
         }
       ]
     },
@@ -169,7 +173,7 @@
           "version": "repo-lines-v1:sha256:53e528fd7530b6baa6f0f1590033577034e6016e06de42e1be02be0063d08cf4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYWQ1MTk4OTU5MDYzZWMwZDYzZGVkNGI0NmI1ODliYjgyOWI3YzUyOWYzZTM5ZGUyYTBiOGFmMjNjY2MxMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmNjhiMmEwYzE3NTgwOTNlNGUwNWYwYWQ1ODdjYzM4MDI4NjQ5OTYzMGE3MmIwNmYxMjZjYzhjNjE2ZWE0OGEifQ"
         },
         {
-          "resource": "repo://devbox.json#L30-L54",
+          "resource": "repo://devbox.json#L35-L59",
           "version": "repo-lines-v1:sha256:2c0dbb715fcdf13619f9912e8cc459e91afd3d9ced2761da86072ecf9f3beaa4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MjRmYTYyMDQwNDcwN2JkZDEwZDY5Y2Y1OWJiZTJmMTUzZTliZDZiMDI2NzFmYWQ1NDgwYWYyOTJmZTRiMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMGU5MmIzMzMyNWNhYjYwZjk3N2JhYThmYWNkNjhiOTE5ODcxZTJhY2RiZGViNTVkMjYzNjBlZDVjMGZjZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -177,6 +181,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-21T19:19:35.660Z"
+    "at": "2026-11-28T14:19:28.935Z"
   }
 }

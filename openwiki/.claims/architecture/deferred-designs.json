@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8f8d2bb69ffcbc05622ecc9fbe7f245f7b67bacb55f78727e8d9793bfbe30f8c",
+  "pageVersion": "sha256:60a4e520cdd7702840f553e1e423f712d1ae8a448e74cc221bda277dbb7cc70e",
   "claims": [
     {
       "id": "claim_0e4484375c454f34b8e816272980e350",
@@ -17,42 +17,24 @@
       ]
     },
     {
-      "id": "claim_2418472c74614b4692babd839ca0336c",
-      "statement": "The invitation accept path uses the SPARQL reader, while the write-path duplicate check in addSocialAgentInvitation still uses the HTTP list-and-scan socialAgentInvitations/findSocialAgentInvitation twin.",
-      "evidence": [
-        {
-          "resource": "repo://packages/authorization-agent/src/agent-registry.ts#L189-L205",
-          "version": "repo-lines-v1:sha256:5d41d6f38f1f3ec563a89df3691b7e046d63d50d2157fb2fd76f7fc9bb8a6cea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYzYxZTFiNWEzNDY0NDk5NzI3NGI5ZTEzM2M5MTA4NjhhNjQ0OWNmYzIyMjBhNzg3MWZjMDYxNWRjZGIxNmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3OTdkNjNmMmE4NmVhYmI5MzdmZmZmNDJkZmM3ZWZiNzM0YzIyZmNmZDU3ZDFjNmY3ODYyYTJjYjUzZGZlYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2NzNjODlkMjgwZTAwOWU5YzgxNmZlYWI0MGE5MDZjOGYxMGY3NTFmMTM2Y2RhNmJhZmVkMzNjMmNkNTg2ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwNDU1MjgwMTY0ZGQzN2M3YjY5NzQ4ODU4NzY0MmY4ZTdkMDQ4MWEwY2YwOGJmMWYyYjU1MWIzY2JhODU0OTIifQ"
-        },
-        {
-          "resource": "repo://packages/authorization-agent/src/agent-registry.ts#L71-L115",
-          "version": "repo-lines-v1:sha256:70e49730f0f480cd5f223f174a9ddd691a6cc6bcf58dc57a22e13df7f2b62352:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMGUzZmFkNzRlNTU2YTEyZjgwMTA2NjBiOTNhZmEyNWJhYjc0YmYwODQ1ZWFiYmE0ZjI3OTc2Y2Y2YzIwNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjOWJkMzEzZjk3YzY0M2IyMmE2MmQ5NDEwZTI2ZDNiMzkzN2QwMWFiOWVkNWFkZGI3ZDYxNjdiYjFhOGY1OGQifQ"
-        },
-        {
-          "resource": "repo://packages/components/src/InvitationHandler.ts#L38-L48",
-          "version": "repo-lines-v1:sha256:e7cde09a82caac2af096f573962ac1e60a55d3fdfe75a1f517210275a50a2d47:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiY2ZhY2VmNDhiMGM0NmIxMzBjYTEyYTFlMWNjMGUwMWEyZmUzNzdiM2E4NmYyNDc1OTcwYmM0MjQ2MmEyZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhZjU3ZjNlN2U2NmNjM2Y1NmEwY2MwMDUzZWU5MzE3MWY2MzM0ZTM0OThmOWVmMzYwYTM3MWNiNWNjMTRlZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjMjdiN2UyYzA2MzJiMmRmNjU1MTM4ZWQ5NTEwMWQwNmQ0ZjRjZTcyYzY2YzgxYjk3MjQyNzZjYjFlZWUyMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2MTA3NjM3NzI1NGFhNTdlYjViZjdkNmExNzgyZDQzZDRiNTQ3ZDNkNTljMDk4MTQ1MjRjYmQyNjFmOGMwZWUifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_94d498d739c942a7b1948723742e0ec8",
       "statement": "n3 remains a direct dependency of the utils, test-utils, data-model, components, and authorization-agent workspace packages plus the non-workspace services/id service, and is still used for RDF/JS stores and factories, the reciprocal-mirror N-Quads writer, the test/seed TriG parser, and the id service's rule reasoner.",
       "evidence": [
         {
-          "resource": "repo://packages/components/package.json#L34-L70",
-          "version": "repo-lines-v1:sha256:5e4dfde29c879c2099ec1fc997befc73f68a1548ce7383f0e9886b758451e28e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhM2I0NjlkOWUwOTc1NzIyNDY2NjczNGM5ZWY3YjI1NGQ4ODUzNGY1ZDViYjcwOTg5NjA4MDVjNTUzZGMzMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwODJjZjljMzkwMTU5MWY2NTUxMDc3YzJhMGI1YTNjMTdiY2E0Mjg5NjFjNGY0NjlkODQ0ODZkODcyNWMxNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyYzY3MTMxMzlhN2FhMmJhNjkzMDAzYmM2YzVhZWI2YmZkYzYzZTVlNGNkMmRmNGUxNThlMTgzYTk3NjJhZTQifQ"
+          "resource": "repo://packages/components/package.json#L60-L76",
+          "version": "repo-lines-v1:sha256:db96ad4edcb6d7cec619f1bbe094f7572dc565cfbe572fcc619daedd572460dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZTg2MjRkY2JlZTk5Y2NlNjNkMTZlMDA2ZmI4MzAxMGMyZTJjYzAyNDJlMDJiZTVjMzZkYmZiNjgyNjUwMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwNmNlZGExMTE5Mjg2ZmExY2Q2NDNhNTE2MWU3ZTAxYjQyNTQwODczN2I5ZmUwNDBiNDk2OTYwMWEwMmFhN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://packages/components/src/services/ReciprocalMirror.ts#L10-L16",
-          "version": "repo-lines-v1:sha256:86fdefc534bafa1b2362551485ddaf82c1f6a4fa2e6dbf3215b58a530cb044cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMzODcwNTM5OTZkOWNjOTNiZWMxMDA5M2MzMDIzODI3YzQyYjJhNmMwZmY3MzkwYWYzMTY1ZDYyYWI0MDA3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWNmZDYwYWFjYjdjNWFmMTc4ZGI5OTEzODI1YzRjMGQ3YjhmZGRkNzZiZjMzNmRhMDE4OTBhMjM3NzcxZDgxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWUwNDQ1OWFlM2RlMGYxNjYyNDEzYThkOTY4MTZkMjExMmQ2ZGFlMzRjNGNiOTVkNWQxZDY1YTQ0MWI1ZjJjYSJ9"
+          "version": "repo-lines-v1:sha256:f3c537eac0dd7d3713be80a78e8ced508d37f2bdeb08a212bc53597c9d3cbc6c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM0NDk2MTVkMzY5YTA4ZDg2MGUzNDY3MTMxNThhYzZlYWYxZTU4MGI2NzBjYjlhODk3MDM2YjdjNDJkODE3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjExOGU0YmQ4NmZjOGNkMjdkMjA3YTk4NmI3ZTlmZjg0Y2UzY2FmODcwOGZkN2I3OWYxZjYxNzlmN2ZjZmQzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmY0OGE2ZmVhOTRiZmRjODE2ODc4NjAxOWNlMjhiYjEwMWU0NDI1MTMwNzViMTQwOGVkZjhiZjQ3MWM1MjhkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY1Y2E2NDYwMTBkN2Y1ZWM5ZWNjZjQ4N2QzZDA5NWU3YmZkZDI4Y2I1YmYwMTMyOTk5OTViYWU1Njk5NGUzZSJ9"
         },
         {
           "resource": "repo://packages/test-utils/src/fuseki.ts#L1-L2",
           "version": "repo-lines-v1:sha256:e72b2efeca15a98b87be932834b8b280a5cb8c7dd17e8577ec39e7309d403a6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWFiOWI1ZDFlYjA0ZTU1ODE4Y2UzMjkzNGI2MWU4ZjdhM2NlOWUyMDg4YjBmYWZjZmQ5N2JiY2FjODliNmFkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM0NDk2MTVkMzY5YTA4ZDg2MGUzNDY3MTMxNThhYzZlYWYxZTU4MGI2NzBjYjlhODk3MDM2YjdjNDJkODE3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTJmYmIzODFmMWFmMGFjNGFjZGUxMmM2ZmNmZWJhYTA2ZTE4ODYzYjEzZTU5MTcxY2VlM2E1YjAxMGRjZjMwZiJ9"
         },
         {
-          "resource": "repo://services/id/cid.ts#L3-L4",
-          "version": "repo-lines-v1:sha256:21246695586dcccc554c44f1197143eb26b9f9f36a8bee0dbadd99644614f82c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWExZDhiYTk5NDE0NmQwYWI3ODI3ZDU2NDAyMGVhZGJjMjAyODg3NjA5NzI3ZDYzNDYwZTQzZDU2M2VhYjUyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM0NDk2MTVkMzY5YTA4ZDg2MGUzNDY3MTMxNThhYzZlYWYxZTU4MGI2NzBjYjlhODk3MDM2YjdjNDJkODE3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY3MmMyNWU5M2Y5NzFiYWI3OGZiMzMyOTA4ZmE4YTY5ODI3YjZkOGQ5MTA2ODQ3NDNkZDBmMjJlNzQzOGMwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2JhMjQ2M2UyMmMwNzBlYmI1YzM0NzRlNTBhMDIxMWE4MjJiZDI2YzkzMzM5ZDVmOTcyNDE1ODJlOTA3MzdjMSJ9"
+          "resource": "repo://services/id/cid.ts#L1-L5",
+          "version": "repo-lines-v1:sha256:f0f3e587e65ae133d86cbae1a8f9b5760962655db295a00c79fc169e28ce33a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTg5MTYxMzIwNzFiMmFiZWQyMjA0OWRhMzFjYTU4YzMyOWIyODhmOTNiNzA1Njg1YTZlMzhkYjcyNmFkZGNmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGI4N2ZlNjQ0NTA3YTA2OWYyMTgyYjNjYzJjOGM1NjJiODdjNTc0MjJkYTE4OWQ2MThiOWRhMGRhODViYWFjZiJ9"
         }
       ]
     },
@@ -61,12 +43,12 @@
       "statement": "All Temporal workflows and activities still live under packages/components/src/temporal and are imported by component handlers, and no packages/temporal-workflows package exists; the extraction is constrained by a components-to-workflows import cycle.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/ActivityWebhookHandler.ts#L40-L60",
-          "version": "repo-lines-v1:sha256:bbc0c818373c4df5a33cad61d9959d2fb54c6d025ef5a15b5ecf760e95d26bc5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1NDhlMzZjODZjZWJhYWQzMDA3MDhjNWM5NGQzYTJiMjQ1MzRhNTMyYzA5NmQ3MWU5YzVmODUxNzIzODE0MWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NTU0YjNjYzg1Zjg5MzMzNGZmYzdlNDNjN2UxYTA0ZWI5NmRiZDNhODEyYzFlYTJlMTA2MjQ2MjE3MTY5ZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3ODk4MWM2NTViMTNkMWEwYmI5NTU2MGRkZDI3NDMwNTdiMGM3Y2NjOWU2YTJiMjM1N2E0ODY2YWEyYTFkNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4YWE2NjA4YzUwMTAyZDcxNTUzM2U1ZDhkMzQwMmQyNzViMjNiMzZkMzJlNDRlNzIxMTk5ZmM3ZjU5NmQ1NDIifQ"
+          "resource": "repo://packages/components/src/ActivityWebhookHandler.ts#L37-L54",
+          "version": "repo-lines-v1:sha256:45f834365ed5343a69b8e3dfb069020e0c115cfae9332cecf8e86c0ee38948d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3NzlmN2RjYTY5ZWVkNzg1ZWMxZTA5MjA3ZDQ1MGY5YTY0MTYyNzBmNWJjMzM1MGFjMDkxNjk2YWY0MWIzMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNDQ5MTkxOWNiYTQ4YWVjNTk3ODMwMzEyMDVmMjZjYmQ2NDc4MjUwOTQ5ZGQzNDllNDhlOGE5NTQ2MTRkYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4YWIwOWVlMWY3YzQ1ODAyNmM4MTdhMDBiMWQ1ODhkYWM4MmZhN2FkYzhkMjNkZmJjYzA0MGViNzc3ZTc1ZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxNDFlNWUyYzRlYTJhMDI5MzA2MDBkNDRmZDQwYzFmYjc0YzJiMDEzMmE0YTZhNTZiN2YzOWNlMjgzYzEyMmMifQ"
         },
         {
-          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L1-L80",
-          "version": "repo-lines-v1:sha256:d4064a18ec94eb74c3d1d77d564fdedab3827fdd957b36fffc84bcc37ad8a280:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxYjdmOTA3OGU5ZTRlMWE0OWRiZDk4MmZiZmIxYWU5ZmVlMzU5NDlhNjhhNTdiN2FiNWE4NGE5ZDcyZTA1MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3YTZlODU0MjIyYzkxNjM1ZGY4NDRlMmRjZmJkZjFmNTY5MGFhZWRmZTM0MjE2ODA5NzA0NjExODBhM2U5NWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzNmI1MDQ2NTM5MTAzOWUzNDJhOTk5MGU2YzZkMGZiOTNkMWUyN2ZlNmI5OGI1NzkxMmI2Y2FhZGRmYWY3M2EifQ"
+          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L1-L20",
+          "version": "repo-lines-v1:sha256:f4232f8af18b51129259153f7e634f138175b31c60c1ad4b8a3b2cd32df51a8e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxYjdmOTA3OGU5ZTRlMWE0OWRiZDk4MmZiZmIxYWU5ZmVlMzU5NDlhNjhhNTdiN2FiNWE4NGE5ZDcyZTA1MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMTliNzIyZGFmOWU0NDRkMDNkYmE2YzRlNDE1MzQ5ZWRhMTJhNGVmNjg4MjAxOGRjNDhhMGNlZmEwMWM3NmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0MzY0ZDU0ODQ1NzYzNDdjZDJjMmFjNjQ1NzIxZWM0YjQ3NDU3NTVlNTQyMGI1MTYxNTg3ZTVhMDUyNzg0NWMifQ"
         }
       ]
     },
@@ -76,17 +58,53 @@
       "evidence": [
         {
           "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:8316c7b53d0a421cffc9655ef31ffb6bbc4bd11c20198169248c08bdcf9f71e6"
+          "version": "repo-file-v1:sha256:a8bf1099ad4eb30ece3fd3771d62f58994770ffccd2a8500cbbe24db79628175"
         },
         {
-          "resource": "repo://packages/components/package.json#L34-L70",
-          "version": "repo-lines-v1:sha256:5e4dfde29c879c2099ec1fc997befc73f68a1548ce7383f0e9886b758451e28e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhM2I0NjlkOWUwOTc1NzIyNDY2NjczNGM5ZWY3YjI1NGQ4ODUzNGY1ZDViYjcwOTg5NjA4MDVjNTUzZGMzMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwODJjZjljMzkwMTU5MWY2NTUxMDc3YzJhMGI1YTNjMTdiY2E0Mjg5NjFjNGY0NjlkODQ0ODZkODcyNWMxNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyYzY3MTMxMzlhN2FhMmJhNjkzMDAzYmM2YzVhZWI2YmZkYzYzZTVlNGNkMmRmNGUxNThlMTgzYTk3NjJhZTQifQ"
+          "resource": "repo://packages/components/package.json#L1-L40",
+          "version": "repo-lines-v1:sha256:d9d6faf496ed6cc9b9df35eff12dd6a862611301812fae2263b743a2544552ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNGU1NmE0MTgyZWI4MjRjZmUwYTRlZmQyZjBlZjdhNDhjZGI5MGZmNjlhYmQ4YjIzYjgwZDFiNzViZDU3YTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0ZTgwNDE2NGM4OWJjY2QwYzBkZjFkYjFmNDgyYTQyMDBhNzM1NWM3OTU5OTQ1ODdjOTc0ZTIyMjlkMTNiMTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_829177af0eac4f8e928439c6f6715f15",
+      "statement": "Reads use one global dataModelContext plus a per-model *_TERMS frame list, which covers 12 of roughly 20 read models; the seven language-map models and dataInstance keep the context-wide frame plus projectNode because a language-map term cannot appear in a frame, and the options and remaining open items are recorded in docs/jsonld.md §6.7 and §8.",
+      "evidence": [
+        {
+          "resource": "repo://docs/jsonld.md#L266-L347",
+          "version": "repo-lines-v1:sha256:937ff63273a54ea4249644f3c36adc807c19657680ab344a45977e5a0a25e366:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NzRjMDM2ZjAyZTUyMGM4YTI3MGE4YmYyOGNlY2ExNWQ1ODI1YjQzMjhjMWRjMjM5NmNlYzVhM2MwNmExMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNTdlMmY0YTlmMzI1NDgyM2FkMTAyODk2MmJmNDY5NzNkMTI0Njc2OGYyMDBiZGU4ZDQ5NjdmZmM3YWJjYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmMzlmMjkzNmRhYTEyZDNiZDdlNTZjYjU4NjliZTcyOTVmYTIwMTk0MGI3NDllMTZhMzg3NDFmY2YyNWQ2ZWYifQ"
+        },
+        {
+          "resource": "repo://packages/data-model/src/data-instance.ts",
+          "version": "repo-file-v1:sha256:e7af474c3513a26510b365f65e6d73d6b105cb3e3d317da23719714ddb06704a"
+        },
+        {
+          "resource": "repo://packages/data-model/src/role.ts",
+          "version": "repo-file-v1:sha256:76a29ae93c09df2c3b95d0b659ec95f2ae8d3ebecf2c169c0577775df30c1096"
+        },
+        {
+          "resource": "repo://packages/data-model/src/web-id-profile.ts",
+          "version": "repo-file-v1:sha256:004152b4156db27c8eb97e2e2329b27755be9814e515c3cd8a1f29c6565ca772"
+        }
+      ]
+    },
+    {
+      "id": "claim_59c367bf80fc4019800b0f6b41e2f2c0",
+      "statement": "The write-path invitation duplicate check and the invitation accept path both use the SPARQL invitation reader, so containment semantics and flat storage cannot drift between the two and the HTTP list-and-scan twin is gone.",
+      "evidence": [
+        {
+          "resource": "repo://packages/authorization-agent/src/agent-registry.ts#L91-L103",
+          "version": "repo-lines-v1:sha256:2a5c23bd2a9f66c39b732ea0993c522e6cd2dc0ba333104aca09eb8ae738ed25:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYzYxZTFiNWEzNDY0NDk5NzI3NGI5ZTEzM2M5MTA4NjhhNjQ0OWNmYzIyMjBhNzg3MWZjMDYxNWRjZGIxNmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZDI4MGY3NDg4ZjBiY2Q1ZDQ0MTg1ZTQ3MjUxYzc4OWYyM2FjMmNlMTBiYWZlNzExN2ZjNjIyNjc3Y2ZhODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2NzNjODlkMjgwZTAwOWU5YzgxNmZlYWI0MGE5MDZjOGYxMGY3NTFmMTM2Y2RhNmJhZmVkMzNjMmNkNTg2ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3ZTZiM2NlODk1Y2M5Yzg0OWYxNTMxZDNmZDU1YWEyNTkzMWM1YzhjYmJiNTY5ZGQ4ZDAzY2ZkZTkzNGMwMDcifQ"
+        },
+        {
+          "resource": "repo://packages/components/src/InvitationHandler.ts#L40-L49",
+          "version": "repo-lines-v1:sha256:fb5febd7548fd350904ea4fda98205ec60b206877adf1f3e1a3496505bc4ab4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2OTMwZDMwMjE3Y2M5YzdjNDY0MDUzMjI2YmM5Y2IzYzIxNjBjMGVjZGM0MzM4YmFhOGIyMGJjNjQwOTJlMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1YTFlZTFkM2QyZjBlY2Q0OGUwMDU1NmUxMTQxOTEzYjZiYWEwYTFjMDdlMzBmMzUwZmI4MjBmNTJmNTg2MTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2YTdjODIxYzBjMTllOTFjOTkzZGZmNzkxMzdiNmNmMjExMDBiOTAyYWJmOGJmMTQzNTUwMTZjMmM0ODU5MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3YjgxODhjMjUwMTY3MGMxM2UzNzRlNjhhNmFmY2UzZTRjZjRjNjM3YTU1NGU4MmJkNjY1ZGI1NjAwNzE3MGYifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-21T19:19:35.660Z"
+    "at": "2026-11-28T14:19:28.935Z"
   }
 }

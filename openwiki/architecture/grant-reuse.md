@@ -12,10 +12,10 @@ sources:
     resource: repo://packages/components/src/temporal/workflows/grants.ts
   - id: openwiki-source-6b6976370d0cdcf6bd57cad3
     resource: repo://packages/data-model/src/grant.ts
-generated: { by: "pi", at: "2026-11-21T19:19:35.660Z" }
+generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-21T19:19:35.660Z
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # Grant equivalence and reuse
@@ -78,7 +78,8 @@ A grant's identity is its **subtree**, not the individual resource.
   A `SelectedFromRegistry` grant is generated with one `Asset` permission per
   selected instance, so its access shape is compared as a sorted set of
   per-permission tuples — two instance sets are equivalent only when they
-  produce the same tuple multiset.
+  produce the same tuple multiset. The target carries `hasDataRegistration`
+  next to its instance source.
 - **Not compared:** `id` (minted per run), `type`, `inheritsFromGrant` (a
   derived parent IRI that changes with the parent), and `hasInheritingGrant`
   (structure, compared by the tree walk). `delegationOfGrant` no longer exists:
@@ -114,8 +115,8 @@ side to that registry. Each existing tree is claimed at most once.
 
 ## Where existing bodies come from
 
-`getExistingGrants` stays IRI-only (the registration projection). The activity
-loads bodies lazily through `getExistingGrantBodies`:
+`getExistingGrants` stays IRI-only (the registration projection). The
+`checkEquivalence` activity loads bodies through `getExistingGrantBodies`:
 
 - it reads the **session's own SPARQL endpoint** only — source and delegated
   grants both live in the context's grant registry — never a peer resource;

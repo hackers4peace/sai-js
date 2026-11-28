@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b0845374d0a0b60a9e9ade378b5df1a19462d555db7aa10c68300fc0bfef03ff",
+  "pageVersion": "sha256:f713baeb752e1713f9442ccaebce04eec21aa525f56954ac072a1711cc726d3e",
   "claims": [
     {
       "id": "claim_69cce4fee46d4f28aa02dcf3cd0c8720",
       "statement": "fetchJsonLd performs a JSON-LD GET preferring the LWS profile (retrying with plain application/ld+json on 406/415) and throws HttpStatusError carrying the IRI and status on a non-OK response.",
       "evidence": [
         {
-          "resource": "repo://packages/utils/src/jsonld.ts#L452-L500",
-          "version": "repo-lines-v1:sha256:4212d1f5d1a8f45da347fa6e8ae49ee4ea147d51d035283c5f172dfe4d6f2356:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5Y2Y1MGQ5OTY2OGRlMjA2Mjg4MWEzZWVkYzAzYWIwY2UzZGM1ZWFjMWYzNGJjZjM0ZWNjMzY5MTNkNmZlY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyODY0NjlkNGI3YWIwMDkzODIyNzk0NDE5ZDI4MjMzNTBlNjg2NGE2NThjMTUwOTZkMWVhMjA5ZTNkMzZjYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4YjY1MGE0YzdhNmFhZTE5Y2VjMzA0NWU3NWQwNDlkODM5MjA0MzkwYjYxNjIyOWFhMGU4MDYxMDI4MDgzMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3ODAzOWJmYzIwYzlmY2M2YTZiNDU3M2Y3OTI5YzkxNGY0NDdlNjVlYjY4NWI4N2E3ZGNhN2RkZDliMjQ2Y2MifQ"
+          "resource": "repo://packages/utils/src/jsonld.ts#L759-L797",
+          "version": "repo-lines-v1:sha256:5ad826b1fadfe48453df7c0273beec0391d9dd220388418435160cb8b98bc4ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5Y2Y1MGQ5OTY2OGRlMjA2Mjg4MWEzZWVkYzAzYWIwY2UzZGM1ZWFjMWYzNGJjZjM0ZWNjMzY5MTNkNmZlY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1OWUyNDdlMjhmMmE4NTM4YzA4OTY0MDc1NjUxNDY0NTYwNDI2ZThjM2YwMDQ2OGUxYzg2NjIzMGViMzdhZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4YjY1MGE0YzdhNmFhZTE5Y2VjMzA0NWU3NWQwNDlkODM5MjA0MzkwYjYxNjIyOWFhMGU4MDYxMDI4MDgzMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZjY2YjJlODQ2Mzg0YWNkZGU5M2I4Mzc1ZTMyYzEzYjVhNzQwZmZjNGZmZjIwNGNlMGE2ZDMxMGJiYmRlMTAifQ"
         }
       ]
     },
@@ -17,8 +17,8 @@
       "statement": "putJsonLd expands the document via jsonld.expand, JSON-stringifies it, and PUTs it with Content-Type application/ld+json, so the wire body never carries a client @context.",
       "evidence": [
         {
-          "resource": "repo://packages/utils/src/jsonld.ts#L509-L545",
-          "version": "repo-lines-v1:sha256:5d86bee8c29dd1369ab45fd5251e5d90479e225dec3097714f126e0345bb3d5a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1YTJlYTIzZjdmZmM2YjYwODcyOTNjOGUwMTgzYzRmZjM1MzgwMDc5YmVlZmU0Njc2ZTc3YzA4ZjYwZjUzMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxNmRiNzY4MmJiNjBmOGYwZDkwM2ViMWU4NjMxZTI5NTY3YjEzMjZhNDUzOWU1NDM3MDU4YThlNzE4YzFmMWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3MWMwNmI5NzgwZTIwOWIwZTEyMWY2MzI4NGY4MjMzNzFlMWI4ODAwNjI0MWNlZDY2ZGUzODU2ZjRiYmY0NjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkYWEwYzc3ZTFiNDQ2NTIwNTFjNDZlNWI5ZjQ1MjE0OTk0MTM5Mzg3MDg4ZjM0MjJhNDFmODUxYzJjZTIzNGEifQ"
+          "resource": "repo://packages/utils/src/jsonld.ts#L814-L868",
+          "version": "repo-lines-v1:sha256:81a270a8fa09bfefdc25d2350b7968d5d055894684ae6b337bef216ab3297b93:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MWQyM2MxMTU2MzM0ZmFkZjFmNzFiZDhiZjkzMmY1NjZkYjczY2FmMTMyYzZlMjc2Yjk2MGUyODliMzBlYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZTNlOWVhM2Y4NWE2YWMxYjlkMDM1NGM3NDUzMTg5YWNmNTZkOTJiNGQ2MWJlYmZlYzM1MTE2YWZhYjg2NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmYWQ4NTBiMTU4ODU1MzM2OGI0MjE3OWExNzc0NzkzOWM5Yjk1MGIxN2RlOTRjNTZmMDNlMzAzMWFkNjljOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwZWRlZTkwNjEzY2QwOGE4Y2RmOTllNzNlOGZjOTAwZjMxMTJiNjcxM2Q2ZWYxYmQ1NWQ1YWU0Y2Y1NDk4MjQifQ"
         }
       ]
     },
@@ -27,12 +27,12 @@
       "statement": "frameDoc frames one node via jsonld.frame with a buildFrame defaulting to @embed @never and @omitDefault true, throwing if the node is absent.",
       "evidence": [
         {
-          "resource": "repo://packages/utils/src/jsonld.ts#L142-L175",
-          "version": "repo-lines-v1:sha256:2ed01082cd331d16b38ae4d6653d74fb8ea43c7996135f2c019f178fe806e9f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNzM5MjU2ODRlYjRjNzVjYTc1MjM4Yzk5MmZmMzZjNjQ1NTAxY2M1N2RkODY5ZmRmNmI5OTZlMzMzNGUxMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1NmIxYjViNTZkYzlhZjc0N2Y3M2M4MmE3ZGM5MTRmMGY4YTdiYzBmNzU4NjYzZjgyNzYzZjdmYjcwNjI3MjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkMTI1ODQ2MmExZDJjNjMwYzZkM2U0ODUyNDBjZjQ4NGNkNDc2NzgyMjM1ZDUzMzJjYjgzMDQ1OWI5ZDlhMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllNTdhODJmMTcyY2I2YjlmN2NmNTAzZDY2Yjg3M2M5NjI4Y2U1NmRlNmRjNzc5ZjU0ZDA3MjUxZGZiMGM4YzUifQ"
+          "resource": "repo://packages/utils/src/jsonld.ts#L289-L300",
+          "version": "repo-lines-v1:sha256:699daeb4424e5fac2fb016c433215b98283cb3a66c76811ac93bf85e94f199e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNzM5MjU2ODRlYjRjNzVjYTc1MjM4Yzk5MmZmMzZjNjQ1NTAxY2M1N2RkODY5ZmRmNmI5OTZlMzMzNGUxMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZDVlYzU5ODMyYTc4MGY5OTRkMDdmNmYyMmY0NzdlMWYzZjllNDc4ODUyYTI4NTgwY2FlZGVlMGJlYThkMWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkMTI1ODQ2MmExZDJjNjMwYzZkM2U0ODUyNDBjZjQ4NGNkNDc2NzgyMjM1ZDUzMzJjYjgzMDQ1OWI5ZDlhMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4ZDYzMWQ5MDU1NzY3Nzk5NzE2Y2MwMTAwMmI0OTQ4MjY3NDUzYWI1NmNlYzQzNGMyOWE3YWIwYTdlODQzYjkifQ"
         },
         {
-          "resource": "repo://packages/utils/src/jsonld.ts#L52-L90",
-          "version": "repo-lines-v1:sha256:6718911f48c1686c4443d05ebf94f5ebf371341cd375b47e4bba0d9f8e38adfa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyYjIzZGQyN2E2N2U3NmQ4NWRmYzFkOTc4MWYzMzNkYTFmMWQ0OTU0NTY2MjM5YTE3ZDEwNzQ2ZTNhMzQ1OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzODg2MmFiNDcwNzg0ZDI2NjkwOTdmMTFkZDU1ZDdhNTk5Mjg3ZDY1N2IxMjMxYWIyNTg0MzQ5OWEyODQ3MjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyNTY0MDYyMTFlNDAxZWZmZTRjMjFmZjIxYTJkMWViY2Y1OTIzMWQ2M2U1MDEzOTFhM2YwYjYwYjY5ZDNhZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2NWRjMjRhOGZlMTdmYmI4MzNlYTYwNmE5MzViYTE0MzZlYzljYjI4YzkyYWYxZmZlNWNkMDJjMTZhMDU5MWEifQ"
+          "resource": "repo://packages/utils/src/jsonld.ts#L93-L180",
+          "version": "repo-lines-v1:sha256:75d27108e47f300cde4da0867b43578c7564ed6c7be4bddb3db1f0966c3c441d:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3OGI1OTEwODlhNTMyZWU5YmEwNzgxOGJhZGViZDI3NzY5YWE5ZTA5MmVhYTdjMDgzZGUxMzUwZTk2MmJkOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYWEwNzhiZDIwMDEwMGQ2OTU2MTZkNWI0NDQyZmEzYmMwNGJlYTNlYjNlOWUxZmIyY2EwMzIyNmM0OWIzMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4NjczNGQ4OWUzNzg5NzAyZjE2NTU4NzFkODNkODlkNjYyMDFjMzVkYzUzYWI0OTMyNmU3NTAxMzVlMDU4MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjODI0YTkxMTUwN2M4YjY3NDI0NGU5OThkNGRiYWNhNDdjNjAxZDBhOGNkZDNlYTA4MjM5ZjY4MTRmYTI4YWUifQ"
         }
       ]
     },
@@ -41,7 +41,7 @@
       "statement": "The shared dataModelContext maps @type to a @set container so type is always a string[] on reads and expanded writes.",
       "evidence": [
         {
-          "resource": "repo://packages/data-model/src/context.ts#L58-L62",
+          "resource": "repo://packages/data-model/src/context.ts#L55-L59",
           "version": "repo-lines-v1:sha256:d135690ad096bc8aaaa1b89330c6fe083ac817ac28ca74d80bfdcf06e4d2742b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I3NDc0NGFjNTVlMTlkNDBjMDJhMTFkZDgxODk3NzJiMDc5NmIzMWZhMTFkNmIyMWVlYjhkYzgyZmJiNGQ2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWNjYTM5ZDc0Nzc1YmU2ODAwMzUwZTNmODQ4M2Q3M2M5NWI4MmFlOWY4ZTYwYThmZGRlOTRmN2MyZjEwMjc2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWY4NTEyMWQwZmM0NDdhOTdmZjQzMjRkZDNjMmNmYjVhODUzZDZjZDRiMTI1YmE3NmI4NDY4NGRmNzlmZjA0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTE5MDIzOTNhMTEzMjVkOTYyNjQ5ZjdlMjFlMzY3MWNkM2U2NjgxOThjMDRhYzliNjdiOTk2YWY1M2Y1MjRiMSJ9"
         }
       ]
@@ -61,11 +61,11 @@
       "statement": "Resource CRUD uses raw JSON-LD; the SPARQL-patch layer serializes JSON-LD documents to N-Quads (toNQuads, used by insertPatch/deletePatch), while the authorization-agent sparql.ts keeps quad machinery (N3 Store, graphDoc via jsonld.fromRDF) to convert transport results back to JSON-LD.",
       "evidence": [
         {
-          "resource": "repo://packages/authorization-agent/src/sparql.ts#L161-L170",
+          "resource": "repo://packages/authorization-agent/src/sparql.ts#L174-L183",
           "version": "repo-lines-v1:sha256:c80f1d368189410128b389639517066d3bfc56e64cb293564bf2ff7dd8c030ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZTc4YjhkMGU5NzliYWU5ZDEyOTk5OGZkNjBiOThkMjgxMmY0MWY2MDlkOWU5MTI4NGE4OWJlOTkzMWNhNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3ZmY5YjU4ZDJlMTI4NDlkMDQ2YTc5OWE0ODM4MTM2MGE4ODJiZTBhNTFlYjZjMjMyNjMyNDRhNzM4YjA3NjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3NjEyZmZkYjBhNjM5NTc0YWVhOTYyZDkxYmJmMThmNDhlMjdkYTI0ZGY4YjcxODcwYjE0ZTJjN2ZlMDM0ZmUifQ"
         },
         {
-          "resource": "repo://packages/utils/src/jsonld.ts#L367-L373",
+          "resource": "repo://packages/utils/src/jsonld.ts#L661-L667",
           "version": "repo-lines-v1:sha256:cd87532b5e6032b3e89172d93b34b1d50dfd499c05de00428ea4076c74b815fb:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFhODYyYWFlY2Q4OWZjMzNhNmFlZDBjZWUyODZkM2YxMGVjNTU2NmY5OWY5YzZlZTJhZTNhYTA0MmM5NTcyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTEzZjg4YWZhZmM0NGYyNzZmOGExMDEwM2FhNTMxMzdhMjUyZTU4YTQ5ODAyMjE0NDA1NjdmZWY3ZGExODJiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQ4NDZhOTk3MWI5ZTMwMDg5ZDI3OWM5MjZhYjIxOWIxNDFkMmRhNjQwNTRkMjk0YjIwZTEzYTRkZTFhOGYwNCJ9"
         },
         {
@@ -75,32 +75,26 @@
       ]
     },
     {
-      "id": "claim_fe5840fb105549e3a1d18f3d7634adc9",
-      "statement": "selectNode is the per-model whitelist: framing emits every property of the focus node, and selectNode keeps id/type plus exactly the model's terms with no defaults (absent values are undefined).",
-      "evidence": [
-        {
-          "resource": "repo://packages/utils/src/jsonld.ts#L218-L233",
-          "version": "repo-lines-v1:sha256:a37d2457eeb10d2280f9169f58121fe62bd6af173912d697f1fbac5d5387451a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlYTQ5OGE1YjAxN2NjMWM0MzA5NjE0YzZlMWY2ZWFhMzQwMjVhMTI3ODY5MmM4YzAzMTFjYWQ4Zjk0OTY0ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlZTY2MTBkMDBkYzA2YjIzZjA2YjQ5MDI4ZTJhZWU0OGQ1YmYzYzI1ZjBjYjI4OWRlZDgwYjQ2ODIyNWIxNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1MTAyM2NlYTIzMzVlODdjMWU1YWVjNjAzMDJkNDMwNDZjMzMxZTVhZGVmOTM2NGExNTEyM2E2NTg5ODQ0MGMifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_7425f96569404a97883863bbf2b95685",
       "statement": "There are no loadX exports; consumers compose the generic loader(fromJsonLd) factory, which infers the type and threads fetchJsonLd through the reader.",
       "evidence": [
         {
-          "resource": "repo://packages/utils/src/jsonld.ts#L484-L487",
+          "resource": "repo://packages/utils/src/jsonld.ts#L799-L802",
           "version": "repo-lines-v1:sha256:c3630583a6d6757609deb1907f27d5f8b8f49817c10d56c0d5607706d0c00624:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjEwNzNlMmMxZDUwYzQ3ODNjYzJiNDJjOWMxNWY1YjI5ODY4NTY0NGY2MTljMmJmMjAxNTIzNTQyNzcxNjc5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWZmZTJmNjhmZDQ0NzUwODMwZjFmNjY5MjcyZDhjOWRjZDU5YmJlZmVhZTZiNzQ3YWJkOWM5ZDJjODdhMTRlNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmNlZDRiM2E4MjMyM2E2NTRmNzg2MmM5NTNjYWFkNzc1NWJiOGU0OGVlNGEyYjRkMjRkMWJkMWMwZDMwZGI1YSJ9"
         }
       ]
     },
     {
       "id": "claim_d2cecb2927b24367a547b2e83a1ada80",
-      "statement": "frameActivity sniffs the document @type and picks a frame per class: a two-phase re-frame for AuthorizationGranted, a deep @embed:@always frame for need-based classes, and a wildcard @embed:@always on object for everything else.",
+      "statement": "frameActivity frames an activity once with the ACTIVITY_TERMS list and class-gated object overrides: need-based classes embed the complete request snapshot, every other class embeds object nodes with @embed:@always, and AuthorizationGranted is decoded separately with one multi-id frameNodes call over the activity and its embedded authorizations.",
       "evidence": [
         {
-          "resource": "repo://packages/authorization-agent/src/activity-registry.ts#L85-L110",
-          "version": "repo-lines-v1:sha256:ff6bfaa8f74082532e13c3a8e1fde30000281b2c94c8f3af868f29f070e8c6cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwOTI1Njk5MjdkODRkMWU4NTQ5NjU0NDljNjEyNzNmOTI0OWI1MGJmOTEwNDNmMjcxNmJhMzc5ZThjZWUzZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4ZTk1YzJkMTg4ZmZmMDg5YWFlNzE3NmNjZmM5ZGFmYmE1Y2EwZjVjOTFhYjljOWFhNTIyNmRmZjYyOTE5MzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkMjhlMmQ0ZDVjMmQ2ZTEzMDU5Mzk0OTg4NDdlYmUxYTc0NjU4MGJlMTQ5YjkzZjllMDc0NzlkZjk3NjUzYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4YWY2YjI1ZWM1MjUxY2FhNTFhNzA2NjNiNzRlMzM3YWU3YTFkMWQxNWFmMzc1NTI0MDE2MGE5OTQzZTE4NTQifQ"
+          "resource": "repo://packages/authorization-agent/src/activity-registry.ts#L120-L160",
+          "version": "repo-lines-v1:sha256:27980ca246b4a97b3400fe0811350bb7c7ceda3b01e673b3094f528ac43505dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxNmZjZDc1ZmFlNDQxMjQyN2RlMTc5ZWFlYTEzYTYzNjdiMGFhMmMzMzM0Mzk0YTFkNGZmODE0NGRiMjMyNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwYTE2MDRmZDg5ZmYxNzc0YWMyM2Y5ZDZiYWZhZTI3ZmYxNjdjNTU5MGRkZGMxNzg0YjBhZGY4NDc2MzAwNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyY2JlZGY4NWQ2YzZhMGZiMDQ3N2MwYjcxOTI4YmEzODJhNzBlMWM5MTFmYjc4ZTI1OGJiMzQ5OTY1ODYwMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiNDc5OWU3NWZmZDAxYjY4ZjA1MzgxMDZmMWJjMTBkMTJjYjkzNWRjZTE4ZWIyNzMwYTQ2N2NkYmMwN2YxOTgifQ"
+        },
+        {
+          "resource": "repo://packages/authorization-agent/src/activity-registry.ts#L300-L350",
+          "version": "repo-lines-v1:sha256:6c169dc26be5e633586d1ad0487e4784c01bdd134b60ef83ba28d0e53e065096:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMWQ4MjRjMGYyYzY1NGY1OWUwNGE5MWE1YzRmYTE2MzcyYTgzMzRlZDg1OGJiMmU3YjM5YTQ1MWNjNzVmZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjNmNhYTUzYzcxM2U0YzhmYmQxNGRhMDljMzZiNjM2MTI4NjViZjdkODNkODRlNzczYjJmYTNmYmFjYTk0M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0NjBjMDIzZDE2OWI5ZjQ2M2IzZTIyMDViNTE5N2RjZmE1ZmNhNWMyY2NkZDMzZmI1OGMzNzg3YjFhOTFjMGUifQ"
         }
       ]
     },
@@ -109,8 +103,8 @@
       "statement": "Self-graph SPARQL scoping (FILTER(?g = ?s)) guards authoritative reads: findRolesWithMember uses FILTER(?g = ?role) so an embedded activity-graph projection of a to-be role cannot assert phantom membership that keeps matching forever.",
       "evidence": [
         {
-          "resource": "repo://packages/authorization-agent/src/sparql.ts#L584-L608",
-          "version": "repo-lines-v1:sha256:88afdd77b120244e3fd05fee20ecb7302d8638f28f7826aec62e44a7ec743e7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ODZkZGQwNWJmZjljYjlmNjczZThkZGU4ZDk1MDQxOTFmOWVlYzY4YTJlZjRiYjY2NGZiZTEyMDYxMjQ0MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxODk1ZTQ4MzYzYjNlYjNmMDJjY2MxMTRhODU3MjQ4MmVlZGU2ODM1MGMxODUxMjBhNjQ5OGIyNDAyNGU1NjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhY2I0M2JmMzI5NzlmYWIxNDUyM2Q2NDg4ZTYyYzk2ODE0MDRiNThjMDM5M2RmNzgzMzcyZDk4MmJlZDI2ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiZGQ5ZjUzYzRhZGM4OGFkNWIxNzZkYTI5M2VmZmVhOTg5OWJmYjM4NWIyNTVkZDI3YTBjOGI2ZjcyYTFhMTQifQ"
+          "resource": "repo://packages/authorization-agent/src/sparql.ts#L666-L720",
+          "version": "repo-lines-v1:sha256:5229872fd53788986a01410ca60e49f14f268d5f9763bfd006a525c41143c6a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ODZkZGQwNWJmZjljYjlmNjczZThkZGU4ZDk1MDQxOTFmOWVlYzY4YTJlZjRiYjY2NGZiZTEyMDYxMjQ0MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhY2I0M2JmMzI5NzlmYWIxNDUyM2Q2NDg4ZTYyYzk2ODE0MDRiNThjMDM5M2RmNzgzMzcyZDk4MmJlZDI2ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkNTA1Y2U0YzRkMDQ3YTc0NTExOTNlNjEwNmExZmU3MjQ0NjcyMmM1NDkwYTJjYjdlZTgxODRiNTM2MzBkOTAifQ"
         }
       ]
     },
@@ -119,7 +113,7 @@
       "statement": "SPARQL INSERT/DELETE DATA patch bodies are produced by serializing JSON-LD to N-Quads with jsonld.toRDF through toNQuads; the utils insertPatch/deletePatch/addStatement/removeStatement/replaceStatement helpers now accept JSON-LD documents instead of DatasetCore/Quad values.",
       "evidence": [
         {
-          "resource": "repo://packages/utils/src/jsonld.ts#L361-L373",
+          "resource": "repo://packages/utils/src/jsonld.ts#L655-L667",
           "version": "repo-lines-v1:sha256:7625fb8847acf8a8396c8c19a6ec669038d22881639b3ca65fcb445fc6c288fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1M2EwNThiZGYzZTVhYTVkZjBlMmYxZWUxNDIwYTFjNTYwNmE2ODllNWY2NzNhZTQ1ZjY3MDM1NWFhMGUxNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0ODQ2YTk5NzFiOWUzMDA4OWQyNzljOTI2YWIyMTliMTQxZDJkYTY0MDU0ZDI5NGIyMGUxM2E0ZGUxYThmMDQifQ"
         },
         {
@@ -133,8 +127,8 @@
       "statement": "The in-repo notifications helpers replace the external @solid-notifications packages: ChannelType names the channel-type IRIs, discoverSubscriptionService finds the service from the topic's storage description, and subscribeToNotificationChannel POSTs a compacted JSON-LD channel request and returns the server-assigned channel.",
       "evidence": [
         {
-          "resource": "repo://packages/utils/src/notifications.ts",
-          "version": "repo-file-v1:sha256:0692af4a899fc44cca71ec6eb370cf41aed1e9781cba123ca74007e9507e0829"
+          "resource": "repo://packages/utils/src/notifications.ts#L1-L118",
+          "version": "repo-lines-v1:sha256:3e14f3dd54f8b02f49290cbd8c945cc5c9e05fc292c5a6eb7bc02f9e3a66d5c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmZjRlZmFiNmY5YWY2NmViMTk1YmQ4YWE4MWFiZGZhMjllOTg5NWU5N2ExZmM4MmY4MjJkNTJkZTFiNDAzOGEwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
@@ -143,8 +137,12 @@
       "statement": "A non-OK JSON-LD GET raises HttpStatusError, which carries the resource IRI and the HTTP status so callers can classify the failure (for example the reciprocal mirror sync's terminal 404/410 policy).",
       "evidence": [
         {
-          "resource": "repo://packages/utils/src/jsonld.ts#L382-L500",
-          "version": "repo-lines-v1:sha256:355bb876365724fbb1209f910a1736ca2a89903b1bda0b26222bad3944c2160a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkMzllOTRlYjliNzBkYWU0OWQwODA5NDI5OGI4MzZhZjVmYjdiN2IzZGM2YTE2NDAxYjljMTMxZTY1ZTYyM2Y3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhMjg2NDY5ZDRiN2FiMDA5MzgyMjc5NDQxOWQyODIzMzUwZTY4NjRhNjU4YzE1MDk2ZDFlYTIwOWUzZDM2Y2M1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5YzBlYzc2ZDk5Yjc1N2YyNzg1MmJlOGI4ZDYzZjgyMDYwYzEzYThkYTJkODBlYzQ2Y2VlOWQ3N2VhZGEyMTM2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxNzgwMzliZmMyMGM5ZmNjNmE2YjQ1NzNmNzkyOWM5MTRmNDQ3ZTY1ZWI2ODViODdhN2RjYTdkZGQ5YjI0NmNjIn0"
+          "resource": "repo://packages/utils/src/jsonld.ts#L676-L695",
+          "version": "repo-lines-v1:sha256:cc67f26a8837cffc09fb6218a1f1fcece756bcfdd1ddda9dada78f3bed4ce7af:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzOWU5NGViOWI3MGRhZTQ5ZDA4MDk0Mjk4YjgzNmFmNWZiN2I3YjNkYzZhMTY0MDFiOWMxMzFlNjVlNjIzZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2YTg2NjUxMzM1NDhmNjVmMjMxY2JlYTYxNjJiYzdhODQ0YWZlNGU0NWM5YzI0ZTFlZDMyYTBlMjJlNmEyOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljMGVjNzZkOTliNzU3ZjI3ODUyYmU4YjhkNjNmODIwNjBjMTNhOGRhMmQ4MGVjNDZjZWU5ZDc3ZWFkYTIxMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjNTA1NDExMzAzOTE4ZjBjYTBlOTlkZWNiYTExNzY5YTY3ZmZkMmJmNTkzZGMwMDQzMzcyODE3MTA3OGJjZmQifQ"
+        },
+        {
+          "resource": "repo://packages/utils/src/jsonld.ts#L759-L790",
+          "version": "repo-lines-v1:sha256:df9eae5c164e74864c581ad406df9e9483ce018235a6ff3252aea45d258df67c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5Y2Y1MGQ5OTY2OGRlMjA2Mjg4MWEzZWVkYzAzYWIwY2UzZGM1ZWFjMWYzNGJjZjM0ZWNjMzY5MTNkNmZlY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NmJjZjNlYWJjYTlmNTlhZDVkNWIzNDQ5NTE3OGNhNjAyYjFiYTU0M2JmMzllN2ExYjQxZjVjNGE3MGI2ZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4YjY1MGE0YzdhNmFhZTE5Y2VjMzA0NWU3NWQwNDlkODM5MjA0MzkwYjYxNjIyOWFhMGU4MDYxMDI4MDgzMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5YjJkZmE5OTczZGE0NWZjOTU4OGIxNDU0ZDYwY2NlMzFiYWI2MzQ5NzljNjYxNzMzMzBiZmEzMWNmNzg1MDkifQ"
         }
       ]
     },
@@ -153,14 +151,106 @@
       "statement": "Container/resource creation is executed by the storage identifier strategy: a POST plan requires a server-assigned Location equal to the minted identifier, and a description plan applies a JSON-LD INSERT DATA patch to the discovered description resource.",
       "evidence": [
         {
-          "resource": "repo://packages/utils/src/identifier-strategy.ts#L100-L130",
-          "version": "repo-lines-v1:sha256:7a81c2c66b60a8fb7c3e382f4248a2cf690e350a1b497d779c35e277352eaad4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0ZjZiYTI1Y2EwYzAxZTY2YzJlNzk5NDJmNWRlMjcyYjk0NjU3NzIzNTUyNGVlMzNiYzM0MWJkN2QwMzVjMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwN2QwY2YxYTQyMWU2NzhiYTE1MDBmMDYyZDdiNWQ4Mzg3Yjc4Njc0ODM5MThkYWRhYWIxY2Q0NDY2MzA5NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4ODlkOTA2OWY1NjI2OWQ1M2Y1MTIxMDdjYmJmMWI0ZTI0MzQ4MTVjNzU3YjZmM2NjZDljMTgyYjU1OWJkNDkifQ"
+          "resource": "repo://packages/utils/src/identifier-strategy.ts#L100-L150",
+          "version": "repo-lines-v1:sha256:3b2f44e5e80047e9f7491fb843bd86c965ca03f07f327adeded439df9701e243:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MGViMzcyNjMxYTExNDMxZTNhYTgxZDc0YzM3MDVkMzUzNDEzYmE3YzY2NWNiOTgxNjg5N2MzNmIyZmU1N2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExMGQ3NTJkMDllMWY0YWMxMjhlM2JmZjM5M2UxNzVjMjE2ZTQxN2I4MzZmMjI2M2VlZTM1MTQ3Y2MwZWEwYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiNjRjZWQ4NTBjYTRhM2MwOTRiN2ZiNmEyZTZlZTc2NjFmOWQzYTkxNzRhYjdiNjQ2NDljODU3ZGE2MzM4YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c9cae4a15b642278fd8d41057994178",
+      "statement": "fetchJsonLd is the only place a base IRI enters the package: it expands against response.url (the final URL after redirects), throws when the response carries no url, and assertAbsoluteIris rejects a relative IRI that survives expansion, while framing always passes compactToRelative false.",
+      "evidence": [
+        {
+          "resource": "repo://packages/utils/src/jsonld.ts#L227-L280",
+          "version": "repo-lines-v1:sha256:897d26baed66ee28119a6c7a427ee4c97d691aead800a391150e7a3cccea8ad0:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZDg0Njk2ZDNkNDlmZDljMTQ2MGMyN2I1MDRmYWNiYzMyY2U0MWM5Mjk2ZjljY2JiOGQ3M2MxZjA4ODQzM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2OGNmYWQwMGVkMGM2M2YzMWRkYWQyZjdmODUzZjY0ZDk4MGM3ZjU1ZjY2MzU4Yzg4YjYwNTBhZWU2MmQ1M2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxZjc0MTJiMjY0YTk2MmVmMmJiMmEyNjkyZGQ2YmFmYmQ5MDZkOTJlZTE3N2M2MzcxZjEzMWI5NDg1ODU2ZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyZmEwNDMyMTExOTdkYjVhMDBmNmYwYmQyMDU3ZDgzMzg0MTBiMDkwMWMzMjg2OTU0NzZlYzkwNTU0MjYzZDAifQ"
+        },
+        {
+          "resource": "repo://packages/utils/src/jsonld.ts#L356-L380",
+          "version": "repo-lines-v1:sha256:cd95ed53c844cc3b49e3624537d3e6a30e3bda3ccd6c6b335e46116394d01d39:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0OTZkZGNmYWI3ZTMyY2RmMmJlOTUzNmVlYTg2ZDMyYWE0ZmE1OGRiZmI1NWFkNDNhM2RhZWMyNzE2ZTBjZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkN2ExYTQ4MzQzNzM4OWRkNmZjMjUzNTliZDgzYTIzY2IwM2VlZThhZmM2M2JjZGVmMjM4ZjQzZjdkMDU0YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzNzE2MTg3NmFhOTRjNjcwMDFjZDNmYWMwNWM2ZGM5ZDA4YmY0ZWQ3ZTQ3ZDljYzk4NDZjZmJmNzQ1Y2MxYjQifQ"
+        },
+        {
+          "resource": "repo://packages/utils/src/jsonld.ts#L759-L797",
+          "version": "repo-lines-v1:sha256:5ad826b1fadfe48453df7c0273beec0391d9dd220388418435160cb8b98bc4ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5Y2Y1MGQ5OTY2OGRlMjA2Mjg4MWEzZWVkYzAzYWIwY2UzZGM1ZWFjMWYzNGJjZjM0ZWNjMzY5MTNkNmZlY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1OWUyNDdlMjhmMmE4NTM4YzA4OTY0MDc1NjUxNDY0NTYwNDI2ZThjM2YwMDQ2OGUxYzg2NjIzMGViMzdhZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4YjY1MGE0YzdhNmFhZTE5Y2VjMzA0NWU3NWQwNDlkODM5MjA0MzkwYjYxNjIyOWFhMGU4MDYxMDI4MDgzMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZjY2YjJlODQ2Mzg0YWNkZGU5M2I4Mzc1ZTMyYzEzYjVhNzQwZmZjNGZmZjIwNGNlMGE2ZDMxMGJiYmRlMTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cda4ffd7caca4c7f887f1de8a1c37755",
+      "statement": "frameFor turns a model's *_TERMS list into an @explicit frame and throws for an undefined or language-map term; frameEntry keeps @embed @never, adds @omitDefault only for non-forward-set terms, merges overrides, and frameNode fills [] for every declared set term of the frame's list, so a declared set term is always an array and no @default is used.",
+      "evidence": [
+        {
+          "resource": "repo://packages/utils/src/jsonld.ts#L459-L480",
+          "version": "repo-lines-v1:sha256:b06932d359e07a1c8645b1ff0b35f88065577b65f53451fcd25a6d14ddd3bf33:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNjhkYTViOTI5MGRkODFlNWYzNzdiNDdhMTQ5ZjFiYjI0NWEyMzFhYTgwMTJmNjhkZjQ5NmMzMzNlODc4NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyZjhiYzRlZWZkYWEzM2Q4Mjc0MDlmMmFiZDY5Zjg4YjgyNDY5OGM1NzRmMzBhNzczYjJjYmU0MmZkY2Y2YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyYzI4NzU0ZTJjODcyNjgzYzgxNjg5ZWVlNGUwYTU0Y2M5ZGE2NTkxMDEzZjNhZjI0ZjVjOTM0YjVjYzE3NzAifQ"
+        },
+        {
+          "resource": "repo://packages/utils/src/jsonld.ts#L93-L225",
+          "version": "repo-lines-v1:sha256:07a54a47218dcae1cb5742da24a8b52b2e1b9be15ddea96fa83a6ee1f6a0c0a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjNzhiNTkxMDg5YTUzMmVlOWJhMDc4MThiYWRlYmQyNzc2OWFhOWUwOTJlYWE3YzA4M2RlMTM1MGU5NjJiZDkxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4ZGVkM2E2MjQ1OThmMGMyMDVkY2VjNjdlNDM2MTk4ZmQyZjJmYTA2ZDk4Y2UxYzg3NjdmOTIxYTM0OGQ2MmMyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2ODY3MzRkODllMzc4OTcwMmYxNjU1ODcxZDgzZDg5ZDY2MjAxYzM1ZGM1M2FiNDkzMjZlNzUwMTM1ZTA1ODMwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyMmUzOGU1YTRjZWIyNGE5ZTg3Yzg3NjQ2MzU5MmFmMzczN2NmYjUyODZiYzQzNGNmMWY4NGU3YmI4NzJlYjQwIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_602237a42bea442992443c80d79e6c7b",
+      "statement": "frameMatches frames without an @id so property patterns select nodes, and frameNodes frames several @id subjects in one call returning each match top-level under @graph with its @reverse terms resolved and normalized like frameNode.",
+      "evidence": [
+        {
+          "resource": "repo://packages/utils/src/jsonld.ts#L308-L380",
+          "version": "repo-lines-v1:sha256:24845d7bf825508b309d0aad592c923fb5a8849737747267d688555bcb69866a:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViZDQyYmFkYTljZjdmNDE3ZWUxNjMzNTFmNDViYmZjYjMxZGU1ZWRlMGEwYTQyOTQ2OTkwNjE4MzZiYzYxNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzOTUyMTFjZDE3NjAyNDc2NzRlOTdiOGU4YjQ3NmZjODQ2NWE4MzU5NWI2OWY1MWM4NDkzOTA1ZGMyMzJiMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzNzE2MTg3NmFhOTRjNjcwMDFjZDNmYWMwNWM2ZGM5ZDA4YmY0ZWQ3ZTQ3ZDljYzk4NDZjZmJmNzQ1Y2MxYjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_29c869285ece448485b7976255ac304c",
+      "statement": "A language-map term cannot be framed: buildFrame skips it, frameFor refuses it, and pickLanguage selects the preferred tag then @none then the first value while the model keeps the map.",
+      "evidence": [
+        {
+          "resource": "repo://packages/data-model/src/context.ts#L160-L178",
+          "version": "repo-lines-v1:sha256:57632dda44108fcd4b19f458122036190aab4910c737db7988087b624bde5e0a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NTQ1MzM5MzQzNmM5Njg1MDNhY2Y1ZGQ2MGVhOWEyNjFhMTc5MWRkY2QwMzBmYWQ2NDg0ZGRiMTM2YzQ3MWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZTZjNGJmNjdlNjYxNzcxMWFkMmY4NTk1Mzk3NjA5YjQxOGRlOWQzMmIwOTIwZjAzMGJhMTA5NmViMDk1NjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhMDhmMGI4N2YyYTE4YjE5OWQ5MWFjZmI4NTdiM2FiNTJkZTI0MjcxNTA5OWM4MDZkYTZjNDBhMDE4YzY2ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5YWQ2N2RiNmQ2ZDNmOGRiNTUxYWE2OTYzYTZlZGVkZmUyMDI1NTUyYTg5NGNkOTM1ZjQzODk1MTE4ZjhhMDQifQ"
+        },
+        {
+          "resource": "repo://packages/utils/src/jsonld.ts#L192-L226",
+          "version": "repo-lines-v1:sha256:e75e564ba88acc595ead518a37d55c749b4be4bf594fa9a614693e713577b35c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5MzAwNDczZjUwOWMxYWI5MzdkYTFkNTU2NTc1Y2VkNzZmMmM5YjZlNzU5OGFmZGJjNjhhZjZiYzE5Y2M5YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmNWUxMzYxYWViMjUwMzA1MzZlMzUzNTg3NjllZmU5N2FmZWI5NWFjMWZlZjI0ZGY2NDdhZTA2NzFjOTA3NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5NWEyMWM5ZmZlYmUxMWQ1ZDE5YTdjODM2NWJmNGQ2Y2FjNzc2NGE0MDhiMmExZWY0NjQ3Njc3OTFmOWEzNzUifQ"
+        },
+        {
+          "resource": "repo://packages/utils/src/jsonld.ts#L545-L568",
+          "version": "repo-lines-v1:sha256:3f508adce01c519870073c8f50472acc1ed1e1cbfcedc739c13d8d6e1aa11d47:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyNzhhMjljNmRlMjcyNzkwY2EwYzVjMGM4MmM1ZGVkOTYwZjU2MzJiYzE0ZTExZTk2OWM5NGEyY2E4YTUyMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZDQzYWY3OWQ2MWY1M2JlYzgxZDJjZTZlMTkyZjUxNzRkNjMwNzQ2N2EyZTk5ZTA2NjE1ZjAzYjJhMGRlYTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3ZDg0NzQ1YzNhODA2YWQxN2YxYTQ3YzFlMjZhZTM1MjczZjUzMGJlMWQxZDZkMWQwYTI2YTM0Y2NkY2IwZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4OTc1NjhiMGI4ZDMyNjEyZDYxODJmMjBhMzEzZjBmMzMzMWM5N2M3NDY1MzcxNmEyMjMzNzY0NTg4YjVkN2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d47f5acd23b4e2f8c48a0ce11c7b5c1",
+      "statement": "projectNode projects a framed node to id, type and the model's terms, documentValues collects a predicate's values across every node for genuinely document-wide lookups, and findNodeIdByType frames by @type to find the first matching node id.",
+      "evidence": [
+        {
+          "resource": "repo://packages/utils/src/jsonld.ts#L481-L520",
+          "version": "repo-lines-v1:sha256:9f30fecbe6a6de8a0afd40403309ed71d4643d029937e4120bfd60d65ac211ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNzQ1MjY0MjY1NmE5ZDAxY2NkYWVjNDUzZTVkYjI5NzNlMjljZDEzYzI1YzVmOTI1MGQxMTgyYzE1MTQ3ZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MzJlOTgxMDYyZGM4ZjUzYzNjYTBlMTk1NWY1ZGVhNWY4NTQxYWIzZGQ1ZDA3OTE2NDA0OTdiMTVmZmZiZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzOWYyZTg1Mjk4MjkxNTE5YjY4MDU3MDUwY2MzZTBiYmIzMDBjYTU3MmZmOTZiYzlhMTRmZDU5OTIwZWNiMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1MGVkYmZmYTgyM2IwM2QzZDEyZDA5ODdhZTU5MDM0NTc5NzA4OTJkNWZhODMzMzk0NTYyOTViOGViN2NmMmMifQ"
+        },
+        {
+          "resource": "repo://packages/utils/src/jsonld.ts#L571-L640",
+          "version": "repo-lines-v1:sha256:c0b54f8e45e1d29d82fb35d8ac26237308d754fa92c5c0c82e59386102df5222:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmOTZhYjdhMzhjNDFhYzZjMTdhOTdkNDU2ZGUxZmE2YzM0ZDY5NWUyMjA2OGMyNGRiMWRlN2ZkMmRmZmE5MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllMGU3ZDU0YzBkZjJlMmQ5NDNjZjQ2MjBlZDk1YzYyNGQyMWE2YzMzMWFjYTM4NzcxNDA1Y2MyZTZhYjk3NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjYTZmOTVjMWY1Y2IwNmY3MDYzODFmZDU1MDAzMDkyZDRjM2I3M2FkMGUyODcxYjFiZGI5ZDgyMDJmY2NlNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkZjIxMGVkZGRiOGVlNWJiNWM1NmZlODYxOTI3OWMwY2ExZjYxZjZlYzNmYjE3ZGRiOTFiM2FlNzFiZjUyYjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb36fda250d442bb9efb237873067011",
+      "statement": "The JSON-LD helpers record tracing spans under the sai-jsonld tracer: fetchJsonLd records the raw wire document, framing records the framed node with @context stripped, putJsonLd records both framed and expanded payloads, and sai.jsonld.uri names the subject.",
+      "evidence": [
+        {
+          "resource": "repo://packages/utils/src/jsonld.ts#L356-L380",
+          "version": "repo-lines-v1:sha256:cd95ed53c844cc3b49e3624537d3e6a30e3bda3ccd6c6b335e46116394d01d39:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0OTZkZGNmYWI3ZTMyY2RmMmJlOTUzNmVlYTg2ZDMyYWE0ZmE1OGRiZmI1NWFkNDNhM2RhZWMyNzE2ZTBjZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkN2ExYTQ4MzQzNzM4OWRkNmZjMjUzNTliZDgzYTIzY2IwM2VlZThhZmM2M2JjZGVmMjM4ZjQzZjdkMDU0YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzNzE2MTg3NmFhOTRjNjcwMDFjZDNmYWMwNWM2ZGM5ZDA4YmY0ZWQ3ZTQ3ZDljYzk4NDZjZmJmNzQ1Y2MxYjQifQ"
+        },
+        {
+          "resource": "repo://packages/utils/src/jsonld.ts#L759-L790",
+          "version": "repo-lines-v1:sha256:df9eae5c164e74864c581ad406df9e9483ce018235a6ff3252aea45d258df67c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5Y2Y1MGQ5OTY2OGRlMjA2Mjg4MWEzZWVkYzAzYWIwY2UzZGM1ZWFjMWYzNGJjZjM0ZWNjMzY5MTNkNmZlY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NmJjZjNlYWJjYTlmNTlhZDVkNWIzNDQ5NTE3OGNhNjAyYjFiYTU0M2JmMzllN2ExYjQxZjVjNGE3MGI2ZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4YjY1MGE0YzdhNmFhZTE5Y2VjMzA0NWU3NWQwNDlkODM5MjA0MzkwYjYxNjIyOWFhMGU4MDYxMDI4MDgzMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5YjJkZmE5OTczZGE0NWZjOTU4OGIxNDU0ZDYwY2NlMzFiYWI2MzQ5NzljNjYxNzMzMzBiZmEzMWNmNzg1MDkifQ"
+        },
+        {
+          "resource": "repo://packages/utils/src/jsonld.ts#L830-L868",
+          "version": "repo-lines-v1:sha256:db4a1bb3e0a78878303b7bc08c364913bca91b5aff2df2b6e871a9bed3addc82:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1YTJlYTIzZjdmZmM2YjYwODcyOTNjOGUwMTgzYzRmZjM1MzgwMDc5YmVlZmU0Njc2ZTc3YzA4ZjYwZjUzMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZTNlOWVhM2Y4NWE2YWMxYjlkMDM1NGM3NDUzMTg5YWNmNTZkOTJiNGQ2MWJlYmZlYzM1MTE2YWZhYjg2NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3MWMwNmI5NzgwZTIwOWIwZTEyMWY2MzI4NGY4MjMzNzFlMWI4ODAwNjI0MWNlZDY2ZGUzODU2ZjRiYmY0NjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwZWRlZTkwNjEzY2QwOGE4Y2RmOTllNzNlOGZjOTAwZjMxMTJiNjcxM2Q2ZWYxYmQ1NWQ1YWU0Y2Y1NDk4MjQifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-21T19:19:35.660Z"
+    "at": "2026-11-28T14:19:28.935Z"
   }
 }

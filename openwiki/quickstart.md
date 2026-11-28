@@ -26,10 +26,10 @@ sources:
     resource: repo://packages/components/src/temporal/activities/grants.ts
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "pi", at: "2026-11-21T20:00:43.833Z" }
+generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-21T20:00:43.833Z
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # Quickstart
@@ -59,6 +59,8 @@ Use this map to find the page for the topic you need.
 | See the inter-peer topology | [Social graph](architecture/social-graph.md) |
 | Learn the JSON-LD entities | [Data model entities](data-model/entities.md) |
 | Learn the JSON-LD read/write helpers | [JSON-LD read/write layer](data-model/json-ld-layer.md) |
+| Understand the JSON-LD contexts and vocabulary tokens | [Contexts and vocabulary terms](data-model/context-and-terms.md) |
+| See the grant document shape and its helpers | [Grant wire model](data-model/grant-wire-model.md) |
 | Understand the RPC contract and services | [RPC contract and service layer](services/rpc-and-services.md) |
 | See the org-admin data plane | [Org-context data plane](services/org-context.md) |
 | Trace the activity/outbox flow | [Activity outbox and events pipeline](services/activity-lifecycle.md) |
@@ -68,6 +70,7 @@ Use this map to find the page for the topic you need.
 | Set up local development | [Local development environment](operations/development.md) |
 | Deploy and observe | [Production deployment and observability](operations/deployment.md) |
 | Run the test suite | [Integration test suite](testing/integration-tests.md) |
+| Run the browser e2e suite | [Integration test suite — browser e2e](testing/integration-tests.md#browser-e2e) |
 | Run package tests or the Dagger suite locally | [Local development environment](operations/development.md) |
 | Inspect the supporting services | [Auxiliary services](integrations/auxiliary-services.md) |
 

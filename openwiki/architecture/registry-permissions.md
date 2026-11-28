@@ -3,9 +3,6 @@ type: architecture
 title: Registry permissions and admin scoping
 description: How ACP/ACRs protect the org's structural registries today, the blanket fullAdminAccess seed, who actually writes each registry, and the per-registry scoping design that remains open.
 tags: [acp, acr, registries, admin, permissions, security]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-19T00:32:33.147Z
 sources:
   - id: openwiki-source-6028df227cf0c5e36d839191
     resource: repo://environments/data/registry.trig
@@ -17,7 +14,10 @@ sources:
     resource: repo://packages/components/src/StorageExchangeAccessPolicy.ts
   - id: openwiki-source-5dc3965aa1f801077859e52f
     resource: repo://packages/components/src/temporal/activities/admin.ts
-generated: { by: "pi", at: "2026-11-19T00:32:33.147Z" }
+generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
+verified:
+  - by: openwiki/0.7.3
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # Registry permissions and admin scoping
@@ -45,6 +45,12 @@ The seed's per-grant ACRs are present: the YoYo DataGrants `p7n2vx` /
 `t5m8qr` now have their own `.acr` with `fullOwnerAccess` +
 `peerReadAccess` (previously they relied on inheritance). The remaining gap is
 the **per-registry** scoping, not the grant ACRs.
+
+`rewriteFullAdminAccess` keeps the seed and the runtime rewrite in step. It
+finds the root node by `<acrId>#root` **or** by the
+`acp:AccessControlResource` class, so an ACR written elsewhere gets its existing
+root wired instead of a second root node
+([`data-model/src/acr.ts`](../../packages/data-model/src/acr.ts)).
 
 ## 2. Who touches each registry
 

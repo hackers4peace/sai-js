@@ -28,10 +28,10 @@ sources:
     resource: repo://packages/components/src/workers/main.ts
   - id: openwiki-source-8dce2ce795a3d6ab234dc34d
     resource: repo://packages/repl/cmd.ts
-generated: { by: "pi", at: "2026-11-19T23:03:01.178Z" }
+generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-21T19:19:35.660Z
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # Local development environment
@@ -69,7 +69,9 @@ resolves each pod's bucket and credentials from its `objectEndpoint` record
 
 A `networks.sai` network with subnet `172.16.0.0/16` connects the services, and
 Traefik's Docker provider routes by hostname from static certs under
-`traefik/certs`.
+`traefik/certs`. `ui` and `vuejectron` run `node:26-slim` (glibc) because they
+run the host `node_modules` through the bind mount and the host's rolldown
+binding is the GNU build, not the musl one.
 
 ## Wildcard DNS and TLS
 
@@ -87,6 +89,8 @@ macOS users add bridge routes with `environments/dev/scripts/docker-mac-routes-a
   and `make up-dns` start just those subsets.
 - Node 26 is required (README, `devbox.json`, and the Nix images pin it); npm 11
   is the package manager (`packageManager` in the root `package.json`).
+  `devbox.json` pins the Dagger package per platform (`aarch64-darwin` and
+  `x86_64-linux`), so `devbox shell` works on both.
 - Seeding is a devbox script, not a Make target:
   `node packages/repl/cmd.ts -- seed-env` (`devbox run seed`). It maps the seed
   IRIs for the chosen environment, **splits `environments/data/registry.trig`
@@ -128,9 +132,38 @@ local-css` builds a local CommunitySolidServer checkout and passes it as
 
 For a failing test, `dagger call ... proxy-service --test-file=<file> up --ports ...`
 exposes the test runner and the service processes on inspector ports (9240
-vitest, 9229 auth, 9230 registry, 9231 data, 9235 worker), for example
-`19229` etc. when the compose stack already holds the originals. The suite
-starts paused (`--inspect-brk`), so resume it before expecting tests to run.
+vitest, 9229 auth, 9230 registry, 9231 data, 9235 worker). Map an alternate host
+port when the compose stack already holds the original:
+
+```bash
+devbox run -- bash -lc \
+  'dagger call --tempo-endpoint=http://172.16.0.1:4318 proxy-service \
+     --test-file=org-context.test.ts up \
+     --ports 9240:9240 --ports 19229:9229 --ports 19230:9230 \
+     --ports 19231:9231 --ports 19235:9235'
+```
+
+The suite starts paused (`--inspect-brk`), so resume it before expecting tests
+to run. Test bodies run in the vitest fork worker, a different process from the
+port 9240 parent; breaking in test code needs the `--inspect-brk` override
+described in the skill.
+
+### Browser e2e
+
+The Playwright suite in `ui/authorization/e2e` runs on the same Dagger stack.
+The `playwright-report` function runs it (optionally narrowed with `--grep`) and
+exports the HTML report plus traces and videos; a red run still exports its
+report:
+
+```bash
+devbox run -- bash -lc \
+  'dagger call --tempo-endpoint=http://172.16.0.1:4318 playwright-report \
+     --grep="vuejectron" export --path=ui/authorization/e2e-out --wipe'
+```
+
+`--wipe` is required for a directory you reuse: `export` merges into an existing
+host directory by default, so old traces and `error-context.md` files would
+accumulate. Export to a fresh path if you want to keep an earlier report.
 
 ## Related pages
 

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ce6426465cb819b96d739048f34501ac42df94ee0237fca564c341415162c0ea",
+  "pageVersion": "sha256:5ca2e6d568d04da3706407565e7aa246cf5d35f20d6a43e5cc6f12d5142da7ff",
   "claims": [
     {
       "id": "claim_3b287ef42f2043e1a0d19ff409c2bba9",
       "statement": "ui/authorization loads runtime config before mounting the Vue app, registers Vuetify/fluent-vue/router/Pinia plugins, and renders a static error page on config-load failure.",
       "evidence": [
         {
-          "resource": "repo://ui/authorization/src/main.ts#L17-L38",
-          "version": "repo-lines-v1:sha256:c7bb2e5abf87e1cb1414a0d0cb3353f5483dabe4a8ef4c0795db244d4ec7390b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkZjgxNzc4NGUwMTZlODg0ZTAyZDA4Nzk5MDU3MmI4M2UyODljOGY2MTM4OTZhMmE1MDFhZGY5NGRiNGM1ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMzUyNTg5YzM0ZDNjNjA2ODU5MzFiNmVjYzRkNTA5OTFhN2M1NmM4ZmJhMjg5NDExNDY1NzY5MDI3MmNhYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxZWRmZTE3NmYwZWM4Y2ZiNDIzMmU2YTQ1YjY2MDYyNTZlNjJiMjA3NTcxNDkyNjk4YmZhYjNiOGEwNzE5NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://ui/authorization/src/main.ts#L1-L38",
+          "version": "repo-lines-v1:sha256:fe85b71bdec335d308e0cff28a4ce09311a0e491fa9ebc534f75451b0909188c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMzUyNTg5YzM0ZDNjNjA2ODU5MzFiNmVjYzRkNTA5OTFhN2M1NmM4ZmJhMjg5NDExNDY1NzY5MDI3MmNhYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -17,18 +17,18 @@
       "statement": "The router defines the default layout with applications, social-agents, roles, role, data-registries, authorizations, settings, and invitation children, plus the /authorize interaction resolver and /login routes, with a guard that redirects to login when getWebId fails.",
       "evidence": [
         {
-          "resource": "repo://ui/authorization/src/router/index.ts#L6-L96",
-          "version": "repo-lines-v1:sha256:bf1d081b34c7f7edba5cbd94a7bf8b9eb3604d67e73bd325f3075524e4ba2e8e:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmY2MyMGRiY2NiNzZkOGE3NDQ1YWQzM2VjZWViMmFkNjIxM2IwYTJiNTQ0YmU4OWRhNGExMTBhNjFjM2IxOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhZWZkZDZkZWM0ZjZlYmU2YjVlMWQ1OGMyZWI1MmNjZTA5YTg4NjViNWEyMzZhNWFiMDk0YmExYmIxMWRiYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmNmM0OTY3Mjg5NzhmYzUzNmE1M2JmNTUxZDBmNDNhMjA0ZTQ5NjU3OWYwYzU3NWFkNjAzYzU1YzM3ZmZlMWEifQ"
+          "resource": "repo://ui/authorization/src/router/index.ts#L1-L105",
+          "version": "repo-lines-v1:sha256:df118c110b2e56e463665665f9ae4847b7748f42c8efb72ed68dcfb1cfc1d2d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYzg4YWJkOGY4ZTQ0MGUxMzkzMzJjODliZWUxYzcyYWUwOGNmZGZiODg1NGM4NjZjMWRlNmNlMjc5NzYzMWFiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5NWM1MjRkOTc0MDk2YWNiOTA5ZGIzMmU2YTU5MDcyOGFhNThlZmUzMzYyYWI0YjY3NTdkYmJhYTQxNGNjNjY5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
     {
       "id": "claim_356aec4f9134490dbb3d2974deedf855",
-      "statement": "The RPC client is RpcClient.make(rpcGroup) served over RpcClient.layerProtocolHttp with the URL ${backendBaseUrl}/.sai/api and NDJSON serialization; the FetchHttpClient layer sends credentials: 'include', and UiTracingLive adds the browser OTLP span source that lets @effect/platform propagate traceparent.",
+      "statement": "The RPC client is RpcClient.make(rpcGroup) served over RpcClient.layerProtocolHttp with the URL ${backendBaseUrl}/.sai/api and NDJSON serialization; the URL is read when the layer is built rather than at import, FetchHttpClient sends credentials: 'include', filterStatusOk keeps an unauthenticated 4xx from hanging the transport, and UiTracingLive adds the browser OTLP span source that lets @effect/platform propagate traceparent.",
       "evidence": [
         {
-          "resource": "repo://ui/authorization/src/effect.ts#L16-L35",
-          "version": "repo-lines-v1:sha256:9258444789f05501a387c35689dfd86d1e286f9de7a09dd1676bb746f8825521:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhYTExNThmZjdjMWFjMTIwNmYzN2QzZGM1MWY3YTNmMWM5NjMxYWMxNGVmOWI3ODljM2FiNDFlNzEyMGVhYzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzY2Q0MzQxYmM1YTlkYmE1NjVhOGFmYWNhOTUzYTk3ZTEzMTY2NTM2NjZjYTA1NmJkYTFkMjZmYTk5NzA0MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzNGMxY2UzM2Y4ZGU2YWZlMzgwYWRjMjA5NjJmZTQzOTgzMDhjMDkxODUwNzNkM2U3ZGIxMTFjMjY5NGZhMTUifQ"
+          "resource": "repo://ui/authorization/src/effect.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:455b60c2917a6e58f0e08cbf22054935d8bb5c209920c8aea64957f114371952:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ODkwZmE5ZmM5MTg3ZWExYzdkMzZlNTFmMmFlZTBjNDcxN2Q2ZWZmNDVmZGQ0MmEyNzY3NTk2ZTcyODg4ZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NWFiZmFjNmI5NjM4NTEwNmE1ZTNmNDZkMmFhYTNjOGQ0OTFiNjIzMTg1N2QxM2U3MDgyNmQ2ZDhiZjg4M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczMzg5Y2JlZDU5MmJmZWQ5MDg5MzRhNWVjNGE4MGEyYWQ1YTE5MTgxMGEyNjJmYjA1OWMzYjU4NDA5NmZkNTEifQ"
         },
         {
           "resource": "repo://ui/authorization/src/tracing.ts#L17-L37",
@@ -41,12 +41,12 @@
       "statement": "The events client opens GET /.sai/events with cookie auth, runs fullRefresh on first connect and every reconnect, and handleActivity refreshes the relevant store per activity class filtered by actor === currentContext().",
       "evidence": [
         {
-          "resource": "repo://ui/authorization/src/events.ts#L174-L195",
-          "version": "repo-lines-v1:sha256:991e2f6a5f96b587da462dbfed0b6a74346dcf3c103be9f2ba7bf72f2b83f99d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNzY1YzE1ZTEyM2QzYjc1MTI1MjllOWIyMjkyNGUwNTk5NDM1MTFmOGE2ZjU5NDMxZGRkODMzMmExNmUxMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNzc0ZmMyMTY0YzIxNWI0YjE4YjdhNjM5ODg1MDU2NTQ4ODlmZDgxY2UzODY5YTI1OGUxM2VmYjA0MDg4M2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2YzdmYmM3ZDBhNjZiMWUzYzY2N2YxYTUyOTk4NWVkMGI3MjVkMWRmMThiZDhiZjk4Mzc2OTU2YTBjNDc0ZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxMTcwNTJmYjM5MGRjNzQzMTA1YTA0MzZiOTU0YTRlZmNhOWZmYTdlNzdhNjZhMDRiNDE3ZTA5OGQ5YTUwMGYifQ"
+          "resource": "repo://ui/authorization/src/events.ts#L166-L230",
+          "version": "repo-lines-v1:sha256:11b02d10b989697394878dce4dca5f34085a5000e7c391877aeae7241a6339b6:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MzNmNDNjZjE1NGM4Y2M5Yjc1NmQzZTUzZGU0YTM5MTJlMDQ0YTg2NzI3MjlhYmZjOTIzNjg1YTdjMTk5OTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ZGI4YWRkOGZmZGMwMGE3MTJiMGQ2NjMxYjNhZGZmNDgyYzMwOTYyOGFkNTcxMzQxNTFlMmQwZTYxMTBlOGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZjI5YzdmOWQyMDJjNDhiZWFjYzVhNzc4OGM1YTM4NjYwNzBlZTRmNWE4OWQyNmE5ZjJhOTJhMTk2MTUwMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiMDE0NzkwMDVmM2UyODRhNzQ1NWQwM2FiYTAzOGVmY2M2YjljZjQ5MDY4ZTJlNDc3ZDNiNzI5ZTJjNzg3YTgifQ"
         },
         {
-          "resource": "repo://ui/authorization/src/events.ts#L48-L110",
-          "version": "repo-lines-v1:sha256:007043bdfd5b3aff97c95cb92bee12018ff344d35faa031a50b8d5e5a08ca7ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlNjM0NjBkZGJkNTFkZTNlY2I4MmMwOGNiNjY4MmFhNWQwZDQ3ZWMwMTgwNjE5ODg2Y2ZmZGQ1ZGM5ZTYyM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNzEyOTJjZDkxNzI5MWFiMWQyZGMwZDcyMzYxN2MwOGQzOTY4OTE0ZjQyZTY0ODI3NDFmM2M5NDY1ZTA5YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5N2ViODM1ZDNkMWEzODdlNjNhNjE3MDQ2NWZlNWI2NDg4YWQzODc0NWU5YjgzNzIyY2EyNWYwZjJmNTljNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNmU2MTNkY2FhM2FlYWQwYTM1NDQ1NDk3MGU2ODI5YTQ5YzgzYzM2ODUxZDE5MTNhMTc3OGE3NmEyM2M2ZTgifQ"
+          "resource": "repo://ui/authorization/src/events.ts#L45-L160",
+          "version": "repo-lines-v1:sha256:17235071ba73634e8a2e1c6e1c3f9f900c7f2e03c967edb8a7dc40d1236d9794:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiNzgwOTk1YWEzNTU4MWEyZjg5ZjUwOGRjNmM5ZmIxNmMzZmQwNzY1Zjk2OGU5YjA1ZGFkZjg4N2EyNDAxMjEwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1ZjFjNGRhNDQyMjRjMDRmY2YyYTlmMjBjMGRkZjYzNWNkZTE4ZTVmMzFmYzYwZmNmYzRlYjgxZTBhMjBhMTAwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1NTBhZjc3NTYzZDFlN2Q2ZjVkNWQwNWFiMTlmM2RiMWM1MDM4MDIwNWRhNmJmYzZlYjQ5ZDM1NmEzZmEwZTlhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwZDQ4ZWM3ZGM2MjVmMzNkYjI4Y2ZmNmFkODUxZjI3MjcyZjgxMjdhOGYwM2ViNWUwNzUzMDFkZWM1NzdjODdiIn0"
         }
       ]
     },
@@ -56,11 +56,11 @@
       "evidence": [
         {
           "resource": "repo://ui/authorization/src/store/app.ts#L195-L215",
-          "version": "repo-lines-v1:sha256:dea9cd1f09d6919a6ccbb3e1b89aadab4fe2b2b4bd44b3aaa66a0efe55fe275a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNzhjNGE5NTNiNDIwMGM0NjRhOGU4Y2NmNTZiMmQzZDNmNWI4YjZhNmJlN2FmOGRlNTllN2QwZTc3NGIyOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyYzc3MWQ4MmQ0ZTllNGFmZTc5YWIzYjEwZTllNjI0ZmFiZjUyMjUxYTJiOWIwNzFkYmIxNjdmNDEwNmMzMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxMGE5NGQ3ZTE0OTNiNWUwYWRiZDUwZjYxZmY2NTFkNmIzOWE1ODI5OTIyODExZDk4OWFhMWFhM2EyYmM1NTAifQ"
+          "version": "repo-lines-v1:sha256:e9b139fb47d6320fa7d0caa930f163cb09367358a3aa4bfdfd3131e38a53e5ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYWU4YTBjYTc2Zjk4ZjdiN2RjNzk4NDk1MWQ2M2U1N2RiM2M2NDU1NzljYTUxYmFkNmE1MzlkNjE0ZWRiYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExNjU4YWUwZDI2OTY4NTJmNTc2ZjkzMmUxYTM4OTNjNGI1MzBmOTFmMmEzYzczZmRkOWQ1OGZhMGI0YmQ0YzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4NjU4YjcyZGMxZTY3MTA3MGRlMDE3YjZlYWJjNTZiNzFiZGQwMzNlZDQzN2YwYzdiMDg4ZTUzNGViNTMyNzQifQ"
         },
         {
-          "resource": "repo://ui/authorization/src/store/app.ts#L38-L70",
-          "version": "repo-lines-v1:sha256:d8839801525471bc6213355a8333d3f7f1ba9fd33c4e3fa5b8efd607aa2f17fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyM2M5ZDA3ZWMwMDg1ZjMwMjNmM2ZhM2FiMWFjNGViNTc3YmVmNGVlODlkZDViN2E4ZTdhODlkYWM0YjcwNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNmMxZDljMjlkM2VkMmQ0ZGYwZTg5ZTE1MGE2MDU4ODI0M2E0ODUzYmVkNDI0YmY1NzBmNTI1ZGQyZTRiOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4NDE0ZDI4ZjU2ZTgzNzdlNTk4MzFjNDFiOWJhNWY4NjhiNDcwMmE0OGU1ZWZlYjBhOTkyMTUyM2NhNWYxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhMDVhNDMxYTA5Mjk0MWVjZTc1YmY0ZmVjNDk2MzM3YTJhYzU1MGY1NDc3NDRhZDNhNGZjODE1ZjhmZjkwNjcifQ"
+          "resource": "repo://ui/authorization/src/store/app.ts#L38-L75",
+          "version": "repo-lines-v1:sha256:85c38dae3f0b72284bb3b8152fdef77824f80a2db06841b4a215c53b8bf3f90c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyM2M5ZDA3ZWMwMDg1ZjMwMjNmM2ZhM2FiMWFjNGViNTc3YmVmNGVlODlkZDViN2E4ZTdhODlkYWM0YjcwNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NGM5NWRkZWJiNTMxZWYyMTY3MTM4ODY5OTk2OTkxYzRiNmZhOWUxNDBmYWZmNzc0ZTQ5NjAyOWE1YjZjNDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4NDE0ZDI4ZjU2ZTgzNzdlNTk4MzFjNDFiOWJhNWY4NjhiNDcwMmE0OGU1ZWZlYjBhOTkyMTUyM2NhNWYxNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyNmRkZTNhZTE3YzczN2I5MmYyNzhiNGUwN2ZmNzNmNTE5NmM4YzJlYjhkMDFhZjg0MTkxMDEzYzQzYzNmOTQifQ"
         }
       ]
     },
@@ -79,12 +79,12 @@
       "statement": "The UI events client runs a connection state machine: on first open and every reconnect it runs a full store refresh (the server never replays), reconnects with exponential backoff from 1s to 30s, and aborts silent connections via a heartbeat watchdog.",
       "evidence": [
         {
-          "resource": "repo://ui/authorization/src/events.ts#L166-L194",
-          "version": "repo-lines-v1:sha256:fa68ed8d9d1f8b2cd6ccd3a3a9555ad0ff5eb18574c410855bb1f7d85da2da0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ZDM0YjE3ZGM0NmE0NTBjZjk1MzZhODliMWI2OGQ4NGJmMjMxYjdmMTVhMjk2OGFlODAxYTM3MDA0NjhiNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmNThkMDEyZjZjNTJmMThkYmE2NmQyZTQ2YjI3MTQ0ZGFhZjRkZGRhOTdjZjMzMzI3NDUzZTVmYWY2ODYxMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwMjM4NTBhMDE2N2E4ZmMyYzgzM2U2NGE0ZjI4NGU2YWQwOGNjNTcyNzU5NGI5MGEzNTVlYmY1NDFiNjA0MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0YWNiZWJmNTVhZjVlMjg3YTMzMzJiY2MwZWI5MWI4N2RhN2RmOTIyMTBkZGNmY2E0ZTc4OTljOGRhZTRmMjYifQ"
+          "resource": "repo://ui/authorization/src/events.ts#L166-L230",
+          "version": "repo-lines-v1:sha256:11b02d10b989697394878dce4dca5f34085a5000e7c391877aeae7241a6339b6:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MzNmNDNjZjE1NGM4Y2M5Yjc1NmQzZTUzZGU0YTM5MTJlMDQ0YTg2NzI3MjlhYmZjOTIzNjg1YTdjMTk5OTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ZGI4YWRkOGZmZGMwMGE3MTJiMGQ2NjMxYjNhZGZmNDgyYzMwOTYyOGFkNTcxMzQxNTFlMmQwZTYxMTBlOGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZjI5YzdmOWQyMDJjNDhiZWFjYzVhNzc4OGM1YTM4NjYwNzBlZTRmNWE4OWQyNmE5ZjJhOTJhMTk2MTUwMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiMDE0NzkwMDVmM2UyODRhNzQ1NWQwM2FiYTAzOGVmY2M2YjljZjQ5MDY4ZTJlNDc3ZDNiNzI5ZTJjNzg3YTgifQ"
         },
         {
           "resource": "repo://ui/authorization/src/events.ts#L37-L43",
-          "version": "repo-lines-v1:sha256:6d67e0459c714738095a5233c00ea5391ae1714a50bd7f9ebf60768369e4e815:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZkYTFjODA0YmJkOTg2NjE4Y2IyM2U0ZDBiNDAyNDhkMzI3ZTNkOWM0MDczNGYyMTljMDU5NDhmMzUxYTA4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWUzZGFjZTMxMjNjZTBhNTk2YWZlODE1YzM4YTE4NDU3NzUxYjIxMmFlZGUwZTA3NGQ3OWVmMTlhN2IwZDFlNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2NlOWY3NGNkNjZiZDQ1MjJiNWFhNGIwNTQ5YTQ0NmNjZWQxYWI2YWE5Y2IzNzAxOWQ4N2UyOTkwYzUyNDdmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTAxNDU2NTQwMDQ0NGJhNGE3NTllMDRhODc5MGM5ODNlNzliODhmOTY5YjkwNDMzYzdjNDJiY2QxOWE2OGE4NyJ9"
+          "version": "repo-lines-v1:sha256:2843c508a0d731ebf417ce63c5e0c73ef6a45f05c9ca3defba2c555365e802e8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWViODBjNGFkYWU2MTViZjg1NTFiODVmOGE0ODM2MWMyOWQ3ODdkMDhmMmYzMDg1NTRiYTkxMzU4YjJjY2Q1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWUzZGFjZTMxMjNjZTBhNTk2YWZlODE1YzM4YTE4NDU3NzUxYjIxMmFlZGUwZTA3NGQ3OWVmMTlhN2IwZDFlNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2NlOWY3NGNkNjZiZDQ1MjJiNWFhNGIwNTQ5YTQ0NmNjZWQxYWI2YWE5Y2IzNzAxOWQ4N2UyOTkwYzUyNDdmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTAxNDU2NTQwMDQ0NGJhNGE3NTllMDRhODc5MGM5ODNlNzliODhmOTY5YjkwNDMzYzdjNDJiY2QxOWE2OGE4NyJ9"
         }
       ]
     },
@@ -117,32 +117,32 @@
       "statement": "Selection toggles descendants with a parent checkbox, marks partially selected parents indeterminate, supports select-all, disables Revoke when empty, and requires confirmation before calling the authorization-level revoke RPC.",
       "evidence": [
         {
-          "resource": "repo://ui/authorization/src/views/Authorizations.vue#L149-L230",
-          "version": "repo-lines-v1:sha256:2ef79977426aea71069199ae92a17b848eb67b53c42c57af12698eeec1741531:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3YWQ4ZGEyM2JiM2IwNGM0NzMyY2ZjYTE5Nzk1ZGE0NDFjNTAwMTlkYjM5NmMwNmUxMzk0MmY5Nzc5MmMyNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYTcxZGVkNDIzMDRkZDUwYzg2MTczYzc5OGRjZWY4MTdjNTk5NTA0MzBiZWRlMzQ0OTVhMzE2NDBmZjg2YTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhYTc1OWY2MzVmZGE4NDgyNjQ0ODhjYjE5MjMxZmEwODQzM2Q4NDkwNTJjMjg3NWI0NzVhNDcyMzlkY2NkZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5Y2YwMTgyZjQxYmQ4NTNkNTQxZWQzMDAxNDViNTg5OTMzMzg4MDdkNmJmMjE3OGRhZDQzMDE5YjFjOTQ4NGYifQ"
+          "resource": "repo://ui/authorization/src/views/Authorizations.vue#L140-L235",
+          "version": "repo-lines-v1:sha256:ee29b91ebfe4f2c50ee0a936c563bb623772b3ccd57b21d8bd1817fe1ef59d43:eyJzZWxlY3RlZExpbmVDb3VudCI6OTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MzMyOTc2ODI3OWZmOGExMWIwMjhmN2JiNWUzMGRhNWNmMGFjNWNhNGRmM2VhNWY2N2JmNTQ3YzExYmMzMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMGRiOWJmZDc5MTAxZGVhNDUzMzRiMDZkZjE2NDAzNTMwMTBmMDdjNDVkMmYyMmU2NWY4ODA5MzkwNWZiYzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmZGZmOTRmOGFmMzBlOTkyMTVjMzk3MmZiNDkyNTAwYmVjMDc0NGNiNzlhMjhjMmMyN2JiZGVlNzYwNjg1NWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5MGIyMjJjMGQyNWYwMTk1YmNmOTU4OTM0NGQ0MjlmNjk5ODE1ZGMzYjcwM2VjOWMzNmY3NDliNmYxYWQ3ZDgifQ"
         }
       ]
     },
     {
       "id": "claim_f98afc108ecf46bb8d7bfed4af8ec6e8",
-      "statement": "The store's revokeAuthorizations action calls the RevokeAuthorizations RPC, claims the returned activityId as an AuthorizationRevoked activity, and eagerly refreshes the list and peer/app lists; a typed failure code is shown in the view.",
+      "statement": "The store's revokeAuthorizations action calls the RevokeAuthorizations RPC, claims the returned activityId as an AuthorizationRevoked activity, and refreshes the peer/app lists; it does not re-read the authorization list eagerly, leaving that to the done row, or reads it directly only when the RPC wrote no activity; a typed failure code is shown in the view.",
       "evidence": [
         {
-          "resource": "repo://ui/authorization/src/store/app.ts#L350-L370",
-          "version": "repo-lines-v1:sha256:1d85ae9fefc11864f35d8cb89db3d2e94e7e8008495123b2478c6bc5a6ea3143:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZTU0OTlmY2IwYWY2OGYwNTA0YjNkZjRhMzM5ZGUwYTAyMmM5M2Y0ODUxZmNkYTVjZmNlMjk0ODVmODFiZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2OTg0MmIzYTk3NWI3MTY2YjkwZTA2NTkxYmQyMTYxZjkxOTg5NjIwZjFmMmIyYThiM2RmNTRiMGJkNzM5YzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0NjRiZTRjYzgzMTFmNDAyNGRjNTRkOWIxMWRhMDE5ZTg5MDIwOTgwNDRkOGZhNjA5NDI1YjE2ODFlMmY0ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0YWZhYzI3MTcwNWM2OGY1Mjg4MzAzYmY0Yjk0ODE0NWMwYWVlYmYzNGZlOTBjODQ1ZmRkNmQ1MGY1ZjFhYjcifQ"
+          "resource": "repo://ui/authorization/src/store/app.ts#L360-L380",
+          "version": "repo-lines-v1:sha256:3c28fa31f4d649d83ae1427678c73452979dce9b419ead558fe46ae6ef47e2f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNGNmYmU0YmMxNGUyN2QxZjc5ZWI1ZDUzNGZmMmI1YzVmNmQyMjg2OWM1Y2I0Zjk0YTc3ZmIxMTRmNDkxZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMjdjZDQ2YTA0OTdmZjJiMmUyMTEzNmZmM2YwZDQwM2E4NmVkNDdiYjUyMzNlM2QwZThlNTUyMjM3MmYxZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNmZlOWVhZDJmM2Q3ZmI3MGZiYzYxMTM2M2U4ZTIyMmQ2MDk4MzNjZmIzMzQ5Nzg3ZmU3MDExN2MwYzA1M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0YWZhYzI3MTcwNWM2OGY1Mjg4MzAzYmY0Yjk0ODE0NWMwYWVlYmYzNGZlOTBjODQ1ZmRkNmQ1MGY1ZjFhYjcifQ"
         },
         {
-          "resource": "repo://ui/authorization/src/views/Authorizations.vue#L197-L230",
-          "version": "repo-lines-v1:sha256:7bfcd680f78bbf4cd29c89c1442fd67660512d178cf11ac0ec5bd9479f768847:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZjVmNGExYzQ1ZWJjMGRmY2YyM2ZhNTNiN2I5ZWVkZTE5NTBmZDVkODJjNzc3MDgwNzFhYjcyMzhmZDYzMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYTcxZGVkNDIzMDRkZDUwYzg2MTczYzc5OGRjZWY4MTdjNTk5NTA0MzBiZWRlMzQ0OTVhMzE2NDBmZjg2YTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0MGQzMWRmZTY2ODU3NGEwMzlhZDAyZmIxZGNlYjg5MjI5OTQ3NzE2Y2YyMmViODlkNDRkNmI0ZjdkNDZkN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5Y2YwMTgyZjQxYmQ4NTNkNTQxZWQzMDAxNDViNTg5OTMzMzg4MDdkNmJmMjE3OGRhZDQzMDE5YjFjOTQ4NGYifQ"
+          "resource": "repo://ui/authorization/src/views/Authorizations.vue#L190-L240",
+          "version": "repo-lines-v1:sha256:0a75c4a2095f16e06f5947ec28c5aebd5654acf1ad486b310864e9f623738d71:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZDQ2NGEzNjhjODZlMGM2NWY5MGZiNzk3MDhjZGNiZjE4ZDE1OGE3OTQ3N2FmNTM4YjA1OTk2YmQ4MDYzNGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzYjU1YTM4OGQ2NTM4MjExNTk1MzFiZmEyNTM3NDc3NTYxZmRhMjU2YTFjMDRhNWRlZGQwNjg0MzA0MDhkODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkM2U1ZmM2ZDY0ZGRhYmNlNDE5MmI5MmQxYjRjZTVhY2I4MGRmYTc1ZDcyY2QzMjYwZWIzYWU2ZTM1OTM0MjgifQ"
         }
       ]
     },
     {
       "id": "claim_861af5c58d0c4739891dafe9c956ddeb",
-      "statement": "The events handler refreshes both the application and social-agent lists on an AuthorizationGranted or AuthorizationRevoked done row for the owning context.",
+      "statement": "The events handler refreshes both the application and social-agent lists on an AuthorizationGranted or AuthorizationRevoked done row for the owning context, and additionally re-reads the authorization list on a revocation.",
       "evidence": [
         {
-          "resource": "repo://ui/authorization/src/events.ts#L90-L110",
-          "version": "repo-lines-v1:sha256:58bbc9a4444cd87678ad438ca2421d0b86e14ce18189a91635715e75924f6883:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNzEyOTJjZDkxNzI5MWFiMWQyZGMwZDcyMzYxN2MwOGQzOTY4OTE0ZjQyZTY0ODI3NDFmM2M5NDY1ZTA5YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzOGJiMDRlOTI3OWY1YmQ2ZDJmMTkwNTU0YzkxMmI1ZDcyZGUxNTBiNWNlZWJlZDBjZjk2MTczMjI0MWEyY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNmU2MTNkY2FhM2FlYWQwYTM1NDQ1NDk3MGU2ODI5YTQ5YzgzYzM2ODUxZDE5MTNhMTc3OGE3NmEyM2M2ZTgifQ"
+          "resource": "repo://ui/authorization/src/events.ts#L95-L120",
+          "version": "repo-lines-v1:sha256:0b3756df590a851c4b93d3e74cb6cdf46bb4605300f9e20cd58a30b59ad44233:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMTg3ZjdhN2Q5MDA0NmZhMzgwMjBkMmU5MTJjMjc0YTZlN2JjNDBlYmY2YmNhNTQ3YjQ3ZjFjNjBhMmNhZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4NDIzNWNiOTc4OTdkMjVmMmEwNjAyYmVmNmQyMGU2ZmVlMzJmMWMwODRmOGUxMDNlOWU3OGEzM2I4N2Y1YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjYTcwMjU3NDMyNTA4ZTE0MDFiNTc2YTljYmJhMDE3OWYwODdjZDhmOTBlOGRmYWMzNTNmNzBkYjQ1MjFlOTYifQ"
         }
       ]
     },
@@ -151,14 +151,14 @@
       "statement": "When approving a pending request, AuthorizeApp preselects the requested scope instead of the owner's whole data set: registration-scoped needs select the whole registration, instance-scoped needs load the registration and select exactly the requested instances, and a registration whose instances cannot be loaded is left unselected rather than failing the screen.",
       "evidence": [
         {
-          "resource": "repo://ui/authorization/src/components/AuthorizeApp.vue#L486-L535",
-          "version": "repo-lines-v1:sha256:27a7cc70d453e0356e35a2abc456b82510d00a80f3e2f4459fe7239078815636:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZGY4N2E0NzMxNmM3MDhjNTUwMjA5OGU5YWY2YzQ0NTM0ZWI4MGJlYWRjZjYwNjMwMjhlZmNhODU5MzdhYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmZWM4ZTEyY2U4MjkyMDY5NDA1YWYzZjU3MjU4NGM1MjZhZjMwNTYzN2Q5ZDFiZDNmOWNmMzg3ZjY3OTMyODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzM2UxNDlhM2ZjOTIxOTljNTE0Y2IyMTUwNTdkZDNlMTBiODY0OTMzZjFmMmZmODA3NjMxNTI1MjQ4ZTA3OGUifQ"
+          "resource": "repo://ui/authorization/src/components/AuthorizeApp.vue#L486-L550",
+          "version": "repo-lines-v1:sha256:b4d2b8095fa3a07a0b70c702fc8a6e14950d173c07639c49cf6d9ea34cdba9a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZDY4YzJkMGIwMzNiZDdhOGU3YWQ4YTAwYzdkMDNjMWJkYmFmM2ZlYTQ4MGU1NGNjMGI4NmMxNjc5ZDk4OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNDk4NGY4OWIwODliYmMxNWNlMmM2ODA2ZTVkM2Y2NzZjM2U2MGUxMzA3NTkyYmVhNjQ1NTkzMTNhNmZhZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjMDhjYjdiODU0OTI2NGYxNWIyNGMyM2EzOTJiOTQ2YjM0ODM1ZTMyMDg1NGUwYWM1YTA1MzNjNTZjOWMzNmQifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-21T19:19:35.660Z"
+    "at": "2026-11-28T14:19:28.935Z"
   }
 }

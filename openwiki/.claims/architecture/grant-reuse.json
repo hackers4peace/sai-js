@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:43749e717453ae1e23ab013804eba912c7a9ca30494d425f02a6bd0e61d90d6f",
+  "pageVersion": "sha256:32c2936f5d08985304c6206ce1768fe1cdfd217272f42a56df8f6a351d9584b3",
   "claims": [
     {
       "id": "claim_de90dafba2794452afd037605ec9fa0e",
-      "statement": "Grant field equivalence compares grantedBy, dataOwner, registeredShapeTree, hasDataRegistration, storage, scopeOfGrant, the set-valued hasDataInstance, and the normalized access shape (assigner, assignee, target owner, action/type/source sets); it ignores id, type, inheritsFromGrant and hasInheritingGrant because those are derived or structural.",
+      "statement": "Grant field equivalence compares the permission-tree facts (grantAssigner, grantDataOwner, grantShapeTree, grantRegistration, grantStorage, scopeOfGrant), the set-valued hasDataInstance, and the normalized access shape (assigner, assignee, target owner, action/type/source sets); it ignores id, type, inheritsFromGrant and hasInheritingGrant because those are derived or structural.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/activities/check-equivalence.ts#L19-L75",
-          "version": "repo-lines-v1:sha256:50037bf410e5f0d885b134e212871acdfb1a3842562c6f86a79f506c46497456:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMDBkNDIzM2ZlNTYzMjNhNTE4OTQ2NjkwZTcxOWQyYjUxN2JjMjFhMDk3MjI2MWVkMDVjMTkwMTJmZjVmYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5MDNjNmRlZDc2YjNmOGM3OGQ5Nzg0ZTg3MjI4MDNhNzEyMTMzMTMyMTYwNDhhMTRmMjU2OTI1MmMxNzNhY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3ZWNkZGFiNGZlNjNhNTA2MmNiMDNhZjIzNWMxNjQzZmZmYzY5ZmQ3NmQyZDE1YWFiMDBjYTZjZDU3MGEyMjUifQ"
+          "resource": "repo://packages/components/src/temporal/activities/check-equivalence.ts#L16-L111",
+          "version": "repo-lines-v1:sha256:e9140789995c8875dd2c521f82d46f6eb8dc7f2f9e312db8e566732d8826d50c:eyJzZWxlY3RlZExpbmVDb3VudCI6OTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNzg4YTc2ODRlZTI5MzBkOWQ3NTFjZjI0NmQ3NTA0YTA0MzMxNWIyNWE4MDlhZjA1YTRjZWEzZDk0YmI4ZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczOWE4NTBlYzQxZTYxYzRjMmJiMjRjMTgzOGFkYzZmNGYyODZiMjIyMzdmMDgyZTliMThhOTRjMmFjNTMyOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmMGQ0NTY2ZWFmY2M1YmEyYmU0OTIwNDVmM2E3NThkMDlmYzJhM2IyMTQ4NDg5OTA2MjUxYTg1YTMzZTQ1YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlYWE2ZDk3ZDhmNzRhZmY5YTdlYzBjOWFlZjZiNTBlMjdmOWU1YzczZDcyMzE0OWYxYjExNGZmMTE0YzA4YzEifQ"
         }
       ]
     },
@@ -17,8 +17,8 @@
       "statement": "Grant equivalence is evaluated over whole subtrees: source grants form a flat tree via id/inheritsFromGrant, delegated grants form a tree from embedded child objects, and an existing flat tree whose declared child body is missing is dropped rather than treated as childless (fail closed).",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/activities/check-equivalence.ts#L104-L160",
-          "version": "repo-lines-v1:sha256:0695f59521eef9b4d3c5aa9516ee1c8ccee81d24133d697a71e41ab0773aa54a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2OWI4ZTJhZjFlZjc3Y2IwZmYwYTQ0NWI4ZWJmMGM2NDRhMmQxYjVkNTE1NDg5YTUxOTkzMDQ1Y2EyZWNjMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3YjBjMzVlMjdiZjg5ZjVjODljOTFkOGY5NWNlMTY2M2QyN2ZlNWM4YThkMDllZWM5Zjc0MDQwMDE0YjJmYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4MTc1ODM4ZmJkNDI1MWY3Zjg4ZTdkMDljYmZjNTViYTY2NzBiODE4MjdmYWUyN2M5OWRiOWJmODUwNmEwNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlMDYzNjE2OGY2ZjVkMjU1MmZjODFiMzk5ZjdjZWM4NWUyYTI5NGM4MTZjZTYyMTUzM2E3ODk1Zjg5MzMxZWEifQ"
+          "resource": "repo://packages/components/src/temporal/activities/check-equivalence.ts#L123-L185",
+          "version": "repo-lines-v1:sha256:0689a5f2918a8086671ce74a14cad3d6287dd939f4ed86dc8d143483e8dd310a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2OWI4ZTJhZjFlZjc3Y2IwZmYwYTQ0NWI4ZWJmMGM2NDRhMmQxYjVkNTE1NDg5YTUxOTkzMDQ1Y2EyZWNjMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3YjBjMzVlMjdiZjg5ZjVjODljOTFkOGY5NWNlMTY2M2QyN2ZlNWM4YThkMDllZWM5Zjc0MDQwMDE0YjJmYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4MTc1ODM4ZmJkNDI1MWY3Zjg4ZTdkMDljYmZjNTViYTY2NzBiODE4MjdmYWUyN2M5OWRiOWJmODUwNmEwNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZTY2ODMwMzE0NGU3M2RhZGNiMTFjMWRjOGMyMDBhOGQzN2IyYmJiMTYxNmUzNGE1MWIwMDJiZDIyODAzZGUifQ"
         }
       ]
     },
@@ -27,8 +27,8 @@
       "statement": "Tree matching is recursive and greedy one-to-one: a parent matches only when the whole subtree matches, children are matched as a multiset, each existing tree is claimed at most once, and the result carries the flattened node correspondence (parent first).",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/activities/check-equivalence.ts#L162-L206",
-          "version": "repo-lines-v1:sha256:33b89a6b147a661659ea7b7f22dbbbe16a965abf1239ae07b658d50e309e19ac:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZjVmNzY0MWU2NjgzNmQ5NjhlMjhjZjc4YjViMDMyNzY1M2MwZjAwZGYxYTgzZTFhZWJjYWUxMzExYjBiZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhYmMxMjE1NjVmYjJmMGRhOWQ3MDA2OWE0ZjRkNTRkZTgxYWQwMTdhZDgxMTFiNmFlYTZiNTRjNDRlMjg4M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxN2FmM2M1MzdlNWQxODMyMTkxOTE4YjQ2NjUxOWRiNTFjMGQxODE0NjNjNzA4NGFiMTU2YzUwOGM0Y2E2NzQifQ"
+          "resource": "repo://packages/components/src/temporal/activities/check-equivalence.ts#L187-L248",
+          "version": "repo-lines-v1:sha256:b20b8ec18c682a45487aa19dcaf1505a8d0b3ddeeac467646a61f880e15c1c71:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiZTY0MzUzOGE1YjMyNDRmOTE2OGZmNTEwMDcxZWM5MTliYjFhZGJkN2JmNWEyZDFiNzliYzI5MmI1OGY5N2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhYmMxMjE1NjVmYjJmMGRhOWQ3MDA2OWE0ZjRkNTRkZTgxYWQwMTdhZDgxMTFiNmFlYTZiNTRjNDRlMjg4M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxN2FmM2M1MzdlNWQxODMyMTkxOTE4YjQ2NjUxOWRiNTFjMGQxODE0NjNjNzA4NGFiMTU2YzUwOGM0Y2E2NzQifQ"
         }
       ]
     },
@@ -37,8 +37,8 @@
       "statement": "checkEquivalence splits existing trees by root dataOwner: context-owned trees pair with generated source trees and peer-owned trees pair with generated delegated trees, both scoped to the context's own grant registry; delegated matches are reported by their position in the delegatedGrants array.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/activities/grants.ts#L548-L610",
-          "version": "repo-lines-v1:sha256:fdbc78841678186287f9fa84184661ce2a6348b012388e96911352c2c47d8519:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MDFiYmFiNDliZTY1OTI3MmU5NzRhNzY4NGJhY2NlNWJmYTEwZGIyN2MzNDg3NDA2YTkzNzJlMDM5N2RiZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmZmEzOTExOTA2MDIwMGMyZmU4YTU5YmQ3Yjg1MWI5MmE1ZGFkOWY0ZjMxODNjMzIzYWZjZjc1Y2NlMGUwNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlMzhjNzZhMzNiN2UzMWJhMzg2ZjE1MzRjMDZmMmZmMWNjM2FjMzdmOGM2MzVlZTM4MDc0Y2VkZGQwMTM4OWYifQ"
+          "resource": "repo://packages/components/src/temporal/activities/grants.ts#L565-L610",
+          "version": "repo-lines-v1:sha256:32704d4f7c196ff6ff84f70897a790b377addcd4b859840803f3cdd04806e161:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyYjM5MmZmZWUwMWNlMzNiNWY2MjE5ZTVjMTQ3M2EyM2YzYjU3MDQ0OWNjNDg4ZDNhZWNjZDQxNTdjMjJiOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NzU4NzcyNDhmZmNhMWI0ODIxOGMzNWQzYWM4ZjNjNTRhZDk5YmIwNDc3MWYwZDhhMWVkYjdkN2EzY2I5NTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlYWViZDgwMGFlZjFlZjlmMzhmNjRhMzJlZDU2MTZhNTk3YTJmZmQwOWZhOGZlOTFhN2QxNTRkMjg3YzVhNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljOTY1NTg0YzE2NjRjNjBlMDE5MzlkNGVjN2IwODcwZGQzYThiYWVmNDU5NzBjMTZiZGYyZjNmYThiNDNjNWQifQ"
         }
       ]
     },
@@ -47,12 +47,12 @@
       "statement": "The value-based EquivalenceResult (reusedSourceIds, reusedDelegatedIndexes, reusedExisting) is required because activity results cross Temporal's data converter: the workflow skips source grants by id and delegated requests by index, and re-links every reused existing IRI — parents and children — in the full-set registration rewrite.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/activities/grants.ts#L92-L106",
-          "version": "repo-lines-v1:sha256:1f383d79dfe0c29d3bea16f6f3f1602c6a4f179ff283e1fc22b8b5455ece0269:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMzhkMGIyMGM4NzE0OTJjYWEyZDFlNGUxNWQ0ODA5MTg2NTIxZjBiOWFlZjM1MmYxMGNjMjNiZGJmODM2OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4Mzk2YzkwZjRjODk3Y2JhMDU3NjkxNmIwOGJlMzFiN2VkNmI0Zjg1N2QxNTE3ZWNhNWE0ZDMzMDQyOTc2ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczNmQ3NmQyYTI2ODZlYmJjMzFkYjhlNDI2MTU3YTNiN2U5OGM3ZTYyNjkwYzVlMGU4YWZmYzUwM2E0ZWQ3ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5MWVmMTg4YWY5ZmU1NDk0ZGIwODAxZWUwZDc4MWRhNTMzZjUyYzUwMzQ0MGQ2ZTIzNzE1MTUyMmFlNDc5NzEifQ"
+          "resource": "repo://packages/components/src/temporal/activities/grants.ts#L100-L120",
+          "version": "repo-lines-v1:sha256:53b287835aaf86f77e2da8cfaa857b62db5534413eca1f0eb95175bd9041fe23:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhYzNhYzczNDFkOWQxNGFlYjY5MzNmMjc4YmE3MGVlYThjNDExZTAyY2Y2MTE3MjZmNmU0MjY0Y2Y0MmU5NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlOGNlNTVhOWEwN2I0M2VhNjkzY2Q4NDM5NDNjZjQzMTdiMGQ4MDdiNDRjMTIxMjhjNmVhZjI5Zjc2YTE2MjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyNjIwNWY3NzU2ZjMyYzY2Y2I0YTRhOTgyZTA0ZDk5MDYwZmQ3N2ZjY2IwYjYwN2RmMWNkNGI3N2U2ZTg5N2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4YmNjODZiNzVjNjliNmIwYjY2NTlkMGE5NzZmODgzZjY3NDQ1YzRiMzc0ZmJlYzI2YjljNmQyMDAwZmEwZmQifQ"
         },
         {
-          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L770-L787",
-          "version": "repo-lines-v1:sha256:091aa147b9842739f540af246e278d36df3038d588e703be91e12c1534ded9e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhYTI0Y2U3NjY5ODVmNzg1NGI1NDkyOGVkZjI5ODQ3MmRkYzFkNWVmZDcxNzc2NTc1ODRjYjgxZmZiZjEwMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlYzg1Yzc1M2ExM2MwOTcyNjYxYWI3OWM0YWQ4YjU5OGUzNzY3YjMwNThiYjA3NmIzNTEyODRlNTkzOWIyZDEifQ"
+          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L770-L790",
+          "version": "repo-lines-v1:sha256:37d78bc9b24140760a0914643396b60ae0719053204b1a6e5223c3c281dab239:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1MWRkYTUxNjcxN2Q1NGM0YTI2ZjY5ZWE0NzJjMmFmMzRiYWY0MWU0NWU1NmRlZTU3YmJmNzQ5ZjJkODdiYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4OWUxYTRmOWRmNmI1NzcwZmRjZDY3ODg5YTgwZWM5MGI0YjdhZmJlYzE0ZDRlNDQyZmEzYzM0MDVjMzI0MmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhNDM0ZmQ3ZTI2ZTI1NDVhM2Y0YTMzYWU0NDQxY2M1ZTVlZjI1ODU0MTk0NDBmYWFkNDQzYWY4Yzc4MWUxOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjYjQ3MjYyNWYwYzZmNmYyNWNmNzFiNmEwZDNlZjMxZWEzMzRhZjI1NWJlMTMwM2Y5NTdkM2Y0Y2FlZmUwOTAifQ"
         }
       ]
     },
@@ -61,8 +61,8 @@
       "statement": "getExistingGrantBodies loads grant bodies only from the session's own SPARQL endpoint — source and delegated grants both live in the context's grant registry — follows hasInheritingGrant recursively, and skips a missing or unframable body so its tree fails the completeness check and is regenerated instead of reused.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/activities/grants.ts#L400-L449",
-          "version": "repo-lines-v1:sha256:66c6331a9ea8ddf7c07b59b6d69bd7f93230be497ed2bff4dd8c5b553fa1d94f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyM2NiNGMxM2Q2Nzc1OWQ1NGY3NjcxZDQ0MDM0OTcyZDA5MDNhMzlkMDhhZmFlNzNiYjk4MWViOWFiMGRjZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyODQ0MmM2MmYxYzc3M2MxY2JhMDQ4YzU3YTc0OGQ0ODVjNmZiNzExZjk4NmQ0Mjc0MGMxZTZiZTkxNTYxMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkOTE4ZjA0NTAzMzVlMDZlODA4ODBlMWE1YTBhMGVkZWUyZWRjNWU4YjIxNGYwODZkNjQxN2NjZDA1MTkwZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzODE1ZjBiM2MzMzA3N2FmM2Y5MDU1NGE0ZDFlOWY0ZDAxZGE3ZGYzZGUyZTBkMTFmZGQwNjZkYzI3YmI2ODgifQ"
+          "resource": "repo://packages/components/src/temporal/activities/grants.ts#L416-L451",
+          "version": "repo-lines-v1:sha256:7901fedd3afcf44523515ccb2d026daeb4b78fa67d6ff6703894f8be37ba7ba9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NzUzNGZiODQ3NmNhMzY4ZDU0MDRlMzZjMTc0MGJlMjU5ZGQyYjliN2U5MDkwZmQwNmNlODMyN2Y2YTQ5NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4NzI5YjNlZTNkZjBiMGJkZDNiMmIyZjAwM2YyZTg0MzlkMWJlMDIzYWI5ODhjMmUxNWRkMjYxZDdkYTY2ZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3ODVmMTZhZTE4YzY4MjU2ZmY4Mzg5Y2E0NjhjNGY4NDI2MWU1MGJiOTkzZWM2OTFjNWFiNmYwOTg4MDE3YTgifQ"
         }
       ]
     },
@@ -71,8 +71,8 @@
       "statement": "reconcileGrantsForGrantee deletes the non-reused grant set before creating replacements through the owner-session revokeGrantClosure and rewrites the registration projection last; there is no peer-owned boundary or replica drop in this path.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L745-L787",
-          "version": "repo-lines-v1:sha256:55eec77d272c8bcf0a92dd929e16932f9c2c51e29127f4b5e56b9a1ad0e7923b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ODJhYjc5OTIwNWVlYjgwZjgxNjJjOGZiM2VhYjBkOTUwNGM4Y2I0Nzg4Y2JjNmNiOGY4YTRkYmRkNDk3NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzZjZjNmFmOTNjMmJlN2E1YmVjZjI0NTUyMzQ2M2U3YTAyMmZlOGQ3ZTJhNWZhN2E1MzQyOGZhYjY5YWNlNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlYzg1Yzc1M2ExM2MwOTcyNjYxYWI3OWM0YWQ4YjU5OGUzNzY3YjMwNThiYjA3NmIzNTEyODRlNTkzOWIyZDEifQ"
+          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L760-L790",
+          "version": "repo-lines-v1:sha256:ec96e9f29deb917a26af7b7e1cba78139305e6447a0bdd2fd3f0fc08979d7128:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNzAwM2Y0M2M1MzI1MDJjMWYzOTc2ZmQxODlmY2ZiN2FiNmY0NzlmOTlhZmZjNzg5MjI3MDM3NWQzZmQ0OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4OWUxYTRmOWRmNmI1NzcwZmRjZDY3ODg5YTgwZWM5MGI0YjdhZmJlYzE0ZDRlNDQyZmEzYzM0MDVjMzI0MmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyYzExZDU1NDMyOTVlNjM0ZjQ0ZWNlYjdhOTkwYjBkNzg4ZDU1NzVkMmVkZTk0ODc3MDEyZDY3NjJjZDk4N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjYjQ3MjYyNWYwYzZmNmYyNWNmNzFiNmEwZDNlZjMxZWEzMzRhZjI1NWJlMTMwM2Y5NTdkM2Y0Y2FlZmUwOTAifQ"
         }
       ]
     },
@@ -81,28 +81,28 @@
       "statement": "Delegated grants issued by the context are stored in the context's own grant registry, so grant reuse compares local bodies and there is no issuer-side replica.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L760-L780",
-          "version": "repo-lines-v1:sha256:a4139e209148ad134c10c226bd913e942abce9570cff5140eb90907b5cc25ce7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YWJhM2UxMzE4MmRjNjFkNTY1YmJkYzlhYzE3OGNkMzRmMmZjMDA1ODVkMzRkNjBkYjVhNDQzMDEyYTAwOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5ZDhmNDJhN2VlNDA1MzQ3Y2ZiNzFjMzZkNWY2NzhhZDlkZWI0ZGI5NzM3ODc2N2ZkMDFlZWQ4OWEzMjc0ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkNjQxNmQwMmU2ZGVhNDkxYTk5N2VhNjc2YWFiZjk3NGRkYzJlNDJlYzliOWU1ZDZmMzkwNDU2YmY0ZGIzYmUifQ"
+          "resource": "repo://packages/components/src/temporal/workflows/grants.ts#L778-L790",
+          "version": "repo-lines-v1:sha256:53515f1cc6a1f4b9e591b1051a512c33c3e047fe55bde0f68c34e3f457ca21c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMzUyNTg5YzM0ZDNjNjA2ODU5MzFiNmVjYzRkNTA5OTFhN2M1NmM4ZmJhMjg5NDExNDY1NzY5MDI3MmNhYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4OWUxYTRmOWRmNmI1NzcwZmRjZDY3ODg5YTgwZWM5MGI0YjdhZmJlYzE0ZDRlNDQyZmEzYzM0MDVjMzI0MmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyNDIwYTlmNGYyN2ZkMDQyNWM1YmFkMjM3YzFkZDRlYWU2ZTg5ZWQ5ZWIyNTE4NzczNTVlMzI3MTU1MjRjNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjYjQ3MjYyNWYwYzZmNmYyNWNmNzFiNmEwZDNlZjMxZWEzMzRhZjI1NWJlMTMwM2Y5NTdkM2Y0Y2FlZmUwOTAifQ"
         }
       ]
     },
     {
       "id": "claim_0cc74056dfda462eae9f5f6520e6d210",
-      "statement": "A SelectedFromRegistry grant is generated as one Asset permission per selected data instance (each with its own target and advisory partOf registration), so equivalence compares its access shape as a sorted set of per-permission tuples and two instance selections match only when they produce the same tuple multiset.",
+      "statement": "A SelectedFromRegistry grant is generated as one Asset permission per selected data instance, each with its own target that carries hasDataRegistration, so equivalence compares its access shape as a sorted set of per-permission tuples and two instance selections match only when they produce the same tuple multiset.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/temporal/activities/check-equivalence.ts#L52-L75",
-          "version": "repo-lines-v1:sha256:3b1de35fb706590c47652509add787bfe1389c56462da2bacca02a02c19b222c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NTliZjA3NzVlNGM3MDQ3MjRhZGYwZTM0NmM3NDAxNjIyZjUzNjI5NTUzNTMwMGQ0YjY0Mzk1MTU4YjcxNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExZGViNjBhZmJkNzhiMzdhYzMzYTg1NGIxYzlkZDZhMmUwMTRkMDhkM2ZhNWUwYTBhMTE0ODNkYmE5ZjI1YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3ZWNkZGFiNGZlNjNhNTA2MmNiMDNhZjIzNWMxNjQzZmZmYzY5ZmQ3NmQyZDE1YWFiMDBjYTZjZDU3MGEyMjUifQ"
+          "resource": "repo://packages/components/src/temporal/activities/check-equivalence.ts#L79-L111",
+          "version": "repo-lines-v1:sha256:506e3083e2a175cba2a0e01a5ca4231c45103e1b4472abdd4309926c6bb851cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0ZTBlOTU1OTdkMmY0MGM0YjMxMDllOWZmZDI5NzNjNDA3NjE4ZWM2YjM3NzM0MWIyNGZjYzZmOTVkYWYxNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczOWE4NTBlYzQxZTYxYzRjMmJiMjRjMTgzOGFkYzZmNGYyODZiMjIyMzdmMDgyZTliMThhOTRjMmFjNTMyOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2MmNmMzA2OTM0YjVkYTQzMWY3OWE1OWU0ZWU5OGYzZjE2YTY2MDBkMGI1NTY3MzY3MDUwYmNmZGU1OTJiZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlYWE2ZDk3ZDhmNzRhZmY5YTdlYzBjOWFlZjZiNTBlMjdmOWU1YzczZDcyMzE0OWYxYjExNGZmMTE0YzA4YzEifQ"
         },
         {
-          "resource": "repo://packages/data-model/src/grant.ts#L322-L340",
-          "version": "repo-lines-v1:sha256:5d687aec6089d26945cf606ee4e9465e489606b41b0aeeecc088197e8185face:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNGM0ZjMyZGVjYjA1Nzg4OGM0M2JiNWRhNWMwYzExMGM4MTE1NjQxY2UwY2U1MTY4NjZlMTVlNzRkM2MxM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3M2MxNmIxMjAxNjU5YjM3NjNhNzYzYmVlZDEwNzQ3ZTBjZTlkZTRkOTk4ZGU0NDFkODQxY2M0NzI1ZWViNzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliNjA5ZDM5MTRiYjFjZjdiYmEzMzgxY2QzMjY0NzNmNmJlYWU4M2M1NTJiZDFlMTc0ZDE0NjJiY2MxODk4YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwZTM3YzQyZWY3ZDVjYjc3ODcxZWFkNzgzOGJmODNmNGM3ODYxMWE2Mzk5MWQ5ODczYTQyYTgyZmU1YThmM2YifQ"
+          "resource": "repo://packages/data-model/src/grant.ts#L328-L372",
+          "version": "repo-lines-v1:sha256:bed18881a1df9a0e769981a08027f3398cc8e1464da907dcdb1b1a68d1220458:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ODgxMGEwMDA4ZGVlMmE4ZDZmN2FlNTM3ODkxZjA0MjNjMWJlNjQ2OTU1ODdlMWQ5ZWRkOWM0MmE5MGE4MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwYmJlMzFjZWFmNzA3MDgzMWQyN2Q4MDQzMzAwMjBhY2QzZmU0MTE3YTA2Njg0Njc0ZmRiM2NjMzM5MWUzOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4YmQ0NzFhZDM3NzliMjc1N2NjNTI0YWFmOWU0MGIxOWMyODA3NzUwOGFiN2JiMjg3NjhkY2FiNDE3N2Y5NGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3MDYzNDlkY2E1MDc5OTc2ZDMyYTdlNTk4MDdhMmU2MzA1ZmFiMmQzYTMzMjE3NDZiNzlmMmM3M2JkMzExMTIifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-21T19:19:35.660Z"
+    "at": "2026-11-28T14:19:28.935Z"
   }
 }

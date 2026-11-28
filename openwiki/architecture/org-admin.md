@@ -22,14 +22,12 @@ sources:
     resource: repo://packages/components/src/temporal/activities/admin.ts
   - id: openwiki-source-8234a6e736dae0174b21a1ec
     resource: repo://packages/components/src/temporal/workflows/admin.ts
-  - id: openwiki-source-5f3a5827ade0bebc11f29499
-    resource: repo://packages/data-model/src/context.ts
   - id: openwiki-source-2efbd3f6886bb62ccfb8efaf
     resource: repo://packages/data-model/src/social-agent-registration.ts
-generated: { by: "pi", at: "2026-11-19T23:03:01.178Z" }
+generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-19T23:03:01.178Z
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # Organization admin model
@@ -50,7 +48,7 @@ An admin is recorded like any other grant pair:
   - one `interop:RegistrySet`-scoped grant — the **marker**, linked from the
     org's `SocialAgentRegistration` of the admin via `interop:hasAdminGrant`;
   - one **Read-only** `interop:DataRegistry`-scoped grant per data registry
-    (`hasStorage`, `accessMode [acl:Read]`) for listing/labels.
+    (target storage = the registry, action `read`) for listing/labels.
 
 The R1 vocabulary (`AdminAuthorization`, `AdminGrant`, `hasAdminGrant`,
 `scopeOfAdminGrant`) supersedes the old `interop:AdminRegistration` rdf:type

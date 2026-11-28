@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:66f1ab700c93ecc9a67c8ff853fbf690794dd91be16505030f3a11ee139d09ce",
+  "pageVersion": "sha256:ba5dfbe0fe19a4245415d75b3d044c6a15caa8ac93d25c177d0edda039e984f1",
   "claims": [
     {
       "id": "claim_6ad365bb567b4686bdb7422b4b2103d5",
@@ -44,11 +44,15 @@
     },
     {
       "id": "claim_c105f0d766e74558a3bf9383ba87b250",
-      "statement": "Node processes start OpenTelemetry through packages/components/src/tracing/preload.cjs and bootstrap.ts, exporting OTLP/HTTP to Tempo, with SAI_OTLP_ENDPOINT taking precedence over OTEL_EXPORTER_OTLP_ENDPOINT.",
+      "statement": "Node processes start OpenTelemetry through packages/components/src/tracing/preload.cjs and bootstrap.ts, exporting OTLP/HTTP to Tempo, with SAI_OTLP_ENDPOINT taking precedence over OTEL_EXPORTER_OTLP_ENDPOINT and OTEL_SDK_DISABLED or OTEL_TRACES_EXPORTER=none as the hard-off.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/tracing/bootstrap.ts#L22-L33",
-          "version": "repo-lines-v1:sha256:dfe46d53b5aed37750eab494dabd2be6139ffa6eb0db65da5d7249a072c26a9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZGI0YWQ0M2EwOGIzMTdlNTBiOWJhYzczZjNhMzQ1OTYyMWRhMGFhYmVkZTQyMzE5MmY4NGNkZmIxOWI0YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiNDExMDk1YTVkNTI5ZWM4ZDE1NTVkYzg2ZmZmNTcyMDU0OGVlNDZjMTliMjAyNjgwZmE2YWE1ZjM2NDU4NzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkZTQ1YmJlZTQyNTZiOGNmZTcwOWY2MGE3MWU3NTM4NDY5YWJkNzQ3YTU4NTQ0MGU4MDM1NDM5OTllNzdkOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3MTQ1YWMxYWU0NzEyOWUwN2Q4YjUzMTZhNTUzZWMzODk3YTY1ZDg5MmEwYTljMTJmMDA2MmU2OGI0OWFiNmMifQ"
+          "resource": "repo://packages/components/src/tracing/bootstrap.ts#L16-L124",
+          "version": "repo-lines-v1:sha256:4c1b4df961d490ba1018f11ca9744080dad2da4bfaeb980d928b68b61100b727:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2MjNjYjRjMTNkNjc3NTlkNTRmNzY3MWQ0NDAzNDk3MmQwOTAzYTM5ZDA4YWZhZTczYmI5ODFlYjlhYjBkY2YzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwZTUwMjIyYjUxNDlhYmFjYjgyYmIyYjM1OTQ5YmMwZDQ0YTBiYjA1YjgyOWM4NjQ2M2Q1ZjE0MDA3MzJmZjVlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://packages/components/src/tracing/preload.cjs#L1-L35",
+          "version": "repo-lines-v1:sha256:879d619e58fb7051d68d690d0b30f423dc53414ba0709d3840fa21a142895665:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZGVjNDU3YmJjNTFhMzJmMGQ5MTYxYTc4YzQyZmQzM2RiMGY3Yjk0YzBmYWJjNjhkODg1ZTQwNDE1ZWFhNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NDFkMmRiNmVlMjBjZWVmMmE3YWFkYTIxY2QxZDFjMTUxODE3OTkwYTc2NWI0N2IzY2IyZTc1ODViYzUxODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjODhmZGM0NmRiNDg3NjVkMWZjNzgwNWYzNDczYWI3NzRjOWE2MzFlY2NjNmE5MDk5ODM2NDhmZjdhNTg3ZjcifQ"
         }
       ]
     },
@@ -77,7 +81,7 @@
       "statement": "Header capture is opt-in via OTEL_CAPTURE_HEADERS=true and attaches the authorization, cookie, content-type, accept, if-none-match, and link headers as span attributes.",
       "evidence": [
         {
-          "resource": "repo://packages/components/src/tracing/bootstrap.ts#L59-L68",
+          "resource": "repo://packages/components/src/tracing/bootstrap.ts#L61-L70",
           "version": "repo-lines-v1:sha256:8ccb120cc970e348bde4541c9c073dd5244e3bea9aab87e0ff7fb639143c0560:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MzJiOTM5NWYzZTE0NjEyMjI5ZTYxMDE1NjMwMmVkOTdjYjI5YTNkMmNmODlkNjIzODFmOGExOGMzYjRhYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4Nzk0ZDU0MzFjMmZmMTViOTFiMTE0YmEwOTE3ZjdlNDA4YzZlMzk0ZGU1ZmRjMjZlOGQwMDAwNDBlNzllYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2ZGIwODhhNDQwZDk4ZTU3NDU0ZWQ1ZDMwZThkMGE3NTg0OGFiZjE4YjdlMTlkNzBlZTRkYzMwZmU0NjFlYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3ZGVjODc1ZGU2NmU3YWM3OGJiZGNhOTMwNjkzZjUyYmYwMmIwYTkwODJiOWU0NWQyNTMxODZjYjQyNjE1MzUifQ"
         }
       ]
@@ -151,6 +155,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-19T00:32:33.147Z"
+    "at": "2026-11-28T14:19:28.935Z"
   }
 }

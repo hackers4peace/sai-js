@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:268bd3c83f34761f494b2466c8c6feb97abec2172de48fbb07d97da5716160a2",
+  "pageVersion": "sha256:73e1ede1435f2b82e89e856eb7127c2095b41f1e37813b115b63d552da1d4706",
   "claims": [
     {
       "id": "claim_be2a5323cad44f80802ffc275a1c5006",
       "statement": "sai-js is a private npm workspace named `interop` that groups `packages/*`, the `test` integration suite, and the `docs/website` docs site; the root manifest now carries no dependency overrides.",
       "evidence": [
         {
-          "resource": "repo://package.json",
-          "version": "repo-file-v1:sha256:8316c7b53d0a421cffc9655ef31ffb6bbc4bd11c20198169248c08bdcf9f71e6"
+          "resource": "repo://package.json#L1-L45",
+          "version": "repo-lines-v1:sha256:3eeb19f99342d18a1793d93983cde799e74d9e31f14a7dcc3f51323fd82293dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NGQ4YzA3MzQyOTg5MzEwMTU3NmQ4OGQ5OTEyN2U4OWQ2ODkxZDNiMTdlODlkZjAyZWM5YWU3MDcwNWQ4YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkZWQ0OTYxYWY1NGU2NzNlYjg0MzVjMjA1NjkxYjk1MmJmMTE2OWNkYjkxZDlhY2Y4ZmRmZDE2ZDgxZTBhMTIifQ"
         }
       ]
     },
@@ -27,12 +27,12 @@
       "statement": "Both the application and authorization-agent packages declare a dependency on @janeirodigital/interop-data-model, the shared internal data model.",
       "evidence": [
         {
-          "resource": "repo://packages/application/package.json#L45-L49",
-          "version": "repo-lines-v1:sha256:6574aea779b41bd3a1df31fe1c940b7594cc7bc84de2980d460ad3293203bcf0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmEzYjQ2OWQ5ZTA5NzU3MjI0NjY2NzM0YzllZjdiMjU0ZDg4NTM0ZjVkNWJiNzA5ODk2MDgwNWM1NTNkYzMwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRjNGRlN2VkMzVhMjMzNjQ1Mzk4NjRkYWRiOTM4Yjg3MjMzMzc5MTc5ZDYyOTJiOWZmNWY2MTlhNmMxMzE2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Q4ZTRjZTUxZTg3MWYyODU2MmUxMjFiYzM5NjM2YjkzZWRhNjI2NTkxNmViYjJkYTYxYmQ1YWMxYjBmODE1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjdmNGI2NmI0Njg0NzM0ZWY5ZDY3MzBhYzU3ODNiN2ZmMmY5Y2M2ZGUwMzQ5OTA3ZWI2NGMxNTNmZGU2NjE4MCJ9"
+          "resource": "repo://packages/application/package.json#L40-L52",
+          "version": "repo-lines-v1:sha256:957232d211aabb33c9ba5885c863c769b921ddfd1934e48a39986cfafe74e9f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ODMzZDU5NDljMDNhNDBjYTk1MjQ5MTYxMGE2NjU5NjQ0YjNhYTQ2NjM2MmY3OTkwMjBkYmYxOTgxNTQ3ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3N2Y3YTA5Mjk4NWZjMjYxMTJkZDNkMDhmMGE1Y2I1NTQ2NjZmOGE1NGNlMzkxYjMzNmFkNWNhNmRhYmI2ODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://packages/authorization-agent/package.json#L46-L52",
-          "version": "repo-lines-v1:sha256:4d267db1762a6a3d38b87f9b5d7f388329ea73b0654204fb0a11e60c0cc9eee1:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmEzYjQ2OWQ5ZTA5NzU3MjI0NjY2NzM0YzllZjdiMjU0ZDg4NTM0ZjVkNWJiNzA5ODk2MDgwNWM1NTNkYzMwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzI4OGQzNmM4MzhjMjJmODU1NmExYTk3Njg1Y2E2ZDBlZWRhYTEyN2NjMTdiNjk5YTBjMGY3ZjVhNjVkZmQxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Q4ZTRjZTUxZTg3MWYyODU2MmUxMjFiYzM5NjM2YjkzZWRhNjI2NTkxNmViYjJkYTYxYmQ1YWMxYjBmODE1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjFiYmZkY2M0NzRmMTIzZDYyZDQyOGU5NmQ2YmU3ODRkMjZiNmRkY2IzNWIxMDUwZWUwMDg0OTIzMmUwNjE0NSJ9"
+          "resource": "repo://packages/authorization-agent/package.json#L40-L55",
+          "version": "repo-lines-v1:sha256:7b69eac1793e9c58e0e3bfcf31d2150f1c735d9b11ae5369b78415ddc0879dc9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ODMzZDU5NDljMDNhNDBjYTk1MjQ5MTYxMGE2NjU5NjQ0YjNhYTQ2NjM2MmY3OTkwMjBkYmYxOTgxNTQ3ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMzVhM2E5OTdiMTBmMWYxZmVjZjllNzhjMzFjY2Y3NjNkYjE1MjA1ZWQ3ZmMyOWQ2Yzk0YTUwZjcxYjJmMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3N2Y3YTA5Mjk4NWZjMjYxMTJkZDNkMDhmMGE1Y2I1NTQ2NjZmOGE1NGNlMzkxYjMzNmFkNWNhNmRhYmI2ODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0M2I4MjlmNGY5ZGE3YzhjMTJmYWEwYzE1MTU4MTBjM2MxMjc5ZDZlNjRiNTg2OWJhZTA0ZjE3MmQ0YTBlZTAifQ"
         }
       ]
     },
@@ -87,7 +87,7 @@
           "version": "repo-lines-v1:sha256:d04d3f19b8302df2a7b90fec22e8811a637988718a65047210a46b2349945f95:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZkOGNiZmIzOWY4NWVmMzljNDJmNDhhMTQyYTNjM2Q0MDdhODQ0NjRjOGQxMDQ1ZTViZWNhMjAwMWU3NDU0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JiYzhiYWJkYWI4ZDc5MThjMWE3YjhjZjI3NDhiNjYxOWY1NzE4MWNiMDUzZThlYmJhMjRlYTM5ODFiMjNjMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2I1Njg3ZWY0Mzc3Y2ZjZDZjZWQzYzY2MGQ1OWY1ZTY2NTM5YTEzMWI1NzdmYjEzMTE3ODBiZjU3MzhhNTQwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTg3OTIxY2M4MGQ2NGNlODRhMDEyOTM3NTYwNWIyMmYxMjAwZjQ2ZTcyZjBlMjEwMmRjZWExMTNmMmZlM2RmMiJ9"
         },
         {
-          "resource": "repo://package.json#L35-L38",
+          "resource": "repo://package.json#L37-L40",
           "version": "repo-lines-v1:sha256:0b8e95dcce50fc39e6d4369fdf2e9f74bb170480c43af6f0f1515637a17cbfbc:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY2MDE1NTQxMjJlZmU4NTVkNTZlMTBjYzliYWYyMDMxY2EzZjRhYjExY2RiYTIyZjFlYmM1ZDM5YTc1NTgyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWVhOTU0NjYxOTYzYzNjZTc5ZWYxYWM1MjYxMTMzZjc0OTBhODMyYzMyY2M2NmJlMjQ0OThlMDdjMDg4OTA5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWYzNzY4NDY3MjIxNDhjM2ZiYjliNjQwNGQ5YTU4OGEzNWNlYmI1ZGI1MzIzZTIwODhkZTExMTJhZWNjYjk3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWNiZTMwZDgzOWM4Y2M1NzZkZDgwYjdhZTQ4MzNkNDY4YWNmMjJjZTZjYTgxODZhMDcwY2IwNDAxMGVkZDEwZCJ9"
         }
       ]
@@ -97,7 +97,7 @@
       "statement": "Linting and formatting use oxlint and oxfmt, and `npm run typecheck` runs `tsc --noEmit` per package over the no-build packages including `lws-auth` under a shared strict nodenext tsconfig.",
       "evidence": [
         {
-          "resource": "repo://package.json#L27-L33",
+          "resource": "repo://package.json#L29-L35",
           "version": "repo-lines-v1:sha256:e1328584527219c95b71adafb610d4c4a1af0b057cfad4af37396b6d0951ef99:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEwNjBkNmU3ODVjZWExNTZiMzk5NzBiMjc0ZTY3Zjc2YzU1Yjc1MDM4YzM3MzgzMzljMWYxODgwMDE4ZDU4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjg4ZWQ1ODg5ZGUyNzkwMGYyNTU3MTMwOGJhZDcyOGFiNGU1MDE3MmY0NTY4NTgyOTQ2MmUxNTMwYjc4Y2Q1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjg1NTZiZDZjMjgzOGFjZjkyZGE3MWNmODQ4NDQ5YjFhNjE3MzMzZmE0NzA4NmM1ZTQ4NWMxZDMyZGUyYzM4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjYyN2NhNGI5ZjkwOWQyZTMyY2YyMGM1ODU0NjhkMGU4ZjNjMWQ4MThmM2JiMGUwYTA2YTk3ZTBiMjhlMWRjZCJ9"
         },
         {
@@ -125,8 +125,8 @@
       "statement": "`@elfpavlik/lws-auth` exports both `createLwsAuthFetch` (storage chain) and `createIdJagFetch` (identity-only `.sai` grants), together with `createSelfIssuedCredential` and the browser session.",
       "evidence": [
         {
-          "resource": "repo://packages/lws-auth/src/fetch.ts#L216-L240",
-          "version": "repo-lines-v1:sha256:dc0c1da9d066b93c2e7fbb47620e0b28ed29d3a3e7a768f5e1f0d7add50f7a3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5ODVlMjc2MjNlNzI0YmM3ZDJmNTFlNDQzMTMxNjlhNmYyMzA0ZjQ5MDhjOGYzMWIyNDIzNTRlMTBkYmUxYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMDExMDFhM2FmMTczNzI3MDlkOGRhOWI5ZDg5NDBlNjZjNWUxMzMxMTNlZTFhMmFhNzk4N2MyN2ZhMjg1MDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZWQzN2I4MzI3YTUwZjcyZTEwNjNhYTY3ZmFkODBhMDQxNTBjYzliYzdlZGYyYmMxYWJlOWMzZmE5NTEwNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzZjVkNjI0MGUyODEyYTJlMmZlYTBhYmZlMmY3ZDZkNDQ3OWM3MDAwNjZjMTViM2IwMjI1MmU4ZjU4YTc1OTkifQ"
+          "resource": "repo://packages/lws-auth/src/fetch.ts#L254-L285",
+          "version": "repo-lines-v1:sha256:bf2b80b6f5865f46c48af8814ba46ee35632ccdbdf129b2f5453e7f7845385a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjZjE4YjIyNjBmN2Q5NTY0NTk4OGQyMWI4YzY1ZjFlYmUxMDM0YTUwMmM1NjU3MWE2MmQ3MDAwMTlhYjE3MTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwMjRmZTUxODViYzBlMDIwMzQyNjkyYTEwNmZmMWMzODllZjg3OTAzMmM5YzNlMDNlNGRjMzcwNWMyZWFjMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0NmVjYmU1MDkwMDAwMjIzNGQyZmJkM2U0ZGVkODk3NzIwODk5ZTJmYjExYzA1NjBlZjE3MmEzMWU2YmRlOTUifQ"
         },
         {
           "resource": "repo://packages/lws-auth/src/index.ts",
@@ -147,6 +147,6 @@
   ],
   "verification": {
     "by": "openwiki/0.7.3",
-    "at": "2026-11-21T19:19:35.660Z"
+    "at": "2026-11-28T14:19:28.935Z"
   }
 }

@@ -1,6 +1,8 @@
 ---
-type: "Reference"
-title: "Auxiliary services"
+type: integrations
+title: Auxiliary services
+description: The supporting services beside the SAI packages — the WebID/CID service, the Community Solid Server instances and Components.js overrides, the durable webhook emitter, the Cloudflare shape-tree worker, and the identity config split.
+tags: [integration, services, css, webid, cid, shapetrees, webhooks]
 openwiki_generated: true
 sources:
   - id: openwiki-source-b8a927b0cc8a1ee64f5a4f78
@@ -41,12 +43,11 @@ sources:
     resource: repo://services/id/server.ts
   - id: openwiki-source-ba7d0112a176643ef8b07b66
     resource: repo://shapetrees/functions/%5Bcollection%5D/%5Bname%5D.js
-generated: { by: "pi", at: "2026-11-19T23:03:01.178Z" }
+generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-19T23:03:01.178Z
+    at: 2026-11-28T14:19:28.935Z
 ---
-
 
 # Auxiliary services
 

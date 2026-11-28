@@ -14,14 +14,16 @@ sources:
     resource: repo://packages/lws-auth/src/fetch.ts
   - id: openwiki-source-20fab4f5c9ab14dbd2f69cdd
     resource: repo://packages/lws-auth/src/session.ts
+  - id: openwiki-source-6dd9e9dc8e0e3ba3136c4d10
+    resource: repo://packages/utils/src/lws-auth.ts
   - id: openwiki-source-e4d066b2ebcf6881274f4339
     resource: repo://packages/utils/src/tracing/tokens.ts
   - id: openwiki-source-7e249979ad0878a1984165d7
     resource: repo://scripts/trace-test.sh
-generated: { by: "pi", at: "2026-11-19T23:03:01.178Z" }
+generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-19T23:03:01.178Z
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # LWS auth client and tracing
@@ -45,12 +47,21 @@ that makes it observable.
 `createLwsAuthFetch` performs the **two-step** chain
 ([`fetch.ts`](../../packages/lws-auth/src/fetch.ts)):
 
-1. `POST <uas>/.well-known/lws/token` with the user's DPoP-bound access token
+1. `POST <uas token endpoint>` with the user's DPoP-bound access token
    (or an incoming ID-JAG at an impersonation hop) and a DPoP proof → one ID-JAG
    per resource authorization server.
-2. `POST <storage>/.well-known/lws/token` with the ID-JAG → a **bearer** access
+2. `POST <storage token endpoint>` with the ID-JAG → a **bearer** access
    token for that storage (no DPoP proof on this leg).
 3. the storage request, retried once on `401`.
+
+Both token endpoints are discovered from the server's
+`/.well-known/lws-configuration` metadata
+(`fetchLwsAuthorizationServerMetadata`). The resolver caches the endpoint per
+UAS and throws when the metadata document is missing or unreadable; there is no
+fallback to a `.well-known/lws/token` path. The impersonation hop discovers the
+next UAS's endpoint the same way when the caller does not pass one
+explicitly ([`fetch.ts`](../../packages/lws-auth/src/fetch.ts),
+[`utils/lws-auth.ts`](../../packages/utils/src/lws-auth.ts)).
 
 The UAS derives the access claim from the user's grants for the requested
 storage, so the ID-JAG cache is keyed by `(issuer, storage, impersonation UAS)`
@@ -80,7 +91,7 @@ requests with an **ID-JAG** instead of the DPoP-bound credential:
   ([`util/url.ts`](../../packages/components/src/util/url.ts));
 - one grant is minted per resolved audience via `requestIdJag` at the
   credential's own UAS, with **no `resource` and no ODRL `access` claim** — it is
-  identity-only;
+  identity-only; the UAS token endpoint is discovered from its LWS metadata;
 - the request carries `Authorization: Bearer <id-jag>`; the DPoP credential is
   only sent in the token exchange;
 - grants are cached per audience until 30 s before `exp`, concurrent mints are

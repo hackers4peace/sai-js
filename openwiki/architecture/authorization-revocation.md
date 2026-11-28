@@ -22,18 +22,16 @@ sources:
     resource: repo://packages/components/src/temporal/activities/grants.ts
   - id: openwiki-source-03c71d0f7eed5c1f113d08e3
     resource: repo://packages/components/src/temporal/workflows/grants.ts
-  - id: openwiki-source-fabda8691f79a477b70b0c57
-    resource: repo://packages/components/src/temporal/workflows/reciprocal.ts
   - id: openwiki-source-ab1ddd2d1ab0804acc7807d2
     resource: repo://packages/components/test/authorization-revocation-workflow.test.ts
   - id: openwiki-source-40eb9f7315a1082fe32671da
     resource: repo://packages/data-model/src/activities.ts
   - id: openwiki-source-1de1cb7b4e5904caddca9b5c
     resource: repo://ui/authorization/src/store/app.ts
-generated: { by: "pi", at: "2026-11-19T00:32:33.147Z" }
+generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-21T19:19:35.660Z
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # Authorization revocation and grant projections
@@ -213,16 +211,18 @@ fail-closed window that Temporal retries.
 valid, and which grants become invalid when some grants are removed
 ([`grant-chain.ts`](../../packages/authorization-agent/src/grant-chain.ts)).
 
-A grant is valid if it is a **source** grant (`grantedBy == dataOwner`, not an
-inheriting child) or if it has an upstream grant satisfying a match-based
+A grant is valid if it is a root grant (`grantedBy == dataOwner`, no
+`inheritsFromGrant`) or if it has an upstream grant satisfying a match-based
 coverage predicate: same data owner, upstream `grantee == downstream grantedBy`,
-same shape tree, registration and storage, scope coverage
+same shape tree, registration and storage (the registration check is skipped
+when either side is `AllFromAgent`), scope coverage
 (`All ⊃ AllFromAgent/AllFromRole ⊃ AllFromRegistry ⊃ SelectedFromRegistry`,
 with `Inherited` covered by a same-registration `AllFromRegistry` or broader),
-access-mode coverage, non-expanding creator modes, and instance coverage for
-`SelectedFromRegistry`. A grant with `inheritsFromGrant` is a same-request
-child: it needs a valid structural parent, and a delegated child additionally
-needs its own valid upstream for its own shape tree.
+access-mode coverage, and instance coverage for `SelectedFromRegistry`. A grant
+with `inheritsFromGrant` is a same-request child: it needs a valid structural
+parent (same owner, assigner, grantee and storage, `Inherited` scope), and a
+delegated child additionally needs its own valid upstream for its own shape
+tree.
 
 Validity is computed as a **monotonic fixed point** (false → true) seeded with
 the source grants, so a chain that never reaches a source grant stays invalid
@@ -281,7 +281,7 @@ deployment concern)
   delegated grants, and only then completes the drained activities.
 
 The sweep is deliberately writeless when nothing changed: `checkEquivalence`
-reuses every unchanged tree and `replaceDataGrants` returns without a PATCH when
+reuses every unchanged tree and `replaceAccessGrants` returns without a PATCH when
 the link set is identical
 ([`agent-registration.ts`](../../packages/authorization-agent/src/agent-registration.ts)),
 so a no-op sweep emits no reciprocal webhook. Failures are retried, never

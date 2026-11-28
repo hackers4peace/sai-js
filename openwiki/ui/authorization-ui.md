@@ -26,10 +26,10 @@ sources:
     resource: repo://ui/authorization/src/views/SocialAgentList.vue
   - id: openwiki-source-1f2b0c598f24062f7708088d
     resource: repo://ui/authorization/vite.config.ts
-generated: { by: "pi", at: "2026-11-21T19:19:35.660Z" }
+generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-21T19:19:35.660Z
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # Authorization UI
@@ -66,9 +66,16 @@ resolver), and `/login`. A global guard calls `getWebId()` and redirects to
 `@janeirodigital/sai-api-messages` and serves it over
 `RpcClient.layerProtocolHttp({ url: ${backendBaseUrl}/.sai/api })` with
 `RpcSerialization.layerNdjson`; the `FetchHttpClient` layer sets
-`credentials: 'include'` for cookie auth. `UiTracingLive` (a `WebSdk` layer
-exporting browser spans to OTLP) makes the per-request HTTP client span real, so
-@effect/platform's tracer propagation emits the `traceparent` the server reads.
+`credentials: 'include'` for cookie auth. The URL is read when the layer is
+built (the first RPC), not at import: the router imports this module before
+`main.ts` has loaded `config.json`, and reading it eagerly threw "Runtime config
+not loaded" and left a blank page. An `AuthFetch` layer also applies
+`HttpClient.filterStatusOk`, because an unauthenticated request answers with a
+non-NDJSON 4xx body that the NDJSON transport cannot read; without it the call
+would never settle and the router guard could not send the browser to `/login`.
+`UiTracingLive` (a `WebSdk` layer exporting browser spans to OTLP) makes the
+per-request HTTP client span real, so @effect/platform's tracer propagation
+emits the `traceparent` the server reads.
 Every exported function
 (`getWebId`, `authorizeApp`, `listAuthorizations`, `revokeAuthorizations`,
 `shareResource`, …) builds a typed `@effect/rpc`
@@ -119,8 +126,13 @@ sends grant IRIs:
   disabled while nothing is selected.
 - Revoke opens a confirmation dialog. On confirm, `appStore.revokeAuthorizations`
   calls the `RevokeAuthorizations` RPC, claims the returned `activityId` as an
-  `AuthorizationRevoked` activity (the uniform claim anchor), and eagerly
-  refreshes the list and the peer/app lists while the workflow runs.
+  `AuthorizationRevoked` activity (the uniform claim anchor), and refreshes the
+  peer/app lists. It deliberately does **not** re-read the authorization list
+  eagerly: the workflow deletes the rows asynchronously, so an eager read would
+  still show them and could race a per-row read against the deletion. The
+  `AuthorizationRevoked` done-row re-reads the list instead; when the RPC
+  returns no `activityId` (all selected rows were already gone) the store
+  re-reads the list directly because no workflow will run.
 - A typed `AuthorizationRevocationFailure` is shown as its machine-readable code
   (`revocation-failed-code`) instead of a generic defect.
 - The `AuthorizationRevoked` done-row in `events.ts` refreshes both the
@@ -150,6 +162,15 @@ localization, checked by `unplugin-fluent-vue`. The PWA is configured in
 `vite.config.ts` via `VitePWA` (`injectManifest`, `autoUpdate`, `share_target`
 on `/invitation`), and `src/sw.js` handles web push and broadcasts to clients.
 
-> The UI has no unit/component tests of its own; behaviour is exercised through
-> the Dagger service-level suite, which POSTs the same RPC envelope to
-> `https://auth/.sai/api` and opens `/.sai/events`.
+## Browser e2e
+
+`ui/authorization/e2e` drives the console in Chromium against the dev stack.
+`playwright.config.ts` runs one worker serially at `https://ui.auth.docker`,
+with 20 s expect timeouts for cold pods and traces, screenshots and video on for
+every test. The specs cover login during an auth redirect, invitation
+acceptance, the need-based access request flow, the authorization list, and the
+vuejectron share flow; `e2e/support.ts` and `e2e/fixtures.ts` hold the browser
+and seeding helpers. The suite runs under Dagger through `dagger call
+playwright` (red runs fail) or `dagger call playwright-report` (always exports
+the HTML report and traces). See
+[Integration test suite](../testing/integration-tests.md#browser-e2e).

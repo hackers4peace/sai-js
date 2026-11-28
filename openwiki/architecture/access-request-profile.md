@@ -5,7 +5,7 @@ description: The owner-scoped /.sai/access-requests endpoint — the SAI need-ba
 tags: [access-request, odrl, lws, sai-profile, need-based, http-endpoint]
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-21T19:19:35.660Z
+    at: 2026-11-28T14:19:28.935Z
 sources:
   - id: openwiki-source-f43abf593fa5899437adf71e
     resource: repo://packages/components/config/http/handler/default.json
@@ -21,7 +21,7 @@ sources:
     resource: repo://packages/components/src/SaiAccessServiceDescriber.ts
   - id: openwiki-source-0851426d2ff44a476b10b81c
     resource: repo://packages/components/src/temporal/activities/access-request.ts
-generated: { by: "pi", at: "2026-11-21T19:19:35.660Z" }
+generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 ---
 
 # Access request wire profile and need resolution
@@ -85,9 +85,9 @@ The handler dispatches on the document's `type` and falls through to `400`
    This is the native SAI wire: one ODRL `Request` policy per access need,
    carrying `accessNeedGroup`, `registeredShapeTree`, `inheritsFromNeed`, and
    `AccessRequired`/`AccessOptional`.
-2. **Plain LWS ODRL** — `type` contains `AccessRequest`, has an `access` array,
-   and is *not* marked need-based, `*DelegationRequest`, or
-   `*AccessRevocationRequest`
+2. **Plain LWS ODRL** — `type` contains `lws:AccessRequest` (or the compact
+   `AccessRequest`), has an `access` array, and is *not* marked need-based,
+   `*DelegationRequest`, or `*AccessRevocationRequest`
    ([`plain-lws-access-request.ts`](../../packages/components/src/plain-lws-access-request.ts)).
    This is the LWS profile shape from
    [w3c/lws-protocol#303](https://github.com/w3c/lws-protocol/issues/303): plain
@@ -103,8 +103,7 @@ The envelope in both shapes is an ODRL `AccessRequest` with an `access[]` array 
 policies. Each policy has an id/uid, a type tuple, and one or more
 `permission[]` entries; each permission carries `assigner`, `assignee`,
 `action[]`, and a single `target`. The target carries a `type` tuple and a
-`source` array of IRIs, plus optional `partOf` (the containing registration) and
-`owner`.
+`source` array of IRIs, plus `owner` and the scope fields the shape allows.
 
 ## Authorization preconditions
 
@@ -126,16 +125,18 @@ policies, and the plain LWS path keeps them rather than loosening them
 Missing credentials are reported as an authentication failure (`401`), not as a
 `403`. The "client is the requester's UAS" check is what keeps a third-party
 client from posting requests in a user's name; the registration check is what
-keeps an uninvited agent from opening requests at all.
+keeps an uninvited agent from opening requests at all. The plain LWS path runs
+the registration check in the handler before conversion; the need-based path
+runs it again in `acceptNeedBasedAccessRequest`.
 
 ## Actions
 
 `action` is normalized before anything else looks at it
-([`need-based-access-request.ts`](../../packages/components/src/need-based-access-request.ts)):
-compact terms (`read`, `modify`, `create`, `delete`), prefixed terms
-(`odrl:read`, `odrl:modify`, `odrl:create`, `lws:create`, `odrl:delete`), and the
-full ODRL `create` IRI all map to the SAI access-mode IRIs. Results are deduped;
-an empty action list or an unknown action is a `400`.
+([`need-based-access-request.ts`](../../packages/components/src/need-based-access-request.ts)).
+The alias table maps the compact terms (`read`, `modify`, `create`, `delete`),
+the `odrl:`/`lws:` prefixed terms, and the full ODRL `create` IRI onto
+`ACCESS_ACTIONS` in `packages/utils`. Results are deduped; an empty action list
+or an action outside the known set is a `400`.
 
 ## Targets and need scope
 
@@ -145,9 +146,13 @@ same three-way mapping in both document shapes:
 
 | Target | Need scope | Request fields |
 | --- | --- | --- |
-| `odrl:Asset` + `source` instances (optional `partOf`) | instance | `hasDataInstance[]`, plus `hasDataRegistration` when known |
+| `odrl:Asset` + `source` instances (optional `hasDataRegistration`) | instance | `hasDataInstance[]`, plus `hasDataRegistration` when known |
 | `odrl:AssetCollection` + `interop:DataRegistration` | registration | `hasDataRegistration`, no instances |
 | `odrl:AssetCollection` + `shapetrees:ShapeTree` | shape tree | `registeredShapeTree` only |
+
+A need-based policy must put the shape tree on its target. A policy-level
+`registeredShapeTree` is rejected with `400` because only the target carries the
+scope the need is derived from.
 
 ### Parsing the need-based shape
 
@@ -156,14 +161,17 @@ same three-way mapping in both document shapes:
 
 - all permissions of a policy must name the requester as `assigner` and
   `assignee`;
+- every target must carry an `owner`, and it must equal the endpoint owner; the
+  owner is never filled in from the endpoint;
 - a policy may not mix `Asset` and `AssetCollection` targets;
-- instance needs require `registeredShapeTree` and exactly one registration
-  across their `partOf` values, and at least one source instance;
+- instance needs require `registeredShapeTree` on the target, at least one
+  source instance, and at most one `hasDataRegistration`; a legacy `partOf` on
+  an instance target is a `400`;
 - collection needs may not mix registration and shape-tree targets, nor span
   multiple registrations or shape trees;
 - a declared `registeredShapeTree` must match the shape tree named by the target;
-- a target whose `owner` is present must match the owner endpoint, and a missing
-  owner is filled from the endpoint.
+- the request may name at most one `accessNeedGroup`; zero yields a fresh group
+  id, more than one is a `400`.
 
 Need ids come from the policy `uid`/`id` when present and a fresh `urn:uuid:`
 otherwise; `inheritsFromNeed` is preserved so `needBasedAccessRequestFromOdrl`
@@ -178,10 +186,10 @@ its own registry view with `plainLwsTargetResolver`
 ([`plain-lws-target-resolver.ts`](../../packages/components/src/plain-lws-target-resolver.ts)):
 
 - `Asset` — each `source` instance is loaded with `loadDataInstance`, using the
-  single permitted `partOf` value as a hint; the instance's `DataRegistration`
+  single permitted `partOf` value as a hint. The instance's `DataRegistration`
   supplies the registration IRI and its shape tree. More than one `partOf`, an
-  instance without a registration, an unresolvable instance, or an instance that
-  is not contained in the named registration is a `400`. Instances that share a
+  instance without a registration, an unresolvable instance, or an instance
+  that the registration does not contain is a `400`. Instances that share a
   registration are grouped into one resolution.
 - `AssetCollection` + `DataRegistration` — the registration is loaded and its
   `registeredShapeTree` is required; a non-registration or a registration
@@ -229,7 +237,8 @@ without it), but when present it must equal the requester.
 The plain LWS path calls the same function after conversion and passes
 `{ location: true }`, so only that path returns a `Location` header with the
 minted request IRI. The native need-based path returns an empty `202` without
-`Location`, so the requester does not learn the minted id from the response. Both behaviors are pinned by the integration tests
+`Location`, so the requester does not learn the minted id from the response.
+Both behaviors are pinned by the integration tests
 ([`access-request.test.ts`](../../test/access-request.test.ts),
 [`specific-instance-access-request.test.ts`](../../test/specific-instance-access-request.test.ts)).
 
@@ -255,12 +264,16 @@ the owner's `AccessRequestRegistry`
 
 The request profile is only the inbound half. The requester-side workflow
 (`forwardNeedBasedAccessRequest`) renders the same frozen wire from the stored
-embedded request: instance needs become one `Asset` permission per instance with
-`scopeOfGrant: SelectedFromRegistry` (the registration is an advisory `partOf`),
-registration-scoped needs become an `AssetCollection` + `DataRegistration`
-target with `AllFromRegistry`, and shape-tree needs become an
-`AssetCollection` + `ShapeTree` target
-([`activities/access-request.ts`](../../packages/components/src/temporal/activities/access-request.ts)).
+embedded request
+([`activities/access-request.ts`](../../packages/components/src/temporal/activities/access-request.ts)):
+
+- instance needs become one `Asset` permission per instance with
+  `scopeOfGrant: SelectedFromRegistry`; the target carries `registeredShapeTree`
+  and the advisory `hasDataRegistration`;
+- registration-scoped needs become an `AssetCollection` + `DataRegistration`
+  target with `AllFromRegistry`;
+- shape-tree needs become an `AssetCollection` + `st:ShapeTree` target and carry
+  no grant scope.
 
 On approval, an instance-scoped need becomes a `SelectedFromRegistry`
 `DataAuthorization` carrying `hasDataInstance`, and the generated grant carries
@@ -279,8 +292,8 @@ so a partial grant leaves the request open.
   unresolvable targets.
 - [`packages/components/test/need-based-access-request.test.ts`](../../packages/components/test/need-based-access-request.test.ts)
   — multi-permission instance needs, registration and shape-tree needs,
-  inherited nesting, action normalization, mixed-target rejection, and
-  constraint rejection.
+  inherited nesting, action normalization, mixed-target rejection, the legacy
+  `partOf` rejection, and constraint rejection.
 - [`test/access-request.test.ts`](../../test/access-request.test.ts) — the send
   leg (RPC → forwarded ODRL POST → `202`), the owner endpoint (`202` without
   `Location`, stored request), the read facade and its `401`/`403`, and the

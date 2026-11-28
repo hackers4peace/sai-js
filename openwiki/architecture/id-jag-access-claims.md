@@ -34,10 +34,10 @@ sources:
     resource: repo://packages/lws-auth/src/fetch.ts
   - id: openwiki-source-260c4466022f2f059867cfd5
     resource: repo://packages/utils/src/odrl-id-jag-context.ts
-generated: { by: "pi", at: "2026-11-19T23:03:01.178Z" }
+generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-19T23:03:01.178Z
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # ID-JAG access claims and impersonation
@@ -51,21 +51,22 @@ evaluation, and the admin-impersonation path.
 
 ## 1. ODRL shape
 
-The canonical permission is an ODRL policy whose `assigner` is the delegator,
-`assignee` the delegatee, and whose target carries the data owner
+The grant document is an ODRL `Agreement`; its permissions carry `assigner`
+(the delegator), `assignee` (the delegatee), `action[]`, and a target with
+`owner` (the data owner), `storage`, `source`, and the scope fields
 ([`data-model/src/grant.ts`](../../packages/data-model/src/grant.ts)):
 
 ```json
 {
   "assigner": "https://id/yoyo",
   "assignee": "https://app.example/id",
-  "action": ["http://www.w3.org/ns/odrl/2/read"],
+  "action": ["read"],
   "target": {
     "owner": "https://id/acme",
     "storage": "https://data/acme.example/",
     "source": ["…/registration/…"],
-    "partOf": ["…/registration/…"],
-    "type": ["odrl:AssetCollection", "interop:DataRegistration"]
+    "type": ["AssetCollection", "DataRegistration"],
+    "registeredShapeTree": "…/shapetrees/…"
   }
 }
 ```
@@ -73,18 +74,25 @@ The canonical permission is an ODRL policy whose `assigner` is the delegator,
 - `assigner` is always the **delegator**; `assignee` the **delegatee**;
   `target.owner` is the **data owner** (mapped to `interop:dataOwner`, exposed
   as `owner` in JSON-LD).
+- A grant document carries `assigner`; an ID-JAG claim does not.
+  `setAccessClaimAssignee` strips the policy and permission assigners when the
+  first exchange mints a claim, and `rewriteAccessClaim` strips them again on
+  every hop. Verification accepts a legacy `assigner` but never requires one.
 - `interop:requester` no longer exists. A source grant has
   `assigner === target.owner`; a delegated grant has `assigner` = delegator and
   `target.owner` = data owner.
+- A shape-tree target names the shape tree as its `source`; a registration
+  target names the registration there; a selected-instance target carries the
+  instance in `source` plus `hasDataRegistration` and `registeredShapeTree`.
 - Chain rules: root `assigner === target.owner`; delegated
   `upstream.assignee === downstream.assigner`; the same target owner, storage,
   shape tree, registration, scope, actions, and instances.
 - Claim validation is **coverage**, not equality: a delegation step may narrow
   scope, actions, or selected instances ([`grant-policy.ts`](../../packages/components/src/grant-policy.ts)).
 
-`GrantData` exposes the wire policy as `access` plus derived convenience fields
-(`storage`, `grantedBy`, `dataOwner`, `registeredShapeTree`,
-`hasDataRegistration`, `hasDataInstance`) that are never serialized.
+`GrantData` is the wire shape: `access` holds the policy, permission and target
+tree, and target facts are read through the `grant*` helpers rather than stored
+as fields (see [Grant wire model](../data-model/grant-wire-model.md)).
 
 ## 2. ID-JAG context and claims
 
@@ -207,6 +215,15 @@ At the storage exchange, `IdJagTokenHandler` decides what the ID-JAG permits and
 Registry storage exchanges are claimless by config. The old
 `AdminPermissionReader` fast path was removed with C6; storage-owner access is
 the exchange-minted `scope: owner`.
+
+When the UAS **derives** a claim instead of receiving one, the choice of edge
+depends on the audience. A storage-audience request prefers registration-level
+edges (`AllFromRegistry`, `AllFromAgent`, `Inherited`) over asset-only
+`SelectedFromRegistry` edges, because the resulting token serves every read in
+the storage and an asset-only edge would deny a registration read. Asset-only
+edges win only when they are all the user has. An authorization-server audience
+is a delegation hop, so it keeps the narrowest edge the receiving UAS can back
+([`DelegatedAccessClaimValidator.ts`](../../packages/components/src/DelegatedAccessClaimValidator.ts)).
 
 ## 6. Read-only admin impersonation
 

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:978d16df1acc8ee7b8721ff6034f150eec1eed1ac1f5e7d66f5c46769521eb17",
+  "claims": [
+    {
+      "id": "claim_a37d9f84a1bf479dafbd6027acc2804e",
+      "statement": "GrantData is the wire shape: id?, type[], access (the ODRL policy tree), optional scopeOfGrant, inheritsFromGrant and hasInheritingGrant, with no derived target facts and no normalizeTarget/normalizePermission/normalizePolicy pass; embedded policies and permissions are normalized only for their set defaults and required profile, assigner and assignee.",
+      "evidence": [
+        {
+          "resource": "repo://packages/data-model/src/grant.ts#L161-L192",
+          "version": "repo-lines-v1:sha256:2eb9362c63c9d345f9708f2401e8a152d0d8bc19fe3ee877ac47a8470f1d2040:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NTg3YThiZjJjM2Y0ODI0NmY2YzQzZGYxMDE1OTQ1NDcwM2IxZGVjZTUzMTE0MzM3NGI5OGQyODg1Yjc0ODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwOTM1OTU3OWRlNDdlN2QwNmNiMTkzMDk5NjI3NWI1MTdhZjRjOGZmZWI5NjI3YjQ3MjUwYzA5MDNkODBjMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NGJiN2FmYTBkOWVmYTk2Y2RkNTJjYjkwNTVmMDI5Yjc4NTlhMjY5YTYzODlhZjY1M2YzMWUyMjQ5ZTZjZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5ZGFmYTQ5NGMwMDE2MDQzMDg0MDUyOWUwYjkzY2VkZjU5MWRmNTk4ZTdiMzEwMWUwMjEyZDE3MmE4NzYyY2MifQ"
+        },
+        {
+          "resource": "repo://packages/data-model/src/grant.ts#L20-L95",
+          "version": "repo-lines-v1:sha256:a0419650e59f9094ca222180ad3140113d65fcd71d9762e5c1b9fb8be0f3240f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhYTg1MGM3ODA1ZmZlMTAwZWUxYWE4MThlNTk3ODBjZDkzZGQ2ZmY4NjljMzkyNzU3YTZhN2YyMzVkOTgyNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwYTZjZTRhNTU4OGQ0NWFkMTQyMzE1Mjc4ZjdlZGMzNTJlNGU4YzNkZGQ3YWZjNjM4NDc1ZmRlODRiZDIzYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3YTk4N2Q0NGZmNGY5ZGI3NWM5ZTQyZjA2ZDk1YWFiYWZmNmI3YTY0MzA3MTg0MmZmNzA3NGJjNzIxNDViYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3YzMwYTFmZTM3OGI1ZTA4NTkyMjI2MjQ4MDVjNjJhYWFmNWRhNTU1MjA1NWQzNmI0NjE0MTJhZTNiY2VlZTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f2e0e27047746368162f1cd45236a7e",
+      "statement": "Target facts are derived by helpers over the permission tree: grantStorage, grantDataOwner, grantAssigner and grantGrantee read the first permission, grantShapeTree reads a ShapeTree target's source or a registeredShapeTree, grantRegistration reads a DataRegistration target's source or a hasDataRegistration, grantDataInstances reads Asset non-registration sources, and the shape-tree/registration helpers return an empty string when the grant is not scoped that way.",
+      "evidence": [
+        {
+          "resource": "repo://packages/data-model/src/grant.ts#L194-L326",
+          "version": "repo-lines-v1:sha256:31ea8ef5383f1ec73c50b0afbeac0b25339f564accbc2cba96db610a630ed7e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI1MzUxZDE1YzM1MWQwNTg0MDMyYjliZGU3YjllMGZiM2VkYzBiOThkN2EwY2UyMmZiODllNTdmNDM2NDk4ZjUwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4NWM2ZjBiZmUzMTkwZmNhYTAwNmMwMTdjNDUxZTNjZGU5Yjk1YmI4ZjQ5M2YxNjA4ZmNhZWVjZWZmN2RiN2E3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlOTUyZGM3YTM5YjNhM2ExODc0NTJjYmYwMmQ4ZTBjZjM5YmYxZmRhNzFhNmU1OTk5NjRkOWE1NTRiZmY1MmRiIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_a48b3e568aa94da38b574e09d481ff60",
+      "statement": "grantAccess builds an ODRL Agreement with profile AccessProfile: SelectedFromRegistry becomes one Asset permission per instance with the instance in source plus registeredShapeTree and hasDataRegistration, AllFromRegistry and Inherited become AssetCollection plus DataRegistration with the registration in source, and AllFromAgent becomes a SocialAgent target naming the agent.",
+      "evidence": [
+        {
+          "resource": "repo://packages/data-model/src/grant.ts#L328-L426",
+          "version": "repo-lines-v1:sha256:cb1e6c815dd36009e56ca10d5421fb1ad8893dd1442daa178a5ba1f0aaef7b9b:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ODgxMGEwMDA4ZGVlMmE4ZDZmN2FlNTM3ODkxZjA0MjNjMWJlNjQ2OTU1ODdlMWQ5ZWRkOWM0MmE5MGE4MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5YWQ1ZTk2MGIxYjM4YTk5MjIwYTkzYjZkYThkODljMjc2ZTc2OTA4MzRjZGUwOTA1Mzg3MDgzNjJiYjJjZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4YmQ0NzFhZDM3NzliMjc1N2NjNTI0YWFmOWU0MGIxOWMyODA3NzUwOGFiN2JiMjg3NjhkY2FiNDE3N2Y5NGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1MTVlMzEwODU5YjZjNWMxZTI3ZDY1YzUzZDU4NDhhZTQyMjc0NTU2Y2E3MTQzMjgwZDA5ODk3M2U5Zjg1NWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7bdb0a732a2041b4b8ecc30cd9f8f37f",
+      "statement": "The grant reader frames with the access, scopeOfGrant, inheritsFromGrant and hasInheritingGrant terms (access embedded), falls back to the first policy's scope, and throws when the grant has no storage, no grantedBy or no data owner; scopeOfGrant stays optional because an AdminGrant carries scopeOfAdminGrant instead.",
+      "evidence": [
+        {
+          "resource": "repo://packages/data-model/src/grant.ts#L229-L255",
+          "version": "repo-lines-v1:sha256:f0a0462b06deaabc197683248c212e4fc064450b421b07c5fa9dc6762e4ad73c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhYjRhMTVlYTE1MGZhYTJhYWY5ODJmYTI5MmI5OTQ2ODRiNDNkNzQwYjhmZTMxZWNiZDhlNjQ0Yzk2NDc1MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzYjFmODc1YmU5ZWExYTEyMDllZjViMDFiNjdkMjczNTU2ZGZmN2E3Y2RhOTcwMGM3MTAxZGZhYWVhMDlhOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2YzBhMDIxNmFiMjQwZTIxN2FhYTgwYmE3ZjM1MmZjZWJkMzk3YWE4OTk1YjVhMjIyMmJiODRhZTBkYTI5NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwZjQyYjlmNDA5OGM3YjRlZTkzNDBlMmYwN2M3NTI2NzE2NzYwZDBmYTM5YjVjMWZmZjg3MDcwODQyMmI1OGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd5f741d2a484df8b729c0a7603c7b4c",
+      "statement": "toJsonLd writes the POJO back with a per-level pick of wire terms plus two normalizations a builder may not have applied: the AccessGrant envelope class and uid defaulting to id at policy, permission and target level; the body is then expanded so no client @context reaches the wire.",
+      "evidence": [
+        {
+          "resource": "repo://packages/data-model/src/grant.ts#L428-L475",
+          "version": "repo-lines-v1:sha256:499acf39e586a3a18b004577461b131aa1d94178d926fad961c9816ae33b83fe:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMmY4MTJhOTVmNDNiZmZhOGI0NDdmMzAwM2Q1NDM1YWJjYTVkZmI4NTA4YjRkZGQ1ZDcwY2YwYmE4YjcxNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjYjY5ODc4NGIxYzQyYmZiMzU3YWUyY2E2YTkxMzg4OTY1MjE0YmI1ZTkyMWY5ZmVhMDdhNWUyMjA4YWE0NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ae715f879ff41faae0193eb19a14f85",
+      "statement": "Chain validity and grant equivalence consume the wire tree through the helpers: grantCovers and parentCoversChild compare derived facts, grantChainValidity and invalidGrantsAfterRemoval run over them, and equivalence compares helper values plus an access-shape tuple multiset rather than raw POJO keys.",
+      "evidence": [
+        {
+          "resource": "repo://packages/authorization-agent/src/grant-chain.ts#L171-L369",
+          "version": "repo-lines-v1:sha256:627d14e9fdfc4f324b57bae61e2ab164d8d0a240b6eb5d5b19b7d647927c918b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTk5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0ZDRjZjdmODBhNjE5MDZmZDFhZGU5ZTIwZTZiYjBkODlmM2MwN2UxNThkNTAwMzkyNTBkYmUwODM0Nzc0ZTM2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5ZDViZTE1OWFlM2Q2NDQ5ZjRhMTZkNWQzMTFiMjk3MzBjOGE5ZGMwN2U0YThjNDA2MDVkYWI5YWU2NGI2Y2VkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlNmY2YWViOTc1MzhkOTExNzI1MWM3ZTg2NDNjY2UzMWFjMWVlYmYyNjc4YjkxNWU3ZWRjOWM4OTgxY2NmNGViIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwNmJkYTgzY2RlZTA3M2EwZmZlYjRhZjhlYWRjOGI2ZTMyNDYwZDA4ZmJmYzhiOGM2MTI0NmU0MjllODk1MjQyIn0"
+        },
+        {
+          "resource": "repo://packages/components/src/temporal/activities/check-equivalence.ts#L16-L111",
+          "version": "repo-lines-v1:sha256:e9140789995c8875dd2c521f82d46f6eb8dc7f2f9e312db8e566732d8826d50c:eyJzZWxlY3RlZExpbmVDb3VudCI6OTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiNzg4YTc2ODRlZTI5MzBkOWQ3NTFjZjI0NmQ3NTA0YTA0MzMxNWIyNWE4MDlhZjA1YTRjZWEzZDk0YmI4ZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczOWE4NTBlYzQxZTYxYzRjMmJiMjRjMTgzOGFkYzZmNGYyODZiMjIyMzdmMDgyZTliMThhOTRjMmFjNTMyOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmMGQ0NTY2ZWFmY2M1YmEyYmU0OTIwNDVmM2E3NThkMDlmYzJhM2IyMTQ4NDg5OTA2MjUxYTg1YTMzZTQ1YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlYWE2ZDk3ZDhmNzRhZmY5YTdlYzBjOWFlZjZiNTBlMjdmOWU1YzczZDcyMzE0OWYxYjExNGZmMTE0YzA4YzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb1ed660a89642649c90f399d55a499e",
+      "statement": "The framing tests cover AllFromRegistry, SelectedFromRegistry and Inherited grants from the shared fixture, assert that a multi-typed grant keeps type and access as arrays, and assert that a framed node's keys are exactly id, type and the model's term list.",
+      "evidence": [
+        {
+          "resource": "repo://packages/data-model/test/framing/grant.test.ts#L1-L82",
+          "version": "repo-lines-v1:sha256:fe959e084d3805274ce25edb0d22a56f07c983fe631d96e4458ee545da810857:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YWY4ZTYwNjg1MmU1NGZkYmIzYjA0MDU4ODFhYjJhODAyMDJlNTBkZDEyMTYzMTFkMzE1MDljNjYzNzE1YjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/data-model/test/framing/schema.test.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:8d6122fcace4414fd92635c2e5bc04d54991e165950069396fd3fa9b0e79555c:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzOTRkMGUxN2ZjYzA0ZjdjMDk0ODYxNTk2NTE1ZjZmYWRlNWZiYmE2NTFmOWE4NWNlZDEyZDY1YWY0YTA0YjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODBiNzY1MThkYWU5NzlmYWViZDAyMzY3YTI5MjkyYTUwZDk3NjA5MjI1MWEzOGE2Y2UzMDg4MGJhNDI4MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.3",
+    "at": "2026-11-28T14:19:28.935Z"
+  }
+}

@@ -18,10 +18,10 @@ sources:
     resource: repo://packages/components/src/services/Context.ts
   - id: openwiki-source-20e9ce588a1e0e4469c2c993
     resource: repo://packages/components/src/services/RoleRegistry.ts
-generated: { by: "pi", at: "2026-11-21T19:19:35.660Z" }
+generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
 verified:
   - by: openwiki/0.7.3
-    at: 2026-11-21T19:19:35.660Z
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # RPC contract and service layer
@@ -87,10 +87,11 @@ the `RequestAccessUsingAccessNeeds` payload keeps `hasAccessNeedGroup` as
 ## The entrypoint (`ApiHandler`)
 
 `ApiHandler` is a CSS `OperationHttpHandler` bound to `POST /.sai/api`. It
-reads the `css-account` cookie, resolves the account via `cookieStore`, finds
-the linked webId via `webIdStore`, and obtains the user's `AuthorizationAgent`
-session from `sessionManager`. It then parses the RPC envelope, rewrites the
-envelope `traceId/spanId` from the active OpenTelemetry span, builds a
+reads the account cookie from the request metadata (CSS's `accountCookieName`
+value), resolves the account via `cookieStore`, finds the linked webId via
+`webIdStore`, and obtains the user's `AuthorizationAgent` session from
+`sessionManager`. It then parses the RPC envelope, rewrites the envelope
+`traceId/spanId` from the active OpenTelemetry span, builds a
 `SaiServiceLive = Layer.succeed(SaiService, ...)` where each method resolves
 the request context and delegates to a service function, and finally serves the
 RPC over the NDJSON protocol with
@@ -169,8 +170,8 @@ and `archiveAccessRequest` (writes a terminal `AccessRequestArchived`; an
 unknown or already-resolved snapshot is a no-op returning `archived: false`).
 - `ShareResource` — `shareResource`, `requestAccessUsing*`, access matching.
 - `Admin` — `addAdmin`/`removeAdmin` with a last-admin guard.
-- `peerProxy`/`peerFetch`/`ReciprocalMirror` — org-context peer reads and the
-  server-side reciprocal mirror.
+- `peerData`/`ReciprocalMirror` — org-context peer reads and the server-side
+  reciprocal mirror.
 - `adminGate` — `requireOrgAdmin` guard shared by the admin-only endpoints.
 
 Writes are **activity-first**: the service validates and appends one activity

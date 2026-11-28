@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:af76958e4674aad356a9830ad804ed430864fe382ce0266ceae4b221c679873d",
+  "claims": [
+    {
+      "id": "claim_f537e316c3c0415e8de18109d0d7ec8d",
+      "statement": "dataModelContext is the single dictionary for every data-model read and write except grants, ACRs and data instances: it aliases id to @id, defines type as @set, and declares interop, reverse, containment, shape-tree, SKOS language-map, Solid/OIDC, NFO, ActivityStreams and activity-class terms as a superset of per-model needs, with no @protected.",
+      "evidence": [
+        {
+          "resource": "repo://packages/data-model/src/context.ts#L40-L178",
+          "version": "repo-lines-v1:sha256:aba1ec93c9ff6c82633e06a9d35acd8ec69369db57ff4f699c01ee15e6e61e64:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyYmU2YzRiZjY3ZTY2MTc3MTFhZDJmODU5NTM5NzYwOWI0MThkZTlkMzJiMDkyMGYwMzBiYTEwOTZlYjA5NTY0IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3ZGU1YTI1NjNlZjM1MjQwMTgwNzM3MWE5ZjVkNThjYTM1ZjNmYmVlZjY5ZWI3NDA3NWRjYzg4MTdhMTMxNmY0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyOWFkNjdkYjZkNmQzZjhkYjU1MWFhNjk2M2E2ZWRlZGZlMjAyNTU1MmE4OTRjZDkzNWY0Mzg5NTExOGY4YTA0In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_877bbf25490442749962c3192a5b31e9",
+      "statement": "accessContext is odrlAccessContext, composed by spreading lwsV1Context, odrlContext, saiContext and accessClaimTerms in that order; type, access, permission and action are set containers, while action, profile and scopeOfGrant are @vocab and assigner, assignee, uid, source, owner, storage, registeredShapeTree and hasDataRegistration are @id.",
+      "evidence": [
+        {
+          "resource": "repo://packages/data-model/src/context.ts#L178-L190",
+          "version": "repo-lines-v1:sha256:4117cd4fae31b3b82e04eb6960f69964d49a4dc3404c7a08cbd37eae9b73617d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZTZjNGJmNjdlNjYxNzcxMWFkMmY4NTk1Mzk3NjA5YjQxOGRlOWQzMmIwOTIwZjAzMGJhMTA5NmViMDk1NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjMzM5YzFkZTgxNjQ3NzNkOWJhNWE5OGMxNmU2ZmI5MWIyZTdkMzcxOGJmYWQ1NTI3Y2NmZjQwMGQ3YTcwZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyMjgxMmU2NjQ2NjM1ZTgwMDA4YmMzYjE1YTM3NDI3ZjJlZjlkNjIxZDljMDVlMDBjY2YwMTJkMzljOGJjYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwOGY1YThkOGM1NjVlNGNiNzhkMGUwM2VhZWU5Y2I2ZWI1MTQ0NzZmYzIyZjQ4MDJmYjVmZjFhYmM1MDE4ZWUifQ"
+        },
+        {
+          "resource": "repo://packages/utils/src/odrl-id-jag-context.ts#L20-L57",
+          "version": "repo-lines-v1:sha256:34dec24a24aabd28de0324fa197b32033b8333c80cfba18aa435b9d1e2194164:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5NTIyZjFmYTY2OWI0MDEyMjMzNTQ1MzBhZmMxY2FlODc0NTM0ZTU1YmEzZGJkZWVlNWRiZWJhODcwZjAyMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ffcab8719a14bccbf3a7d17a66a98b7",
+      "statement": "The bundled LWS AccessGrant and AccessRequest type-scoped contexts also declare @container @set on type and access, because a type-scoped context shadows the top-level terms for a typed node and @propagate false does not prevent that.",
+      "evidence": [
+        {
+          "resource": "repo://packages/utils/src/lws-v1-context.ts#L195-L240",
+          "version": "repo-lines-v1:sha256:2510b4beb6bf81ef5c888ca7545a7b1fedf28e6fea46cd7932c01179e753998a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNjczYWJkNDU3YTk3ZWVhMTdhNjAwNjJlYjBmYWVhNmJkZjA5NDg2OGNjNmI4ZjhjMGViZGEyZjYxZWQ0MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxZTU1MDNkOGFjYTM1MWU3M2E4OTY4YjA1NzM2OTRjMWMxYzJmYjcxMzczODI0ODA1ODMwOTZhNDk1ZWVhMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3Mzg0ZjRmNTRhY2YyZWRhNDkxODEyMjFhYjVkMTYwMGJhZjViY2VkZWI1MWMzNzFiNDA2ZDgxMzJjOGE5MWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3YmZjNTU1YjA2YWFhMDFiNTU4NDg0Y2IyOWQwNmE0NjQ5YzFlYTAxNjYzZmM4MWVlY2ZkYzJjNDhkNjFmYTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e3b164686a514fb283492bcc2cd0db8f",
+      "statement": "CONTEXT and CONTEXT_IRI are generated from odrlAccessContext by context-terms.ts; typed views (ScopeOfGrant, AccessMode, AccessNecessity, AccessProfile, GrantClass) select the terms of one position, as*Term normalize a token or an absolute IRI, and scopeIri/accessModeIri resolve a token back to its IRI.",
+      "evidence": [
+        {
+          "resource": "repo://packages/utils/src/context-terms.ts#L75-L131",
+          "version": "repo-lines-v1:sha256:454ef6db1e0dbacd0ccc024fb8a9703309112d88db2f5b17b209470d951c1e2a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5YjRmZjgwMjZjZGRlMTU5ZjAwNmRlYzVkMjFiMWVmMDVlYTVkYmIwNDU3NmJjMDYyYjgzZjk5ZjIyOTI3MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiYzk1MmJlMmQ4OWQ3YzVmYWI2YjY0ZGU4MjNmMjU2NGE5MDBlNmFjNzM1MTc4ZGRhNTY4NGNhMDY0NGRlYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://packages/utils/src/terms.ts#L20-L60",
+          "version": "repo-lines-v1:sha256:36ad2fa99d3d981c1d48c00db0e0d8319e968e8770643cb358834735a13ded04:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmZDM2MmNhYWI0MGYyY2MxNjllOTc3MDM1NjM4ZmEyYTZlOWI1M2UxY2Q0NTg1NmMyZjIxMWE0NzFhZTk0MDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjMWNjOTM3ZTIxNzZlNDI4ZDRmZDY5OWE0NDgzNzYxYmJlNTI2ZWQ2OTdhZjUwYmU0NTZkMGNlM2Y4Mzk1ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4OTYxZTRiNzU0MDBjYmJjM2I2ZjI2Njk1MDlmZGIwNTFkN2ZjOThiOTdlZmI0NGU3NjQ3NzIzYzAzMjc3NDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNTI5YjEwMWRmN2FlZjMwYTYzYmQ0NzM3Y2IzYzBlODBiZTIxZGEyODliODE0Yzg1MzQ0OTRkZGY2ODczMDgifQ"
+        },
+        {
+          "resource": "repo://packages/utils/test/terms.test.ts#L1-L45",
+          "version": "repo-lines-v1:sha256:e6131a9c8504641dc0bb5af3cac503a2d0f8a3028bfc684529bcc6e16c8b7bf8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MGE2N2Y0OWQ5Mzk3MTA0MmRjNTk1YzA5ZjMyMWNjNzZlZTE5NjNiNTkyNWFiNzMxNDQ3N2EzM2M0ZDhjM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3Y2Y1YWJhMjM2MzY4OTI4ZjIzNjQ5MWE1MGFiYWJkMzg0MjA5MmI3NmU5M2MxNmVlYjM2ZThiMGM1MTJjZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5Yzc1NGUyOGI3M2UwNTAyMTlhYmQzZDFiZWUzY2FlZWNmY2Q2ZjIzMGQ0MTVmYjliZTQ0MDdjMzgwYzA5OTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9bcc4cbe2a5b44dcbd3cb34a392c0842",
+      "statement": "Vocabulary positions carry compact tokens while IRI positions carry absolute IRIs: framing produces that shape because the access context declares @type @vocab for scope, profile and action and @type @id for the rest, and the token helpers normalize values that arrive from SPARQL or hand-built policies.",
+      "evidence": [
+        {
+          "resource": "repo://packages/utils/src/odrl-id-jag-context.ts#L28-L50",
+          "version": "repo-lines-v1:sha256:5ea795cdee560993dc7836d4590dac7663bbd5c69a1e6913a075ca698f7dadbe:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMzQ5OGE1NDQxMWUxZTU2N2FmOGQ0NzkwZjc5ZGI0NDFlZGM4YTkxOTc3Yzg4NDY2MDA4ZDY5ZWFmMmZjNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiZDM4ODg5NWJkNWQ0ZDkwNzYxMDMxNDUzYzdhODk3OWVkM2I5OTI2NzMxOTJiMmRlMzRmMWE2NzIyNGRhMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1NmRmOWY5ZmUzMGU4YWUwMGU5NzBkY2JhN2IyMDI0ZDQzODIyZTM1NDc4OGE2MzNjODQ3NmQ5YmQ5NDdhMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzYjM1NTAzMjExYmI3Y2UyNThjNWQzNGJkN2FiOTc0NDg1ZGNmOTNkOWQ1NzExZDJmNTM1YTgzN2VjZGIyMTMifQ"
+        },
+        {
+          "resource": "repo://packages/utils/src/terms.ts#L60-L95",
+          "version": "repo-lines-v1:sha256:4e7a770a1ee814be3cde2f55d6881884402b1ad34fdf0b8ddf725cd7abd725f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjMWNjOTM3ZTIxNzZlNDI4ZDRmZDY5OWE0NDgzNzYxYmJlNTI2ZWQ2OTdhZjUwYmU0NTZkMGNlM2Y4Mzk1ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxZTMzZmY2YzgzM2QwOThiMGIwZGRmNGEzMTY4MzNiMjlmZDc2NDIyNDlmODU2Y2Q1ZTZlYWM5YzgyZDRlNDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3ODQyY2M5YTlkYmY4ZjgxMmQyMzAzZDZiYzZmYmFlOTg1N2RlODM3NWZhOWZlODcxMjNjYzk1MDBiY2UwYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c416c7b9cb50422cafa3e48307e83bbe",
+      "statement": "acrContext is a separate dictionary for Access Control Resources: acl Read/Write/Control as allow values, acp resource/accessControl/memberAccessControl/agent/client/allow, and blank-node apply/anyOf policies and matchers.",
+      "evidence": [
+        {
+          "resource": "repo://packages/data-model/src/context.ts#L190-L231",
+          "version": "repo-lines-v1:sha256:c99c8b1c05c2c4f74d40f3e458d9584b4a8c3785a57a1248f034625e649f627b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjMzM5YzFkZTgxNjQ3NzNkOWJhNWE5OGMxNmU2ZmI5MWIyZTdkMzcxOGJmYWQ1NTI3Y2NmZjQwMGQ3YTcwZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxODAyNjg5M2VmNWYwZGYwYzJkMjc3ZWUyYmY3NGFkMmYzYjUxZDMzYWE2ZjlmOTE5ZjZjYmY0Mjk3ODI5NGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_494d41fb75514b74a3e2375094baee1c",
+      "statement": "dataInstanceContext copies dataModelContext per shape tree, maps label to the tree's describesInstance predicate (or removes label when none is named), maps fileName to nfo:fileName, and adds each reference's viaPredicate IRI as its own @id plus @set term.",
+      "evidence": [
+        {
+          "resource": "repo://packages/data-model/src/data-instance.ts#L48-L76",
+          "version": "repo-lines-v1:sha256:eff13b65847eafc7677c2471091894691e7efe88d24a5638bf48610f74e3646c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2Nzg3YmU2NGUyODZhYzcwMjlkNzRlZTdlNWNkMzZiMGY5YTJlNWI0Njk5MDdlMTYxMzA3YzFhNzg4YmM1NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1NzlmY2ZlMWU5ZTEzNmUwYWI3OThhYzVhNzE3OGIwYTJlNGQwYzUyNDIxMTVkNDM5MjM3MGNlZWRjY2M2NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2ZDMwNDlhMDE1OGZmN2Q3NWNhYWE3ZmZiNzI2MDQ1ZjkyMTdjMmJhYjZlYTg3NmY0YjIzY2E4ZWRkYjZmMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzZWRiYjJhMDQ2M2RjZDJlMDJlMjNmMmQwMWZhY2EwNmYzZjk1ODg1NTIxZmY3MDk0YjlkOGYyMjYxZTUxZGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_80d05bf3939443d8a8100920709bbaba",
+      "statement": "The design relies on measured jsonld@9 behaviour: type-scoped contexts shadow the top level and @propagate false does not stop it, @protected fires only when an applied type scope redefines a term, @import cannot chain and overrides silently, language-map terms throw in frames and @explicit, value patterns consult only the first subframe, and @base null or default compaction can produce relative IRIs.",
+      "evidence": [
+        {
+          "resource": "repo://docs/jsonld.md#L288-L347",
+          "version": "repo-lines-v1:sha256:0ef0087c232775a6594e512f605471ccae2c9f342e7bf788d654eaa6b474c4f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2M2YyM2MzNjMyZTk4OTFkZGUyNzJiMWE2NjBhZjM0M2Y0Y2ZkYmE2NGUzMDc4ZDJkZWQ4Mjk1OTUyYWE2MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0M2JhNWIwNmJlODA2YWM2MWExODU3NDMzODk3ZTQwZGFjMTA0NjlhNDA2NTcyZTRiYmZkNTgzNDc0N2EwYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmMzlmMjkzNmRhYTEyZDNiZDdlNTZjYjU4NjliZTcyOTVmYTIwMTk0MGI3NDllMTZhMzg3NDFmY2YyNWQ2ZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce6fd6ef56354fb68b45eec693134de1",
+      "statement": "The context split is deferred: one global dictionary plus per-model frames covers 12 of about 20 read models, while the seven language-map models and data instances keep the context-wide frame because a language-map term cannot appear in a frame; the options and remaining open items are recorded in docs/jsonld.md §6.7 and §8.",
+      "evidence": [
+        {
+          "resource": "repo://docs/jsonld.md#L266-L287",
+          "version": "repo-lines-v1:sha256:e9327e1e20d222c26e45446bd86eed8641c02c7251e6f8a5ccfdc75c14259c6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NzRjMDM2ZjAyZTUyMGM4YTI3MGE4YmYyOGNlY2ExNWQ1ODI1YjQzMjhjMWRjMjM5NmNlYzVhM2MwNmExMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNTdlMmY0YTlmMzI1NDgyM2FkMTAyODk2MmJmNDY5NzNkMTI0Njc2OGYyMDBiZGU4ZDQ5NjdmZmM3YWJjYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3N2UwYzgxYWRlZDExZDk3NmIyZjNmMGE4MWU5ZTM2MjQ3YjJmYzVjOWVlNTU0MzZkMTViMDU5YzY5NGEwNGYifQ"
+        },
+        {
+          "resource": "repo://docs/jsonld.md#L330-L347",
+          "version": "repo-lines-v1:sha256:8199adb734632a5e037fe660b0380474f8e81f05b4af7fdb9bf5f6f86b87d49c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNDZkN2VhOTRhMmI4NGRmNTMxM2Q0MmFlODgxZTM0NTg2MGRiZTUzNjM4ZTQ4NzlmMTg0NzQyODZjMDBmYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NTkwMDY0Yjc3NDkzYWRiZDRjMzU1OWEyNGVjMjhiMmFkMzg1NmNkOTIwYzc0NzY1YzUxN2UwMzNlY2JkNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmMzlmMjkzNmRhYTEyZDNiZDdlNTZjYjU4NjliZTcyOTVmYTIwMTk0MGI3NDllMTZhMzg3NDFmY2YyNWQ2ZWYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.3",
+    "at": "2026-11-28T14:19:28.935Z"
+  }
+}

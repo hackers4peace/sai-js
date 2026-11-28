@@ -3,9 +3,6 @@ type: architecture
 title: Domain-logic placement
 description: The thin-services and workflow-orchestrated architecture — component services write activities, Temporal workflows materialize state, the authorization-agent owns SAI rules, and the residual code that still breaks that boundary.
 tags: [architecture, layering, authorization-agent, temporal, refactoring]
-verified:
-  - by: openwiki/0.7.3
-    at: 2026-11-19T00:32:33.147Z
 sources:
   - id: openwiki-source-831634a2eec2dfc668cfae29
     resource: repo://packages/authorization-agent/src/authorization-agent.ts
@@ -31,7 +28,10 @@ sources:
     resource: repo://packages/components/src/temporal/activities/grants.ts
   - id: openwiki-source-03c71d0f7eed5c1f113d08e3
     resource: repo://packages/components/src/temporal/workflows/grants.ts
-generated: { by: "pi", at: "2026-11-19T00:32:33.147Z" }
+generated: { by: "pi", at: "2026-11-28T14:19:28.935Z" }
+verified:
+  - by: openwiki/0.7.3
+    at: 2026-11-28T14:19:28.935Z
 ---
 
 # Domain-logic placement
@@ -97,14 +97,16 @@ rule. The following exceptions are known and tracked:
 | Registry CRUD/completion helpers in components: `markActivitiesDone`, the completion partition in `getPendingActivities`, `replaceAccessGrantsOnRegistration`, `storeGrantAndAcr`, `revokeGrantClosure`, `getRegistryGrantsForGrantee` | domain operations live in the workflow layer rather than the AA | #101 |
 | Synchronous `shareDataInstance` session method has no production caller | dead synchronous path beside the activity-first flow | #102 |
 | `SaiPermissionsEngine` grant-evaluation predicates (`findGrant`, registration/resource/inherited modes, parent chain) | the AA owns sibling rules but not the evaluation side | #107 |
-| `hasAdminGrant` marker rule implemented four times (`Context.isAdminOf`, `adminGate.requireOrgAdmin`, `AgentIdHandler`, `SocialAgentRegistry.buildSocialAgentProfile`) | one org-admin rule, four transports | #104 |
+| `hasAdminGrant` marker rule | one shared predicate (`getAdminGrantIris`) but four call sites with their own registration read: `Context.isAdminOf`, `adminGate.requireOrgAdmin`, `AgentIdHandler`, `SocialAgentRegistry.buildSocialAgentProfile` | #104 |
 | `buildAdminGrants` materializes `AdminGrant` payloads in `temporal/activities/admin.ts` | grant materialization is an AA sibling of `generateGrantsForAuthorization` | #105 |
-| HTTP `AgentRegistry.findRegistration` in `getExistingGrants` / `replaceAccessGrantsOnRegistration` | the plane-based reader already exists; this is the last HTTP consumer in components | #106 |
 
 `recordAuthorizationFromStructure` is already retired; only historical comments
-remain in the data-model. The Temporal extraction (`packages/temporal-workflows`
-plus the services/builders split) is a larger refactor blocked on the
-`components ↔ temporal-workflows` cycle; see
+remain in the data-model. The `getExistingGrants` and
+`replaceAccessGrantsOnRegistration` reads now go through the registry-plane
+`session.findRegistration`, so the last HTTP `AgentRegistry.findRegistration`
+consumer in components is gone. The Temporal extraction
+(`packages/temporal-workflows` plus the services/builders split) is a larger
+refactor blocked on the `components ↔ temporal-workflows` cycle; see
 [Deferred and open designs](deferred-designs.md) and issue #136.
 
 ## 5. Checklist for an activity-first change
