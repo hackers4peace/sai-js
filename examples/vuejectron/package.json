@@ -45,14 +45,6 @@
     "vuetify": "^4.3.4",
     "webfontloader": "^1.6.28"
   },
-  "overrides": {
-    "@solid-notifications/subscription": {
-      "@hackers4peace/sai-utils": "1.0.0-rc.26"
-    },
-    "@solid-notifications/discovery": {
-      "@hackers4peace/sai-utils": "1.0.0-rc.26"
-    }
-  },
   "devDependencies": {
     "@babel/types": "^8.1.2",
     "@ldo/cli": "^1.0.0-alpha.53",
