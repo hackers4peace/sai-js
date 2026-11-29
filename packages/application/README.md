@@ -221,9 +221,7 @@ The iterator lives in this package. The former data-model copy was removed; comp
 
 ### Notifications
 
-`NotificationManager.build(authnFetch, authorizationAgentIri)` discovers the Web Push service and its VAPID key.
-
-`subscribeViaPush(subscription, topic)` posts a notification channel in JSON-LD to the service and returns the channel. It throws when no Web Push service is known. `unsubscribeFromPush(topic, channelId)` deletes the channel and returns whether the request succeeded.
+`new NotificationManager(authnFetch)` follows Solid notification streams. Web Push channels are not supported: the manager neither discovers a push service nor registers channels.
 
 `subscribeToResource(resourceId)` reads the resource's notification channel from its `Link` header and opens the stream. A resource is subscribed once; a second call returns immediately. The stream stays open until the network drops or the page closes, so setup does not wait for consumption. Each event is dispatched as a `notification` CustomEvent with `detail.type` (the RDF type) and `detail.object` (the ActivityStreams object). The first line is the initial state notification and is discarded.
 
@@ -232,6 +230,7 @@ The iterator lives in this package. The former data-model copy was removed; comp
 - `applicationRegistration` should be renamed.
 - `iriForNew` should be renamed to `idForNew`.
 - The notification stream map is not cleaned up on error or close, and the stream does not reconnect yet.
+- Notifications are stream-only; Web Push channels were removed.
 - The synchronous `dataOwners` getter is a compatibility stub; use `getDataOwnersAsync`.
 
 ## Funding

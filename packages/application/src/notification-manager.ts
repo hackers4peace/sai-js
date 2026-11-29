@@ -1,74 +1,19 @@
 import {
   AS,
   RDF,
-  discoverWebPushService,
   getNotificationChannel,
   getOneMatchingQuad,
   toStore,
 } from '@hackers4peace/sai-utils'
-import type { NotificationChannel } from '@hackers4peace/sai-utils'
 
 export class NotificationManager extends EventTarget {
-  public webPushService?: { id: string; vapidPublicKey: string }
-
   private streamMap = new Map<string, Response>()
 
   private authnFetch: typeof fetch
 
-  private authorizationAgentIri: string
-
-  constructor(authnFetch: typeof fetch, authorizationAgentIri: string) {
+  constructor(authnFetch: typeof fetch) {
     super()
     this.authnFetch = authnFetch
-    this.authorizationAgentIri = authorizationAgentIri
-  }
-
-  public async subscribeViaPush(
-    subscription: PushSubscription,
-    topic: string
-  ): Promise<NotificationChannel> {
-    if (!this.webPushService) {
-      throw new Error('Web Push Service not found')
-    }
-    const channel = {
-      '@context': ['https://www.w3.org/ns/solid/notifications-context/v1'],
-      type: 'notify:WebPushChannel2023',
-      topic,
-      sendTo: subscription.endpoint,
-      'notify:keys': {
-        'notify:auth': subscription.toJSON().keys?.auth,
-        'notify:p256dh': subscription.toJSON().keys?.p256dh,
-      },
-    }
-    const response = await this.authnFetch(this.webPushService.id, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/ld+json',
-      },
-      body: JSON.stringify(channel),
-    })
-    if (!response.ok) {
-      throw new Error('Failed to subscribe via push')
-    }
-    return (await response.json()) as NotificationChannel
-  }
-
-  public async unsubscribeFromPush(topic: string, channelId: string): Promise<boolean> {
-    const response = await this.authnFetch(channelId, { method: 'DELETE' })
-    return response.ok
-  }
-
-  private async bootstrap(): Promise<void> {
-    this.webPushService = await discoverWebPushService(this.authorizationAgentIri, this.authnFetch)
-  }
-
-  public static async build(
-    authnFetch: typeof fetch,
-    authorizationAgentId: string
-  ): Promise<NotificationManager> {
-    const manager = new NotificationManager(authnFetch, authorizationAgentId)
-    await manager.bootstrap()
-    return manager
   }
 
   private async handleStream(resourceId: string, receiveFrom: string): Promise<void> {

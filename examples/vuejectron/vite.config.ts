@@ -8,7 +8,6 @@ const dirname = fileURLToPath(new URL('.', import.meta.url))
 import vue from '@vitejs/plugin-vue'
 // Utilities
 import { defineConfig } from 'vite'
-import { VitePWA } from 'vite-plugin-pwa'
 import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
 
 // https://vitejs.dev/config/
@@ -22,19 +21,6 @@ export default defineConfig({
       autoImport: true,
       styles: {
         configFile: 'src/styles/settings.scss',
-      },
-    }),
-    // https://vite-pwa-org.netlify.app/
-    VitePWA({
-      registerType: 'autoUpdate',
-      strategies: 'injectManifest',
-      injectManifest: {
-        injectionPoint: undefined,
-      },
-      srcDir: 'src',
-      filename: 'sw.js',
-      devOptions: {
-        enabled: true,
       },
     }),
     {

@@ -12,7 +12,6 @@ import type { ConnectedLdoDataset } from '@ldo/connected'
 import { createSolidLdoDataset } from '@ldo/connected-solid'
 import type { SolidConnectedPlugin } from '@ldo/connected-solid'
 import type { LdoBase } from '@ldo/ldo'
-import { useStorage } from '@vueuse/core'
 import { defineStore } from 'pinia'
 import { ref, shallowRef, triggerRef } from 'vue'
 
@@ -43,14 +42,12 @@ export const useAppStore = defineStore('app', () => {
     image: `${shapeTreesOrigin}/trees/Image`,
     file: `${shapeTreesOrigin}/trees/File`,
   }
-  const subscriptions = useStorage<Map<string, string>>('subscriptions', new Map())
   const coreStore = useCoreStore()
   const agents = ref<Array<Agent>>([])
   const resourceServers = ref<Record<AgentId, Array<ResourceServer>>>({})
   const currentAgent = ref<Agent>()
   const currentProject = shallowRef<Project>()
   const saiError = ref<string | undefined>()
-  const pushSubscription = ref<PushSubscription | null>(null)
 
   // TODO: find a better way to ensure it was created
   let session: Application
@@ -127,10 +124,7 @@ export const useAppStore = defineStore('app', () => {
       }
       throw error
     }
-    notificationsManager = await NotificationManager.build(
-      sessionFetch(),
-      session.authorizationAgentIri
-    )
+    notificationsManager = new NotificationManager(sessionFetch())
     solidLdoDataset = createSolidLdoDataset()
     solidLdoDataset.setContext('solid', { fetch: sessionFetch() })
     // a freshly authorized app only gets the registration link once the
@@ -640,91 +634,7 @@ export const useAppStore = defineStore('app', () => {
     }
   }
 
-  async function getPushSubscription() {
-    if (pushSubscription.value) {
-      return
-    }
-    const resourceServer = await navigator.serviceWorker.ready
-    const subscription = await resourceServer.pushManager.getSubscription()
-    if (subscription) {
-      pushSubscription.value = subscription
-    }
-  }
-
-  async function enableNotifications() {
-    await ensureSaiSession()
-    if (!notificationsManager.webPushService) {
-      return null
-    }
-    const result = await Notification.requestPermission()
-    if (result === 'granted') {
-      const resourceServer = await navigator.serviceWorker.ready
-      let subscription = await resourceServer.pushManager.getSubscription()
-      if (!subscription) {
-        subscription = await resourceServer.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: notificationsManager.webPushService?.vapidPublicKey,
-        })
-      }
-      pushSubscription.value = subscription
-    }
-    return result
-  }
-
-  async function subscribeViaPush(id: string): Promise<void> {
-    await ensureSaiSession()
-    await getPushSubscription()
-    const channel = await notificationsManager.subscribeViaPush(pushSubscription.value!, id)
-    const project = projects.value.find((p) => p['@id'] === id)
-    // also all the tasks
-    const taskChannels = await Promise.all(
-      // @ts-expect-error `hasTask` is optional in the shape-tree types
-      project.hasTask.map((task) =>
-        notificationsManager.subscribeViaPush(pushSubscription.value!, task['@id'])
-      )
-    )
-    subscriptions.value.set(id, channel.id)
-    for (const taskChannel of taskChannels) {
-      subscriptions.value.set(taskChannel.topic as string, taskChannel.id)
-    }
-  }
-
-  async function unsubscribeViaPush(id: string): Promise<void> {
-    await ensureSaiSession()
-    const channelId = subscriptions.value.get(id)
-    if (!channelId) {
-      throw new Error('channel not found')
-    }
-    const response = await session.fetch(channelId, { method: 'DELETE' })
-    if (!response.ok) {
-      throw new Error('failed to unsubscribe')
-    }
-    const project = projects.value.find((p) => p['@id'] === id)
-    const result = (await Promise.all(
-      // @ts-expect-error `hasTask` is optional in the shape-tree types
-      project?.hasTask.map((task) => {
-        const cId = subscriptions.value.get(task['@id'])
-        if (!cId) {
-          return false
-        }
-        return notificationsManager.unsubscribeFromPush(task['@id'], cId)
-      })
-    )) as Array<boolean>
-    if (result.includes(false)) {
-      throw new Error('failed to unsubscribe some of the tasks')
-    }
-    subscriptions.value.delete(id)
-    // @ts-expect-error `hasTask` is optional in the shape-tree types
-    project?.hasTask.forEach((task) => subscriptions.value.delete(task['@id']))
-  }
-
   return {
-    pushSubscription,
-    subscriptions,
-    getPushSubscription,
-    enableNotifications,
-    subscribeViaPush,
-    unsubscribeViaPush,
     agents,
     currentAgent,
     currentProject,
