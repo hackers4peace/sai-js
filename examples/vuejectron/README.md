@@ -67,6 +67,18 @@ Keeping the Root Directory at `examples/vuejectron` breaks the links, because
 Vercel builds from a separate work directory where `../../packages` does not
 exist.
 
+## Notifications
+
+The app follows the Solid notification stream of its application registration
+(`src/notifications.ts`). `NotificationStream` discovers the channel from the
+resource's `Link` header, consumes the NDJSON stream, and dispatches a
+`notification` event with `detail.type` and `detail.object`; a resource is
+subscribed once and the first (initial state) notification is discarded. There
+is no Web Push: no service worker, no push subscription, no VAPID key.
+
+Known gaps: a dropped stream is not reconnected, and the per-resource stream map
+is never cleaned up.
+
 ## Tracing (optional)
 
 `public/config.json` controls the browser OpenTelemetry SDK per deployment:

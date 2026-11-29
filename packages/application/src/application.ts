@@ -1,12 +1,21 @@
-import { ApplicationRegistration, grantAccessModes } from '@hackers4peace/sai-data-model'
+import {
+  ApplicationRegistration,
+  WebIdProfile,
+  grantAccessModes,
+} from '@hackers4peace/sai-data-model'
 import {
   grantDataOwner,
   grantRegistration,
   grantShapeTree,
   grantStorage,
 } from '@hackers4peace/sai-data-model'
-import type { ApplicationRegistrationData, DataOwnerData } from '@hackers4peace/sai-data-model'
+import type {
+  ApplicationRegistrationData,
+  DataOwnerData,
+  WebIdProfileData,
+} from '@hackers4peace/sai-data-model'
 const loadApplicationRegistration = loader(ApplicationRegistration.fromJsonLd)
+const loadWebIdProfile = loader(WebIdProfile.fromJsonLd)
 
 import {
   CONTEXT,
@@ -128,14 +137,7 @@ export class Application {
     return application
   }
 
-  get dataOwners(): Array<DataOwnerData> {
-    if (!this.applicationRegistration) {
-      return []
-    }
-    return []
-  }
-
-  public async getDataOwnersAsync(): Promise<Array<DataOwnerData>> {
+  public async getDataOwners(): Promise<Array<DataOwnerData>> {
     if (!this.applicationRegistration || !getGranted(this.applicationRegistration)) {
       return []
     }
@@ -152,13 +154,17 @@ export class Application {
     }, [] as Array<DataOwnerData>)
   }
 
+  public async loadProfile(webId: string): Promise<WebIdProfileData> {
+    return loadWebIdProfile(webId, this.fetch)
+  }
+
   public async resourceOwners(): Promise<Set<string>> {
-    const owners = await this.getDataOwnersAsync()
+    const owners = await this.getDataOwners()
     return new Set(owners.map((dataOwner) => dataOwner.id))
   }
 
   public async resourceServers(resourceOwner: string, scope: string): Promise<Set<string>> {
-    const owners = await this.getDataOwnersAsync()
+    const owners = await this.getDataOwners()
     const dataOwner = owners.find((owner) => owner.id === resourceOwner)
     if (!dataOwner) {
       return new Set()
@@ -168,7 +174,7 @@ export class Application {
   }
 
   private async findGrant(storage: string, scope: string) {
-    const owners = await this.getDataOwnersAsync()
+    const owners = await this.getDataOwners()
     return owners
       .flatMap((owner) => owner.issuedGrants)
       .find(

@@ -6,7 +6,14 @@ import {
   toStore,
 } from '@hackers4peace/sai-utils'
 
-export class NotificationManager extends EventTarget {
+/**
+ * Follows the Solid notification stream of a resource. The channel is
+ * discovered from the resource's `Link` header; Web Push is not supported.
+ *
+ * `subscribeToResource` dispatches a `notification` CustomEvent per update with
+ * `detail.type` (the RDF type) and `detail.object` (the ActivityStreams object).
+ */
+export class NotificationStream extends EventTarget {
   private streamMap = new Map<string, Response>()
 
   private authnFetch: typeof fetch

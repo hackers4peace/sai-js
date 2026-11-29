@@ -1,11 +1,10 @@
-import { Application, NotificationManager } from '@hackers4peace/sai-application'
+import { Application } from '@hackers4peace/sai-application'
 import {
   createBrowserCredential,
   createBrowserLwsFetch,
   createIdJagFetch,
 } from '@hackers4peace/sai-auth'
-import { WebIdProfile } from '@hackers4peace/sai-data-model'
-import { AS, RequestError, loader, pickLanguage } from '@hackers4peace/sai-utils'
+import { AS, RequestError, pickLanguage } from '@hackers4peace/sai-utils'
 import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 import { commitData, changeData as ldoChangeData } from '@ldo/connected'
 import type { ConnectedLdoDataset } from '@ldo/connected'
@@ -16,6 +15,7 @@ import { defineStore } from 'pinia'
 import { ref, shallowRef, triggerRef } from 'vue'
 
 import type { Agent, ResourceServer } from '@/models'
+import { NotificationStream } from '@/notifications'
 import { getRuntimeConfig } from '@/runtime-config'
 import { browserSession } from '@/session'
 
@@ -26,8 +26,6 @@ import type { Project } from '../../ldo/Project.typings'
 import { TaskShapeType } from '../../ldo/Task.shapeTypes'
 import type { Task } from '../../ldo/Task.typings'
 import { useCoreStore } from './core'
-
-const loadWebIdProfile = loader(WebIdProfile.fromJsonLd)
 
 type AgentId = string
 
@@ -51,7 +49,7 @@ export const useAppStore = defineStore('app', () => {
 
   // TODO: find a better way to ensure it was created
   let session: Application
-  let notificationsManager: NotificationManager
+  let notifications: NotificationStream
   let solidLdoDataset: ConnectedLdoDataset<Array<SolidConnectedPlugin>>
   const projects = ref<Array<Project>>([])
 
@@ -124,13 +122,13 @@ export const useAppStore = defineStore('app', () => {
       }
       throw error
     }
-    notificationsManager = new NotificationManager(sessionFetch())
+    notifications = new NotificationStream(sessionFetch())
     solidLdoDataset = createSolidLdoDataset()
     solidLdoDataset.setContext('solid', { fetch: sessionFetch() })
     // a freshly authorized app only gets the registration link once the
     // registration resource exists — see `pullAuthorization`
     await subscribeToRegistration()
-    notificationsManager.addEventListener('notification', ((event: CustomEvent) => {
+    notifications.addEventListener('notification', ((event: CustomEvent) => {
       // handle application registration
       if (event.detail.object === session.registrationIri && event.detail.type === AS.Update) {
         void handleRegistrationChange()
@@ -151,7 +149,7 @@ export const useAppStore = defineStore('app', () => {
       return
     }
     registrationSubscribed = true
-    await notificationsManager.subscribeToResource(session.registrationIri)
+    await notifications.subscribeToResource(session.registrationIri)
   }
 
   function changeData<Type extends LdoBase>(input: Type): Type {
@@ -165,9 +163,7 @@ export const useAppStore = defineStore('app', () => {
     }
     await ensureSaiSession()
     const owners = await session.resourceOwners()
-    const profiles = await Promise.all(
-      [...owners].map((owner) => loadWebIdProfile(owner, session.fetch))
-    )
+    const profiles = await Promise.all([...owners].map((owner) => session.loadProfile(owner)))
 
     agents.value = profiles.map((profile) => ({
       id: profile.id,
@@ -209,7 +205,7 @@ export const useAppStore = defineStore('app', () => {
         const ldoSolidProject = solidLdoDataset.usingType(ProjectShapeType).fromSubject(projectId)
         serverProjects.push(ldoSolidProject)
         // subscribe to changes
-        //await notificationsManager.subscribeToResource(projectId)
+        //await notifications.subscribeToResource(projectId)
       }
       projects.value = [...projects.value, ...serverProjects]
     }
@@ -276,7 +272,7 @@ export const useAppStore = defineStore('app', () => {
       session.setChildInfo(childId, scope, ldoProject['@id']!)
       if (scope === scopes.task) {
         // subscribe to changes
-        //await notificationsManager.subscribeToResource(childId)
+        //await notifications.subscribeToResource(childId)
       }
     }
   }

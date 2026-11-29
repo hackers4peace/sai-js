@@ -158,7 +158,6 @@ export default defineConfig({
         '**/src/workers/**',
         '**/src/temporal/**',
         'packages/components/src/tracing/**',
-        'packages/application/src/notification-manager.ts',
       ],
       rules: {
         'no-console': 'off',
@@ -182,12 +181,6 @@ export default defineConfig({
       files: ['**/*.astro'],
       globals: {
         Astro: 'readonly',
-      },
-    },
-    {
-      files: ['**/sw.js'],
-      rules: {
-        'unicorn/require-post-message-target-origin': 'off',
       },
     },
     // Temporary during migration: the preset's own overrides turn some rules back

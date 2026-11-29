@@ -33,10 +33,18 @@ describe('applicatrion registration exists', () => {
     expect(app.applicationRegistration?.registeredAgent).toBe('https://projectron.example/#app')
   })
 
-  test('should have dataOwners getter', async () => {
+  test('should load a webId profile', async () => {
     mocked.mockResolvedValueOnce(await statelessFetch(webId)).mockResolvedValueOnce(responseMock)
     const app = await Application.build(webId, applicationId, { fetch: mocked, randomUUID })
-    const owners = await app.getDataOwnersAsync()
+    const profile = await app.loadProfile(webId)
+    expect(profile.id).toBe(webId)
+    expect(profile.label).toEqual({ '@none': 'Alice' })
+  })
+
+  test('should have getDataOwners method', async () => {
+    mocked.mockResolvedValueOnce(await statelessFetch(webId)).mockResolvedValueOnce(responseMock)
+    const app = await Application.build(webId, applicationId, { fetch: mocked, randomUUID })
+    const owners = await app.getDataOwners()
     expect(owners).toHaveLength(3)
     for (const owner of owners) {
       expect(owner.id).toBeTypeOf('string')
@@ -71,12 +79,6 @@ describe('discovery helpers', () => {
     expect(app.authorizationRedirectUri).toBe(
       `${expectedRedirectUriBase}?client_id=${encodeURIComponent(applicationId)}`
     )
-  })
-
-  test('should have dataOwners getter returning an empty array', async () => {
-    mocked.mockResolvedValueOnce(await statelessFetch(webId)).mockResolvedValueOnce(responseMock)
-    const app = await Application.build(webId, applicationId, { fetch: mocked, randomUUID })
-    expect(app.dataOwners).toHaveLength(0)
   })
 
   // TODO: refactor to be independent from order of query parameters
@@ -133,7 +135,7 @@ describe('iriForNew', () => {
   const registration = 'https://data.alice.example/reg'
 
   const stubGrant = (app: Application, dataRegistration: string): void => {
-    vi.spyOn(app, 'getDataOwnersAsync').mockResolvedValue([
+    vi.spyOn(app, 'getDataOwners').mockResolvedValue([
       {
         id: webId,
         issuedGrants: [

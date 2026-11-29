@@ -22,7 +22,6 @@
   "dependencies": {
     "@hackers4peace/sai-auth": "file:../../packages/auth",
     "@hackers4peace/sai-application": "file:../../packages/application",
-    "@hackers4peace/sai-data-model": "file:../../packages/data-model",
     "@hackers4peace/sai-utils": "file:../../packages/utils",
     "@ldo/connected": "^1.0.0-alpha.53",
     "@ldo/connected-solid": "^1.0.0-alpha.53",

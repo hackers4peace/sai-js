@@ -70,7 +70,7 @@ flowchart TB
 
 ## Example
 
-The example shows the original API shape. The current accessor for data owners is `getDataOwnersAsync`; the notes below describe the current methods.
+The example shows the original API shape. The current accessor for data owners is `getDataOwners`; the notes below describe the current methods.
 
 ```ts
 import { DatasetCore } from '@rdfjs/types';
@@ -137,7 +137,7 @@ class Task extends Custom {
 
   // application provides list of all data owners
   // we can find one matching currently logged in user
-  const user = application.dataOwners.find((agent) => agent.iri === session.info.webId);
+  const user = (await application.getDataOwners()).find((agent) => agent.id === session.info.webId);
 
   const projects = [];
   // agent has one or more data registrations
@@ -194,11 +194,13 @@ class Task extends Custom {
 
 ### Application
 
+The package entry point exports `Application` and nothing else; the grant helpers in `src/grant.ts` stay internal.
+
 `Application.build(webId, applicationId, { fetch, randomUUID })` discovers the authorization agent for the WebID, the agent registration link, and the authorization redirect endpoint. Without an agent registration, `applicationRegistration` stays undefined and the app can send the user to `authorizationRedirectUri`. That URI carries the encoded `client_id`; `getShareUri(resourceIri)` also carries `resource`.
 
-`refreshRegistration` re-reads the registration link and its `hasDataGrant` links after the authorization flow. The authorization callback returns to the app before the Temporal workflows finish the grant generation and the registration projection, so the registration link may not exist yet and the grant links may be stale. The method sends `cache: 'no-store'` so the browser or an intermediary cannot answer with the pre-grant representation. Callers poll until `getGranted` reports the grants.
+`refreshRegistration` re-reads the registration link and its `hasDataGrant` links after the authorization flow. The authorization callback returns to the app before the Temporal workflows finish the grant generation and the registration projection, so the registration link may not exist yet and the grant links may be stale. The method sends `cache: 'no-store'` so the browser or an intermediary cannot answer with the pre-grant representation. Callers poll until the registration reports `granted`, and the discovery errors are the ones from `@hackers4peace/sai-utils` (`RequestError` and its subclasses).
 
-`getDataOwnersAsync` fetches the grants and groups them by data owner. The synchronous `dataOwners` getter returns an empty array and is kept only for the old property shape; use the async accessor.
+`getDataOwners` fetches the grants and groups them by data owner. `loadProfile(webId)` loads any WebID profile (a data owner or a peer) with the application's fetch and returns the data model's `WebIdProfileData`: `id`, `type`, an optional `label` language map, and `oidcIssuer`.
 
 `resourceOwners` returns the data owner ids. `resourceServers(resourceOwner, scope)` returns the storages with a grant for that owner and shape tree. `resources(resourceServer, scope)` returns the data instance ids from the grant and records them in `parentMap`; it rejects `Inherited` grants because their instances come from the parent grant.
 
@@ -208,7 +210,7 @@ class Task extends Custom {
 
 ### Grants and data instances
 
-`getGranted` reports whether the application registration has any `hasDataGrant` links. `getAccessGrants` loads all grants.
+The grant helpers in `src/grant.ts` are internal: `getGranted` reports whether the application registration has any `hasDataGrant` links, and `getAccessGrants` loads all grants.
 
 `getDataInstanceIterator` yields data instance ids from a grant and dispatches on `scopeOfGrant`:
 
@@ -219,19 +221,10 @@ class Task extends Custom {
 
 The iterator lives in this package. The former data-model copy was removed; components use the authorization-agent SPARQL enumeration instead.
 
-### Notifications
-
-`new NotificationManager(authnFetch)` follows Solid notification streams. Web Push channels are not supported: the manager neither discovers a push service nor registers channels.
-
-`subscribeToResource(resourceId)` reads the resource's notification channel from its `Link` header and opens the stream. A resource is subscribed once; a second call returns immediately. The stream stays open until the network drops or the page closes, so setup does not wait for consumption. Each event is dispatched as a `notification` CustomEvent with `detail.type` (the RDF type) and `detail.object` (the ActivityStreams object). The first line is the initial state notification and is discarded.
-
 ## Known gaps
 
 - `applicationRegistration` should be renamed.
 - `iriForNew` should be renamed to `idForNew`.
-- The notification stream map is not cleaned up on error or close, and the stream does not reconnect yet.
-- Notifications are stream-only; Web Push channels were removed.
-- The synchronous `dataOwners` getter is a compatibility stub; use `getDataOwnersAsync`.
 
 ## Funding
 

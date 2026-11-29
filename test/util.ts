@@ -20,7 +20,7 @@ import {
   toStore,
 } from '@hackers4peace/sai-utils'
 
-// TODO: deduplicate with notifications-manager from application package
+// TODO: deduplicate with examples/vuejectron/src/notifications.ts
 
 export interface NotificationStream {
   /** Read the next NDJSON notification (expanded JSON-LD); `undefined` when the stream ends. */
