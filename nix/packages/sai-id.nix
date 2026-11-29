@@ -26,8 +26,8 @@ pkgs.buildNpmPackage {
     # outside node_modules so Node can load (and strip) it.
     mkdir -p $out/app/packages
     cp -r ${../../packages/utils} $out/app/packages/interop-utils
-    rm -rf $out/app/node_modules/@janeirodigital/interop-utils
-    ln -s ../../packages/interop-utils $out/app/node_modules/@janeirodigital/interop-utils
+    rm -rf $out/app/node_modules/@hackers4peace/interop-utils
+    ln -s ../../packages/interop-utils $out/app/node_modules/@hackers4peace/interop-utils
 
     makeWrapper ${pkgs.nodejs_26}/bin/node $out/bin/sai-id \
       --add-flags "http.ts" \

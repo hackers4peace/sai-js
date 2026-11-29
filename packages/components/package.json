@@ -1,16 +1,16 @@
 {
-  "name": "@elfpavlik/sai-components",
+  "name": "@hackers4peace/sai-components",
   "version": "1.0.0-rc.31",
   "description": "",
-  "lsd:module": "https://linkedsoftwaredependencies.org/bundles/npm/@elfpavlik/sai-components",
+  "lsd:module": "https://linkedsoftwaredependencies.org/bundles/npm/@hackers4peace/sai-components",
   "lsd:components": "dist/components/components.jsonld",
   "lsd:contexts": {
-    "https://linkedsoftwaredependencies.org/bundles/npm/@elfpavlik/sai-components/^1.0.0/components/context.jsonld": "dist/components/context.jsonld"
+    "https://linkedsoftwaredependencies.org/bundles/npm/@hackers4peace/sai-components/^1.0.0/components/context.jsonld": "dist/components/context.jsonld"
   },
   "lsd:importPaths": {
-    "https://linkedsoftwaredependencies.org/bundles/npm/@elfpavlik/sai-components/^1.0.0/components/": "dist/components/",
-    "https://linkedsoftwaredependencies.org/bundles/npm/@elfpavlik/sai-components/^1.0.0/config/": "config/",
-    "https://linkedsoftwaredependencies.org/bundles/npm/@elfpavlik/sai-components/^1.0.0/dist/": "dist/"
+    "https://linkedsoftwaredependencies.org/bundles/npm/@hackers4peace/sai-components/^1.0.0/components/": "dist/components/",
+    "https://linkedsoftwaredependencies.org/bundles/npm/@hackers4peace/sai-components/^1.0.0/config/": "config/",
+    "https://linkedsoftwaredependencies.org/bundles/npm/@hackers4peace/sai-components/^1.0.0/dist/": "dist/"
   },
   "main": "dist/index.js",
   "types": "./dist/index.d.ts",
@@ -45,11 +45,11 @@
     "@effect/opentelemetry": "^0.64.2",
     "@effect/platform-node": "^0.108.4",
     "@effect/rpc": "^0.76.4",
-    "@elfpavlik/lws-auth": "0.1.0",
-    "@janeirodigital/interop-authorization-agent": "1.0.0-rc.31",
-    "@janeirodigital/interop-data-model": "^1.0.0-rc.31",
-    "@janeirodigital/interop-utils": "^1.0.0-rc.31",
-    "@janeirodigital/sai-api-messages": "^1.0.0-rc.31",
+    "@hackers4peace/lws-auth": "0.1.0",
+    "@hackers4peace/interop-authorization-agent": "1.0.0-rc.31",
+    "@hackers4peace/interop-data-model": "^1.0.0-rc.31",
+    "@hackers4peace/interop-utils": "^1.0.0-rc.31",
+    "@hackers4peace/sai-api-messages": "^1.0.0-rc.31",
     "@opentelemetry/api": "^1.9.0",
     "@opentelemetry/exporter-trace-otlp-http": "^0.223.2",
     "@opentelemetry/instrumentation-http": "^0.223.2",

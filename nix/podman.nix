@@ -16,7 +16,7 @@ let
     "@context" = [
       "https://linkedsoftwaredependencies.org/bundles/npm/@solid/community-server/^8.0.0/components/context.jsonld"
       "https://linkedsoftwaredependencies.org/bundles/npm/asynchronous-handlers/^1.0.0/components/context.jsonld"
-      "https://linkedsoftwaredependencies.org/bundles/npm/@elfpavlik/sai-components/^1.0.0/components/context.jsonld"
+      "https://linkedsoftwaredependencies.org/bundles/npm/@hackers4peace/sai-components/^1.0.0/components/context.jsonld"
     ];
     import = [
       "sai:config/auth.json"

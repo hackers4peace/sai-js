@@ -23,7 +23,7 @@
     "@effect/platform-browser": "^0.77.2",
     "@effect/rpc": "^0.76.4",
     "@fluent/bundle": "^0.19.1",
-    "@janeirodigital/sai-api-messages": "file:../../packages/api-messages",
+    "@hackers4peace/sai-api-messages": "file:../../packages/api-messages",
     "@mdi/font": "^7.4.47",
     "@opentelemetry/exporter-trace-otlp-http": "^0.223.2",
     "@opentelemetry/sdk-trace-base": "^2.12.1",

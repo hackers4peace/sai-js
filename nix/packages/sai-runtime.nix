@@ -68,13 +68,13 @@ pkgs.buildNpmPackage {
     cp -r packages $out/app/
 
     # Keep the workspace symlink valid after pruning/copying.
-    rm -rf $out/app/node_modules/@elfpavlik/sai-components
-    mkdir -p $out/app/node_modules/@elfpavlik
-    ln -s ../../packages/components $out/app/node_modules/@elfpavlik/sai-components
+    rm -rf $out/app/node_modules/@hackers4peace/sai-components
+    mkdir -p $out/app/node_modules/@hackers4peace
+    ln -s ../../packages/components $out/app/node_modules/@hackers4peace/sai-components
 
     # Workspaces that are not needed at runtime; their symlinks would dangle.
     rm -f $out/app/node_modules/sai-test
-    rm -f $out/app/node_modules/@janeirodigital/sai-js-docs-website
+    rm -f $out/app/node_modules/@hackers4peace/sai-js-docs-website
 
     runHook postInstall
   '';

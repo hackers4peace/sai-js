@@ -1,5 +1,5 @@
 {
-  "name": "@janeirodigital/sai-api-messages",
+  "name": "@hackers4peace/sai-api-messages",
   "author": {
     "name": "elf Pavlik",
     "email": "elf-pavlik@hackers4peace.net"
@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@effect/rpc": "^0.76.4",
-    "@janeirodigital/interop-authorization-agent": "^1.0.0-rc.31",
+    "@hackers4peace/interop-authorization-agent": "^1.0.0-rc.31",
     "effect": "^3.22.5"
   },
   "devDependencies": {

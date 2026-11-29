@@ -16,6 +16,6 @@
   ],
   "license": "MIT",
   "dependencies": {
-    "@elfpavlik/sai-components": "file:../../packages/components"
+    "@hackers4peace/sai-components": "file:../../packages/components"
   }
 }

@@ -18,6 +18,6 @@
   "license": "MIT",
   "dependencies": {
     "@solid/community-server": "8.0.0-alpha.2",
-    "@elfpavlik/sai-components": "file:../../packages/components"
+    "@hackers4peace/sai-components": "file:../../packages/components"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "@janeirodigital/interop-data-model",
+  "name": "@hackers4peace/interop-data-model",
   "version": "1.0.0-rc.31",
   "description": "Internal data model intended to be used by other modules implementing Solid Application Interoperability specification",
   "author": {
@@ -39,13 +39,13 @@
     "publish:npm": "../../scripts/publish-npm.sh"
   },
   "dependencies": {
-    "@janeirodigital/interop-utils": "^1.0.0-rc.31",
+    "@hackers4peace/interop-utils": "^1.0.0-rc.31",
     "n3": "^2.13.12",
     "ts-mixer": "^6.0.3",
     "typescript-memoize": "^1.1.1"
   },
   "devDependencies": {
-    "@janeirodigital/interop-test-utils": "^1.0.0-rc.31",
+    "@hackers4peace/interop-test-utils": "^1.0.0-rc.31",
     "@rdfjs/types": "^2.0.1",
     "@types/n3": "^1.26.6"
   }

@@ -1,5 +1,5 @@
 {
-  "name": "@janeirodigital/interop-test-utils",
+  "name": "@hackers4peace/interop-test-utils",
   "private": true,
   "version": "1.0.0-rc.31",
   "description": "Internal testing utilities intended to be used by other modules implementing Solid Application Interoperability specification. Intended to be only used as a development dependency.",

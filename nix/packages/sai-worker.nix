@@ -16,6 +16,6 @@ pkgs.runCommand "sai-worker-${version}" {
   cp -r ${runtime}/app $out/app
 
   makeWrapper ${pkgs.nodejs_26}/bin/node $out/bin/sai-worker \
-    --add-flags "$out/app/node_modules/@elfpavlik/sai-components/dist/workers/main.js" \
+    --add-flags "$out/app/node_modules/@hackers4peace/sai-components/dist/workers/main.js" \
     --chdir "$out/app"
 ''
