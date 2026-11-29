@@ -3,6 +3,11 @@
 let
   version = (builtins.fromJSON (builtins.readFile ../../services/css/package.json)).version;
 
+  # `@solid/community-server` is a git dependency that does not commit `dist/`,
+  # and its `prepare` build is skipped in the npm dependency cache. Build the
+  # fork's `dist/` separately and inject it before the components build.
+  cssFork = pkgs.callPackage ./sai-css-fork.nix { };
+
   # Build the repo workspace so the CSS/worker images run the current
   # `packages/components` source, not the published npm package. Keep the
   # source narrow so UI/host/nix edits do not invalidate the npm cache and
@@ -36,16 +41,15 @@ pkgs.buildNpmPackage {
 
   nodejs = pkgs.nodejs_26;
 
-  npmDepsHash = "sha256-ycnLNi+qzhJLHzYWc9LYGwIE+xLcWDsoAlzG5BwfVAI=";
+  npmDepsHash = "sha256-NSpI5eujAMUGjamf3gegEjTh87L9HQ+LZn2RySLDCNc=";
   makeCacheWritable = true;
 
-  # NOTE: `@solid/community-server` is now a git dependency whose `prepare`
-  # builds `dist/`, and `dist/` is not committed. `npm ci` here runs with
-  # `--ignore-scripts`, so the fork installs without `dist/` and the build
-  # below fails. Image builds need one of:
-  #   - a prebuilt CSS tarball (`file:vendor/...tgz`, see lws/TODO.md)
-  #   - a separate `buildNpmPackage` for the CSS fork, copied into
-  #     `node_modules/@solid/community-server/dist` in `preBuild`
+  # The installed fork has no `dist/` (see `cssFork` above); components'
+  # `tsc` needs its type declarations and the server needs the JS.
+  preBuild = ''
+    rm -rf node_modules/@solid/community-server/dist
+    cp -r ${cssFork}/dist node_modules/@solid/community-server/dist
+  '';
 
   npmWorkspace = "packages/components";
   npmBuildScript = "build";

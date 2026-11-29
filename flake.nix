@@ -244,6 +244,7 @@
               data.tag = latestRelease;
               registry.tag = latestRelease;
               auth.tag = latestRelease;
+              worker.tag = latestRelease;
             };
           }
         ];
@@ -290,6 +291,8 @@
         in
         {
           sai-runtime = pkgs.callPackage ./nix/packages/sai-runtime.nix { };
+
+          sai-css-fork = pkgs.callPackage ./nix/packages/sai-css-fork.nix { };
 
           sai-id = pkgs.callPackage ./nix/packages/sai-id.nix { };
           sai-id-image = pkgs.callPackage ./nix/images/sai-id.nix { };

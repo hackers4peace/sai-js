@@ -32,7 +32,7 @@ pkgs.buildNpmPackage {
 
   nodejs = pkgs.nodejs_26;
 
-  npmDepsHash = "sha256-WB+B+LgUO1BeiLoEFPYdMeeGsQEiQvlZOYwb28K20KM=";
+  npmDepsHash = "sha256-ca5Mtg5ISCTkg421//IBfYTWD8Yez+8izJn2e2nFw58=";
   makeCacheWritable = true;
   npmRebuildFlags = [ "--ignore-scripts" ];
 

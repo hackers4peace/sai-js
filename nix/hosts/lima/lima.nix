@@ -19,6 +19,10 @@
     # Using Flakes is highly-recommended, maybe even required.
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+    # The host pushes locally built (unsigned) store paths into the VM with
+    # `nixos-rebuild --target-host`, so its user has to be trusted.
+    nix.settings.trusted-users = [ "elf-pavlik" ];
+
     # ssh
     services.openssh.enable = true;
 

@@ -24,11 +24,11 @@ let
     ];
     "@graph" = [
       {
-        comment = "The updated OIDC configuration.";
+        comment = "The updated OIDC configuration. Chained onto the components' own IdentityProviderFactory override (id-jag.json sets accessTokenAudience): Components.js only allows several overrides of one instance when they reference each other.";
         "@id" = "urn:sai:default:OverrideIdentityProviderFactory";
         "@type" = "Override";
         overrideInstance = {
-          "@id" = "urn:solid-server:default:IdentityProviderFactory";
+          "@id" = "urn:sai:default:OverrideAccessTokenAudience";
         };
         overrideParameters = {
           "@type" = "IdentityProviderFactory";
