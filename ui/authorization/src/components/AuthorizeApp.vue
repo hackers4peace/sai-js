@@ -310,7 +310,7 @@
   </v-card>
 </template>
 <script lang="ts" setup>
-import { AccessModes, IRI, Scopes } from '@janeirodigital/sai-api-messages'
+import { AccessModes, IRI, Scopes } from '@hackers4peace/sai-api-messages'
 import type {
   AccessNeed,
   Application,
@@ -321,7 +321,7 @@ import type {
   DataInstanceList,
   Role,
   SocialAgent,
-} from '@janeirodigital/sai-api-messages'
+} from '@hackers4peace/sai-api-messages'
 import type { Schema } from 'effect/Schema'
 import locale from 'locale-codes'
 import { computed, onMounted, reactive, ref, watch } from 'vue'

@@ -1,12 +1,12 @@
-import { AccessNeedGroup } from '@janeirodigital/interop-data-model'
+import { AccessNeedGroup } from '@hackers4peace/sai-data-model'
 import type {
   AccessNeedGroupData,
   AccessNeedGroupDescriptionData,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 const loadAccessNeedGroup = loader(AccessNeedGroup.fromJsonLd)
 
-import { fetchJsonLd, loader, parseJsonld } from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+import { fetchJsonLd, loader, parseJsonld } from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 
 import { findInLanguage, loadDescriptions } from './access-description-set.ts'
 import {

@@ -1,4 +1,4 @@
-import { CONTEXT, CONTEXT_IRI } from '@janeirodigital/interop-utils'
+import { CONTEXT, CONTEXT_IRI } from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 import { Grant } from '../../src'

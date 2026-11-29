@@ -1,13 +1,13 @@
-import { dataModelContext } from '@janeirodigital/interop-data-model'
-import type { RoleData, RoleRegistryData } from '@janeirodigital/interop-data-model'
+import { dataModelContext } from '@hackers4peace/sai-data-model'
+import type { RoleData, RoleRegistryData } from '@hackers4peace/sai-data-model'
 import {
   INTEROP,
   createResource,
   mintResource,
   putJsonLd,
   withContext,
-} from '@janeirodigital/interop-utils'
-import type { LanguageMap, WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
+import type { LanguageMap, WhatwgFetch } from '@hackers4peace/sai-utils'
 
 import type { DataModelDependencies } from './types.ts'
 

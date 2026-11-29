@@ -1,4 +1,4 @@
-import { ACCESS_ACTIONS, INTEROP, withContext } from '@janeirodigital/interop-utils'
+import { ACCESS_ACTIONS, INTEROP, withContext } from '@hackers4peace/sai-utils'
 import { describe, test } from 'vitest'
 
 import { AccessNeed, dataModelContext } from '../../src'

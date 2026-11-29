@@ -1,5 +1,5 @@
 {
-  "name": "@hackers4peace/interop-repl",
+  "name": "@hackers4peace/sai-repl",
   "private": true,
   "version": "1.0.0-rc.31",
   "description": "",
@@ -37,10 +37,10 @@
     "@effect/cli": "^0.77.2",
     "@effect/platform": "^0.97.4",
     "@effect/platform-node": "^0.108.4",
-    "@hackers4peace/interop-authorization-agent": "^1.0.0-rc.31",
-    "@hackers4peace/interop-data-model": "^1.0.0-rc.31",
-    "@hackers4peace/interop-test-utils": "^1.0.0-rc.31",
-    "@hackers4peace/interop-utils": "^1.0.0-rc.31",
+    "@hackers4peace/sai-authorization-agent": "^1.0.0-rc.31",
+    "@hackers4peace/sai-data-model": "^1.0.0-rc.31",
+    "@hackers4peace/sai-test-utils": "^1.0.0-rc.31",
+    "@hackers4peace/sai-utils": "^1.0.0-rc.31",
     "@paralleldrive/cuid2": "^3.3.0",
     "effect": "^3.22.5",
     "jose": "^6.2.18"

@@ -1,6 +1,6 @@
-import { grantAccess } from '@janeirodigital/interop-data-model'
-import type { GrantData, GrantTargetInput } from '@janeirodigital/interop-data-model'
-import { ACCESS_ACTIONS, INTEROP, LWS } from '@janeirodigital/interop-utils'
+import { grantAccess } from '@hackers4peace/sai-data-model'
+import type { GrantData, GrantTargetInput } from '@hackers4peace/sai-data-model'
+import { ACCESS_ACTIONS, INTEROP, LWS } from '@hackers4peace/sai-utils'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 // ──────────────────────────
@@ -44,8 +44,8 @@ vi.mock('../src/builders/sessionManager.js', () => ({
   buildSessionManager: () => ({ getSession: async () => h.getSession() }),
 }))
 
-vi.mock('@janeirodigital/interop-authorization-agent', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@janeirodigital/interop-authorization-agent')>()),
+vi.mock('@hackers4peace/sai-authorization-agent', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@hackers4peace/sai-authorization-agent')>()),
   localSparqlTransport: h.localSparqlTransport,
   getAccessGrant: h.getAccessGrant,
 }))

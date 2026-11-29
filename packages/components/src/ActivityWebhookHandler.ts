@@ -1,9 +1,3 @@
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
-import { ActivityRegistry } from '@janeirodigital/interop-authorization-agent'
-import type { EmbeddedNeedBasedAccessRequest } from '@janeirodigital/interop-data-model'
-import type { ActivityCompleted, ActivityData } from '@janeirodigital/interop-data-model'
-import { isActivityClass } from '@janeirodigital/interop-data-model'
-import { INTEROP } from '@janeirodigital/interop-utils'
 import {
   AdminAuthorizationGranted,
   AdminAuthorizationRevoked,
@@ -18,7 +12,13 @@ import {
   RoleCreated,
   RoleDeleted,
   RoleMembershipChanged,
-} from '@janeirodigital/sai-api-messages'
+} from '@hackers4peace/sai-api-messages'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
+import { ActivityRegistry } from '@hackers4peace/sai-authorization-agent'
+import type { EmbeddedNeedBasedAccessRequest } from '@hackers4peace/sai-data-model'
+import type { ActivityCompleted, ActivityData } from '@hackers4peace/sai-data-model'
+import { isActivityClass } from '@hackers4peace/sai-data-model'
+import { INTEROP } from '@hackers4peace/sai-utils'
 import {
   BadRequestHttpError,
   HttpError,

@@ -1,4 +1,4 @@
-import { INTEROP, LWS, ODRL } from '@janeirodigital/interop-utils'
+import { INTEROP, LWS, ODRL } from '@hackers4peace/sai-utils'
 import { DataFactory } from 'n3'
 import type { Quad } from 'n3'
 import { describe, expect, test } from 'vitest'

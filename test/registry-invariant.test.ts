@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 
-import { INTEROP, LWS, ODRL } from '@janeirodigital/interop-utils'
+import { INTEROP, LWS, ODRL } from '@hackers4peace/sai-utils'
 import { Parser, Store } from 'n3'
 import { describe, expect, test } from 'vitest'
 

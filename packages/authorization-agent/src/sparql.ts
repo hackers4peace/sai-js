@@ -6,7 +6,7 @@ import {
   Grant,
   SocialAgentInvitation,
   dataModelContext,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import type {
   AdminAuthorizationData,
   ApplicationRegistrationData,
@@ -17,7 +17,7 @@ import type {
   RoleData,
   SocialAgentInvitationData,
   SocialAgentRegistrationData,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import {
   AS,
   INTEROP,
@@ -27,8 +27,8 @@ import {
   frameDoc,
   isAuxiliaryResource,
   jsonld,
-} from '@janeirodigital/interop-utils'
-import type { LanguageMap } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
+import type { LanguageMap } from '@hackers4peace/sai-utils'
 import { SpanStatusCode, trace } from '@opentelemetry/api'
 import type { DatasetCore } from '@rdfjs/types'
 import { SparqlEndpointFetcher } from 'fetch-sparql-endpoint'

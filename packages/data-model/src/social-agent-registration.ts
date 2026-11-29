@@ -1,5 +1,5 @@
-import { frameNode, projectNode, required } from '@janeirodigital/interop-utils'
-import type { LanguageMap } from '@janeirodigital/interop-utils'
+import { frameNode, projectNode, required } from '@hackers4peace/sai-utils'
+import type { LanguageMap } from '@hackers4peace/sai-utils'
 
 import type { AgentRegistrationId } from './agent-registration.ts'
 import { dataModelContext } from './context.ts'

@@ -1,5 +1,5 @@
-import { ActivityRegistry } from '@janeirodigital/interop-authorization-agent'
-import type { DelegatedGrantsUpdated } from '@janeirodigital/interop-data-model'
+import { ActivityRegistry } from '@hackers4peace/sai-authorization-agent'
+import type { DelegatedGrantsUpdated } from '@hackers4peace/sai-data-model'
 import {
   BadRequestHttpError,
   HttpError,

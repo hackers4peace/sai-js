@@ -2,7 +2,7 @@ import {
   accessModesCover,
   instancesCover,
   scopeCovers,
-} from '@janeirodigital/interop-authorization-agent'
+} from '@hackers4peace/sai-authorization-agent'
 import {
   grantAccessModes,
   grantAssigner,
@@ -11,9 +11,9 @@ import {
   grantRegistration,
   grantShapeTree,
   grantStorage,
-} from '@janeirodigital/interop-data-model'
-import type { FinalGrantData, GrantData, OdrlPolicy } from '@janeirodigital/interop-data-model'
-import { CONTEXT, asScopeTerm } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import type { FinalGrantData, GrantData, OdrlPolicy } from '@hackers4peace/sai-data-model'
+import { CONTEXT, asScopeTerm } from '@hackers4peace/sai-utils'
 
 export function firstDataOwner(policy: OdrlPolicy): string {
   return policy.permission[0]?.target.owner ?? ''

@@ -1,4 +1,4 @@
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
 import { describe, expect, test } from 'vitest'
 
 import type { ResolvedContext } from '../src/services/Context.js'

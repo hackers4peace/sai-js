@@ -1,4 +1,4 @@
-import { Postgres } from '@janeirodigital/interop-test-utils'
+import { Postgres } from '@hackers4peace/sai-test-utils'
 import { S3mini } from 's3mini'
 import { afterAll, describe, expect, test } from 'vitest'
 

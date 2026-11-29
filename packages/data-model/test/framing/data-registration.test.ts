@@ -1,4 +1,4 @@
-import { INTEROP, LDP } from '@janeirodigital/interop-utils'
+import { INTEROP, LDP } from '@hackers4peace/sai-utils'
 import { describe, test } from 'vitest'
 
 import { DataRegistration } from '../../src'

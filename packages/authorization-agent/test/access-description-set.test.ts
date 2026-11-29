@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 
-import { findInLanguage, loadDescriptions } from '@janeirodigital/interop-authorization-agent'
-import { fetchJsonLd, toStore } from '@janeirodigital/interop-utils'
+import { findInLanguage, loadDescriptions } from '@hackers4peace/sai-authorization-agent'
+import { fetchJsonLd, toStore } from '@hackers4peace/sai-utils'
 import { describe, test } from 'vitest'
 
 import { expect } from './expect'

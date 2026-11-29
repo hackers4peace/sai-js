@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
-    "@hackers4peace/interop-utils": "file:../../packages/utils",
+    "@hackers4peace/sai-utils": "file:../../packages/utils",
     "@jeswr/pretty-turtle": "^1.8.2",
     "fetch-sparql-endpoint": "^7.3.0",
     "hono": "^4.13.19",

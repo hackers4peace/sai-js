@@ -1,23 +1,23 @@
-import { accessForResource, scopeFacts } from '@janeirodigital/interop-authorization-agent'
+import { accessForResource, scopeFacts } from '@hackers4peace/sai-authorization-agent'
 import type {
   DataInstanceFacts,
   ShareContextFacts,
   ShareDataInstanceStructure,
   WhoHasAccess,
-} from '@janeirodigital/interop-authorization-agent'
+} from '@hackers4peace/sai-authorization-agent'
 import {
   ActivityRegistry,
   computeChildren,
   loadDataInstance,
   accessNeedGroup as resolveAccessNeedGroup,
-} from '@janeirodigital/interop-authorization-agent'
+} from '@hackers4peace/sai-authorization-agent'
 import {
   ClientIdDocument,
   DataRegistration,
   ShapeTree,
   isBlob,
   labelFromNode,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import type {
   AccessNeedData,
   AccessNeedGroupData,
@@ -29,16 +29,16 @@ import type {
   NeedBasedAccessRequestGroup,
   NeedBasedAccessRequestSent,
   RoleData,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 const loadShapeTree = loader(ShapeTree.fromJsonLd)
 const loadClientIdDocument = loader(ClientIdDocument.fromJsonLd)
 
-import { INTEROP, loader, pickLanguage } from '@janeirodigital/interop-utils'
-import { IRI, NeedBasedAccessRequestSentMessage, Resource } from '@janeirodigital/sai-api-messages'
+import { IRI, NeedBasedAccessRequestSentMessage, Resource } from '@hackers4peace/sai-api-messages'
 import type {
   ShareAuthorization,
   ShareAuthorizationConfirmation,
-} from '@janeirodigital/sai-api-messages'
+} from '@hackers4peace/sai-api-messages'
+import { INTEROP, loader, pickLanguage } from '@hackers4peace/sai-utils'
 import type { Schema } from 'effect/Schema'
 
 import type { ResolvedContext } from './Context.js'

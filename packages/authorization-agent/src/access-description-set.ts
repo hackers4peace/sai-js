@@ -1,11 +1,8 @@
-import {
-  AccessNeedDescription,
-  AccessNeedGroupDescription,
-} from '@janeirodigital/interop-data-model'
+import { AccessNeedDescription, AccessNeedGroupDescription } from '@hackers4peace/sai-data-model'
 import type {
   AccessNeedDescriptionData,
   AccessNeedGroupDescriptionData,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 const loadAccessNeedDescription = loader(AccessNeedDescription.fromJsonLd)
 const loadAccessNeedGroupDescription = loader(AccessNeedGroupDescription.fromJsonLd)
 
@@ -17,8 +14,8 @@ import {
   getOneMatchingQuad,
   loader,
   parseJsonld,
-} from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 import type { DatasetCore } from '@rdfjs/types'
 import { DataFactory } from 'n3'
 

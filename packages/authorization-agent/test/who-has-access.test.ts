@@ -2,8 +2,8 @@ import type {
   DataAuthorizationData,
   DataInstanceData,
   RoleData,
-} from '@janeirodigital/interop-data-model'
-import { ACCESS_ACTIONS, INTEROP } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import { ACCESS_ACTIONS, INTEROP } from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 import { accessForResource, matchesScope, scopeFacts } from '../src/authorization.js'

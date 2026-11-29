@@ -1,6 +1,6 @@
-import { ActivityRegistry, setRegisteredAgent } from '@janeirodigital/interop-authorization-agent'
-import type { AgentRegistrationAdded } from '@janeirodigital/interop-data-model'
-import { INTEROP } from '@janeirodigital/interop-utils'
+import { ActivityRegistry, setRegisteredAgent } from '@hackers4peace/sai-authorization-agent'
+import type { AgentRegistrationAdded } from '@hackers4peace/sai-data-model'
+import { INTEROP } from '@hackers4peace/sai-utils'
 import {
   BasicRepresentation,
   ForbiddenHttpError,

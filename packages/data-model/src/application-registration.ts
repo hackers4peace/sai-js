@@ -1,4 +1,4 @@
-import { frameNode, projectNode, required } from '@janeirodigital/interop-utils'
+import { frameNode, projectNode, required } from '@hackers4peace/sai-utils'
 
 import { dataModelContext } from './context.ts'
 

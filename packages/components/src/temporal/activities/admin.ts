@@ -1,22 +1,19 @@
-import { replaceAdminGrantLinks } from '@janeirodigital/interop-authorization-agent'
-import {
-  getRegistryGrants,
-  localSparqlTransport,
-} from '@janeirodigital/interop-authorization-agent'
+import { replaceAdminGrantLinks } from '@hackers4peace/sai-authorization-agent'
+import { getRegistryGrants, localSparqlTransport } from '@hackers4peace/sai-authorization-agent'
 import type {
   AdminAuthorizationData,
   AgentId,
   EmbeddedAdminAuthorization,
   SocialAgentId,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import {
   AdminAuthorization,
   accessGrantAcrJsonLd,
   grantContext,
   grantGrantee,
   rewriteFullAdminAccess,
-} from '@janeirodigital/interop-data-model'
-import type { OdrlPolicy } from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
+import type { OdrlPolicy } from '@hackers4peace/sai-data-model'
 import {
   CONTEXT,
   ACCESS_ACTIONS,
@@ -28,7 +25,7 @@ import {
   getAcl,
   putJsonLd,
   withContext,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 
 import { buildSessionManager } from '../../builders/sessionManager.js'
 

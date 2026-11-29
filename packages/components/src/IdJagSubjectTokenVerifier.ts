@@ -1,5 +1,5 @@
-import { setTokenAttributes, withSpan } from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+import { setTokenAttributes, withSpan } from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 import type { Span } from '@opentelemetry/api'
 import type {
   RepresentationConverter,

@@ -5,8 +5,8 @@ import {
   getNotificationChannel,
   getOneMatchingQuad,
   toStore,
-} from '@janeirodigital/interop-utils'
-import type { NotificationChannel } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
+import type { NotificationChannel } from '@hackers4peace/sai-utils'
 
 export class NotificationManager extends EventTarget {
   public webPushService?: { id: string; vapidPublicKey: string }

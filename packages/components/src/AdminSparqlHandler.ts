@@ -1,4 +1,4 @@
-import { jsonld } from '@janeirodigital/interop-utils'
+import { jsonld } from '@hackers4peace/sai-utils'
 import {
   BadRequestHttpError,
   BasicRepresentation,

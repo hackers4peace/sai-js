@@ -1,16 +1,16 @@
-import { buildSessionManager } from '@elfpavlik/sai-components'
 import {
   ActivityRegistry,
   getAccessGrant,
   getSocialAgentRegistration,
   localSparqlTransport,
-} from '@janeirodigital/interop-authorization-agent'
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
+} from '@hackers4peace/sai-authorization-agent'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
+import { buildSessionManager } from '@hackers4peace/sai-components'
 import type {
   ActivityData,
   GrantData,
   SocialAgentRegistrationData,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import {
   AS,
   RDF,
@@ -18,7 +18,7 @@ import {
   getNotificationChannel,
   getOneMatchingQuad,
   toStore,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 
 // TODO: deduplicate with notifications-manager from application package
 

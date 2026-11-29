@@ -1,13 +1,5 @@
-import { grantShapeTree, grantStorage } from '@janeirodigital/interop-data-model'
-import {
-  CONTEXT,
-  ACCESS_ACTIONS,
-  INTEROP,
-  LDP,
-  ODRL,
-  LWS,
-  RDF,
-} from '@janeirodigital/interop-utils'
+import { grantShapeTree, grantStorage } from '@hackers4peace/sai-data-model'
+import { CONTEXT, ACCESS_ACTIONS, INTEROP, LDP, ODRL, LWS, RDF } from '@hackers4peace/sai-utils'
 import { DataFactory, Store } from 'n3'
 import type { Quad } from 'n3'
 import { describe, expect, test } from 'vitest'

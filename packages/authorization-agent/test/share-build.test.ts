@@ -1,6 +1,6 @@
-import type { DataRegistrationData, RegistrySetData } from '@janeirodigital/interop-data-model'
-import { ACCESS_ACTIONS, INTEROP } from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+import type { DataRegistrationData, RegistrySetData } from '@hackers4peace/sai-data-model'
+import { ACCESS_ACTIONS, INTEROP } from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 import { describe, expect, test, vi } from 'vitest'
 
 import { AuthorizationAgent } from '../src/index.ts'

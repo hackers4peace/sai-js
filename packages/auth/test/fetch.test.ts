@@ -1,4 +1,4 @@
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 import { beforeAll, describe, expect, test } from 'vitest'
 
 import type { LwsCredential } from '../src/credential.ts'

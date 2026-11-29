@@ -1,4 +1,4 @@
-import { CONTEXT, ODRL, ODRL_ID_JAG_CONTEXT } from '@janeirodigital/interop-utils'
+import { CONTEXT, ODRL, ODRL_ID_JAG_CONTEXT } from '@hackers4peace/sai-utils'
 import { describe, expect, test, vi } from 'vitest'
 
 import type { VerifiedAccessClaim } from '../src/access-claim.js'

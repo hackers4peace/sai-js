@@ -2,9 +2,9 @@ import { Resource, Tracer } from '@effect/opentelemetry'
 import { Etag, HttpPlatform } from '@effect/platform'
 import { layer } from '@effect/platform-node/NodeContext'
 import { RpcSerialization, RpcServer } from '@effect/rpc'
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
-import { withSpan } from '@janeirodigital/interop-utils'
-import { IRI, SaiService, rpcGroup, rpcHandlers } from '@janeirodigital/sai-api-messages'
+import { IRI, SaiService, rpcGroup, rpcHandlers } from '@hackers4peace/sai-api-messages'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
+import { withSpan } from '@hackers4peace/sai-utils'
 import {
   BasicRepresentation,
   ForbiddenHttpError,

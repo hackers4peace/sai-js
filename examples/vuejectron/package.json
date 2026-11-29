@@ -20,10 +20,10 @@
     "build:ldo": "ldo build --input ./shapes --output ./ldo && ../../node_modules/.bin/oxfmt ./ldo"
   },
   "dependencies": {
-    "@hackers4peace/lws-auth": "file:../../packages/lws-auth",
-    "@hackers4peace/interop-application": "file:../../packages/application",
-    "@hackers4peace/interop-data-model": "file:../../packages/data-model",
-    "@hackers4peace/interop-utils": "file:../../packages/utils",
+    "@hackers4peace/sai-auth": "file:../../packages/auth",
+    "@hackers4peace/sai-application": "file:../../packages/application",
+    "@hackers4peace/sai-data-model": "file:../../packages/data-model",
+    "@hackers4peace/sai-utils": "file:../../packages/utils",
     "@ldo/connected": "^1.0.0-alpha.53",
     "@ldo/connected-solid": "^1.0.0-alpha.53",
     "@ldo/ldo": "^1.0.0-alpha.53",
@@ -49,10 +49,10 @@
   },
   "overrides": {
     "@solid-notifications/subscription": {
-      "@janeirodigital/interop-utils": "1.0.0-rc.26"
+      "@hackers4peace/sai-utils": "1.0.0-rc.26"
     },
     "@solid-notifications/discovery": {
-      "@janeirodigital/interop-utils": "1.0.0-rc.26"
+      "@hackers4peace/sai-utils": "1.0.0-rc.26"
     }
   },
   "devDependencies": {

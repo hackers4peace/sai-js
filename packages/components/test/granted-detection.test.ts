@@ -1,5 +1,5 @@
-import type { OpenSentAccessRequest } from '@janeirodigital/interop-authorization-agent'
-import { INTEROP } from '@janeirodigital/interop-utils'
+import type { OpenSentAccessRequest } from '@hackers4peace/sai-authorization-agent'
+import { INTEROP } from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 import { matchGrantedRequests } from '../src/temporal/activities/access-request.js'

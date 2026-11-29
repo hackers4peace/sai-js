@@ -1,10 +1,10 @@
-import { ActivityRegistry } from '@janeirodigital/interop-authorization-agent'
+import { ActivityRegistry } from '@hackers4peace/sai-authorization-agent'
 import type {
   EmbeddedNeedBasedAccessRequest,
   NeedBasedAccessRequestGroup,
   NeedBasedAccessRequestReceived,
-} from '@janeirodigital/interop-data-model'
-import { ACCESS_ACTIONS, INTEROP } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import { ACCESS_ACTIONS, INTEROP } from '@hackers4peace/sai-utils'
 import {
   BadRequestHttpError,
   ForbiddenHttpError,

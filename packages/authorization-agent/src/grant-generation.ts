@@ -9,7 +9,7 @@ import {
   grantRegistration,
   grantShapeTree,
   grantStorage,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import type {
   DataAuthorizationData,
   DataRegistrationData,
@@ -18,7 +18,7 @@ import type {
   GrantData,
   RegistrySetData,
   SocialAgentRegistrationData,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 const loadShapeTree = loader(ShapeTree.fromJsonLd)
 
 import {
@@ -29,8 +29,8 @@ import {
   mintResource,
   loader,
   requireLwsStorageRoot,
-} from '@janeirodigital/interop-utils'
-import type { ScopeOfGrantTerm, WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
+import type { ScopeOfGrantTerm, WhatwgFetch } from '@hackers4peace/sai-utils'
 
 import {
   findInheritingAuthorizations,

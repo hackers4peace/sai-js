@@ -1,4 +1,4 @@
-import { ACL, ACP, RDF, jsonld, toNQuads } from '@janeirodigital/interop-utils'
+import { ACL, ACP, RDF, jsonld, toNQuads } from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 import {

@@ -5,8 +5,8 @@ import {
   grantRegistration,
   grantShapeTree,
   grantStorage,
-} from '@janeirodigital/interop-data-model'
-import type { GrantData } from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
+import type { GrantData } from '@hackers4peace/sai-data-model'
 
 function scalarFields(grant: GrantData): Array<string> {
   return [

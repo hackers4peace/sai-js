@@ -1,4 +1,4 @@
-import { HttpStatusError } from '@janeirodigital/interop-utils'
+import { HttpStatusError } from '@hackers4peace/sai-utils'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 // ──────────────────────────

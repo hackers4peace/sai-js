@@ -6,8 +6,8 @@ import {
   grantAssigner,
   grantDataOwner,
   grantGrantee,
-} from '@janeirodigital/interop-data-model'
-import type { GrantData } from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
+import type { GrantData } from '@hackers4peace/sai-data-model'
 import {
   ACCESS_ACTIONS,
   CONTEXT_IRI,
@@ -20,7 +20,7 @@ import {
   discoverAgentRegistration,
   discoverAuthorizationAgent,
   scopeIri,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 import { DataFactory } from 'n3'
 import { describe, expect, test, vi } from 'vitest'
 
@@ -28,8 +28,8 @@ import { createStatefulFetch, statelessFetch } from './mock-fetch.ts'
 
 // wrap discovery helpers so tests can control the outcome of the session's
 // reciprocal discovery without replacing the whole module
-vi.mock('@janeirodigital/interop-utils', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@janeirodigital/interop-utils')>()
+vi.mock('@hackers4peace/sai-utils', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@hackers4peace/sai-utils')>()
   return {
     ...actual,
     discoverAuthorizationAgent: vi.fn(actual.discoverAuthorizationAgent),

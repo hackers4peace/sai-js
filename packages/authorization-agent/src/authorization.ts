@@ -6,14 +6,14 @@ import type {
   DataInstanceData,
   FinalDataAuthorizationData,
   RoleData,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 export type {
   AuthorizationStructure,
   DataAuthorizationStructure,
-} from '@janeirodigital/interop-data-model'
-import { DataAuthorization } from '@janeirodigital/interop-data-model'
-import { INTEROP, createResource, mintResource } from '@janeirodigital/interop-utils'
-import type { LanguageMap, WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import { DataAuthorization } from '@hackers4peace/sai-data-model'
+import { INTEROP, createResource, mintResource } from '@hackers4peace/sai-utils'
+import type { LanguageMap, WhatwgFetch } from '@hackers4peace/sai-utils'
 
 import {
   getDataAuthorization as getDataAuthorizationFromSparql,

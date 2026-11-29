@@ -6,7 +6,7 @@ import {
   fetchLwsStorageDescription,
   setBodyAttribute,
   setTokenAttributes,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 import { SpanStatusCode } from '@opentelemetry/api'
 import type { Span } from '@opentelemetry/api'
 import {

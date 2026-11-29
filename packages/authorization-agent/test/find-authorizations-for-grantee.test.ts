@@ -1,5 +1,5 @@
-import { ACCESS_ACTIONS, INTEROP, LDP, LWS } from '@janeirodigital/interop-utils'
-import type { SparqlTransport } from '@janeirodigital/interop-utils'
+import { ACCESS_ACTIONS, INTEROP, LDP, LWS } from '@hackers4peace/sai-utils'
+import type { SparqlTransport } from '@hackers4peace/sai-utils'
 import { DataFactory, Store } from 'n3'
 import type { Quad } from 'n3'
 import { describe, expect, test } from 'vitest'

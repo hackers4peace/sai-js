@@ -1,5 +1,5 @@
-import { buildSessionManager } from '@elfpavlik/sai-components'
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
+import { buildSessionManager } from '@hackers4peace/sai-components'
 import {
   DataAuthorization,
   Grant,
@@ -8,9 +8,9 @@ import {
   grantDataOwner,
   grantGrantee,
   grantShapeTree,
-} from '@janeirodigital/interop-data-model'
-import type { GrantData } from '@janeirodigital/interop-data-model'
-import { CONTEXT, loader } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import type { GrantData } from '@hackers4peace/sai-data-model'
+import { CONTEXT, loader } from '@hackers4peace/sai-utils'
 const loadDataAuthorization = loader(DataAuthorization.fromJsonLd)
 const loadGrant = loader(Grant.fromJsonLd)
 

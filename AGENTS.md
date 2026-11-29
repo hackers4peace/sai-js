@@ -14,7 +14,7 @@ Read the README first, then use CodeGraph for symbols and call paths. Source and
 Node.js 26 and npm 11.20.0 are required.
 
 - Package tests: `npx vitest run packages/<name>/test` when the package has tests. Start with the affected package. Root `npm test` runs every package test serially through turbo.
-- Typecheck: `npm run typecheck`. It covers utils, lws-auth, data-model, application, authorization-agent, api-messages, test-utils, and repl. It does not cover components or the UI.
+- Typecheck: `npm run typecheck`. It covers utils, auth, data-model, application, authorization-agent, api-messages, test-utils, and repl. It does not cover components or the UI.
 - Components: `npx tsc --noEmit -p packages/components/tsconfig.json`.
 - UI: `cd ui/authorization && npx vue-tsc --noEmit`.
 - Lint and format: `npm run check`.

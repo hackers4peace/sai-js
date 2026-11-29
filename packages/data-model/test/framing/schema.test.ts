@@ -1,4 +1,4 @@
-import { INTEROP, withContext } from '@janeirodigital/interop-utils'
+import { INTEROP, withContext } from '@hackers4peace/sai-utils'
 import { describe, test } from 'vitest'
 
 import { DataRegistration, Role, dataModelContext } from '../../src'

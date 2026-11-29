@@ -3,13 +3,13 @@ import {
   createSocialAgentRegistration,
   localSparqlTransport,
   setAcr,
-} from '@janeirodigital/interop-authorization-agent'
+} from '@hackers4peace/sai-authorization-agent'
 import type {
   EmbeddedSocialAgentInvitation,
   SocialAgentId,
   SocialAgentRegistrationData,
-} from '@janeirodigital/interop-data-model'
-import { SocialAgentRegistration } from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
+import { SocialAgentRegistration } from '@hackers4peace/sai-data-model'
 const loadSocialAgentRegistration = loader(SocialAgentRegistration.fromJsonLd)
 
 import {
@@ -18,7 +18,7 @@ import {
   discoverAuthorizationAgent,
   loader,
   subscribeToNotificationChannel,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 
 import { buildAccountLoginStorage } from '../../builders/accountLoginStorage.js'
 import { buildSessionManager } from '../../builders/sessionManager.js'

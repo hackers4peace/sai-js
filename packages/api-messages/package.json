@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@effect/rpc": "^0.76.4",
-    "@hackers4peace/interop-authorization-agent": "^1.0.0-rc.31",
+    "@hackers4peace/sai-authorization-agent": "^1.0.0-rc.31",
     "effect": "^3.22.5"
   },
   "devDependencies": {

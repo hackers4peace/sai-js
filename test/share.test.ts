@@ -1,4 +1,4 @@
-import { buildSessionManager } from '@elfpavlik/sai-components'
+import { buildSessionManager } from '@hackers4peace/sai-components'
 import {
   Grant,
   getAccessGrantIris,
@@ -7,9 +7,9 @@ import {
   grantDataInstances,
   grantDataOwner,
   grantShapeTree,
-} from '@janeirodigital/interop-data-model'
-import type { GrantData } from '@janeirodigital/interop-data-model'
-import { CONTEXT, loader } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import type { GrantData } from '@hackers4peace/sai-data-model'
+import { CONTEXT, loader } from '@hackers4peace/sai-utils'
 const loadGrant = loader(Grant.fromJsonLd)
 
 import { describe, expect, test } from 'vitest'

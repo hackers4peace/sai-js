@@ -1,4 +1,4 @@
-import { RDFS, SKOS, frameDoc } from '@janeirodigital/interop-utils'
+import { RDFS, SKOS, frameDoc } from '@hackers4peace/sai-utils'
 import { describe, test } from 'vitest'
 
 import { dataModelContext } from '../../src'

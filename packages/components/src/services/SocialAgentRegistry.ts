@@ -1,17 +1,10 @@
-import { ActivityRegistry } from '@janeirodigital/interop-authorization-agent'
-import {
-  WebIdProfile,
-  getAdminGrantIris,
-  getAccessGrantIris,
-} from '@janeirodigital/interop-data-model'
-import type {
-  InvitationAccepted,
-  SocialAgentRegistrationData,
-} from '@janeirodigital/interop-data-model'
+import { ActivityRegistry } from '@hackers4peace/sai-authorization-agent'
+import { WebIdProfile, getAdminGrantIris, getAccessGrantIris } from '@hackers4peace/sai-data-model'
+import type { InvitationAccepted, SocialAgentRegistrationData } from '@hackers4peace/sai-data-model'
 const loadWebIdProfile = loader(WebIdProfile.fromJsonLd)
 
-import { INTEROP, loader, pickLanguage } from '@janeirodigital/interop-utils'
-import { IRI, InvitationAcceptedMessage, SocialAgent } from '@janeirodigital/sai-api-messages'
+import { IRI, InvitationAcceptedMessage, SocialAgent } from '@hackers4peace/sai-api-messages'
+import { INTEROP, loader, pickLanguage } from '@hackers4peace/sai-utils'
 import type { Schema } from 'effect/Schema'
 
 import type { ResolvedContext } from './Context.js'

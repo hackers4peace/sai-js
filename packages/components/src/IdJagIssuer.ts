@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 
-import { ODRL_ID_JAG_CONTEXT } from '@janeirodigital/interop-utils'
+import { ODRL_ID_JAG_CONTEXT } from '@hackers4peace/sai-utils'
 import type { JwkGenerator } from '@solid/community-server'
 import type { JWK } from 'jose'
 import { calculateJwkThumbprint, importJWK, SignJWT } from 'jose'

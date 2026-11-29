@@ -11,8 +11,8 @@ import {
   SOLID,
   createVocabulary,
   odrlAccessContext,
-} from '@janeirodigital/interop-utils'
-import type { JsonLdContext } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
+import type { JsonLdContext } from '@hackers4peace/sai-utils'
 
 const NFO = createVocabulary(
   'http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#',

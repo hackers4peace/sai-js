@@ -10,7 +10,7 @@ import {
   seedFusekiDataset,
   seedObjectEndpoints,
   splitFixtureByPod,
-} from '@janeirodigital/interop-test-utils'
+} from '@hackers4peace/sai-test-utils'
 import { Console, Effect, Option } from 'effect'
 import { exportJWK, generateKeyPair } from 'jose'
 

@@ -8,8 +8,8 @@ import {
   projectNode,
   strs,
   withContext,
-} from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 import type { NamedNode } from '@rdfjs/types'
 import { DataFactory } from 'n3'
 

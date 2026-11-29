@@ -1,4 +1,4 @@
-# LWS auth
+# SAI auth
 
 [![CI](https://github.com/hackers4peace/sai-js/actions/workflows/ci.yml/badge.svg)](https://github.com/hackers4peace/sai-js/actions/workflows/ci.yml)
 [![Matrix chat](https://badges.gitter.im/gitterHQ/gitter.png)](https://app.gitter.im/#/room/#solid_specification:gitter.im)
@@ -46,7 +46,7 @@ The token endpoint is never guessed. The fetch wrappers resolve the UAS endpoint
 
 ## Fetch wrappers
 
-`createLwsAuthFetch` wraps a fetch with the full two-step chain. For each storage it discovers the RAS metadata, mints or reuses an ID-JAG for that RAS, exchanges the ID-JAG for a storage access token, and delegates the request to `createLwsFetch` from `@janeirodigital/interop-utils`. `createLwsFetch` caches access tokens per storage, and the credential itself is never sent to a storage.
+`createLwsAuthFetch` wraps a fetch with the full two-step chain. For each storage it discovers the RAS metadata, mints or reuses an ID-JAG for that RAS, exchanges the ID-JAG for a storage access token, and delegates the request to `createLwsFetch` from `@hackers4peace/sai-utils`. `createLwsFetch` caches access tokens per storage, and the credential itself is never sent to a storage.
 
 The wrapper caches ID-JAGs by audience, storage, and impersonation UAS. The cache key includes the storage because one access claim binds the grant to one storage. It shares an in-flight request, and it refreshes a grant 30 seconds before expiry by default.
 
@@ -82,7 +82,7 @@ The session's `fetch` sends a DPoP proof and a `DPoP` authorization scheme for e
 
 ## Tracing
 
-`requestIdJag` and `requestAccessToken` emit spans `sai.lws.request-id-jag` and `sai.lws.exchange-access-token`. The spans carry the grant type, token types, audience, resource, client authentication method, request and response bodies, and token attributes for the `subject`, `id-jag`, and `access` credentials. Token and body capture respect the `OTEL_CAPTURE_*` settings in `@janeirodigital/interop-utils`.
+`requestIdJag` and `requestAccessToken` emit spans `sai.lws.request-id-jag` and `sai.lws.exchange-access-token`. The spans carry the grant type, token types, audience, resource, client authentication method, request and response bodies, and token attributes for the `subject`, `id-jag`, and `access` credentials. Token and body capture respect the `OTEL_CAPTURE_*` settings in `@hackers4peace/sai-utils`.
 
 `oauth4webapi` awaits before it calls fetch, which loses the active OpenTelemetry span under the repo's context manager. The token exchange captures the span and re-enters it synchronously around the fetch, so the HTTP span and its `traceparent` nest under the token span. The session fetch does the same for resource requests.
 

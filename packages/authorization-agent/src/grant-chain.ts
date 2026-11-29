@@ -7,9 +7,9 @@ import {
   grantRegistration,
   grantShapeTree,
   grantStorage,
-} from '@janeirodigital/interop-data-model'
-import type { GrantData } from '@janeirodigital/interop-data-model'
-import { CONTEXT, asAccessModeTerm, asScopeTerm } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import type { GrantData } from '@hackers4peace/sai-data-model'
+import { CONTEXT, asAccessModeTerm, asScopeTerm } from '@hackers4peace/sai-utils'
 
 const SCOPE_ORDER: Record<string, number> = {
   [CONTEXT.All]: 4,

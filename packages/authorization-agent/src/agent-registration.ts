@@ -2,9 +2,9 @@ import {
   agentRegistrationAcrJsonLd,
   dataModelContext,
   getAccessGrantIris,
-} from '@janeirodigital/interop-data-model'
-import type { AgentRegistrationData } from '@janeirodigital/interop-data-model'
-import type { AgentAndClient } from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
+import type { AgentRegistrationData } from '@hackers4peace/sai-data-model'
+import type { AgentAndClient } from '@hackers4peace/sai-data-model'
 import {
   addStatement,
   applyPatch,
@@ -14,8 +14,8 @@ import {
   putJsonLd,
   removeStatement,
   withContext,
-} from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 
 export async function setAcr(
   data: AgentRegistrationData,

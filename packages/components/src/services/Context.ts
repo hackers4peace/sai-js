@@ -1,11 +1,8 @@
-import {
-  getRegistrationLinks,
-  localSparqlTransport,
-} from '@janeirodigital/interop-authorization-agent'
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
-import type { RegistrySetData } from '@janeirodigital/interop-data-model'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
-import { INTEROP } from '@janeirodigital/interop-utils'
+import { getRegistrationLinks, localSparqlTransport } from '@hackers4peace/sai-authorization-agent'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
+import type { RegistrySetData } from '@hackers4peace/sai-data-model'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
+import { INTEROP } from '@hackers4peace/sai-utils'
 
 import type { PodEndpointStore } from '../PodEndpointStore.js'
 import type { SessionManager } from '../SessionManager.js'

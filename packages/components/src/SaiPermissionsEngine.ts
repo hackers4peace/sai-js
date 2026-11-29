@@ -1,5 +1,5 @@
 import { QueryEngine } from '@comunica/query-sparql-rdfjs'
-import { ShapeTree } from '@janeirodigital/interop-data-model'
+import { ShapeTree } from '@hackers4peace/sai-data-model'
 const loadShapeTree = loader(ShapeTree.fromJsonLd)
 
 import {
@@ -14,7 +14,7 @@ import {
   ODRL_ID_JAG_CONTEXT,
   loader,
   toStore,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 import type { Quad } from '@rdfjs/types'
 import { arrayifyStream } from '@solid/community-server'
 import type { StorageLocationStrategy } from '@solid/community-server'

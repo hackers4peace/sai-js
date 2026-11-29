@@ -1,4 +1,4 @@
-import { accessGrantsUrl, accessRequestsUrl, buildOidcSession } from '@elfpavlik/sai-components'
+import { accessGrantsUrl, accessRequestsUrl, buildOidcSession } from '@hackers4peace/sai-components'
 import {
   AgentRegistrationDiscoveryError,
   DescriptionResourceDiscoveryError,
@@ -10,7 +10,7 @@ import {
   discoverDescriptionResource,
   discoverStorageDescription,
   discoverWebPushService,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 const aliceId = 'https://id/alice'

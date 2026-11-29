@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 
-import { loadDataInstance } from '@janeirodigital/interop-authorization-agent'
+import { loadDataInstance } from '@hackers4peace/sai-authorization-agent'
 import { describe, expect, test } from 'vitest'
 
 import { fetch } from './mock-fetch.ts'

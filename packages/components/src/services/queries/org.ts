@@ -22,13 +22,10 @@ import {
   listRegistrationsByShapeTrees,
   localSparqlTransport,
   withSparqlTracing,
-} from '@janeirodigital/interop-authorization-agent'
-import type {
-  SparqlBindingTerm,
-  SparqlTransport,
-} from '@janeirodigital/interop-authorization-agent'
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
-import { discoverAuthorizationAgent, toStore } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-authorization-agent'
+import type { SparqlBindingTerm, SparqlTransport } from '@hackers4peace/sai-authorization-agent'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
+import { discoverAuthorizationAgent, toStore } from '@hackers4peace/sai-utils'
 
 import type { ResolvedContext } from '../Context.js'
 

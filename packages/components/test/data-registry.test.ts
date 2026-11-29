@@ -1,5 +1,5 @@
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
-import { toStore } from '@janeirodigital/interop-utils'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
+import { toStore } from '@hackers4peace/sai-utils'
 import { describe, expect, test, vi } from 'vitest'
 
 import type { ResolvedContext } from '../src/services/Context.js'

@@ -6,7 +6,7 @@ import {
   RDF,
   SHAPETREES,
   toStore,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 import type { Term } from '@rdfjs/types'
 import { BadRequestHttpError } from '@solid/community-server'
 import { DataFactory } from 'n3'

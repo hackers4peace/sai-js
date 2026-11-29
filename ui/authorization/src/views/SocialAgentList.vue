@@ -101,7 +101,7 @@
   </v-sheet>
 </template>
 <script lang="ts" setup>
-import type { SocialAgentInvitation } from '@janeirodigital/sai-api-messages'
+import type { SocialAgentInvitation } from '@hackers4peace/sai-api-messages'
 import type { Schema } from 'effect/Schema'
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'

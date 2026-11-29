@@ -1,11 +1,11 @@
-import { dataModelContext } from '@janeirodigital/interop-data-model'
+import { dataModelContext } from '@hackers4peace/sai-data-model'
 import type {
   AgentAndClient,
   ApplicationRegistrationData,
   ApplicationRegistryData,
-} from '@janeirodigital/interop-data-model'
-import { INTEROP, createResource, mintResource, withContext } from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import { INTEROP, createResource, mintResource, withContext } from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 
 import { setAcr } from './agent-registration.ts'
 import { findApplicationRegistration as findApplicationRegistrationFromSparql } from './sparql.ts'

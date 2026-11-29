@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto'
 
-import { AgentRegistry } from '@janeirodigital/interop-authorization-agent'
-import type { SparqlTransport } from '@janeirodigital/interop-authorization-agent'
-import { INTEROP, RDF } from '@janeirodigital/interop-utils'
+import { AgentRegistry } from '@hackers4peace/sai-authorization-agent'
+import type { SparqlTransport } from '@hackers4peace/sai-authorization-agent'
+import { INTEROP, RDF } from '@hackers4peace/sai-utils'
 import { DataFactory } from 'n3'
 import { describe, test, vi } from 'vitest'
 
@@ -12,8 +12,8 @@ import { fetch } from './mock-fetch.ts'
 // The write paths discover the peer's authorization agent before setting the
 // registration ACR; the fixture profiles carry no `hasAuthorizationAgent`, so
 // pin the discovery result (the lookup itself is covered by the utils tests).
-vi.mock('@janeirodigital/interop-utils', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@janeirodigital/interop-utils')>()
+vi.mock('@hackers4peace/sai-utils', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@hackers4peace/sai-utils')>()
   return {
     ...actual,
     discoverAuthorizationAgent: vi.fn(async () => 'https://auth.acme.example/'),

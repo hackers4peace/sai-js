@@ -3,8 +3,8 @@ import type {
   DataAuthorizationData,
   DataRegistrationData,
   RoleData,
-} from '@janeirodigital/interop-authorization-agent'
-import { ACCESS_ACTIONS, INTEROP } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-authorization-agent'
+import { ACCESS_ACTIONS, INTEROP } from '@hackers4peace/sai-utils'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 // The org context's data plane: every read goes through `queries/org`

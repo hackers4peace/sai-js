@@ -143,8 +143,8 @@
   </v-container>
 </template>
 <script lang="ts" setup>
-import { IRI } from '@janeirodigital/sai-api-messages'
-import type { Application } from '@janeirodigital/sai-api-messages'
+import { IRI } from '@hackers4peace/sai-api-messages'
+import type { Application } from '@hackers4peace/sai-api-messages'
 import type { Schema } from 'effect/Schema'
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'

@@ -3,17 +3,17 @@ import {
   getAccessGrantsForGrantee,
   getOpenSentAccessRequests,
   localSparqlTransport,
-} from '@janeirodigital/interop-authorization-agent'
-import type { OpenSentAccessRequest } from '@janeirodigital/interop-authorization-agent'
-import { dataModelContext } from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-authorization-agent'
+import type { OpenSentAccessRequest } from '@hackers4peace/sai-authorization-agent'
+import { dataModelContext } from '@hackers4peace/sai-data-model'
 import type {
   EmbeddedNeedBasedAccessRequest,
   NeedBasedAccessRequestReceivedId,
   NeedBasedAccessRequestSentId,
   SocialAgentId,
-} from '@janeirodigital/interop-data-model'
-import type { AccessRequestGranted } from '@janeirodigital/interop-data-model'
-import { INTEROP, withContext } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import type { AccessRequestGranted } from '@hackers4peace/sai-data-model'
+import { INTEROP, withContext } from '@hackers4peace/sai-utils'
 
 import { buildSessionManager } from '../../builders/sessionManager.js'
 import { accessRequestsUrl } from '../../util/uriTemplates.js'

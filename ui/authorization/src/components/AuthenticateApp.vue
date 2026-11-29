@@ -12,7 +12,7 @@
   </v-card>
 </template>
 <script lang="ts" setup>
-import type { Application } from '@janeirodigital/sai-api-messages'
+import type { Application } from '@hackers4peace/sai-api-messages'
 import type { Schema } from 'effect/Schema'
 
 import { useCoreStore } from '@/store/core'

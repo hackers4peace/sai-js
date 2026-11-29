@@ -1,4 +1,4 @@
-import { ACCESS_ACTIONS, INTEROP } from '@janeirodigital/interop-utils'
+import { ACCESS_ACTIONS, INTEROP } from '@hackers4peace/sai-utils'
 import { BadRequestHttpError } from '@solid/community-server'
 import { describe, expect, test } from 'vitest'
 

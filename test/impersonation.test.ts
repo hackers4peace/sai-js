@@ -1,12 +1,12 @@
-import { createDpopProof } from '@elfpavlik/lws-auth'
-import { buildSelfIssuedCredential } from '@elfpavlik/sai-components'
-import { grantAccess } from '@janeirodigital/interop-data-model'
+import { createDpopProof } from '@hackers4peace/sai-auth'
+import { buildSelfIssuedCredential } from '@hackers4peace/sai-components'
+import { grantAccess } from '@hackers4peace/sai-data-model'
 import {
   INTEROP,
   ODRL,
   ODRL_ID_JAG_CONTEXT,
   createLwsTokenDpopProof,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 import { decodeJwt } from 'jose'
 import { describe, expect, test } from 'vitest'
 

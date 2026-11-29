@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto'
 
-import { addAccessGrant, replaceAccessGrants } from '@janeirodigital/interop-authorization-agent'
-import { SocialAgentRegistration, getAccessGrantIris } from '@janeirodigital/interop-data-model'
+import { addAccessGrant, replaceAccessGrants } from '@hackers4peace/sai-authorization-agent'
+import { SocialAgentRegistration, getAccessGrantIris } from '@hackers4peace/sai-data-model'
 const loadSocialAgentRegistration = loader(SocialAgentRegistration.fromJsonLd)
 
-import { INTEROP, loader } from '@janeirodigital/interop-utils'
+import { INTEROP, loader } from '@hackers4peace/sai-utils'
 import { describe, test } from 'vitest'
 
 import { expect } from './expect'

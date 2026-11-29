@@ -1,4 +1,4 @@
-import { SAI_CONTEXT_URI } from '@janeirodigital/interop-utils'
+import { SAI_CONTEXT_URI } from '@hackers4peace/sai-utils'
 import type { LwsStorageDescriberInput } from '@solid/community-server'
 import { LwsStorageDescriber } from '@solid/community-server'
 

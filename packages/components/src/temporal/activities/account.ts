@@ -2,8 +2,8 @@ import {
   dataRegistryTemplate,
   registrySetTemplate,
   webIdTemplate,
-} from '@janeirodigital/interop-data-model'
-import { cssKv } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import { cssKv } from '@hackers4peace/sai-utils'
 import postgres from 'postgres'
 
 import { GarageAdminClient } from '../../GarageAdminClient.js'

@@ -6,13 +6,13 @@ import {
   frameNode,
   required,
   withContext,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 import type {
   AccessModeTerm,
   AccessProfileTerm,
   GrantClassTerm,
   ScopeOfGrantTerm,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 
 import { accessContext } from './context.ts'
 

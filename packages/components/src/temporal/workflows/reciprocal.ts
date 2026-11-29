@@ -3,7 +3,7 @@ import type {
   EmbeddedSocialAgentInvitation,
   InvitationAcceptedId,
   SocialAgentRegistrationData,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import { proxyActivities } from '@temporalio/workflow'
 
 import type * as grantsActivities from '../activities/grants.js'

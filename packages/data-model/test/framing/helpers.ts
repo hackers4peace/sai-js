@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 
-import { jsonld } from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+import { jsonld } from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 import { DataFactory, Parser } from 'n3'
 import type { Quad, Term } from 'n3'
 

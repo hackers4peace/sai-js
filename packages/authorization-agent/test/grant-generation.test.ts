@@ -6,12 +6,12 @@ import {
   grantRegistration,
   grantShapeTree,
   grantStorage,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import type {
   DataAuthorizationData,
   GrantData,
   RegistrySetData,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import {
   CONTEXT,
   ACCESS_ACTIONS,
@@ -21,7 +21,7 @@ import {
   LWS,
   ODRL,
   RDF,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 import { DataFactory, Store } from 'n3'
 import type { Quad } from 'n3'
 import { describe, expect, test, vi } from 'vitest'

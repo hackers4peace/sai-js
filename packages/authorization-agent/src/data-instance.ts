@@ -4,23 +4,23 @@ import {
   frameDataInstance,
   isBlob,
   labelFromNode,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import type {
   ChildInfo,
   DataInstanceData,
   DataRegistrationData,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 const loadShapeTree = loader(ShapeTree.fromJsonLd)
 const loadDataRegistration = loader(DataRegistration.fromJsonLd)
 
-import type { ShapeTreeData } from '@janeirodigital/interop-data-model'
+import type { ShapeTreeData } from '@hackers4peace/sai-data-model'
 import {
   discoverDescriptionResource,
   loader,
   pickLanguage,
   upContainer,
-} from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 
 export async function computeChildren(
   node: Record<string, unknown>,

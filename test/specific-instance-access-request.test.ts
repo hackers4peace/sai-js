@@ -1,21 +1,19 @@
-import { accessRequestsUrl, buildOidcSession, buildSessionManager } from '@elfpavlik/sai-components'
-import { ActivityRegistry, localSparqlTransport } from '@janeirodigital/interop-authorization-agent'
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
+import { ActivityRegistry, localSparqlTransport } from '@hackers4peace/sai-authorization-agent'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
+import {
+  accessRequestsUrl,
+  buildOidcSession,
+  buildSessionManager,
+} from '@hackers4peace/sai-components'
 import {
   AccessRequest,
   grantDataInstances,
   grantGrantee,
   grantShapeTree,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 const loadAccessRequest = loader(AccessRequest.fromJsonLd)
 
-import {
-  CONTEXT,
-  ACCESS_ACTIONS,
-  INTEROP,
-  asScopeTerm,
-  loader,
-} from '@janeirodigital/interop-utils'
+import { CONTEXT, ACCESS_ACTIONS, INTEROP, asScopeTerm, loader } from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 import {

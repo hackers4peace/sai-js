@@ -1,4 +1,4 @@
-import { Postgres } from '@janeirodigital/interop-test-utils'
+import { Postgres } from '@hackers4peace/sai-test-utils'
 import { describe, expect, test } from 'vitest'
 
 import { parseRpcResult, rpcPayload, waitFor } from './util'

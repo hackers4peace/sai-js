@@ -1,5 +1,5 @@
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
-import { INTEROP, LDP, SPACE, jsonld, loader, toStore } from '@janeirodigital/interop-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
+import { INTEROP, LDP, SPACE, jsonld, loader, toStore } from '@hackers4peace/sai-utils'
 import { DataFactory, Parser } from 'n3'
 import { describe, test } from 'vitest'
 

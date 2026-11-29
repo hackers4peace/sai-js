@@ -1,5 +1,5 @@
-import { buildSessionManager } from '@elfpavlik/sai-components'
-import { getAccessGrantIris } from '@janeirodigital/interop-data-model'
+import { buildSessionManager } from '@hackers4peace/sai-components'
+import { getAccessGrantIris } from '@hackers4peace/sai-data-model'
 import { describe, expect, test } from 'vitest'
 
 import { containedCount, rpcCall, rpcPayload, waitForActivityCompletion } from './util'

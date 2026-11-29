@@ -1,5 +1,5 @@
-import { grantAccess } from '@janeirodigital/interop-data-model'
-import { INTEROP, ODRL, ODRL_ID_JAG_CONTEXT } from '@janeirodigital/interop-utils'
+import { grantAccess } from '@hackers4peace/sai-data-model'
+import { INTEROP, ODRL, ODRL_ID_JAG_CONTEXT } from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 import {

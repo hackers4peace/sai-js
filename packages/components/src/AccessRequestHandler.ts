@@ -1,7 +1,7 @@
 import { Readable } from 'node:stream'
 
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
-import { discoverAuthorizationAgent } from '@janeirodigital/interop-utils'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
+import { discoverAuthorizationAgent } from '@hackers4peace/sai-utils'
 import {
   BadRequestHttpError,
   BasicRepresentation,

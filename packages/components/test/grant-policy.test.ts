@@ -3,8 +3,8 @@ import {
   grantRegistration,
   grantShapeTree,
   toJsonLd,
-} from '@janeirodigital/interop-data-model'
-import { INTEROP, ODRL, ODRL_ID_JAG_CONTEXT, toNQuads } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import { INTEROP, ODRL, ODRL_ID_JAG_CONTEXT, toNQuads } from '@hackers4peace/sai-utils'
 import { Parser } from 'n3'
 import { describe, expect, test, vi } from 'vitest'
 

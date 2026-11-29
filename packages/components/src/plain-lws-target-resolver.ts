@@ -1,7 +1,7 @@
-import { loadDataInstance } from '@janeirodigital/interop-authorization-agent'
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
-import { DataRegistration } from '@janeirodigital/interop-data-model'
-import { INTEROP, loader } from '@janeirodigital/interop-utils'
+import { loadDataInstance } from '@hackers4peace/sai-authorization-agent'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
+import { DataRegistration } from '@hackers4peace/sai-data-model'
+import { INTEROP, loader } from '@hackers4peace/sai-utils'
 import { BadRequestHttpError } from '@solid/community-server'
 
 import { targetHasType } from './need-based-access-request.js'

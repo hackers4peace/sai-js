@@ -1,4 +1,4 @@
-import { configureTokenCapture } from '@janeirodigital/interop-utils'
+import { configureTokenCapture } from '@hackers4peace/sai-utils'
 import { W3CTraceContextPropagator } from '@opentelemetry/core'
 import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-http'
 import { registerInstrumentations } from '@opentelemetry/instrumentation'
@@ -23,7 +23,7 @@ import type { RuntimeConfig } from './runtime-config'
  *
  * Two spans make the LWS chain readable from the browser:
  * `sai.lws.request-id-jag` and `sai.lws.exchange-access-token`
- * (`packages/lws-auth`) plus the `HTTP` span created by the fetch
+ * (`packages/auth`) plus the `HTTP` span created by the fetch
  * instrumentation. Their `traceparent` is what links the server spans
  * (`/.well-known/lws/token`, …) into one trace. The session's own access token
  * needs no client span: it comes from the OIDC token endpoint.
@@ -31,7 +31,7 @@ import type { RuntimeConfig } from './runtime-config'
  * `StackContextManager`, not `ZoneContextManager`: the app targets ESNext, so
  * `await` is native and zone.js cannot carry the context across it. The LWS
  * client captures the span at the synchronous call site and re-enters it around
- * the actual fetch (see `packages/lws-auth/src/{tokens,session}.ts`).
+ * the actual fetch (see `packages/auth/src/{tokens,session}.ts`).
  */
 
 /** The key `packages/utils/src/tracing/shared.ts` publishes its provider under. */
@@ -75,7 +75,7 @@ export function initTracing(config: RuntimeConfig): void {
     propagator: new W3CTraceContextPropagator(),
   })
 
-  // `packages/lws-auth` asks `@janeirodigital/interop-utils` for its tracer;
+  // `packages/auth` asks `@hackers4peace/sai-utils` for its tracer;
   // publishing the provider here keeps the LWS client spans (`withSpan`) on the
   // same provider even when the browser bundle has more than one copy of the
   // API package (the workspace and npm builds).

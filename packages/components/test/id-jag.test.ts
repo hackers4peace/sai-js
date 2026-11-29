@@ -1,7 +1,7 @@
 import type { IncomingMessage } from 'node:http'
 import { Readable } from 'node:stream'
 
-import { ODRL, ODRL_ID_JAG_CONTEXT, createLwsTokenDpopProof } from '@janeirodigital/interop-utils'
+import { ODRL, ODRL_ID_JAG_CONTEXT, createLwsTokenDpopProof } from '@hackers4peace/sai-utils'
 import type {
   HttpResponse,
   JwkGenerator,

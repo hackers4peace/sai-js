@@ -1,4 +1,4 @@
-import { FlatIdentifierStrategy, INTEROP, executeCreationPlan } from '@janeirodigital/interop-utils'
+import { FlatIdentifierStrategy, INTEROP, executeCreationPlan } from '@hackers4peace/sai-utils'
 import { describe, expect, test, vi } from 'vitest'
 
 // ──────────────────────────

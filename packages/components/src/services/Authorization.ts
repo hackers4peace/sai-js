@@ -1,7 +1,7 @@
 import type {
   AuthorizationStructure,
   DataAuthorizationStructure,
-} from '@janeirodigital/interop-authorization-agent'
+} from '@hackers4peace/sai-authorization-agent'
 import {
   AccessNeedGroup as AccessNeedGroupModule,
   AccessNeed as AccessNeedModule,
@@ -14,7 +14,7 @@ import {
   getOpenSentAccessRequests,
   listContained,
   accessNeedGroup as resolveAccessNeedGroup,
-} from '@janeirodigital/interop-authorization-agent'
+} from '@hackers4peace/sai-authorization-agent'
 import {
   AccessRequest,
   ClientIdDocument,
@@ -23,7 +23,7 @@ import {
   grantRegistration,
   grantShapeTree,
   grantStorage,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import type {
   AccessNeedData,
   AccessNeedGroupData,
@@ -35,25 +35,25 @@ import type {
   EmbeddedAuthorization,
   GrantData,
   NeedBasedAccessRequestGroup,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 const loadShapeTree = loader(ShapeTree.fromJsonLd)
 const loadClientIdDocument = loader(ClientIdDocument.fromJsonLd)
 const loadNeedBasedAccessRequest = loader(AccessRequest.fromJsonLd)
 
-import { CONTEXT, INTEROP, asScopeTerm, loader, pickLanguage } from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
-import type { AuthorizationList } from '@janeirodigital/sai-api-messages'
+import type { AuthorizationList } from '@hackers4peace/sai-api-messages'
 import {
   AccessNeed,
   AccessRequestArchivedMessage,
   AuthorizationGrantedMessage,
   IRI,
-} from '@janeirodigital/sai-api-messages'
+} from '@hackers4peace/sai-api-messages'
 import type {
   Authorization,
   AuthorizationData,
   AuthorizationRevocationFailure,
-} from '@janeirodigital/sai-api-messages'
+} from '@hackers4peace/sai-api-messages'
+import { CONTEXT, INTEROP, asScopeTerm, loader, pickLanguage } from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 import type { Brand } from 'effect/Brand'
 import type { Schema } from 'effect/Schema'
 

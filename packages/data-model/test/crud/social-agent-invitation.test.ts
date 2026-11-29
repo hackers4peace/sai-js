@@ -1,4 +1,4 @@
-import { INTEROP } from '@janeirodigital/interop-utils'
+import { INTEROP } from '@hackers4peace/sai-utils'
 import { describe, test } from 'vitest'
 
 import { expect } from '../expect'

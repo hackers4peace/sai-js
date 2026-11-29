@@ -6,7 +6,7 @@ import {
   grantAssigner,
   grantDataOwner,
   grantGrantee,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import type {
   AdminAuthorizationData,
   AgentId,
@@ -24,8 +24,8 @@ import type {
   ShareDataInstanceStructure,
   SocialAgentRegistrationData,
   WebIdProfileData,
-} from '@janeirodigital/interop-data-model'
-export type { ShareDataInstanceStructure } from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
+export type { ShareDataInstanceStructure } from '@hackers4peace/sai-data-model'
 const loadRegistrySet = loader(RegistrySet.fromJsonLd)
 const loadWebIdProfile = loader(WebIdProfile.fromJsonLd)
 import {
@@ -40,8 +40,8 @@ import {
   loader,
   replaceStatement,
   withContext,
-} from '@janeirodigital/interop-utils'
-import type { WhatwgFetch, IdentifierStrategyResolver } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
+import type { WhatwgFetch, IdentifierStrategyResolver } from '@hackers4peace/sai-utils'
 
 import {
   accessForResource,

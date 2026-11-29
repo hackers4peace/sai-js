@@ -1,4 +1,4 @@
-import { LWS, ODRL } from '@janeirodigital/interop-utils'
+import { LWS, ODRL } from '@hackers4peace/sai-utils'
 import type { DatasetCore, Quad } from '@rdfjs/types'
 import { NotFoundHttpError, arrayifyStream } from '@solid/community-server'
 import type { PodStore, StorageLocationStrategy } from '@solid/community-server'

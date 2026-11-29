@@ -1,4 +1,4 @@
-import type { RoleUsage } from '@janeirodigital/interop-authorization-agent'
+import type { RoleUsage } from '@hackers4peace/sai-authorization-agent'
 import {
   ActivityRegistry,
   RoleRegistry,
@@ -13,7 +13,7 @@ import {
   presentGraphs,
   replaceAccessGrants,
   storeDataAuthorizations,
-} from '@janeirodigital/interop-authorization-agent'
+} from '@hackers4peace/sai-authorization-agent'
 import {
   ClientIdDocument,
   Role,
@@ -25,7 +25,7 @@ import {
   grantGrantee,
   isActivityClass,
   toJsonLd,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import type {
   ActivityData,
   AgentId,
@@ -42,7 +42,7 @@ import type {
   RoleData,
   RoleId,
   SocialAgentId,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 const loadRole = loader(Role.fromJsonLd)
 const loadClientIdDocument = loader(ClientIdDocument.fromJsonLd)
 
@@ -54,7 +54,7 @@ import {
   loader,
   putJsonLd,
   withContext,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 
 import { buildSessionManager } from '../../builders/sessionManager.js'
 import { mirroredGrants } from '../../services/ReciprocalMirror.js'

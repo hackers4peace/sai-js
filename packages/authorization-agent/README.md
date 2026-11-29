@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/hackers4peace/sai-js/actions/workflows/ci.yml/badge.svg)](https://github.com/hackers4peace/sai-js/actions/workflows/ci.yml)
 [![Matrix chat](https://badges.gitter.im/gitterHQ/gitter.png)](https://app.gitter.im/#/room/#solid_specification:gitter.im)
-[![npm version](https://badge.fury.io/js/%40janeirodigital%2Finterop-application.svg)](https://www.npmjs.com/package/@janeirodigital/interop-authorization-agent)
+[![npm version](https://badge.fury.io/js/%40hackers4peace%2Fsai-authorization-agent.svg)](https://www.npmjs.com/package/@hackers4peace/sai-authorization-agent)
 [![MIT license](https://img.shields.io/github/license/hackers4peace/sai-js)](https://github.com/hackers4peace/sai-js/blob/main/LICENSE)
 
 ## Early access
@@ -30,8 +30,8 @@ It expects:
 ```ts
 import { randomUUID } from 'crypto'
 
+import { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
 import { getSessionFromStorage, Session } from '@inrupt/solid-client-authn-node'
-import { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
 
 import { storage } from './oidc-storage'
 

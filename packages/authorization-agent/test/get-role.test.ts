@@ -1,4 +1,4 @@
-import { INTEROP } from '@janeirodigital/interop-utils'
+import { INTEROP } from '@hackers4peace/sai-utils'
 import { DataFactory, Store } from 'n3'
 import { describe, expect, test } from 'vitest'
 

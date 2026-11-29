@@ -93,8 +93,8 @@
 </template>
 
 <script lang="ts" setup>
-import { AccessModes, IRI, ShapeTree } from '@janeirodigital/sai-api-messages'
-import type { Resource, SocialAgentList } from '@janeirodigital/sai-api-messages'
+import { AccessModes, IRI, ShapeTree } from '@hackers4peace/sai-api-messages'
+import type { Resource, SocialAgentList } from '@hackers4peace/sai-api-messages'
 import type { Schema } from 'effect/Schema'
 import { computed, reactive, ref, watch } from 'vue'
 

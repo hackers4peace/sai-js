@@ -1,6 +1,6 @@
-import type { CreateInvitationPojo } from '@janeirodigital/interop-data-model'
-import { SocialAgentInvitation, dataModelContext } from '@janeirodigital/interop-data-model'
-import { loader, withContext } from '@janeirodigital/interop-utils'
+import type { CreateInvitationPojo } from '@hackers4peace/sai-data-model'
+import { SocialAgentInvitation, dataModelContext } from '@hackers4peace/sai-data-model'
+import { loader, withContext } from '@hackers4peace/sai-utils'
 const loadSocialAgentInvitation = loader(SocialAgentInvitation.fromJsonLd)
 
 import { buildSessionManager } from '../../builders/sessionManager.js'

@@ -1,9 +1,9 @@
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
-import { ClientIdDocument } from '@janeirodigital/interop-data-model'
-import type { ApplicationRegistrationData } from '@janeirodigital/interop-data-model'
-import { loader } from '@janeirodigital/interop-utils'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
+import { ClientIdDocument } from '@hackers4peace/sai-data-model'
+import type { ApplicationRegistrationData } from '@hackers4peace/sai-data-model'
+import { loader } from '@hackers4peace/sai-utils'
 const loadClientIdDocument = loader(ClientIdDocument.fromJsonLd)
-import { Application, IRI, UnregisteredApplication } from '@janeirodigital/sai-api-messages'
+import { Application, IRI, UnregisteredApplication } from '@hackers4peace/sai-api-messages'
 
 import type { ResolvedContext } from './Context.js'
 import {

@@ -1,7 +1,7 @@
-import { dataModelContext } from '@janeirodigital/interop-data-model'
-import type { DataRegistrationData } from '@janeirodigital/interop-data-model'
-import { createResource, withContext } from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+import { dataModelContext } from '@hackers4peace/sai-data-model'
+import type { DataRegistrationData } from '@hackers4peace/sai-data-model'
+import { createResource, withContext } from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 
 export async function createDataRegistration(
   data: DataRegistrationData,

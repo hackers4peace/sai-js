@@ -1,5 +1,5 @@
-import { grantAccess } from '@janeirodigital/interop-data-model'
-import { INTEROP, ODRL } from '@janeirodigital/interop-utils'
+import { grantAccess } from '@hackers4peace/sai-data-model'
+import { INTEROP, ODRL } from '@hackers4peace/sai-utils'
 
 export const CLAIM_SUBJECT = 'https://id/alice/'
 export const CLAIM_CLIENT = 'https://data/test-client/public/id'

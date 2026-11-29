@@ -1,9 +1,9 @@
-import { agentId, buildOidcSession, buildSessionManager } from '@elfpavlik/sai-components'
 import {
   getDataAuthorization,
   listContained,
   localSparqlTransport,
-} from '@janeirodigital/interop-authorization-agent'
+} from '@hackers4peace/sai-authorization-agent'
+import { agentId, buildOidcSession, buildSessionManager } from '@hackers4peace/sai-components'
 import {
   grantAccessModes,
   grantAssigner,
@@ -12,8 +12,8 @@ import {
   grantGrantee,
   grantRegistration,
   grantShapeTree,
-} from '@janeirodigital/interop-data-model'
-import { CONTEXT, INTEROP, asScopeTerm, getRegistrySetIri } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import { CONTEXT, INTEROP, asScopeTerm, getRegistrySetIri } from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 import {

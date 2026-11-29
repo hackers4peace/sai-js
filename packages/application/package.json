@@ -1,5 +1,5 @@
 {
-  "name": "@hackers4peace/interop-application",
+  "name": "@hackers4peace/sai-application",
   "version": "1.0.0-rc.31",
   "description": "Top-level module for applications confirming to Solid Application Interoperability specification",
   "author": {
@@ -39,7 +39,7 @@
     "publish:npm": "../../scripts/publish-npm.sh"
   },
   "dependencies": {
-    "@hackers4peace/interop-data-model": "^1.0.0-rc.31",
-    "@hackers4peace/interop-utils": "^1.0.0-rc.31"
+    "@hackers4peace/sai-data-model": "^1.0.0-rc.31",
+    "@hackers4peace/sai-utils": "^1.0.0-rc.31"
   }
 }

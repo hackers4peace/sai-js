@@ -1,4 +1,4 @@
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 
 import type { LwsCredential } from './credential.ts'
 import { dpopThumbprint } from './dpop.ts'

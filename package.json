@@ -42,7 +42,7 @@
     "format:check": "oxfmt --check .",
     "check": "oxlint . && oxfmt --check .",
     "patch:likec4": "node scripts/patch-likec4.mjs",
-    "typecheck": "for p in utils lws-auth data-model application authorization-agent api-messages test-utils repl; do tsc --noEmit -p packages/$p/tsconfig.json || exit 1; done",
+    "typecheck": "for p in utils auth data-model application authorization-agent api-messages test-utils repl; do tsc --noEmit -p packages/$p/tsconfig.json || exit 1; done",
     "publish:npm": "turbo run publish:npm --filter='./packages/*' --concurrency=1"
   },
   "engines": {

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 
-import { grantAccess, grantDataOwner } from '@janeirodigital/interop-data-model'
-import { FlatIdentifierStrategy, INTEROP } from '@janeirodigital/interop-utils'
+import { grantAccess, grantDataOwner } from '@hackers4peace/sai-data-model'
+import { FlatIdentifierStrategy, INTEROP } from '@hackers4peace/sai-utils'
 import { describe, expect, test, vi } from 'vitest'
 
 import { Application } from '../src'

@@ -114,7 +114,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { RecordedDataAuthorization } from '@janeirodigital/sai-api-messages'
+import type { RecordedDataAuthorization } from '@hackers4peace/sai-api-messages'
 import type { Schema } from 'effect/Schema'
 import { useFluent } from 'fluent-vue'
 import { computed, onMounted, reactive, ref, watch } from 'vue'

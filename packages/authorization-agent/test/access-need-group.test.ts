@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 
-import { AccessNeedGroup, accessNeedGroup } from '@janeirodigital/interop-authorization-agent'
+import { AccessNeedGroup, accessNeedGroup } from '@hackers4peace/sai-authorization-agent'
 import { describe, test } from 'vitest'
 
 import { expect } from './expect'

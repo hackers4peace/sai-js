@@ -6,8 +6,8 @@ import {
   dataRegistryTemplate,
   registrySetTemplate,
   webIdTemplate,
-} from '@janeirodigital/interop-data-model'
-import { cssKv } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import { cssKv } from '@hackers4peace/sai-utils'
 import { init } from '@paralleldrive/cuid2'
 import { Console, Effect, Option } from 'effect'
 

@@ -1,5 +1,5 @@
 {
-  "name": "@hackers4peace/interop-authorization-agent",
+  "name": "@hackers4peace/sai-authorization-agent",
   "version": "1.0.0-rc.31",
   "description": "Top level module for authorization agents confirming to Solid Application Interoperability specification",
   "author": {
@@ -40,14 +40,14 @@
     "publish:npm": "../../scripts/publish-npm.sh"
   },
   "dependencies": {
-    "@hackers4peace/interop-data-model": "^1.0.0-rc.31",
-    "@hackers4peace/interop-utils": "^1.0.0-rc.31",
+    "@hackers4peace/sai-data-model": "^1.0.0-rc.31",
+    "@hackers4peace/sai-utils": "^1.0.0-rc.31",
     "@opentelemetry/api": "^1.9.0",
     "fetch-sparql-endpoint": "^7.3.0",
     "n3": "^2.13.12"
   },
   "devDependencies": {
-    "@hackers4peace/interop-test-utils": "^1.0.0-rc.31",
+    "@hackers4peace/sai-test-utils": "^1.0.0-rc.31",
     "@rdfjs/types": "^2.0.1",
     "@types/n3": "^1.26.6"
   }

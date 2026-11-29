@@ -4,8 +4,8 @@ import {
   decodeJwt,
   dpopThumbprint,
   memoryStore,
-} from '@elfpavlik/lws-auth'
-import type { BrowserCredential, BrowserSession, DecodedJwt } from '@elfpavlik/lws-auth'
+} from '@hackers4peace/sai-auth'
+import type { BrowserCredential, BrowserSession, DecodedJwt } from '@hackers4peace/sai-auth'
 
 /*
  * A real OIDC client session for `/test`, without a browser.
@@ -15,7 +15,7 @@ import type { BrowserCredential, BrowserSession, DecodedJwt } from '@elfpavlik/l
  * `agentId(webId)` as the client. That is the *UAS-side agent* credential: no
  * app, no sign-in, and `client_id` never names a client. This helper runs what
  * the UI runs (openwiki/architecture/lws-auth.md), using the product code in
- * `packages/lws-auth` for everything that is not a browser:
+ * `packages/auth` for everything that is not a browser:
  *
  *   1. `createBrowserSession` — OIDC discovery, the authorization code flow
  *      with PKCE, `dpop_jkt` and the code → token exchange

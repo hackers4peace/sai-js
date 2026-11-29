@@ -1,9 +1,9 @@
 import {
   findInheritingAuthorizations,
   storeDataAuthorizations,
-} from '@janeirodigital/interop-authorization-agent'
-import { ACCESS_ACTIONS, INTEROP, fetchJsonLd, toStore } from '@janeirodigital/interop-utils'
-import type { SparqlBindingTerm, SparqlTransport } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-authorization-agent'
+import { ACCESS_ACTIONS, INTEROP, fetchJsonLd, toStore } from '@hackers4peace/sai-utils'
+import type { SparqlBindingTerm, SparqlTransport } from '@hackers4peace/sai-utils'
 import { DataFactory } from 'n3'
 import { describe, expect, test } from 'vitest'
 

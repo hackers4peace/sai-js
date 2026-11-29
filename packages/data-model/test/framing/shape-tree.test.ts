@@ -1,4 +1,4 @@
-import { SHAPETREES, withContext } from '@janeirodigital/interop-utils'
+import { SHAPETREES, withContext } from '@hackers4peace/sai-utils'
 import { describe, test } from 'vitest'
 
 import { ShapeTree, dataModelContext } from '../../src'

@@ -1,12 +1,12 @@
+import { Application, NotificationManager } from '@hackers4peace/sai-application'
 import {
   createBrowserCredential,
   createBrowserLwsFetch,
   createIdJagFetch,
-} from '@elfpavlik/lws-auth'
-import { Application, NotificationManager } from '@janeirodigital/interop-application'
-import { WebIdProfile } from '@janeirodigital/interop-data-model'
-import { AS, RequestError, loader, pickLanguage } from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-auth'
+import { WebIdProfile } from '@hackers4peace/sai-data-model'
+import { AS, RequestError, loader, pickLanguage } from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 import { commitData, changeData as ldoChangeData } from '@ldo/connected'
 import type { ConnectedLdoDataset } from '@ldo/connected'
 import { createSolidLdoDataset } from '@ldo/connected-solid'
@@ -66,7 +66,7 @@ export const useAppStore = defineStore('app', () => {
    * the first-hop credential for both; it is presented only to the UAS that
    * issued it, never to a storage or `.sai` route.
    *
-   * The browser runs the LWS chain itself (`@elfpavlik/lws-auth`): its session
+   * The browser runs the LWS chain itself (`@hackers4peace/sai-auth`): its session
    * **access token** (`aud` = `auth`, `cnf.jkt` = the session key) is exchanged
    * for one ID-JAG per storage authorization server, and each grant is traded
    * for a storage access token. A separate identity-only ID-JAG (audience = the

@@ -1,12 +1,13 @@
-import { accessGrantsUrl, buildOidcSession, buildSessionManager } from '@elfpavlik/sai-components'
+import { getRegistryGrants, localSparqlTransport } from '@hackers4peace/sai-authorization-agent'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
 import {
-  getRegistryGrants,
-  localSparqlTransport,
-} from '@janeirodigital/interop-authorization-agent'
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
-import { grantGrantee, grantAssigner } from '@janeirodigital/interop-data-model'
-import type { GrantData } from '@janeirodigital/interop-data-model'
-import { CONTEXT } from '@janeirodigital/interop-utils'
+  accessGrantsUrl,
+  buildOidcSession,
+  buildSessionManager,
+} from '@hackers4peace/sai-components'
+import { grantGrantee, grantAssigner } from '@hackers4peace/sai-data-model'
+import type { GrantData } from '@hackers4peace/sai-data-model'
+import { CONTEXT } from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 const aliceId = 'https://id/alice'

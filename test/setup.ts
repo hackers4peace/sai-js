@@ -1,4 +1,4 @@
-import { initNodeTracing } from '@elfpavlik/sai-components'
+import { initNodeTracing } from '@hackers4peace/sai-components'
 import { context, trace } from '@opentelemetry/api'
 import type { Context, Span } from '@opentelemetry/api'
 import { suppressTracing } from '@opentelemetry/core'

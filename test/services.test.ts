@@ -1,4 +1,4 @@
-import { buildSessionManager } from '@elfpavlik/sai-components'
+import { buildSessionManager } from '@hackers4peace/sai-components'
 import { describe, expect, test } from 'vitest'
 
 const aliceId = 'https://id/alice'

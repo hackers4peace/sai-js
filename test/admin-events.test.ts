@@ -1,6 +1,6 @@
-import { buildSessionManager } from '@elfpavlik/sai-components'
-import { ActivityRegistry, localSparqlTransport } from '@janeirodigital/interop-authorization-agent'
-import { Grant, grantGrantee } from '@janeirodigital/interop-data-model'
+import { ActivityRegistry, localSparqlTransport } from '@hackers4peace/sai-authorization-agent'
+import { buildSessionManager } from '@hackers4peace/sai-components'
+import { Grant, grantGrantee } from '@hackers4peace/sai-data-model'
 const loadGrant = loader(Grant.fromJsonLd)
 
 import {
@@ -9,7 +9,7 @@ import {
   fetchJsonLd,
   loader,
   toStore,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 import {

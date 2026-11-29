@@ -16,4 +16,4 @@ export function setTemporalPluginConfig(config: TemporalPluginConfig | undefined
   ;(globalThis as Record<symbol, unknown>)[KEY] = config
 }
 
-export { setSharedTracerProvider, sharedTracer, withSpan } from '@janeirodigital/interop-utils'
+export { setSharedTracerProvider, sharedTracer, withSpan } from '@hackers4peace/sai-utils'

@@ -1,5 +1,5 @@
-import { createBrowserSession, indexedDbStore } from '@elfpavlik/lws-auth'
-import type { BrowserSession } from '@elfpavlik/lws-auth'
+import { createBrowserSession, indexedDbStore } from '@hackers4peace/sai-auth'
+import type { BrowserSession } from '@hackers4peace/sai-auth'
 
 import { getRuntimeConfig } from '@/runtime-config'
 

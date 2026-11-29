@@ -1,5 +1,5 @@
-import { SHAPETREES, fetchJsonLd, frameNode, opt, strs } from '@janeirodigital/interop-utils'
-import type { FramedNode, JsonLdContext, WhatwgFetch } from '@janeirodigital/interop-utils'
+import { SHAPETREES, fetchJsonLd, frameNode, opt, strs } from '@hackers4peace/sai-utils'
+import type { FramedNode, JsonLdContext, WhatwgFetch } from '@hackers4peace/sai-utils'
 
 import { dataModelContext } from './context.ts'
 import type { DataRegistrationData } from './data-registration.ts'

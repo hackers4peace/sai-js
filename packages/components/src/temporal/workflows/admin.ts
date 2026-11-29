@@ -4,7 +4,7 @@ import type {
   AgentId,
   EmbeddedAdminAuthorization,
   SocialAgentId,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import { executeChild, proxyActivities } from '@temporalio/workflow'
 
 import type * as adminActivities from '../activities/admin.js'

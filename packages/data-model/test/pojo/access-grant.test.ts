@@ -1,12 +1,4 @@
-import {
-  CONTEXT,
-  ACCESS_ACTIONS,
-  INTEROP,
-  LWS,
-  ODRL,
-  RDF,
-  toStore,
-} from '@janeirodigital/interop-utils'
+import { CONTEXT, ACCESS_ACTIONS, INTEROP, LWS, ODRL, RDF, toStore } from '@hackers4peace/sai-utils'
 import { DataFactory } from 'n3'
 import { describe, expect, test } from 'vitest'
 

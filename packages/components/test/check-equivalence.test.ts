@@ -1,6 +1,6 @@
-import { grantAccess, grantShapeTree } from '@janeirodigital/interop-data-model'
-import type { GrantData, GrantTargetInput, OdrlPolicy } from '@janeirodigital/interop-data-model'
-import { INTEROP, LWS } from '@janeirodigital/interop-utils'
+import { grantAccess, grantShapeTree } from '@hackers4peace/sai-data-model'
+import type { GrantData, GrantTargetInput, OdrlPolicy } from '@hackers4peace/sai-data-model'
+import { INTEROP, LWS } from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 import {

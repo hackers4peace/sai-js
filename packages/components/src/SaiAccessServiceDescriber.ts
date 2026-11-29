@@ -1,4 +1,4 @@
-import { INTEROP, LWS, discoverAuthorizationAgent } from '@janeirodigital/interop-utils'
+import { INTEROP, LWS, discoverAuthorizationAgent } from '@hackers4peace/sai-utils'
 import type { WebIdStore } from '@solid/community-server'
 import { LwsStorageDescriber } from '@solid/community-server'
 import type { LwsStorageDescriberInput } from '@solid/community-server'

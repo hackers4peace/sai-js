@@ -1,4 +1,4 @@
-import { agentId, buildOidcSession } from '@elfpavlik/sai-components'
+import { agentId, buildOidcSession } from '@hackers4peace/sai-components'
 import { describe, expect, test } from 'vitest'
 
 const agents = [

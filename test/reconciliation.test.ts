@@ -1,13 +1,13 @@
-import { buildSessionManager } from '@elfpavlik/sai-components'
 import {
   getSocialAgentRegistration,
   localSparqlTransport,
   presentGraphs,
-} from '@janeirodigital/interop-authorization-agent'
-import { ActivityRegistry } from '@janeirodigital/interop-authorization-agent'
-import { getAccessGrantIris } from '@janeirodigital/interop-data-model'
-import type { AuthorizationGranted } from '@janeirodigital/interop-data-model'
-import { INTEROP } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-authorization-agent'
+import { ActivityRegistry } from '@hackers4peace/sai-authorization-agent'
+import { buildSessionManager } from '@hackers4peace/sai-components'
+import { getAccessGrantIris } from '@hackers4peace/sai-data-model'
+import type { AuthorizationGranted } from '@hackers4peace/sai-data-model'
+import { INTEROP } from '@hackers4peace/sai-utils'
 import { Client, Connection } from '@temporalio/client'
 import { SparqlEndpointFetcher } from 'fetch-sparql-endpoint'
 import { describe, expect, test } from 'vitest'

@@ -1,4 +1,4 @@
-import { documentLoader } from '@janeirodigital/interop-utils'
+import { documentLoader } from '@hackers4peace/sai-utils'
 import * as jsonldNs from 'jsonld'
 import { Parser, Reasoner, Store } from 'n3'
 import type { Quad } from 'n3'
@@ -74,7 +74,7 @@ export type CidDocument = {
  * `service`, so a single service compacts to a scalar and is wrapped in an
  * array here.
  *
- * (Reuses `documentLoader` from `@janeirodigital/interop-utils`, which embeds
+ * (Reuses `documentLoader` from `@hackers4peace/sai-utils`, which embeds
  * the cid context locally — no network fetch.)
  */
 export async function toCidDocument(triples: Iterable<Quad>): Promise<CidDocument | undefined> {

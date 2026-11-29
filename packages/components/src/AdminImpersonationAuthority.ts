@@ -5,7 +5,7 @@ import {
   ODRL,
   asAccessModeTerm,
   discoverAuthorizationAgent,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 import { SparqlEndpointFetcher } from 'fetch-sparql-endpoint'
 
 import type { VerifiedAccessClaim } from './access-claim.js'

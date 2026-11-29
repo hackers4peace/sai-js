@@ -1,10 +1,7 @@
-import {
-  getRegistryGrants,
-  localSparqlTransport,
-} from '@janeirodigital/interop-authorization-agent'
-import { grantGrantee, grantAssigner, toJsonLd } from '@janeirodigital/interop-data-model'
-import type { FinalGrantData } from '@janeirodigital/interop-data-model'
-import { discoverAuthorizationAgent } from '@janeirodigital/interop-utils'
+import { getRegistryGrants, localSparqlTransport } from '@hackers4peace/sai-authorization-agent'
+import { grantGrantee, grantAssigner, toJsonLd } from '@hackers4peace/sai-data-model'
+import type { FinalGrantData } from '@hackers4peace/sai-data-model'
+import { discoverAuthorizationAgent } from '@hackers4peace/sai-utils'
 import {
   APPLICATION_LWS_JSON,
   BadRequestHttpError,

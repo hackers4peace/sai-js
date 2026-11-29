@@ -1,4 +1,4 @@
-import { INTEROP, LWS, ODRL, RDF, discoverAuthorizationAgent } from '@janeirodigital/interop-utils'
+import { INTEROP, LWS, ODRL, RDF, discoverAuthorizationAgent } from '@hackers4peace/sai-utils'
 import { SpanStatusCode } from '@opentelemetry/api'
 import type { PodStore, StorageLocationStrategy } from '@solid/community-server'
 import { LwsExchangeAccessDeniedError, LwsTokenExchangePolicy } from '@solid/community-server'

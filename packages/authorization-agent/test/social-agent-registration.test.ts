@@ -3,15 +3,15 @@ import { randomUUID } from 'node:crypto'
 import {
   createSocialAgentRegistration,
   replaceAdminGrantLinks,
-} from '@janeirodigital/interop-authorization-agent'
+} from '@hackers4peace/sai-authorization-agent'
 import {
   SocialAgentRegistration,
   getAdminGrantIris,
   getAccessGrantIris,
-} from '@janeirodigital/interop-data-model'
-import type { SocialAgentRegistrationData } from '@janeirodigital/interop-data-model'
-import { INTEROP, jsonld, loader } from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import type { SocialAgentRegistrationData } from '@hackers4peace/sai-data-model'
+import { INTEROP, jsonld, loader } from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 const loadSocialAgentRegistration = loader(SocialAgentRegistration.fromJsonLd)
 
 import { describe, test, vi } from 'vitest'

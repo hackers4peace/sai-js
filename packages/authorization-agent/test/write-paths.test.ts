@@ -2,8 +2,8 @@ import {
   createDataRegistration,
   putRole,
   putSocialAgentInvitation,
-} from '@janeirodigital/interop-authorization-agent'
-import { Role, SocialAgentInvitation, dataModelContext } from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-authorization-agent'
+import { Role, SocialAgentInvitation, dataModelContext } from '@hackers4peace/sai-data-model'
 import {
   INTEROP,
   LDP,
@@ -13,8 +13,8 @@ import {
   jsonld,
   toStore,
   withContext,
-} from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 import { DataFactory } from 'n3'
 import { describe, test } from 'vitest'
 

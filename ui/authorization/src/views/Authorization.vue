@@ -24,7 +24,7 @@
 </template>
 
 <script lang="ts" setup>
-import type { Role } from '@janeirodigital/sai-api-messages'
+import type { Role } from '@hackers4peace/sai-api-messages'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 

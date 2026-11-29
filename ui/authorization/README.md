@@ -16,7 +16,7 @@ Vue 3 and Vuetify front end for the SAI authorization agent. It talks to `/.sai/
 
 ## RPC client and tracing
 
-`effect.ts` builds one Effect RPC client for `rpcGroup` from `@janeirodigital/sai-api-messages` against `${backendBaseUrl}/.sai/api`. Requests use `credentials: 'include'` and the NDJSON transport.
+`effect.ts` builds one Effect RPC client for `rpcGroup` from `@hackers4peace/sai-api-messages` against `${backendBaseUrl}/.sai/api`. Requests use `credentials: 'include'` and the NDJSON transport.
 
 The HTTP client applies `filterStatusOk`. An unauthenticated `/.sai/api` request answers with a non-NDJSON 4xx body, which the NDJSON transport cannot read. Without the filter the RPC never settles and the UI stays blank instead of the router guard sending the browser to `/login`.
 

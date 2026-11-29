@@ -3,8 +3,8 @@ import {
   accessRequestsUrl,
   agentId,
   buildOidcSession,
-} from '@elfpavlik/sai-components'
-import { getAgentRegistrationIri } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-components'
+import { getAgentRegistrationIri } from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 const aliceId = 'https://id/alice'

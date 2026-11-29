@@ -1,6 +1,6 @@
-import { getAdminGrantIris } from '@janeirodigital/interop-data-model'
-import type { SocialAgentRegistrationData } from '@janeirodigital/interop-data-model'
-import { INTEROP, LWS } from '@janeirodigital/interop-utils'
+import { getAdminGrantIris } from '@hackers4peace/sai-data-model'
+import type { SocialAgentRegistrationData } from '@hackers4peace/sai-data-model'
+import { INTEROP, LWS } from '@hackers4peace/sai-utils'
 import {
   BasicRepresentation,
   OkResponseDescription,

@@ -4,8 +4,8 @@ import {
   createIdJagFetch,
   createLwsAuthFetch,
   requestIdJag,
-} from '@elfpavlik/lws-auth'
-import { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
+} from '@hackers4peace/sai-auth'
+import { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
 import {
   SAI_ADMIN_IMPERSONATION_SCOPE,
   SAI_IMPERSONATE_PARAM,
@@ -13,8 +13,8 @@ import {
   discoverAuthorizationAgent,
   discoverLwsAuthorizationServerMetadata,
   fetchLwsAuthorizationServerMetadata,
-} from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 import type { JwkGenerator } from '@solid/community-server'
 
 import { buildAccountLoginStorage } from './builders/accountLoginStorage.js'

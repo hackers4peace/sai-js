@@ -1,9 +1,9 @@
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 import {
   createLwsFetch,
   discoverLwsAuthorizationServerMetadata,
   fetchLwsAuthorizationServerMetadata,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 
 import type { LwsCredential } from './credential.ts'
 import { jwtExpiresAt } from './jwt.ts'

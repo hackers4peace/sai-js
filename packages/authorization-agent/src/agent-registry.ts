@@ -1,4 +1,4 @@
-import { dataModelContext } from '@janeirodigital/interop-data-model'
+import { dataModelContext } from '@hackers4peace/sai-data-model'
 import type {
   ApplicationRegistrationData,
   ApplicationRegistryData,
@@ -6,16 +6,16 @@ import type {
   SocialAgentInvitationData,
   SocialAgentRegistrationData,
   SocialAgentRegistryData,
-} from '@janeirodigital/interop-data-model'
-import type { AgentAndClient } from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
+import type { AgentAndClient } from '@hackers4peace/sai-data-model'
 import {
   INTEROP,
   discoverAuthorizationAgent,
   createResource,
   mintResource,
   withContext,
-} from '@janeirodigital/interop-utils'
-import type { LanguageMap } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
+import type { LanguageMap } from '@hackers4peace/sai-utils'
 
 import { setAcr } from './agent-registration.ts'
 import { registerApplication } from './application-registration.ts'

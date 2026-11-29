@@ -1,5 +1,5 @@
-import { AS, INTEROP } from '@janeirodigital/interop-utils'
-import { frameDoc } from '@janeirodigital/interop-utils'
+import { AS, INTEROP } from '@hackers4peace/sai-utils'
+import { frameDoc } from '@hackers4peace/sai-utils'
 import { describe, expect, expectTypeOf, test } from 'vitest'
 
 import { dataModelContext } from '../src'

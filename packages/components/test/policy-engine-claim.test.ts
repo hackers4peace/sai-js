@@ -1,5 +1,5 @@
-import { grantAccess } from '@janeirodigital/interop-data-model'
-import { INTEROP, LWS, ODRL, ODRL_ID_JAG_CONTEXT, toStore } from '@janeirodigital/interop-utils'
+import { grantAccess } from '@hackers4peace/sai-data-model'
+import { INTEROP, LWS, ODRL, ODRL_ID_JAG_CONTEXT, toStore } from '@hackers4peace/sai-utils'
 import type { Quad } from '@rdfjs/types'
 import type { Credentials } from '@solidlab/policy-engine'
 import { ACP, PERMISSIONS } from '@solidlab/policy-engine'

@@ -1,4 +1,4 @@
-import { splitFixtureByPod } from '@janeirodigital/interop-test-utils'
+import { splitFixtureByPod } from '@hackers4peace/sai-test-utils'
 import { describe, expect, test } from 'vitest'
 
 import type { EnvMap } from '../generate.ts'

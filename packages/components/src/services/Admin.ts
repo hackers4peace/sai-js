@@ -1,14 +1,14 @@
-import { ActivityRegistry } from '@janeirodigital/interop-authorization-agent'
-import type {
-  AdminAuthorizationGranted,
-  AdminAuthorizationRevoked,
-} from '@janeirodigital/interop-data-model'
-import { INTEROP } from '@janeirodigital/interop-utils'
 import {
   AdminAuthorizationGrantedMessage,
   AdminAuthorizationRevokedMessage,
   IRI,
-} from '@janeirodigital/sai-api-messages'
+} from '@hackers4peace/sai-api-messages'
+import { ActivityRegistry } from '@hackers4peace/sai-authorization-agent'
+import type {
+  AdminAuthorizationGranted,
+  AdminAuthorizationRevoked,
+} from '@hackers4peace/sai-data-model'
+import { INTEROP } from '@hackers4peace/sai-utils'
 import type { Schema } from 'effect/Schema'
 
 import type { ResolvedContext } from './Context.js'

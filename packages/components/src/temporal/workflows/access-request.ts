@@ -3,7 +3,7 @@ import type {
   NeedBasedAccessRequestReceivedId,
   NeedBasedAccessRequestSentId,
   SocialAgentId,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import { proxyActivities } from '@temporalio/workflow'
 
 import type * as accessRequestActivities from '../activities/access-request.js'

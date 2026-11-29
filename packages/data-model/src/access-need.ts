@@ -6,7 +6,7 @@ import {
   frameNode,
   projectNode,
   required,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 
 import { dataModelContext } from './context.ts'
 

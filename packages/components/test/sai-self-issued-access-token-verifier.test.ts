@@ -1,4 +1,4 @@
-import { dpopThumbprint, createDpopKeyPair } from '@elfpavlik/lws-auth'
+import { dpopThumbprint, createDpopKeyPair } from '@hackers4peace/sai-auth'
 import type { JwkGenerator } from '@solid/community-server'
 import {
   BadRequestHttpError,

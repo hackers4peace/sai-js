@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/hackers4peace/sai-js/actions/workflows/ci.yml/badge.svg)](https://github.com/hackers4peace/sai-js/actions/workflows/ci.yml)
 [![Matrix chat](https://badges.gitter.im/gitterHQ/gitter.png)](https://app.gitter.im/#/room/#solid_specification:gitter.im)
-[![npm version](https://badge.fury.io/js/%40janeirodigital%2Finterop-application.svg)](https://www.npmjs.com/package/@janeirodigital/interop-application)
+[![npm version](https://badge.fury.io/js/%40hackers4peace%2Fsai-application.svg)](https://www.npmjs.com/package/@hackers4peace/sai-application)
 [![MIT license](https://img.shields.io/github/license/hackers4peace/sai-js)](https://github.com/hackers4peace/sai-js/blob/main/LICENSE)
 
 ## Early access
@@ -74,8 +74,8 @@ The example shows the original API shape. The current accessor for data owners i
 
 ```ts
 import { DatasetCore } from '@rdfjs/types';
-import { Application } from '@janeirodigital/interop-application';
-import { DataInstance } from '@janeirodigital/interop-data-model';
+import { Application } from '@hackers4peace/sai-application';
+import { DataInstance } from '@hackers4peace/sai-data-model';
 import { Session } from '@inrupt/solid-client-authn-node';
 import { randomUUID } from 'crypto';
 import { Store } from 'n3';

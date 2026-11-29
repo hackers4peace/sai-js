@@ -1,4 +1,4 @@
-import { ACCESS_ACTIONS, INTEROP, RDF, toStore } from '@janeirodigital/interop-utils'
+import { ACCESS_ACTIONS, INTEROP, RDF, toStore } from '@hackers4peace/sai-utils'
 import { DataFactory } from 'n3'
 import { describe, test } from 'vitest'
 

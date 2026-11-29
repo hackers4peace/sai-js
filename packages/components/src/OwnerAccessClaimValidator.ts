@@ -1,6 +1,6 @@
-import type { GrantData, OdrlPolicy } from '@janeirodigital/interop-data-model'
-import { Grant, grantAssigner } from '@janeirodigital/interop-data-model'
-import { LWS, jsonld } from '@janeirodigital/interop-utils'
+import type { GrantData, OdrlPolicy } from '@hackers4peace/sai-data-model'
+import { Grant, grantAssigner } from '@hackers4peace/sai-data-model'
+import { LWS, jsonld } from '@hackers4peace/sai-utils'
 import type { Quad } from '@rdfjs/types'
 import { DataFactory, Store } from 'n3'
 

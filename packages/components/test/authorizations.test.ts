@@ -1,4 +1,4 @@
-import { INTEROP } from '@janeirodigital/interop-utils'
+import { INTEROP } from '@hackers4peace/sai-utils'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 // The service resolves shape-tree labels through the data-model module. Mock
@@ -11,8 +11,8 @@ const shapeTreeMock = vi.hoisted(() => ({
 
 const authzReaderMock = vi.hoisted(() => vi.fn())
 
-vi.mock('@janeirodigital/interop-data-model', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@janeirodigital/interop-data-model')>()
+vi.mock('@hackers4peace/sai-data-model', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@hackers4peace/sai-data-model')>()
   return {
     ...actual,
     ShapeTree: {
@@ -25,9 +25,8 @@ vi.mock('@janeirodigital/interop-data-model', async (importOriginal) => {
 
 // The service binds the CONTEXT registry set + transport (org contexts read
 // via `/sparql-admin`); mock the AA registry-plane reader, not the session.
-vi.mock('@janeirodigital/interop-authorization-agent', async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import('@janeirodigital/interop-authorization-agent')>()
+vi.mock('@hackers4peace/sai-authorization-agent', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@hackers4peace/sai-authorization-agent')>()
   return { ...actual, findAuthorizationsForGrantee: authzReaderMock }
 })
 

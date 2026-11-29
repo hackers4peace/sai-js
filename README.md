@@ -17,10 +17,10 @@ The authorization agent advertises the endpoints in the owner's WebID and Client
 
 ## Intended dependents
 
-|                           | package                                                                                                                         |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Solid Applications        | [`@janeirodigital/interop-application`](https://github.com/hackers4peace/sai-js/tree/main/packages/application)                 |
-| Solid Authorization Agent | [`@janeirodigital/interop-authorization-agent`](https://github.com/hackers4peace/sai-js/tree/main/packages/authorization-agent) |
+|                           | package                                                                                                                    |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Solid Applications        | [`@hackers4peace/sai-application`](https://github.com/hackers4peace/sai-js/tree/main/packages/application)                 |
+| Solid Authorization Agent | [`@hackers4peace/sai-authorization-agent`](https://github.com/hackers4peace/sai-js/tree/main/packages/authorization-agent) |
 
 ## Development
 

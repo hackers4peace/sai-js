@@ -1,4 +1,4 @@
-import { SAI_CONTEXT_URI } from '@janeirodigital/interop-utils'
+import { SAI_CONTEXT_URI } from '@hackers4peace/sai-utils'
 import type { LwsStorageDescriberInput } from '@solid/community-server'
 import { describe, expect, test } from 'vitest'
 

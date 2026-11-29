@@ -1,4 +1,4 @@
-import { SHAPETREES } from '@janeirodigital/interop-utils'
+import { SHAPETREES } from '@hackers4peace/sai-utils'
 import { describe, test } from 'vitest'
 
 import { ShapeTreeDescription } from '../../src'

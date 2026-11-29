@@ -1,5 +1,5 @@
-import { grantAccess } from '@janeirodigital/interop-data-model'
-import { CONTEXT, INTEROP, ODRL } from '@janeirodigital/interop-utils'
+import { grantAccess } from '@hackers4peace/sai-data-model'
+import { CONTEXT, INTEROP, ODRL } from '@hackers4peace/sai-utils'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { DelegatedAccessClaimValidator } from '../src/DelegatedAccessClaimValidator.js'
@@ -18,7 +18,7 @@ const TASK_TREE = 'https://data/shapetrees/trees/Task'
 
 const registry = vi.hoisted(() => ({ grants: new Map<string, unknown>() }))
 
-vi.mock('@janeirodigital/interop-authorization-agent', () => ({
+vi.mock('@hackers4peace/sai-authorization-agent', () => ({
   localSparqlTransport: () => ({}),
   getRegistryGrants: async () => [],
   getAccessGrantsForGrantee: async () => [...registry.grants.keys()].map((grant) => ({ grant })),

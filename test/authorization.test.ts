@@ -1,6 +1,10 @@
-import { accessRequestsUrl, buildOidcSession, buildSessionManager } from '@elfpavlik/sai-components'
-import { grantShapeTree } from '@janeirodigital/interop-data-model'
-import { CONTEXT, ACCESS_ACTIONS, INTEROP } from '@janeirodigital/interop-utils'
+import {
+  accessRequestsUrl,
+  buildOidcSession,
+  buildSessionManager,
+} from '@hackers4peace/sai-components'
+import { grantShapeTree } from '@hackers4peace/sai-data-model'
+import { CONTEXT, ACCESS_ACTIONS, INTEROP } from '@hackers4peace/sai-utils'
 import { Client, Connection } from '@temporalio/client'
 import { describe, expect, test } from 'vitest'
 

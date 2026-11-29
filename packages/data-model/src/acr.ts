@@ -1,4 +1,4 @@
-import { ACL, ACP } from '@janeirodigital/interop-utils'
+import { ACL, ACP } from '@hackers4peace/sai-utils'
 
 import { acrContext } from './context.ts'
 import type { AgentAndClient } from './templates/types.ts'

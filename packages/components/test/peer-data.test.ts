@@ -1,12 +1,12 @@
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
-import { grantAccess } from '@janeirodigital/interop-data-model'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
+import { grantAccess } from '@hackers4peace/sai-data-model'
 import type {
   DataAuthorizationData,
   DataInstanceData,
   GrantData,
-} from '@janeirodigital/interop-data-model'
-import { ACCESS_ACTIONS, INTEROP, LWS, ODRL } from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import { ACCESS_ACTIONS, INTEROP, LWS, ODRL } from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 import type { ResolvedContext } from '../src/services/Context.js'

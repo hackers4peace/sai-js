@@ -1,5 +1,5 @@
-import type { SelfIssuedCredential } from '@elfpavlik/lws-auth'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+import type { SelfIssuedCredential } from '@hackers4peace/sai-auth'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 
 import { isSaiUrl, isWithinBaseUrl } from './util/url.js'
 

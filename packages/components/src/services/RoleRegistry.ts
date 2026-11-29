@@ -1,21 +1,21 @@
-import { ActivityRegistry } from '@janeirodigital/interop-authorization-agent'
-import { Role as RoleModel } from '@janeirodigital/interop-data-model'
+import { ActivityRegistry } from '@hackers4peace/sai-authorization-agent'
+import { Role as RoleModel } from '@hackers4peace/sai-data-model'
 import type {
   RoleCreated,
   RoleData,
   RoleDeleted,
   RoleMembershipChanged,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 const loadRole = loader(RoleModel.fromJsonLd)
 
-import { INTEROP, loader, pickLanguage } from '@janeirodigital/interop-utils'
 import {
   IRI,
   Role,
   RoleCreatedMessage,
   RoleDeletedMessage,
   RoleMembershipChangedMessage,
-} from '@janeirodigital/sai-api-messages'
+} from '@hackers4peace/sai-api-messages'
+import { INTEROP, loader, pickLanguage } from '@hackers4peace/sai-utils'
 import type { Schema } from 'effect/Schema'
 
 import type { ResolvedContext } from './Context.js'

@@ -1,6 +1,6 @@
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
-import { getAdminGrantIris } from '@janeirodigital/interop-data-model'
-import type { SocialAgentRegistrationData } from '@janeirodigital/interop-data-model'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
+import { getAdminGrantIris } from '@hackers4peace/sai-data-model'
+import type { SocialAgentRegistrationData } from '@hackers4peace/sai-data-model'
 import { ForbiddenHttpError } from '@solid/community-server'
 import type { CredentialsExtractor, HttpRequest } from '@solid/community-server'
 

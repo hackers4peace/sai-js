@@ -1,7 +1,7 @@
-import { buildSessionManager } from '@elfpavlik/sai-components'
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
-import { SocialAgentInvitation } from '@janeirodigital/interop-data-model'
-import { loader } from '@janeirodigital/interop-utils'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
+import { buildSessionManager } from '@hackers4peace/sai-components'
+import { SocialAgentInvitation } from '@hackers4peace/sai-data-model'
+import { loader } from '@hackers4peace/sai-utils'
 const loadSocialAgentInvitation = loader(SocialAgentInvitation.fromJsonLd)
 
 import { describe, expect, test } from 'vitest'

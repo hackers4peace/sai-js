@@ -1,12 +1,12 @@
-import { buildLwsFetch, buildSelfIssuedCredential } from '@elfpavlik/sai-components'
-import { grantAccess } from '@janeirodigital/interop-data-model'
+import { buildLwsFetch, buildSelfIssuedCredential } from '@hackers4peace/sai-components'
+import { grantAccess } from '@hackers4peace/sai-data-model'
 import {
   INTEROP,
   LWS,
   ODRL,
   ODRL_ID_JAG_CONTEXT,
   createLwsTokenDpopProof,
-} from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
 import { decodeJwt, decodeProtectedHeader } from 'jose'
 import { describe, expect, test } from 'vitest'
 
@@ -336,7 +336,7 @@ describe('ODRL access claim in the ID-JAG (C1)', () => {
   })
 })
 
-describe('two-step chain from the client (@elfpavlik/lws-auth)', () => {
+describe('two-step chain from the client (@hackers4peace/sai-auth)', () => {
   test('reads a data and a registry resource, one grant per authorization server', async () => {
     const fetch = await buildLwsFetch(WEBID, CLIENT)
 
@@ -370,7 +370,7 @@ describe('UAS-derived app grant', () => {
   })
 })
 
-describe('C2 impersonation through @elfpavlik/lws-auth', () => {
+describe('C2 impersonation through @hackers4peace/sai-auth', () => {
   const bob = 'https://id/bob'
 
   test('Bob -> YoYo -> ACME reads a narrowed project', async () => {

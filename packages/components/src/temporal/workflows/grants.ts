@@ -25,7 +25,7 @@ import type {
   RoleMembershipChanged,
   RoleMembershipChangedId,
   SocialAgentId,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import { WorkflowExecutionAlreadyStartedError } from '@temporalio/common'
 import {
   ParentClosePolicy,

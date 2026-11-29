@@ -1,7 +1,7 @@
-import { ActivityRegistry } from '@janeirodigital/interop-authorization-agent'
-import type { SparqlTransport } from '@janeirodigital/interop-authorization-agent'
-import { dataModelContext } from '@janeirodigital/interop-data-model'
-import { AS, INTEROP, LDP, RDF } from '@janeirodigital/interop-utils'
+import { ActivityRegistry } from '@hackers4peace/sai-authorization-agent'
+import type { SparqlTransport } from '@hackers4peace/sai-authorization-agent'
+import { dataModelContext } from '@hackers4peace/sai-data-model'
+import { AS, INTEROP, LDP, RDF } from '@hackers4peace/sai-utils'
 import { DataFactory } from 'n3'
 import { describe, test } from 'vitest'
 

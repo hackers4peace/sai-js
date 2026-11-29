@@ -8,9 +8,9 @@ import {
   grantRegistration,
   grantShapeTree,
   grantStorage,
-} from '@janeirodigital/interop-data-model'
-import type { GrantData, ShapeTreeData } from '@janeirodigital/interop-data-model'
-import { CONTEXT, asScopeTerm, fetchJsonLd, loader } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import type { GrantData, ShapeTreeData } from '@hackers4peace/sai-data-model'
+import { CONTEXT, asScopeTerm, fetchJsonLd, loader } from '@hackers4peace/sai-utils'
 
 import type { ResolvedContext } from './Context.js'
 import { getReciprocalGrants, sparqlTransportFor } from './queries/org.js'

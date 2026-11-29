@@ -1,4 +1,4 @@
-import { ODRL_ID_JAG_CONTEXT } from '@janeirodigital/interop-utils'
+import { ODRL_ID_JAG_CONTEXT } from '@hackers4peace/sai-utils'
 import type {
   RepresentationConverter,
   SubjectTokenVerifierInput,

@@ -3,10 +3,10 @@ import {
   getAccessGrantsForGrantee,
   getRegistryGrants,
   localSparqlTransport,
-} from '@janeirodigital/interop-authorization-agent'
-import { grantAssigner, grantGrantee, grantStorage } from '@janeirodigital/interop-data-model'
-import type { GrantData, OdrlPolicy } from '@janeirodigital/interop-data-model'
-import { CONTEXT, asScopeTerm, ODRL_ID_JAG_CONTEXT } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-authorization-agent'
+import { grantAssigner, grantGrantee, grantStorage } from '@hackers4peace/sai-data-model'
+import type { GrantData, OdrlPolicy } from '@hackers4peace/sai-data-model'
+import { CONTEXT, asScopeTerm, ODRL_ID_JAG_CONTEXT } from '@hackers4peace/sai-utils'
 
 import type { VerifiedAccessClaim } from './access-claim.js'
 import { verifyAccessClaim } from './access-claim.js'

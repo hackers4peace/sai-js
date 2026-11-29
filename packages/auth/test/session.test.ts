@@ -1,4 +1,4 @@
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 import { SignJWT, exportJWK, generateKeyPair } from 'jose'
 import type { GenerateKeyPairResult } from 'jose'
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest'

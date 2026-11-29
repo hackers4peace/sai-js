@@ -4,8 +4,8 @@ import {
   listContained,
   loadDataInstance,
   localSparqlTransport,
-} from '@janeirodigital/interop-authorization-agent'
-import { containedIrisJsonLd, fetchJsonLd, putJsonLd } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-authorization-agent'
+import { containedIrisJsonLd, fetchJsonLd, putJsonLd } from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 import { buildSessionManager } from '../src/builders/sessionManager.js'

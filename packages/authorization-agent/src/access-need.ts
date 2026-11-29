@@ -1,10 +1,10 @@
-import { AccessNeed, ShapeTree } from '@janeirodigital/interop-data-model'
-import type { AccessNeedData, AccessNeedDescriptionData } from '@janeirodigital/interop-data-model'
+import { AccessNeed, ShapeTree } from '@hackers4peace/sai-data-model'
+import type { AccessNeedData, AccessNeedDescriptionData } from '@hackers4peace/sai-data-model'
 const loadShapeTree = loader(ShapeTree.fromJsonLd)
 const loadAccessNeed = loader(AccessNeed.fromJsonLd)
 
-import { fetchJsonLd, loader, parseJsonld } from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+import { fetchJsonLd, loader, parseJsonld } from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 
 import { findInLanguage, loadDescriptions } from './access-description-set.ts'
 

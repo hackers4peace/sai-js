@@ -2,7 +2,7 @@ import {
   DATA_AUTHORIZATION_TERMS,
   DataAuthorizationFromFramedNode,
   dataModelContext,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import type {
   ActivityData,
   ActivityRegistryData,
@@ -15,7 +15,7 @@ import type {
   EmbeddedSocialAgentInvitation,
   EmbeddedSocialAgentRegistration,
   RoleData,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import {
   AS,
   INTEROP,
@@ -25,8 +25,8 @@ import {
   createResource,
   mintResource,
   withContext,
-} from '@janeirodigital/interop-utils'
-import type { LanguageMap, WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
+import type { LanguageMap, WhatwgFetch } from '@hackers4peace/sai-utils'
 
 import { graphDoc, listContained } from './sparql.ts'
 import type { SparqlTransport } from './sparql.ts'

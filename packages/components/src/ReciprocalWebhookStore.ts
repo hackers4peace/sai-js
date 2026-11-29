@@ -1,4 +1,4 @@
-import type { NotificationChannel } from '@janeirodigital/interop-utils'
+import type { NotificationChannel } from '@hackers4peace/sai-utils'
 import {
   ACCOUNT_TYPE,
   Initializer,

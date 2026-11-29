@@ -1,9 +1,9 @@
-import type { SelfIssuedCredential } from '@elfpavlik/lws-auth'
+import type { SelfIssuedCredential } from '@hackers4peace/sai-auth'
 import {
   ACCESS_TOKEN_TYPE,
   createDpopKeyPair,
   createSelfIssuedCredential,
-} from '@elfpavlik/lws-auth'
+} from '@hackers4peace/sai-auth'
 import type { JwkGenerator } from '@solid/community-server'
 import { SignJWT, calculateJwkThumbprint } from 'jose'
 

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 
-import { AccessNeed, accessNeed } from '@janeirodigital/interop-authorization-agent'
-import { ACCESS_ACTIONS } from '@janeirodigital/interop-utils'
+import { AccessNeed, accessNeed } from '@hackers4peace/sai-authorization-agent'
+import { ACCESS_ACTIONS } from '@hackers4peace/sai-utils'
 import { describe, test } from 'vitest'
 
 import { expect } from './expect'

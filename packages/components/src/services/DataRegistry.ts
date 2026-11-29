@@ -1,6 +1,6 @@
-import { dataInstanceIrisForGrant } from '@janeirodigital/interop-authorization-agent'
-import { loadDataInstance } from '@janeirodigital/interop-authorization-agent'
-import type { GrantData } from '@janeirodigital/interop-data-model'
+import { dataInstanceIrisForGrant } from '@hackers4peace/sai-authorization-agent'
+import { loadDataInstance } from '@hackers4peace/sai-authorization-agent'
+import type { GrantData } from '@hackers4peace/sai-data-model'
 import {
   DataRegistration as DataRegistrationModel,
   Grant,
@@ -10,17 +10,17 @@ import {
   grantShapeTree,
   grantStorage,
   labelFromNode,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 const loadShapeTree = loader(ShapeTree.fromJsonLd)
 const loadDataRegistration = loader(DataRegistrationModel.fromJsonLd)
 
-import { loader, lwsStorageRoot, pickLanguage } from '@janeirodigital/interop-utils'
 import {
   DataInstance,
   DataRegistration,
   DataRegistry as DataRegistrySchema,
   IRI,
-} from '@janeirodigital/sai-api-messages'
+} from '@hackers4peace/sai-api-messages'
+import { loader, lwsStorageRoot, pickLanguage } from '@hackers4peace/sai-utils'
 import type { Schema } from 'effect/Schema'
 
 import type { ResolvedContext } from './Context.js'

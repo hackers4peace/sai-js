@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/hackers4peace/sai-js/actions/workflows/ci.yml/badge.svg)](https://github.com/hackers4peace/sai-js/actions/workflows/ci.yml)
 [![Matrix chat](https://badges.gitter.im/gitterHQ/gitter.png)](https://app.gitter.im/#/room/#solid_specification:gitter.im)
-[![npm version](https://badge.fury.io/js/%40janeirodigital%2Finterop-data-model.svg)](https://www.npmjs.com/package/@janeirodigital/interop-data-model)
+[![npm version](https://badge.fury.io/js/%40hackers4peace%2Fsai-data-model.svg)](https://www.npmjs.com/package/@hackers4peace/sai-data-model)
 [![MIT license](https://img.shields.io/github/license/hackers4peace/sai-js)](https://github.com/hackers4peace/sai-js/blob/main/LICENSE)
 
 This package holds the read and write models for the SAI and LWS resources used by the other workspace packages. Each model exports a plain object type, a `fromJsonLd` reader, and, where the package writes that resource, a `toJsonLd` writer. Readers accept expanded, compacted, or flattened JSON-LD.

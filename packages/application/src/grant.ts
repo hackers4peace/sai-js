@@ -7,14 +7,14 @@ import {
   grantDataInstances,
   grantRegistration,
   grantShapeTree,
-} from '@janeirodigital/interop-data-model'
-import type { ApplicationRegistrationData, GrantData } from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
+import type { ApplicationRegistrationData, GrantData } from '@hackers4peace/sai-data-model'
 const loadGrant = loader(Grant.fromJsonLd)
 const loadShapeTree = loader(ShapeTree.fromJsonLd)
 const loadDataRegistration = loader(DataRegistration.fromJsonLd)
 
-import { CONTEXT, asScopeTerm, loader } from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+import { CONTEXT, asScopeTerm, loader } from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 
 export function getGranted(data: ApplicationRegistrationData): boolean {
   return (data.hasDataGrant ?? []).length > 0

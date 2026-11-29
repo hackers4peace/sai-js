@@ -2,11 +2,11 @@ import {
   SocialAgentRegistration,
   dataModelContext,
   getAdminGrantIris,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 import type {
   SocialAgentRegistrationData,
   SocialAgentRegistryData,
-} from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
 const loadSocialAgentRegistration = loader(SocialAgentRegistration.fromJsonLd)
 
 import {
@@ -17,8 +17,8 @@ import {
   loader,
   createResource,
   withContext,
-} from '@janeirodigital/interop-utils'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 
 export async function loadReciprocalRegistration(
   data: SocialAgentRegistrationData,

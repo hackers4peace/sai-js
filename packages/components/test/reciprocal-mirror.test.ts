@@ -1,6 +1,6 @@
-import type { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
-import type { SocialAgentRegistrationData } from '@janeirodigital/interop-data-model'
-import { INTEROP } from '@janeirodigital/interop-utils'
+import type { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
+import type { SocialAgentRegistrationData } from '@hackers4peace/sai-data-model'
+import { INTEROP } from '@hackers4peace/sai-utils'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 // ──────────────────────────

@@ -1,6 +1,6 @@
 import type { PassThrough } from 'node:stream'
 
-import type { ActivityData } from '@janeirodigital/interop-data-model'
+import type { ActivityData } from '@hackers4peace/sai-data-model'
 import { WrappedSetMultiMap } from '@solid/community-server'
 
 export type ActivityEvent = ActivityData & {

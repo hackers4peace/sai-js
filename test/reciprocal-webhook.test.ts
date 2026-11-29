@@ -1,10 +1,6 @@
-import { buildOidcSession, buildSessionManager } from '@elfpavlik/sai-components'
-import { ActivityRegistry, localSparqlTransport } from '@janeirodigital/interop-authorization-agent'
-import {
-  AS,
-  discoverAgentRegistration,
-  discoverAuthorizationAgent,
-} from '@janeirodigital/interop-utils'
+import { ActivityRegistry, localSparqlTransport } from '@hackers4peace/sai-authorization-agent'
+import { buildOidcSession, buildSessionManager } from '@hackers4peace/sai-components'
+import { AS, discoverAgentRegistration, discoverAuthorizationAgent } from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 import { awaitEvent, openEventsStream, receivesNotification, waitFor } from './util'

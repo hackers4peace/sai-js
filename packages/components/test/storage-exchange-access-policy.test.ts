@@ -1,4 +1,4 @@
-import { INTEROP, LWS, ODRL, RDF } from '@janeirodigital/interop-utils'
+import { INTEROP, LWS, ODRL, RDF } from '@hackers4peace/sai-utils'
 import { LwsExchangeAccessDeniedError } from '@solid/community-server'
 import { DataFactory, Store } from 'n3'
 import { describe, expect, test, vi } from 'vitest'

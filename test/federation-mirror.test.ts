@@ -1,11 +1,11 @@
-import { buildSessionManager } from '@elfpavlik/sai-components'
+import { buildSessionManager } from '@hackers4peace/sai-components'
 import {
   grantAccessModes,
   grantAssigner,
   grantDataInstances,
   grantShapeTree,
-} from '@janeirodigital/interop-data-model'
-import { CONTEXT } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-data-model'
+import { CONTEXT } from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 import {

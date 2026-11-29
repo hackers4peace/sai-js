@@ -1,4 +1,4 @@
-import type { IdentifierStrategyResolver, WhatwgFetch } from '@janeirodigital/interop-utils'
+import type { IdentifierStrategyResolver, WhatwgFetch } from '@hackers4peace/sai-utils'
 
 export interface DataModelDependencies {
   fetch: WhatwgFetch

@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto'
 
-import { AuthorizationAgent } from '@janeirodigital/interop-authorization-agent'
-import type { AuthorizationAgent as AuthorizationAgentType } from '@janeirodigital/interop-authorization-agent'
-import { INTEROP } from '@janeirodigital/interop-utils'
+import { AuthorizationAgent } from '@hackers4peace/sai-authorization-agent'
+import type { AuthorizationAgent as AuthorizationAgentType } from '@hackers4peace/sai-authorization-agent'
+import { INTEROP } from '@hackers4peace/sai-utils'
 import { DataFactory } from 'n3'
 import { describe, expect, test, vi } from 'vitest'
 

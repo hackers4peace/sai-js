@@ -1,5 +1,5 @@
-import { frameNode, projectNode } from '@janeirodigital/interop-utils'
-import type { LanguageMap } from '@janeirodigital/interop-utils'
+import { frameNode, projectNode } from '@hackers4peace/sai-utils'
+import type { LanguageMap } from '@hackers4peace/sai-utils'
 
 import type { AccessDescriptionData, AccessDescriptionId } from './access-description.ts'
 import { dataModelContext } from './context.ts'

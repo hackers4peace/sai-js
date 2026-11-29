@@ -1,4 +1,4 @@
-import type { LanguageMap } from '@janeirodigital/interop-utils'
+import type { LanguageMap } from '@hackers4peace/sai-utils'
 
 import type { NeedBasedAccessRequestGroup } from './access-request.ts'
 import type { DataAuthorizationData } from './data-authorization.ts'

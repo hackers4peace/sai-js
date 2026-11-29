@@ -17,8 +17,8 @@ import type {
   SocialAgentInvitationList,
   SocialAgentList,
   UnregisteredApplication,
-} from '@janeirodigital/sai-api-messages'
-import { IRI } from '@janeirodigital/sai-api-messages'
+} from '@hackers4peace/sai-api-messages'
+import { IRI } from '@hackers4peace/sai-api-messages'
 import type * as S from 'effect/Schema'
 import { defineStore } from 'pinia'
 import { reactive, ref } from 'vue'

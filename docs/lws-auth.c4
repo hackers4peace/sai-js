@@ -17,7 +17,7 @@
  *       metadata (`IdJagMetadataRouter`) and the ID-JAG token endpoint.
  *     packages/utils/src/lws-auth.ts        (client-side discovery + exchange)
  *     packages/components/src/SaiSession.ts, builders/sessionManager.ts;
- *     packages/lws-auth/src/credential.ts, src/fetch.ts
+ *     packages/auth/src/credential.ts, src/fetch.ts
  *
  * The landscape lives in architecture.c4 (h4p.*), the per-user stacks in
  * temporal.c4 (Alice, Bob, App); this file only adds the LWS-specific parts.

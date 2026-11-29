@@ -2,9 +2,9 @@ import type {
   LwsAuthFetchOptions,
   LwsImpersonationOptions,
   SelfIssuedCredential,
-} from '@elfpavlik/lws-auth'
-import { createIdJagFetch, createLwsAuthFetch } from '@elfpavlik/lws-auth'
-import type { WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-auth'
+import { createIdJagFetch, createLwsAuthFetch } from '@hackers4peace/sai-auth'
+import type { WhatwgFetch } from '@hackers4peace/sai-utils'
 
 import { EnvJwkGenerator } from '../EnvJwkGenerator.js'
 import { SaiSession } from '../SaiSession.js'

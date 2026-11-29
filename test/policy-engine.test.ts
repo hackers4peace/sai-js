@@ -1,4 +1,4 @@
-import { buildLwsFetch } from '@elfpavlik/sai-components'
+import { buildLwsFetch } from '@hackers4peace/sai-components'
 import { beforeAll, describe, expect, test } from 'vitest'
 
 /*

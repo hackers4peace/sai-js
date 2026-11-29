@@ -1,4 +1,4 @@
-import { INTEROP, LWS } from '@janeirodigital/interop-utils'
+import { INTEROP, LWS } from '@hackers4peace/sai-utils'
 import { BadRequestHttpError } from '@solid/community-server'
 
 import { accessModes, values } from './need-based-access-request.js'

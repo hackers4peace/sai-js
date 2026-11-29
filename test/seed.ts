@@ -7,7 +7,7 @@ import {
   seedFusekiDataset,
   seedObjectEndpoints,
   splitFixtureByPod,
-} from '@janeirodigital/interop-test-utils'
+} from '@hackers4peace/sai-test-utils'
 import { S3mini } from 's3mini'
 
 // Test fixtures (environments/data) seeded into the dagger services: the

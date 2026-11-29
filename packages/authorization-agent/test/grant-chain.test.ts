@@ -1,6 +1,6 @@
-import { grantAccess } from '@janeirodigital/interop-data-model'
-import type { GrantData } from '@janeirodigital/interop-data-model'
-import { INTEROP, LWS } from '@janeirodigital/interop-utils'
+import { grantAccess } from '@hackers4peace/sai-data-model'
+import type { GrantData } from '@hackers4peace/sai-data-model'
+import { INTEROP, LWS } from '@hackers4peace/sai-utils'
 import { describe, expect, test } from 'vitest'
 
 import {

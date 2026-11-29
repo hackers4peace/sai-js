@@ -1,11 +1,11 @@
-import { ApplicationRegistration, grantAccessModes } from '@janeirodigital/interop-data-model'
+import { ApplicationRegistration, grantAccessModes } from '@hackers4peace/sai-data-model'
 import {
   grantDataOwner,
   grantRegistration,
   grantShapeTree,
   grantStorage,
-} from '@janeirodigital/interop-data-model'
-import type { ApplicationRegistrationData, DataOwnerData } from '@janeirodigital/interop-data-model'
+} from '@hackers4peace/sai-data-model'
+import type { ApplicationRegistrationData, DataOwnerData } from '@hackers4peace/sai-data-model'
 const loadApplicationRegistration = loader(ApplicationRegistration.fromJsonLd)
 
 import {
@@ -18,8 +18,8 @@ import {
   discoverDescriptionResource,
   executeCreationPlan,
   loader,
-} from '@janeirodigital/interop-utils'
-import type { IdentifierStrategyResolver, WhatwgFetch } from '@janeirodigital/interop-utils'
+} from '@hackers4peace/sai-utils'
+import type { IdentifierStrategyResolver, WhatwgFetch } from '@hackers4peace/sai-utils'
 
 import { getAccessGrants, getDataInstanceIterator, getGranted } from './grant.ts'
 
