@@ -47,14 +47,22 @@ jobs:
           fi
           npm whoami
 
-      - name: Publish packages (Turbo, dependency order)
+      - name: Publish the application runtime dependencies (Turbo)
         env:
           NODE_AUTH_TOKEN: ${{ secrets.DEPLOYMENT_AUTH_TOKEN_NPM || secrets.NPM_TOKEN }}
           NPM_TAG: rc
-        # `publish:npm` depends on `^publish:npm`, so Turbo publishes each
-        # workspace dependency before the package that depends on it. The
-        # per-package script is idempotent and skips versions already on npm.
-        # `@hackers4peace/sai-components` is excluded here and published separately.
-        # turbo.json forwards NPM_CONFIG_USERCONFIG so tasks see setup-node's
-        # generated .npmrc (which contains the NODE_AUTH_TOKEN auth line).
-        run: npm run publish:npm -- --filter='!@hackers4peace/sai-components'
+        # Runtime closure of `examples/vuejectron`:
+        #   sai-utils <- sai-data-model <- sai-application
+        #   sai-utils <- sai-auth
+        # `--only` keeps Turbo from also publishing the packages that are not
+        # part of that closure (`sai-authorization-agent`, `sai-api-messages`,
+        # `sai-components`). The per-package script is idempotent and skips
+        # versions already on npm. turbo.json forwards NPM_CONFIG_USERCONFIG so
+        # tasks see setup-node's .npmrc (which contains the NODE_AUTH_TOKEN
+        # auth line).
+        run: >-
+          npx turbo run publish:npm --only --concurrency=1
+          --filter=@hackers4peace/sai-utils
+          --filter=@hackers4peace/sai-data-model
+          --filter=@hackers4peace/sai-application
+          --filter=@hackers4peace/sai-auth
