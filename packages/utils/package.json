@@ -1,6 +1,6 @@
 {
   "name": "@hackers4peace/sai-utils",
-  "version": "1.0.0-rc.31",
+  "version": "1.0.0",
   "description": "Internal utilities intended to be used by other modules implementing Solid Application Interoperability specification",
   "author": {
     "name": "elf Pavlik",

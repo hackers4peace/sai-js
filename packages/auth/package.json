@@ -10,7 +10,7 @@
       "email": "maciej.samoraj@gmail.com"
     }
   ],
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "LWS authorization client: DPoP-bound access token -> ID-JAG -> storage access token (openwiki/architecture/lws-auth.md)",
   "license": "MIT",
   "type": "module",
@@ -35,7 +35,7 @@
     "publish:npm": "../../scripts/publish-npm.sh"
   },
   "dependencies": {
-    "@hackers4peace/sai-utils": "1.0.0-rc.31",
+    "@hackers4peace/sai-utils": "1.0.0",
     "@opentelemetry/api": "^1.9.0",
     "oauth4webapi": "^3.8.9"
   },

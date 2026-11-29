@@ -1,6 +1,6 @@
 {
   "name": "@hackers4peace/sai-application",
-  "version": "1.0.0-rc.31",
+  "version": "1.0.0",
   "description": "Top-level module for applications confirming to Solid Application Interoperability specification",
   "author": {
     "name": "elf Pavlik",
@@ -39,7 +39,7 @@
     "publish:npm": "../../scripts/publish-npm.sh"
   },
   "dependencies": {
-    "@hackers4peace/sai-data-model": "^1.0.0-rc.31",
-    "@hackers4peace/sai-utils": "^1.0.0-rc.31"
+    "@hackers4peace/sai-data-model": "^1.0.0",
+    "@hackers4peace/sai-utils": "^1.0.0"
   }
 }

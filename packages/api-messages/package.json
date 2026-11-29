@@ -10,7 +10,7 @@
       "email": "maciej.samoraj@gmail.com"
     }
   ],
-  "version": "1.0.0-rc.31",
+  "version": "1.0.0",
   "description": "",
   "license": "MIT",
   "type": "module",
@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@effect/rpc": "^0.76.4",
-    "@hackers4peace/sai-authorization-agent": "^1.0.0-rc.31",
+    "@hackers4peace/sai-authorization-agent": "^1.0.0",
     "effect": "^3.22.5"
   },
   "devDependencies": {
