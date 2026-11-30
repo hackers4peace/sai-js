@@ -3,9 +3,11 @@
 let
   version = (builtins.fromJSON (builtins.readFile ../../services/id/package.json)).version;
 
-  # `services/id` depends on `packages/utils` through `file:../../packages/utils`
-  # and installs it with `install-links=true` (see `services/id/.npmrc`), so the
-  # build source has to provide both at their workspace-relative paths.
+  # `services/id` depends on `packages/utils` through `file:../../packages/utils`,
+  # which npm links, so the build source has to provide both at their
+  # workspace-relative paths. `services/id` also declares the runtime
+  # dependencies of `sai-utils` (`rdf-vocabulary`, `jose`, ...) because this
+  # derivation has no monorepo parent `node_modules` to resolve them from.
   clean = path: pkgs.lib.cleanSourceWith {
     src = path;
     filter = p: type:
@@ -32,7 +34,7 @@ pkgs.buildNpmPackage {
 
   nodejs = pkgs.nodejs_26;
 
-  npmDepsHash = "sha256-oPUfJJRjpOEWG8udGPxxF/9UsHN4F/BxpOkUU0rluYA=";
+  npmDepsHash = "sha256-BYp+owqJogCN40CTD3YuaK2ao864O7oyS7uobELs2QM=";
   makeCacheWritable = true;
 
   dontNpmBuild = true;

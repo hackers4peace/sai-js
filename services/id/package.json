@@ -21,13 +21,17 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.11",
     "@hackers4peace/sai-utils": "file:../../packages/utils",
+    "@hono/node-server": "^2.1.11",
     "@jeswr/pretty-turtle": "^1.8.2",
+    "@opentelemetry/api": "^1.9.0",
     "fetch-sparql-endpoint": "^7.3.0",
     "hono": "^4.13.19",
+    "http-link-header": "^1.1.4",
+    "jose": "^6.2.18",
     "jsonld": "^9.0.0",
-    "n3": "^2.13.12"
+    "n3": "^2.13.12",
+    "rdf-vocabulary": "^1.0.1"
   },
   "devDependencies": {
     "@types/n3": "^1.26.6",
