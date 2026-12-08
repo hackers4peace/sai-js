@@ -94,6 +94,10 @@ The UI runs from [ui/authorization](https://github.com/hackers4peace/sai-js/tree
 
 The demo app runs from [examples/vuejectron](https://github.com/hackers4peace/sai-js/tree/main/examples/vuejectron). It is available at https://vuejectron.docker and requires signup and authorization. When the input is empty, the development configuration uses the local CSS as the default provider.
 
+#### Interactive UJG (user journey graph)
+
+The UJG runs the seeded world as isolated browser windows per role, with a panel that shows each role's SAI activities, HTTP traffic, and errors. It runs against this checkout and shares the fixture and account constants with the Playwright e2e suite. Start it with `devbox run ujg`, or run the scripted share journey with `JOURNEY=share-project devbox run ujg`; see [ujg/README.md](ujg/README.md) for prerequisites, options, and the relationship to `ui/authorization/e2e`.
+
 ## Localization
 
 Weblate Libre hosting provides the translation project for all relevant components.

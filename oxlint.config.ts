@@ -139,6 +139,12 @@ export default defineConfig({
       rules: { ...typeSafetyTier },
     },
     {
+      // Tier exemption: the interactive mesh is a dev tool that crosses Node,
+      // the DOM, and Playwright's page context; it is not library surface.
+      files: ['ujg/**'],
+      rules: { ...typeSafetyTier },
+    },
+    {
       // Tier exemption: .dagger owns a yarn-managed dependency tree with no
       // @types/node, so the type-aware backend resolves node:crypto to `any` and
       // reports every randomUUID() as unsafe. tsc sees the real type; the finding
@@ -155,6 +161,7 @@ export default defineConfig({
         'test/**',
         'examples/**',
         'ui/**',
+        'ujg/**',
         '**/src/workers/**',
         '**/src/temporal/**',
         'packages/components/src/tracing/**',
@@ -198,6 +205,7 @@ export default defineConfig({
     '**/.dagger/sdk/**',
     '.devbox',
     '.turbo',
+    'ujg/.profiles',
     'docs/website/.astro',
     'docs/website/likec4-webcomponent.js',
     'docs/website/public/likec4-webcomponent.js',

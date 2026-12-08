@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SAI UJG</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f6f4;
+        --surface: #ffffff;
+        --line: #e3e2dd;
+        --text: #1d1d1b;
+        --muted: #6b6a65;
+        --error: #c92a2a;
+        --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141413;
+          --surface: #1d1d1b;
+          --line: #33322f;
+          --text: #ecebe6;
+          --muted: #9a9993;
+          --error: #ff6b6b;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.45 system-ui,
+          -apple-system,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 20px;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }
+      header h1 {
+        font-size: 16px;
+        margin: 0;
+        font-weight: 650;
+      }
+      header .status {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      header nav {
+        margin-left: auto;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      a {
+        color: inherit;
+      }
+      button,
+      .btn {
+        font: inherit;
+        font-size: 13px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 6px;
+        padding: 4px 10px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      button:hover,
+      .btn:hover {
+        border-color: var(--muted);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button.danger {
+        color: var(--error);
+      }
+      main {
+        display: grid;
+        grid-template-columns: 330px 1fr;
+        gap: 16px;
+        padding: 16px 20px;
+        align-items: start;
+      }
+      .cards {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        position: sticky;
+        top: 70px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--c);
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+      .card.closed {
+        opacity: 0.6;
+      }
+      .card h2 {
+        margin: 0;
+        font-size: 15px;
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .card h2 small {
+        color: var(--muted);
+        font-weight: 450;
+        font-size: 12px;
+      }
+      .card .state {
+        margin-left: auto;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+      }
+      .card .state.open {
+        color: var(--c);
+        font-weight: 650;
+      }
+      .card dl {
+        margin: 6px 0;
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        gap: 2px 8px;
+        font-size: 12px;
+      }
+      .card dt {
+        color: var(--muted);
+      }
+      .card dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .card .note {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 4px 0 8px;
+      }
+      .card .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .timeline {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        min-height: 60vh;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .filters .label {
+        color: var(--muted);
+        font-size: 12px;
+        margin-right: 2px;
+      }
+      .chip {
+        font-size: 12px;
+        border-radius: 999px;
+        padding: 2px 10px;
+        border: 1px solid var(--line);
+        background: transparent;
+      }
+      .chip[aria-pressed='true'] {
+        background: var(--c, var(--text));
+        border-color: var(--c, var(--text));
+        color: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        .chip[aria-pressed='true']:not([style]) {
+          color: #141413;
+        }
+      }
+      .filters .spacer {
+        flex: 1;
+      }
+      ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      li.row {
+        display: grid;
+        grid-template-columns: 70px 64px 66px 1fr;
+        gap: 8px;
+        padding: 5px 12px;
+        border-bottom: 1px solid var(--line);
+        cursor: pointer;
+        align-items: baseline;
+      }
+      li.row:hover {
+        background: color-mix(in srgb, var(--line) 35%, transparent);
+      }
+      li.row time {
+        color: var(--muted);
+        font: 12px var(--mono);
+      }
+      .who {
+        font-size: 11px;
+        font-weight: 650;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--c);
+      }
+      .kind {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .kind.error {
+        color: var(--error);
+        font-weight: 650;
+      }
+      .kind.activity {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .summary {
+        overflow-wrap: anywhere;
+      }
+      .summary.http,
+      .summary.error {
+        font: 12px/1.5 var(--mono);
+      }
+      .row.error .summary {
+        color: var(--error);
+      }
+      pre.detail {
+        grid-column: 1 / -1;
+        margin: 4px 0 2px;
+        padding: 8px;
+        background: var(--bg);
+        border-radius: 6px;
+        font: 11px/1.45 var(--mono);
+        max-height: 320px;
+        overflow: auto;
+        white-space: pre-wrap;
+      }
+      .empty {
+        padding: 32px;
+        text-align: center;
+        color: var(--muted);
+      }
+      /* docked as a narrow column next to the role windows */
+      @media (max-width: 760px) {
+        header {
+          flex-wrap: wrap;
+          gap: 6px 12px;
+          padding: 10px 12px;
+        }
+        header nav {
+          margin-left: 0;
+          width: 100%;
+        }
+        header nav select {
+          flex: 1;
+        }
+        main {
+          grid-template-columns: 1fr;
+          gap: 10px;
+          padding: 10px 12px;
+        }
+        .cards {
+          position: static;
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+          gap: 8px;
+        }
+        .card {
+          padding: 8px 10px;
+        }
+        .card dl,
+        .card .note {
+          display: none;
+        }
+        .card h2 {
+          margin-bottom: 6px;
+        }
+        li.row {
+          grid-template-columns: 56px auto 1fr;
+          gap: 2px 8px;
+          padding: 6px 10px;
+        }
+        li.row .summary {
+          grid-column: 1 / -1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>SAI UJG</h1>
+      <span class="status" id="status">connecting…</span>
+      <nav>
+        <select id="add" aria-label="Open another role"></select>
+        <button class="danger" id="reset">Reset world</button>
+      </nav>
+    </header>
+    <main>
+      <section class="cards" id="cards" aria-label="Roles"></section>
+      <section class="timeline" aria-label="Timeline">
+        <div class="filters">
+          <span class="label">Show</span>
+          <span id="kinds"></span>
+          <span class="label" style="margin-left: 10px">Roles</span>
+          <span id="roles"></span>
+          <span class="spacer"></span>
+          <button id="clear">Clear</button>
+        </div>
+        <ol id="events">
+          <li class="empty" id="empty">
+            Waiting for activity. Act as one of the roles and events appear here.
+          </li>
+        </ol>
+      </section>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id)
+      const KINDS = ['activity', 'http', 'error', 'system']
+      const shown = { kinds: new Set(['activity', 'error', 'system']), roles: new Set() }
+      let cast = {}
+      let active = []
+      let events = []
+
+      function color(role) {
+        return cast[role]?.color ?? '#868e96'
+      }
+      function label(role) {
+        return cast[role]?.label ?? role
+      }
+
+      async function post(path) {
+        const res = await fetch(path, { method: 'POST' })
+        if (!res.ok) alert((await res.json().catch(() => ({}))).error ?? `${res.status}`)
+      }
+
+      function chip(text, pressed, c, onclick) {
+        const b = document.createElement('button')
+        b.className = 'chip'
+        b.textContent = text
+        b.setAttribute('aria-pressed', String(pressed))
+        if (c) b.style.setProperty('--c', c)
+        b.onclick = onclick
+        return b
+      }
+
+      function renderFilters() {
+        $('kinds').replaceChildren(
+          ...KINDS.map((k) =>
+            chip(k, shown.kinds.has(k), null, () => {
+              shown.kinds.has(k) ? shown.kinds.delete(k) : shown.kinds.add(k)
+              renderFilters()
+              renderEvents()
+            })
+          )
+        )
+        const roles = ['stack', ...Object.keys(cast)]
+        $('roles').replaceChildren(
+          ...roles.map((r) =>
+            chip(label(r), shown.roles.size === 0 || shown.roles.has(r), color(r), () => {
+              if (shown.roles.size === 0) roles.forEach((x) => x !== r && shown.roles.add(x))
+              else shown.roles.has(r) ? shown.roles.delete(r) : shown.roles.add(r)
+              if (shown.roles.size === roles.length) shown.roles.clear()
+              renderFilters()
+              renderEvents()
+            })
+          )
+        )
+      }
+
+      function renderCards() {
+        $('cards').replaceChildren(
+          ...Object.entries(cast).map(([id, a]) => {
+            const open = active.includes(id)
+            const el = document.createElement('article')
+            el.className = `card${open ? '' : ' closed'}`
+            el.style.setProperty('--c', a.color)
+            el.innerHTML = `
+      <h2>${a.label} <small>${a.role}</small><span class="state ${open ? 'open' : ''}">${open ? 'open' : 'closed'}</span></h2>
+      <dl>
+        <dt>WebID</dt><dd>${a.webid}</dd>
+        <dt>Login</dt><dd>${a.email}</dd>
+        <dt>Pods</dt><dd>${a.pods.map((p) => new URL(p).host).join(', ')}</dd>
+        <dt>Peers</dt><dd>${a.peers.join(', ')}</dd>
+        <dt>App</dt><dd>${a.vuejectron ? 'Vuejectron authorized' : 'never authorized Vuejectron'}</dd>
+      </dl>
+      <p class="note">${a.note}</p>
+      <div class="actions"></div>`
+            const actions = el.querySelector('.actions')
+            const button = (text, path) => {
+              const b = document.createElement('button')
+              b.textContent = text
+              b.onclick = () => post(path)
+              actions.append(b)
+            }
+            if (open) {
+              button('Focus', `/focus/${id}`)
+              button('App', `/open/${id}?target=app`)
+              button('Authorization', `/open/${id}?target=auth`)
+            } else {
+              button('Open window', `/roles/${id}`)
+            }
+            const webid = document.createElement('a')
+            webid.className = 'btn'
+            webid.textContent = 'WebID'
+            webid.href = `/webid/${id}`
+            webid.target = '_blank'
+            actions.append(webid)
+            return el
+          })
+        )
+        const closed = Object.keys(cast).filter((id) => !active.includes(id))
+        $('add').replaceChildren(
+          new Option(closed.length ? 'Open role…' : 'All roles open', ''),
+          ...closed.map((id) => new Option(label(id), id))
+        )
+      }
+
+      function visible(e) {
+        return shown.kinds.has(e.kind) && (shown.roles.size === 0 || shown.roles.has(e.role))
+      }
+
+      function row(e) {
+        const li = document.createElement('li')
+        li.className = `row ${e.kind}`
+        li.style.setProperty('--c', color(e.role))
+        const t = new Date(e.at).toLocaleTimeString([], { hour12: false })
+        li.innerHTML = `<time>${t}</time><span class="who">${label(e.role)}</span><span class="kind ${e.kind}">${e.kind}</span><span class="summary ${e.kind}"></span>`
+        li.querySelector('.summary').textContent = e.summary
+        li.onclick = () => {
+          const open = li.querySelector('pre')
+          if (open) return open.remove()
+          if (e.detail === undefined) return
+          const pre = document.createElement('pre')
+          pre.className = 'detail'
+          pre.textContent =
+            typeof e.detail === 'string' ? e.detail : JSON.stringify(e.detail, null, 2)
+          li.append(pre)
+        }
+        return li
+      }
+
+      function renderEvents() {
+        const rows = events.filter(visible).slice(-500).reverse().map(row)
+        $('events').replaceChildren(
+          ...(rows.length
+            ? rows
+            : [
+                $('empty') ??
+                  Object.assign(document.createElement('li'), {
+                    className: 'empty',
+                    id: 'empty',
+                    textContent: 'Nothing matches the filters yet.',
+                  }),
+              ])
+        )
+      }
+
+      async function refreshState() {
+        try {
+          const s = await (await fetch('/state')).json()
+          const first = Object.keys(cast).length === 0
+          cast = s.cast
+          active = s.active
+          const ready = s.phase === 'ready'
+          $('status').textContent = ready
+            ? `${active.length} role(s) open · ${s.login} login`
+            : `${s.phase}…`
+          $('reset').disabled = !ready
+          if (first) renderFilters()
+          renderCards()
+          $('add').disabled = !ready || $('add').options.length < 2
+        } catch {
+          $('status').textContent = 'UJG not running (devbox run ujg)'
+        }
+      }
+
+      const source = new EventSource('/events')
+      source.onmessage = (m) => {
+        const e = JSON.parse(m.data)
+        events.push(e)
+        if (events.length > 5000) events.shift()
+        if (!visible(e)) return
+        $('empty')?.remove()
+        $('events').prepend(row(e))
+        if (e.kind === 'system') refreshState()
+      }
+
+      $('add').onchange = (ev) => {
+        if (ev.target.value) post(`/roles/${ev.target.value}`).then(refreshState)
+      }
+      $('reset').onclick = () => {
+        if (
+          confirm(
+            'Reset the world? Re-seeds all data, restarts the services and reopens the open roles with fresh profiles.'
+          )
+        )
+          post('/reset').then(refreshState)
+      }
+      $('clear').onclick = () => {
+        events = []
+        renderEvents()
+      }
+      refreshState()
+      setInterval(refreshState, 3000)
+    </script>
+  </body>
+</html>

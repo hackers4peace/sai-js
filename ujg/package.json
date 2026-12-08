@@ -1,0 +1,11 @@
+{
+  "name": "sai-ujg",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "dependencies": {
+    "playwright": "1.65.1"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$comment": "Scenario metadata for the seeded cast. Account cookies, emails, WebIDs, and origins come from ui/authorization/e2e/support.ts; pods and peers come from environments/data/registry.trig and environments/dev/map.json.",
+  "actors": {
+    "alice": {
+      "label": "Alice",
+      "role": "owner",
+      "color": "#d9480f",
+      "pods": ["https://alice-home.data.docker/", "https://alice-work.data.docker/"],
+      "peers": ["bob", "kim", "acme"],
+      "vuejectron": true,
+      "note": "Shares projects; registered by Bob without any grant (can request access)."
+    },
+    "bob": {
+      "label": "Bob",
+      "role": "collaborator",
+      "color": "#1c7ed6",
+      "pods": ["https://bob.data.docker/"],
+      "peers": ["alice", "dan", "acme", "yoyo"],
+      "vuejectron": true,
+      "note": "Approves Alice's access request; receives shares from Alice."
+    },
+    "kim": {
+      "label": "Kim",
+      "role": "recipient",
+      "color": "#2f9e44",
+      "pods": ["https://kim-red.data.docker/", "https://kim-blue.data.docker/"],
+      "peers": ["alice"],
+      "vuejectron": true,
+      "note": "Has no data from Alice yet; no relationship with Dan."
+    },
+    "dan": {
+      "label": "Dan",
+      "role": "first-timer",
+      "color": "#7048e8",
+      "pods": ["https://dan-east.data.docker/", "https://dan-west.data.docker/"],
+      "peers": ["bob", "yoyo"],
+      "vuejectron": false,
+      "note": "Never authorized Vuejectron; owns Hydra, Nimbus (D3, D5) and Vega."
+    }
+  }
+}

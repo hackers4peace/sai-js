@@ -32,7 +32,8 @@
     "init_hook": [
       "export CAROOT=\"$(mkcert -CAROOT)\"",
       "export SSL_CERT_FILE=$CAROOT/rootCA.pem",
-      "alias jq='jaq'"
+      "alias jq='jaq'",
+      "if [ \"$(uname -s)\" = Linux ] && command -v chromium >/dev/null 2>&1; then export PLAYWRIGHT_CHROMIUM=\"${PLAYWRIGHT_CHROMIUM:-$(command -v chromium)}\"; fi"
     ],
     "scripts": {
       "up": "make up",
@@ -53,7 +54,10 @@
         "npm ci",
         "node -e \"const l=require('./package-lock.json');const p=require('@solid/community-server/package.json');console.log('CSS', p.version, '->', require.resolve('@solid/community-server/package.json'));console.log('lock ->', l.packages['node_modules/@solid/community-server'].resolved)\"",
         "dagger call test \"$@\""
-      ]
+      ],
+      "ujg": "node ujg/app/main.ts",
+      "ujg:reset": "node ujg/app/main.ts --reset",
+      "ujg:stop": "node ujg/app/main.ts stop"
     }
   }
 }

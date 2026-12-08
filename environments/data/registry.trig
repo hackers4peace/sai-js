@@ -330,6 +330,31 @@ _:n3-6 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-7.
 <https://registry/acme/y2b6k> a <http://www.w3.org/ns/ldp#Resource>;
     <https://www.w3.org/ns/lws#partOf> <https://registry/acme/grant/>
 }
+<meta:https://registry/acme/y2b6k.acr> {
+<https://registry/acme/y2b6k.acr> a <http://www.w3.org/ns/ldp#Resource>
+}
+<https://registry/acme/y2b6k.acr> {
+<https://registry/acme/y2b6k.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
+    <http://www.w3.org/ns/solid/acp#resource> <https://registry/acme/y2b6k>;
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/y2b6k.acr#fullOwnerAccess>, <https://registry/acme/y2b6k.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/acme/y2b6k.acr#fullOwnerAccess>, <https://registry/acme/y2b6k.acr#peerReadAccess>.
+<https://registry/acme/y2b6k.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
+_:n3-204 a <http://www.w3.org/ns/solid/acp#Policy>;
+    <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
+_:n3-205 a <http://www.w3.org/ns/solid/acp#Matcher>;
+    <http://www.w3.org/ns/solid/acp#agent> <https://id/acme>;
+    <http://www.w3.org/ns/solid/acp#client> <https://auth/.sai/agents/aHR0cHM6Ly9pZC9hY21l>.
+_:n3-204 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-205.
+<https://registry/acme/y2b6k.acr#fullOwnerAccess> <http://www.w3.org/ns/solid/acp#apply> _:n3-204.
+<https://registry/acme/y2b6k.acr#peerReadAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
+_:n3-206 a <http://www.w3.org/ns/solid/acp#Policy>;
+    <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>.
+_:n3-207 a <http://www.w3.org/ns/solid/acp#Matcher>;
+    <http://www.w3.org/ns/solid/acp#agent> <https://id/yoyo>;
+    <http://www.w3.org/ns/solid/acp#client> <https://auth/.sai/agents/aHR0cHM6Ly9pZC95b3lv>.
+_:n3-206 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-207.
+<https://registry/acme/y2b6k.acr#peerReadAccess> <http://www.w3.org/ns/solid/acp#apply> _:n3-206
+}
 <https://registry/acme/wpqyds> {
 <https://registry/acme/wpqyds> a <https://www.w3.org/ns/lws#AccessGrant>;
     <http://www.w3.org/ns/solid/interop#scopeOfGrant> <http://www.w3.org/ns/solid/interop#Inherited>;
@@ -926,6 +951,31 @@ _:n3-54 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-55.
 <https://registry/bob/t2v9cd> a <http://www.w3.org/ns/ldp#Resource>;
     <https://www.w3.org/ns/lws#partOf> <https://registry/bob/grant/>
 }
+<meta:https://registry/bob/t2v9cd.acr> {
+<https://registry/bob/t2v9cd.acr> a <http://www.w3.org/ns/ldp#Resource>
+}
+<https://registry/bob/t2v9cd.acr> {
+<https://registry/bob/t2v9cd.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
+    <http://www.w3.org/ns/solid/acp#resource> <https://registry/bob/t2v9cd>;
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/bob/t2v9cd.acr#fullOwnerAccess>, <https://registry/bob/t2v9cd.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/bob/t2v9cd.acr#fullOwnerAccess>, <https://registry/bob/t2v9cd.acr#peerReadAccess>.
+<https://registry/bob/t2v9cd.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
+_:n3-200 a <http://www.w3.org/ns/solid/acp#Policy>;
+    <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
+_:n3-201 a <http://www.w3.org/ns/solid/acp#Matcher>;
+    <http://www.w3.org/ns/solid/acp#agent> <https://id/bob>;
+    <http://www.w3.org/ns/solid/acp#client> <https://auth/.sai/agents/aHR0cHM6Ly9pZC9ib2I>.
+_:n3-200 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-201.
+<https://registry/bob/t2v9cd.acr#fullOwnerAccess> <http://www.w3.org/ns/solid/acp#apply> _:n3-200.
+<https://registry/bob/t2v9cd.acr#peerReadAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
+_:n3-202 a <http://www.w3.org/ns/solid/acp#Policy>;
+    <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>.
+_:n3-203 a <http://www.w3.org/ns/solid/acp#Matcher>;
+    <http://www.w3.org/ns/solid/acp#agent> <https://id/yoyo>;
+    <http://www.w3.org/ns/solid/acp#client> <https://auth/.sai/agents/aHR0cHM6Ly9pZC95b3lv>.
+_:n3-202 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-203.
+<https://registry/bob/t2v9cd.acr#peerReadAccess> <http://www.w3.org/ns/solid/acp#apply> _:n3-202
+}
 <https://registry/bob/a7t2kq> {
 <https://registry/bob/a7t2kq> a <https://www.w3.org/ns/lws#AccessGrant>;
     <http://www.w3.org/ns/solid/interop#scopeOfGrant> <http://www.w3.org/ns/solid/interop#AllFromRegistry>.
@@ -950,6 +1000,31 @@ _:n3-54 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-55.
 <meta:https://registry/bob/a7t2kq> {
 <https://registry/bob/a7t2kq> a <http://www.w3.org/ns/ldp#Resource>;
     <https://www.w3.org/ns/lws#partOf> <https://registry/bob/grant/>
+}
+<meta:https://registry/bob/a7t2kq.acr> {
+<https://registry/bob/a7t2kq.acr> a <http://www.w3.org/ns/ldp#Resource>
+}
+<https://registry/bob/a7t2kq.acr> {
+<https://registry/bob/a7t2kq.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
+    <http://www.w3.org/ns/solid/acp#resource> <https://registry/bob/a7t2kq>;
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/bob/a7t2kq.acr#fullOwnerAccess>, <https://registry/bob/a7t2kq.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/bob/a7t2kq.acr#fullOwnerAccess>, <https://registry/bob/a7t2kq.acr#peerReadAccess>.
+<https://registry/bob/a7t2kq.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
+_:n3-196 a <http://www.w3.org/ns/solid/acp#Policy>;
+    <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
+_:n3-197 a <http://www.w3.org/ns/solid/acp#Matcher>;
+    <http://www.w3.org/ns/solid/acp#agent> <https://id/bob>;
+    <http://www.w3.org/ns/solid/acp#client> <https://auth/.sai/agents/aHR0cHM6Ly9pZC9ib2I>.
+_:n3-196 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-197.
+<https://registry/bob/a7t2kq.acr#fullOwnerAccess> <http://www.w3.org/ns/solid/acp#apply> _:n3-196.
+<https://registry/bob/a7t2kq.acr#peerReadAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
+_:n3-198 a <http://www.w3.org/ns/solid/acp#Policy>;
+    <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>.
+_:n3-199 a <http://www.w3.org/ns/solid/acp#Matcher>;
+    <http://www.w3.org/ns/solid/acp#agent> <https://id/bob>;
+    <http://www.w3.org/ns/solid/acp#client> <https://data/test-client/public/id>.
+_:n3-198 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-199.
+<https://registry/bob/a7t2kq.acr#peerReadAccess> <http://www.w3.org/ns/solid/acp#apply> _:n3-198
 }
 <meta:https://registry/bob/authorization/> {
 <https://registry/bob/authorization/> a <http://www.w3.org/ns/solid/interop#AuthorizationRegistry>, <http://www.w3.org/ns/ldp#Resource>;
@@ -1474,6 +1549,31 @@ _:n3-90 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-91.
 <https://registry/yoyo/q7w2nz> a <http://www.w3.org/ns/ldp#Resource>;
     <https://www.w3.org/ns/lws#partOf> <https://registry/yoyo/grant/>
 }
+<meta:https://registry/yoyo/q7w2nz.acr> {
+<https://registry/yoyo/q7w2nz.acr> a <http://www.w3.org/ns/ldp#Resource>
+}
+<https://registry/yoyo/q7w2nz.acr> {
+<https://registry/yoyo/q7w2nz.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
+    <http://www.w3.org/ns/solid/acp#resource> <https://registry/yoyo/q7w2nz>;
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/yoyo/q7w2nz.acr#fullOwnerAccess>, <https://registry/yoyo/q7w2nz.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/yoyo/q7w2nz.acr#fullOwnerAccess>, <https://registry/yoyo/q7w2nz.acr#peerReadAccess>.
+<https://registry/yoyo/q7w2nz.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
+_:n3-208 a <http://www.w3.org/ns/solid/acp#Policy>;
+    <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
+_:n3-209 a <http://www.w3.org/ns/solid/acp#Matcher>;
+    <http://www.w3.org/ns/solid/acp#agent> <https://id/yoyo>;
+    <http://www.w3.org/ns/solid/acp#client> <https://auth/.sai/agents/aHR0cHM6Ly9pZC95b3lv>.
+_:n3-208 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-209.
+<https://registry/yoyo/q7w2nz.acr#fullOwnerAccess> <http://www.w3.org/ns/solid/acp#apply> _:n3-208.
+<https://registry/yoyo/q7w2nz.acr#peerReadAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
+_:n3-210 a <http://www.w3.org/ns/solid/acp#Policy>;
+    <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>.
+_:n3-211 a <http://www.w3.org/ns/solid/acp#Matcher>;
+    <http://www.w3.org/ns/solid/acp#agent> <https://id/bob>;
+    <http://www.w3.org/ns/solid/acp#client> <https://auth/.sai/agents/aHR0cHM6Ly9pZC9ib2I>.
+_:n3-210 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-211.
+<https://registry/yoyo/q7w2nz.acr#peerReadAccess> <http://www.w3.org/ns/solid/acp#apply> _:n3-210
+}
 <https://registry/yoyo/vbg74v> {
 <https://registry/yoyo/vbg74v> a <https://www.w3.org/ns/lws#AccessGrant>, <http://www.w3.org/ns/solid/interop#AdminGrant>;
     <http://www.w3.org/ns/solid/interop#scopeOfAdminGrant> <http://www.w3.org/ns/solid/interop#RegistrySet>.
@@ -1503,7 +1603,8 @@ _:n3-90 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-91.
 <https://registry/yoyo/vbg74v.acr> {
 <https://registry/yoyo/vbg74v.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/yoyo/vbg74v>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/yoyo/vbg74v.acr#fullOwnerAccess>, <https://registry/yoyo/vbg74v.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/yoyo/vbg74v.acr#fullOwnerAccess>, <https://registry/yoyo/vbg74v.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/yoyo/vbg74v.acr#fullOwnerAccess>, <https://registry/yoyo/vbg74v.acr#peerReadAccess>.
 <https://registry/yoyo/vbg74v.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-98 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -1550,7 +1651,8 @@ _:n3-100 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-101.
 <https://registry/yoyo/ds0emv.acr> {
 <https://registry/yoyo/ds0emv.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/yoyo/ds0emv>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/yoyo/ds0emv.acr#fullOwnerAccess>, <https://registry/yoyo/ds0emv.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/yoyo/ds0emv.acr#fullOwnerAccess>, <https://registry/yoyo/ds0emv.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/yoyo/ds0emv.acr#fullOwnerAccess>, <https://registry/yoyo/ds0emv.acr#peerReadAccess>.
 <https://registry/yoyo/ds0emv.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-104 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -1597,7 +1699,8 @@ _:n3-106 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-107.
 <https://registry/yoyo/f76tbp.acr> {
 <https://registry/yoyo/f76tbp.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/yoyo/f76tbp>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/yoyo/f76tbp.acr#fullOwnerAccess>, <https://registry/yoyo/f76tbp.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/yoyo/f76tbp.acr#fullOwnerAccess>, <https://registry/yoyo/f76tbp.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/yoyo/f76tbp.acr#fullOwnerAccess>, <https://registry/yoyo/f76tbp.acr#peerReadAccess>.
 <https://registry/yoyo/f76tbp.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-110 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -1729,7 +1832,8 @@ _:n3-kim-app-peer <http://www.w3.org/ns/solid/acp#anyOf> _:n3-kim-app-peer-match
 <https://registry/kim/grt7pq.acr> {
 <https://registry/kim/grt7pq.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/kim/grt7pq>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/kim/grt7pq.acr#fullOwnerAccess>, <https://registry/kim/grt7pq.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/kim/grt7pq.acr#fullOwnerAccess>, <https://registry/kim/grt7pq.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/kim/grt7pq.acr#fullOwnerAccess>, <https://registry/kim/grt7pq.acr#peerReadAccess>.
 <https://registry/kim/grt7pq.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-kim-grant-owner a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -1818,7 +1922,8 @@ _:n3-118 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-119.
 <https://registry/acme/vled83.acr> {
 <https://registry/acme/vled83.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/acme/vled83>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/vled83.acr#fullOwnerAccess>, <https://registry/acme/vled83.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/vled83.acr#fullOwnerAccess>, <https://registry/acme/vled83.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/acme/vled83.acr#fullOwnerAccess>, <https://registry/acme/vled83.acr#peerReadAccess>.
 <https://registry/acme/vled83.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-120 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -1842,7 +1947,8 @@ _:n3-122 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-123.
 <https://registry/acme/wegvwe.acr> {
 <https://registry/acme/wegvwe.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/acme/wegvwe>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/wegvwe.acr#fullOwnerAccess>, <https://registry/acme/wegvwe.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/wegvwe.acr#fullOwnerAccess>, <https://registry/acme/wegvwe.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/acme/wegvwe.acr#fullOwnerAccess>, <https://registry/acme/wegvwe.acr#peerReadAccess>.
 <https://registry/acme/wegvwe.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-124 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -1866,7 +1972,8 @@ _:n3-126 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-127.
 <https://registry/acme/p9m2vr.acr> {
 <https://registry/acme/p9m2vr.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/acme/p9m2vr>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/p9m2vr.acr#fullOwnerAccess>, <https://registry/acme/p9m2vr.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/p9m2vr.acr#fullOwnerAccess>, <https://registry/acme/p9m2vr.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/acme/p9m2vr.acr#fullOwnerAccess>, <https://registry/acme/p9m2vr.acr#peerReadAccess>.
 <https://registry/acme/p9m2vr.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-128 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -1890,7 +1997,8 @@ _:n3-130 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-131.
 <https://registry/acme/hdaymz.acr> {
 <https://registry/acme/hdaymz.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/acme/hdaymz>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/hdaymz.acr#fullOwnerAccess>, <https://registry/acme/hdaymz.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/hdaymz.acr#fullOwnerAccess>, <https://registry/acme/hdaymz.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/acme/hdaymz.acr#fullOwnerAccess>, <https://registry/acme/hdaymz.acr#peerReadAccess>.
 <https://registry/acme/hdaymz.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-132 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -1914,7 +2022,8 @@ _:n3-134 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-135.
 <https://registry/acme/x4j8lm.acr> {
 <https://registry/acme/x4j8lm.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/acme/x4j8lm>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/x4j8lm.acr#fullOwnerAccess>, <https://registry/acme/x4j8lm.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/x4j8lm.acr#fullOwnerAccess>, <https://registry/acme/x4j8lm.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/acme/x4j8lm.acr#fullOwnerAccess>, <https://registry/acme/x4j8lm.acr#peerReadAccess>.
 <https://registry/acme/x4j8lm.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-136 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -1938,7 +2047,8 @@ _:n3-138 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-139.
 <https://registry/acme/q2v9pt.acr> {
 <https://registry/acme/q2v9pt.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/acme/q2v9pt>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/q2v9pt.acr#fullOwnerAccess>, <https://registry/acme/q2v9pt.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/q2v9pt.acr#fullOwnerAccess>, <https://registry/acme/q2v9pt.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/acme/q2v9pt.acr#fullOwnerAccess>, <https://registry/acme/q2v9pt.acr#peerReadAccess>.
 <https://registry/acme/q2v9pt.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-140 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -1962,7 +2072,8 @@ _:n3-142 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-143.
 <https://registry/yoyo/p7n2vx.acr> {
 <https://registry/yoyo/p7n2vx.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/yoyo/p7n2vx>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/yoyo/p7n2vx.acr#fullOwnerAccess>, <https://registry/yoyo/p7n2vx.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/yoyo/p7n2vx.acr#fullOwnerAccess>, <https://registry/yoyo/p7n2vx.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/yoyo/p7n2vx.acr#fullOwnerAccess>, <https://registry/yoyo/p7n2vx.acr#peerReadAccess>.
 <https://registry/yoyo/p7n2vx.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-144 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -1986,7 +2097,8 @@ _:n3-146 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-147.
 <https://registry/yoyo/t5m8qr.acr> {
 <https://registry/yoyo/t5m8qr.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/yoyo/t5m8qr>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/yoyo/t5m8qr.acr#fullOwnerAccess>, <https://registry/yoyo/t5m8qr.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/yoyo/t5m8qr.acr#fullOwnerAccess>, <https://registry/yoyo/t5m8qr.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/yoyo/t5m8qr.acr#fullOwnerAccess>, <https://registry/yoyo/t5m8qr.acr#peerReadAccess>.
 <https://registry/yoyo/t5m8qr.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-148 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -2010,7 +2122,8 @@ _:n3-150 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-151.
 <https://registry/acme/g4yhtm.acr> {
 <https://registry/acme/g4yhtm.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/acme/g4yhtm>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/g4yhtm.acr#fullOwnerAccess>, <https://registry/acme/g4yhtm.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/g4yhtm.acr#fullOwnerAccess>, <https://registry/acme/g4yhtm.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/acme/g4yhtm.acr#fullOwnerAccess>, <https://registry/acme/g4yhtm.acr#peerReadAccess>.
 <https://registry/acme/g4yhtm.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-152 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -2034,7 +2147,8 @@ _:n3-154 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-155.
 <https://registry/acme/wpqyds.acr> {
 <https://registry/acme/wpqyds.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/acme/wpqyds>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/wpqyds.acr#fullOwnerAccess>, <https://registry/acme/wpqyds.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/acme/wpqyds.acr#fullOwnerAccess>, <https://registry/acme/wpqyds.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/acme/wpqyds.acr#fullOwnerAccess>, <https://registry/acme/wpqyds.acr#peerReadAccess>.
 <https://registry/acme/wpqyds.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-156 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -2056,9 +2170,10 @@ _:n3-158 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-159.
 <https://registry/alice/p3m8kr.acr> a <http://www.w3.org/ns/ldp#Resource>
 }
 <https://registry/alice/p3m8kr.acr> {
-<https://registry/alice/p3m8kr.acr#grant> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
+<https://registry/alice/p3m8kr.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/alice/p3m8kr>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/alice/p3m8kr.acr#fullOwnerAccess>, <https://registry/alice/p3m8kr.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/alice/p3m8kr.acr#fullOwnerAccess>, <https://registry/alice/p3m8kr.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/alice/p3m8kr.acr#fullOwnerAccess>, <https://registry/alice/p3m8kr.acr#peerReadAccess>.
 <https://registry/alice/p3m8kr.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-160 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -2080,9 +2195,10 @@ _:n3-162 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-163.
 <https://registry/alice/t7k5nw.acr> a <http://www.w3.org/ns/ldp#Resource>
 }
 <https://registry/alice/t7k5nw.acr> {
-<https://registry/alice/t7k5nw.acr#grant> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
+<https://registry/alice/t7k5nw.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/alice/t7k5nw>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/alice/t7k5nw.acr#fullOwnerAccess>, <https://registry/alice/t7k5nw.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/alice/t7k5nw.acr#fullOwnerAccess>, <https://registry/alice/t7k5nw.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/alice/t7k5nw.acr#fullOwnerAccess>, <https://registry/alice/t7k5nw.acr#peerReadAccess>.
 <https://registry/alice/t7k5nw.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-164 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -3179,7 +3295,8 @@ _:sai-openid-provider-yoyo a <https://www.w3.org/ns/lws#OpenIdProvider>;
 <https://registry/alice/wwp4j6.acr> {
 <https://registry/alice/wwp4j6.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/alice/wwp4j6>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/alice/wwp4j6.acr#fullOwnerAccess>, <https://registry/alice/wwp4j6.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/alice/wwp4j6.acr#fullOwnerAccess>, <https://registry/alice/wwp4j6.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/alice/wwp4j6.acr#fullOwnerAccess>, <https://registry/alice/wwp4j6.acr#peerReadAccess>.
 <https://registry/alice/wwp4j6.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-168 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -3207,7 +3324,8 @@ _:n3-170 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-172.
 <https://registry/alice/qwvbcu.acr> {
 <https://registry/alice/qwvbcu.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/alice/qwvbcu>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/alice/qwvbcu.acr#fullOwnerAccess>, <https://registry/alice/qwvbcu.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/alice/qwvbcu.acr#fullOwnerAccess>, <https://registry/alice/qwvbcu.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/alice/qwvbcu.acr#fullOwnerAccess>, <https://registry/alice/qwvbcu.acr#peerReadAccess>.
 <https://registry/alice/qwvbcu.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-173 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -3235,7 +3353,8 @@ _:n3-175 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-177.
 <https://registry/alice/afiooi.acr> {
 <https://registry/alice/afiooi.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/alice/afiooi>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/alice/afiooi.acr#fullOwnerAccess>, <https://registry/alice/afiooi.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/alice/afiooi.acr#fullOwnerAccess>, <https://registry/alice/afiooi.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/alice/afiooi.acr#fullOwnerAccess>, <https://registry/alice/afiooi.acr#peerReadAccess>.
 <https://registry/alice/afiooi.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-178 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.
@@ -3259,7 +3378,8 @@ _:n3-180 <http://www.w3.org/ns/solid/acp#anyOf> _:n3-181.
 <https://registry/alice/azgyc5.acr> {
 <https://registry/alice/azgyc5.acr#root> a <http://www.w3.org/ns/solid/acp#AccessControlResource>;
     <http://www.w3.org/ns/solid/acp#resource> <https://registry/alice/azgyc5>;
-    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/alice/azgyc5.acr#fullOwnerAccess>, <https://registry/alice/azgyc5.acr#peerReadAccess>.
+    <http://www.w3.org/ns/solid/acp#accessControl> <https://registry/alice/azgyc5.acr#fullOwnerAccess>, <https://registry/alice/azgyc5.acr#peerReadAccess>;
+    <http://www.w3.org/ns/solid/acp#memberAccessControl> <https://registry/alice/azgyc5.acr#fullOwnerAccess>, <https://registry/alice/azgyc5.acr#peerReadAccess>.
 <https://registry/alice/azgyc5.acr#fullOwnerAccess> a <http://www.w3.org/ns/solid/acp#AccessControl>.
 _:n3-182 a <http://www.w3.org/ns/solid/acp#Policy>;
     <http://www.w3.org/ns/solid/acp#allow> <http://www.w3.org/ns/auth/acl#Read>, <http://www.w3.org/ns/auth/acl#Write>, <http://www.w3.org/ns/auth/acl#Control>.

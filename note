@@ -1,0 +1,13 @@
+This is a permissions bug in the seeded data.
+
+Bob signs in successfully, and Vuejectron reads his application registration. It then follows the link to /bob/a7t2kq and gets 403.
+
+I checked the running registry:
+- The grant exists and authorizes Vuejectron.
+- Its access-control document, /bob/a7t2kq.acr, is missing.
+- The inherited policy permits Bob’s authorization agent, but doesn’t permit Bob using Vuejectron.
+So Vuejectron cannot read the grant that describes its own access.
+
+The fix belongs in the [upstream seed fixture (line 929)](/Users/zavalit/Projects/openuji/journey-mesh-vendors/sai-playground/upstream/sai-js/environments/data/registry.trig:929): add the grant’s read policy for Bob + Vuejectron, matching what the existing [`createAcr` function (line 679)](/Users/zavalit/Projects/openuji/journey-mesh-vendors/sai-playground/upstream/sai-js/packages/components/src/temporal/activities/grants.ts:679) creates for new grants.
+
+Logging in again or resetting the world alone will reproduce the same incomplete fixture.

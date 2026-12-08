@@ -22,6 +22,7 @@
     "**/.dagger/sdk/**",
     ".devbox",
     ".turbo",
+    "ujg/.profiles",
     "docs/website/.astro",
     "docs/website/public/likec4-webcomponent.js"
   ]

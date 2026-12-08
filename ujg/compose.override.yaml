@@ -1,0 +1,42 @@
+# Applied on top of the repo's docker-compose.yaml. The shared stack file is
+# never edited from here; every UJG-specific change lives in this overlay.
+
+x-no-tracing: &no-tracing
+  # the stack's dev loop exports traces (with tokens and bodies) to Tempo; the
+  # UJG runs without it, and this switch turns every exporter off
+  OTEL_SDK_DISABLED: 'true'
+
+services:
+  # Observability is not part of the UJG: these only start with
+  # `--profile observability`.
+  tempo:
+    profiles: [observability]
+  grafana:
+    profiles: [observability]
+  temporal-ui:
+    profiles: [observability]
+
+  auth:
+    environment: *no-tracing
+  registry:
+    environment: *no-tracing
+  data:
+    environment: *no-tracing
+  id:
+    environment: *no-tracing
+  worker:
+    environment: *no-tracing
+
+  dns:
+    # Containers resolve *.docker through dnsmasq at 172.16.0.253 directly;
+    # the UJG browsers map *.docker to 127.0.0.1 themselves. Dropping
+    # the host publish avoids fighting macOS for port 53.
+    ports: !reset []
+
+  fuseki:
+    # Docker Desktop's default 8 GB VM is nearly full with this stack, and the
+    # kernel OOM killer picked Fuseki's JVM (1.6 GB RSS, default max heap =
+    # 1/4 of the VM) whenever an app loaded data. The seeded datasets are tiny.
+    # Any JVM honours JAVA_TOOL_OPTIONS, so this works with the stack's command.
+    environment:
+      JAVA_TOOL_OPTIONS: -Xmx512m -XX:+UseSerialGC
