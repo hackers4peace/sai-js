@@ -50,7 +50,7 @@
               :key="role.role"
               size="small"
               class="mr-1"
-              :text="$t('via-role', { role: role.label })"
+              :text="$t('via-role-name', { role: role.label })"
             />
           </template>
         </v-list-item>

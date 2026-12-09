@@ -7,10 +7,13 @@ data = Dane
 # Authentication
 sign-in = Logowanie
 sign-out = Wyloguj
+create = Utwórz
 email-input =
   .label = email
 password-input =
   .label = haslo
+handle-input =
+  .label = nazwa użytkownika
 connect-server = Połącz z serwerem
 
 # Dashboard
@@ -64,7 +67,7 @@ selected-data = Wybrane dane
 select-peers = Wybierz znjomych
 peers-with-access = Znajomi z dostępem
 roles-with-access = Role z dostępem
-via-role = przez { $role }
+via-role-name = przez { $role }
 direct-access = bezpośrednio
 share = Udostępnij
 
@@ -87,10 +90,10 @@ send-link = Wyślij link
 create-invitation = Zaproś
 accept-invitation = Przyjmij zaproszenie
 update-role = Zaktualizuj rolę
-delete-role = Usuń rolę
+activity-delete-role = Usuń rolę
 create-role = Utwórz rolę
-add-admin = Dodaj administratora
-remove-admin = Usuń administratora
+activity-add-admin = Dodaj administratora
+activity-remove-admin = Usuń administratora
 
 invitation-link-input =
   .label = Link z zaproszeniem
