@@ -1,0 +1,45 @@
+# OPERABILITY: how each transition is performed (pointer click).
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/observability.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/operability.context.jsonld
+id: urn:sai:document:bob-app-grant:operability
+type: UJGDocument
+nodes:
+  - id: urn:sai:materialization:login
+    type: TransitionMaterialization
+    materializationTransition: urn:sai:transition:login
+    materializationModality: observability:pointer
+    materializationSteps:
+      - id: urn:sai:step:login-point
+        type: MoveStep
+        stepMoveKind: operability:pointAt
+        stepLocator: urn:sai:locator:login
+      - id: urn:sai:step:login-activate
+        type: ActivationStep
+        previousStep: urn:sai:step:login-point
+  - id: urn:sai:materialization:consent
+    type: TransitionMaterialization
+    materializationTransition: urn:sai:transition:consent
+    materializationModality: observability:pointer
+    materializationSteps:
+      - id: urn:sai:step:consent-point
+        type: MoveStep
+        stepMoveKind: operability:pointAt
+        stepLocator: urn:sai:locator:signIn
+      - id: urn:sai:step:consent-activate
+        type: ActivationStep
+        previousStep: urn:sai:step:consent-point
+  - id: urn:sai:materialization:projects
+    type: TransitionMaterialization
+    materializationTransition: urn:sai:transition:projects
+    materializationModality: observability:pointer
+    materializationSteps:
+      - id: urn:sai:step:projects-point
+        type: MoveStep
+        stepMoveKind: operability:pointAt
+        stepLocator: urn:sai:locator:bob
+      - id: urn:sai:step:projects-activate
+        type: ActivationStep
+        previousStep: urn:sai:step:projects-point

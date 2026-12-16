@@ -26,7 +26,7 @@ const COMPOSE_ARGS = [
 ]
 
 let caroot: string | undefined
-function carootDir(): string {
+export function carootDir(): string {
   if (caroot) {
     return caroot
   }

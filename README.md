@@ -96,7 +96,7 @@ The demo app runs from [examples/vuejectron](https://github.com/hackers4peace/sa
 
 #### Interactive UJG (user journey graph)
 
-The UJG runs the seeded world as isolated browser windows per role, with a panel that shows each role's SAI activities, HTTP traffic, and errors. It runs against this checkout and shares the fixture and account constants with the Playwright e2e suite. Start it with `devbox run ujg`, or run the scripted share journey with `JOURNEY=share-project devbox run ujg`; see [ujg/README.md](ujg/README.md) for prerequisites, options, and the relationship to `ui/authorization/e2e`.
+The UJG runs the seeded world as isolated browser windows per role, with a panel that shows each role's SAI activities, HTTP traffic, and errors. It runs against this checkout and shares the fixture and account constants with the Playwright e2e suite. Start it with `devbox run ujg`; modeled journeys run through Journey Mesh against the running stack (`devbox run ujg:validate` / `devbox run ujg:verify`). See [ujg/README.md](ujg/README.md) for prerequisites, options, and the relationship to `ui/authorization/e2e`.
 
 ## Localization
 

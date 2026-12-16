@@ -57,7 +57,10 @@
       ],
       "ujg": "node ujg/app/main.ts",
       "ujg:reset": "node ujg/app/main.ts --reset",
-      "ujg:stop": "node ujg/app/main.ts stop"
+      "ujg:stop": "node ujg/app/main.ts stop",
+      "ujg:mesh": "npm --prefix ujg run mesh --",
+      "ujg:validate": "npm --prefix ujg run validate",
+      "ujg:verify": "npm --prefix ujg run verify"
     }
   }
 }

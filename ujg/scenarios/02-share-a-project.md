@@ -3,7 +3,6 @@
 **Cast:** Alice (owner), Kim (recipient) · `ROLES=alice,kim devbox run ujg`
 **Starting state:** fresh world (panel → **Reset world**). Alice and Kim are reciprocal peers, and both have authorized Vuejectron. Kim has **no data from Alice** yet.
 **E2E reference:** `ui/authorization/e2e/vuejectron-share.spec.ts` ("alice shares a project…") and `test/share.test.ts`
-**Scripted version:** `JOURNEY=share-project devbox run ujg` runs these steps automatically and logs each one to the panel.
 
 ## Steps
 

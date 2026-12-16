@@ -5,8 +5,7 @@
 //   LOGIN=manual devbox run ujg    sign in through the login form instead of the seeded cookie
 //   devbox run ujg:reset           start from a freshly re-seeded world
 //   devbox run ujg:stop            shut the stack down
-//   JOURNEY=share-project devbox run ujg   open the cast and run a scripted journey
-//   STEP_MS=1500 JOURNEY=share-project devbox run ujg   slower step pacing
+//   devbox run ujg:mesh            run a Journey Mesh job against the stack (see README)
 //
 // Each role is an isolated, persistent Chromium (own cookies, storage, service
 // workers) with Vuejectron and the Authorization UI open. The panel window
@@ -19,16 +18,14 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import { join } from 'node:path'
 
 import { chromium } from 'playwright'
-import type { BrowserContext } from 'playwright'
+import type { BrowserContext, Page } from 'playwright'
 
 import { signIn } from '../../ui/authorization/e2e/support.ts'
-import { journey } from '../journeys/index.ts'
 import type { Actor } from './lib/actors.ts'
 import { ACTORS, PROFILES, ROOT, URLS, actor, parseRoles } from './lib/actors.ts'
 import { addRoleBadge, chromiumArgs } from './lib/browser.ts'
 import type { Emit, TimelineEvent } from './lib/events.ts'
 import { tapActivity, tapHttp } from './lib/events.ts'
-import type { JourneyContext, JourneySession } from './lib/journey.ts'
 import { resetWorld, seed } from './lib/seed.ts'
 import { checkSetup, compose, fetchText, isSeeded, stackRunning, waitReady } from './lib/stack.ts'
 
@@ -36,12 +33,10 @@ const PORT = 7700
 const PANEL_URL = `http://localhost:${PORT}`
 const LOGIN_MANUAL = process.env.LOGIN === 'manual'
 const HEADLESS = process.env.HEADLESS === '1'
-/** JOURNEY=share-project runs a scripted journey after opening the windows. */
-const JOURNEY_ID = process.env.JOURNEY?.trim() || undefined
-/** STEP_MS is the pause after each journey step, so the viewer can follow it. */
-const STEP_MS = Number(process.env.STEP_MS ?? 800)
 /** PLAYWRIGHT_CHROMIUM: a system Chromium (NixOS, distro package) instead of the bundled one. */
 const CHROMIUM = process.env.PLAYWRIGHT_CHROMIUM || undefined
+/** CDP_PORT: base port for the role windows' DevTools endpoints (default 9300, 0 disables). */
+const CDP_PORT = process.env.CDP_PORT ?? '9300'
 /** SCREEN=WxH overrides the measured screen (logical pixels). */
 const SCREEN = process.env.SCREEN?.split('x').map(Number)
 const HISTORY_LIMIT = 2000
@@ -56,7 +51,13 @@ if (process.argv[2] === 'stop') {
   process.exit(0)
 }
 
-type RoleSession = JourneySession
+interface RoleSession {
+  actor: Actor
+  context: BrowserContext
+  app: Page
+  /** Opened lazily by the panel's Authorization button. */
+  auth?: Page
+}
 
 const sessions = new Map<string, RoleSession>()
 const history: Array<TimelineEvent> = []
@@ -108,16 +109,16 @@ function slot(index: number, count: number): Array<string> {
 }
 
 /**
- * CDP_PORT=9300: each role window also listens for the Chrome DevTools
- * Protocol on 9300 + its position in actors.json (alice 9300, bob 9301, …),
- * so scripts can drive the very windows you are looking at
- * (chromium.connectOverCDP('http://127.0.0.1:9300')).
+ * Each role window listens for the Chrome DevTools Protocol on CDP_PORT + its
+ * position in actors.json (default: alice 9300, bob 9301, …), so scripts such
+ * as the Journey Mesh jobs can drive the very windows you are looking at
+ * (chromium.connectOverCDP('http://127.0.0.1:9301')). CDP_PORT=0 disables it.
  */
 function cdpPort(who: Actor): Array<string> {
-  if (!process.env.CDP_PORT) {
+  if (CDP_PORT === '0') {
     return []
   }
-  const port = Number(process.env.CDP_PORT) + Object.keys(ACTORS).indexOf(who.id)
+  const port = Number(CDP_PORT) + Object.keys(ACTORS).indexOf(who.id)
   return [`--remote-debugging-port=${port}`]
 }
 
@@ -139,12 +140,11 @@ async function openRole(who: Actor, index: number, count: number): Promise<void>
 
   const app = context.pages()[0] ?? (await context.newPage())
   await app.goto(URLS.app)
-  const auth = await context.newPage()
-  await auth.goto(URLS.auth)
-  await tapActivity(context, who.id, emit)
+  const stopActivity = tapActivity(who.id, who.cookie, emit)
+  context.once('close', stopActivity)
   await app.bringToFront()
 
-  const session: RoleSession = { actor: who, context, app, auth }
+  const session: RoleSession = { actor: who, context, app }
   sessions.set(who.id, session)
   context.on('close', () => {
     if (sessions.get(who.id) === session) {
@@ -307,15 +307,21 @@ async function route(req: IncomingMessage, res: ServerResponse): Promise<void> {
   }
   if (verb === 'open') {
     const target = url.searchParams.get('target') ?? 'app'
-    if (target === 'app' || target === 'auth') {
-      if (session[target].isClosed()) {
-        session[target] = await session.context.newPage()
-        await session[target].goto(target === 'app' ? URLS.app : URLS.auth)
-      }
-      await session[target].bringToFront()
-    } else {
+    if (target !== 'app' && target !== 'auth') {
       return json(res, 400, { error: `unknown target ${target}` })
     }
+    const existing = target === 'app' ? session.app : session.auth
+    let page = existing && !existing.isClosed() ? existing : undefined
+    if (!page) {
+      page = await session.context.newPage()
+      if (target === 'app') {
+        session.app = page
+      } else {
+        session.auth = page
+      }
+      await page.goto(target === 'app' ? URLS.app : URLS.auth)
+    }
+    await page.bringToFront()
     return json(res, 200, { ok: true })
   }
   return json(res, 404, { error: 'not found' })
@@ -346,16 +352,7 @@ process.on('SIGTERM', () => void shutdown())
 
 // ── start ──
 try {
-  const selected = JOURNEY_ID ? journey(JOURNEY_ID) : undefined
-  const requested = process.env.ROLES ? parseRoles(process.env.ROLES) : undefined
-  const roles = requested ?? (selected ? selected.roles.map(actor) : parseRoles('alice,bob'))
-  if (selected) {
-    for (const id of selected.roles) {
-      if (!roles.some((who) => who.id === id)) {
-        throw new Error(`JOURNEY=${selected.id} needs ROLES to include ${id}`)
-      }
-    }
-  }
+  const roles = parseRoles(process.env.ROLES ?? 'alice,bob')
   checkSetup()
   await new Promise<void>((resolveListen, rejectListen) => {
     server.once('error', (error: NodeJS.ErrnoException) =>
@@ -388,39 +385,6 @@ try {
   }
   setPhase('opening role windows')
   await openRoles(roles)
-
-  if (selected) {
-    setPhase(`journey: ${selected.title}`)
-    const pause = (ms = STEP_MS): Promise<void> =>
-      new Promise<void>((resolve) => {
-        setTimeout(resolve, ms)
-      })
-    const ctx: JourneyContext = {
-      session(id) {
-        const found = sessions.get(id)
-        if (!found) {
-          throw new Error(`role ${id} is not open`)
-        }
-        return found
-      },
-      async step(summary) {
-        stackLog(`▶ ${summary}`)
-        await pause()
-      },
-      pause,
-      appOrigin: URLS.app,
-      uiOrigin: URLS.auth,
-    }
-    try {
-      await selected.run(ctx)
-      stackLog(`journey complete: ${selected.title}`)
-    } catch (error) {
-      const summary = error instanceof Error ? error.message : String(error)
-      emit({ role: 'stack', kind: 'error', summary: `journey failed: ${summary}` })
-      console.error(`journey failed: ${summary}`)
-    }
-  }
-
   setPhase('ready')
   console.log('ready: Ctrl-C closes the windows')
 } catch (error) {

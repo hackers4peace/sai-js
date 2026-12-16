@@ -1,0 +1,27 @@
+# OBSERVABILITY / input modalities and observation events: what kind of evidence (presence, activation, text entry) needs which input modality.
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/observability.context.jsonld
+id: urn:sai:document:bob-app-grant:modalities
+type: UJGDocument
+nodes:
+  - id: urn:sai:inputmodalityprofile:pointer
+    type: InputModalityProfile
+    inputModalities:
+      - observability:pointer
+  - id: urn:openuji:input-modality:keyboard-text-entry
+    type: InputModality
+  - id: urn:sai:inputmodalityprofile:text-entry
+    type: InputModalityProfile
+    inputModalities:
+      - urn:openuji:input-modality:keyboard-text-entry
+  - id: urn:observation-event:presence
+    type: ObservationEvent
+  - id: urn:observation-event:activation
+    type: ObservationEvent
+    requiredInputModalityProfiles:
+      - urn:sai:inputmodalityprofile:pointer
+  - id: urn:observation-event:text-entry
+    type: ObservationEvent
+    requiredInputModalityProfiles:
+      - urn:sai:inputmodalityprofile:text-entry

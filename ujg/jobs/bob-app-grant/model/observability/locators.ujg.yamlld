@@ -1,0 +1,46 @@
+# OBSERVABILITY / locators: how to find each element on the page (accessible role+name, or CSS for fields without an accessible name).
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/l10n.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/observability.context.jsonld
+id: urn:sai:document:bob-app-grant:locators
+type: UJGDocument
+nodes:
+  - id: urn:sai:accessiblefeature:exact
+    type: AccessibleFeature
+    accessibleFeatureName: accessible-name-exact
+    accessibleFeatureValue: "true"
+  - id: urn:sai:locator:login
+    type: AccessibleLocator
+    role: button
+    accessibleName: urn:sai:message:login
+    accessibleFeatures:
+      - urn:sai:accessiblefeature:exact
+  - id: urn:sai:locator:signIn
+    type: AccessibleLocator
+    role: button
+    accessibleName: urn:sai:message:signIn
+    accessibleFeatures:
+      - urn:sai:accessiblefeature:exact
+  - id: urn:sai:locator:bob
+    type: AccessibleLocator
+    role: link
+    accessibleName: urn:sai:message:bob
+    accessibleFeatures:
+      - urn:sai:accessiblefeature:exact
+  - id: urn:sai:locator:cancel
+    type: AccessibleLocator
+    role: button
+    accessibleName: urn:sai:message:cancel
+    accessibleFeatures:
+      - urn:sai:accessiblefeature:exact
+  - id: urn:sai:locator:projects-neon
+    type: CustomLocator
+    extensions:
+      urn:openuji:playwright:css:
+        selector: main:has(a:text-is("Neon"))
+  - id: urn:sai:locator:projects-glitch
+    type: CustomLocator
+    extensions:
+      urn:openuji:playwright:css:
+        selector: main:has(a:text-is("Glitch"))

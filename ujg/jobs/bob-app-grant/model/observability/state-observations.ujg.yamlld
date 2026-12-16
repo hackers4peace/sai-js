@@ -1,0 +1,50 @@
+# OBSERVABILITY / states: each graph state gets a surface and is recognised when its locators are present on the page.
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/observability.context.jsonld
+id: urn:sai:document:bob-app-grant:state-observations
+type: UJGDocument
+nodes:
+  - id: urn:sai:surface:start
+    type: Surface
+    graphNode: urn:sai:state:start
+  - id: urn:sai:observation:start
+    type: ObservationBinding
+    observeSurface: urn:sai:surface:start
+    observationEvent: urn:observation-event:presence
+    expectedMatchCount: 1
+    locators:
+      - urn:sai:locator:login
+  - id: urn:sai:surface:consent
+    type: Surface
+    graphNode: urn:sai:state:consent
+  - id: urn:sai:observation:consent
+    type: ObservationBinding
+    observeSurface: urn:sai:surface:consent
+    observationEvent: urn:observation-event:presence
+    expectedMatchCount: 1
+    locators:
+      - urn:sai:locator:cancel
+  - id: urn:sai:surface:returned
+    type: Surface
+    graphNode: urn:sai:state:returned
+  - id: urn:sai:observation:returned
+    type: ObservationBinding
+    observeSurface: urn:sai:surface:returned
+    observationEvent: urn:observation-event:presence
+    expectedMatchCount: 1
+    locators:
+      - urn:sai:locator:bob
+  - id: urn:sai:surface:projects
+    type: Surface
+    graphNode: urn:sai:state:projects
+  - id: urn:sai:observation:projects
+    type: ObservationBinding
+    observeSurface: urn:sai:surface:projects
+    observationEvent: urn:observation-event:presence
+    expectedMatchCount: 1
+    locators:
+      - urn:sai:locator:projects-neon
+      - urn:sai:locator:projects-glitch

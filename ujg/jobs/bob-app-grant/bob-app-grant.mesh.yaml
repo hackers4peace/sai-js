@@ -1,0 +1,63 @@
+# External-mode Journey Mesh suite: runs the modeled journey against the
+# already running UJG stack (devbox run ujg) without provisioning or seeding.
+# Start the UJG stack with a fresh world first, for example:
+#   devbox run ujg:reset
+#   npm --prefix ujg run verify
+kind: suite
+label: Bob signs into Vuejectron and accesses his projects
+model:
+  use: '@journey-mesh/model-ujg/plugin'
+tests:
+  bob-app-grant:
+    timeoutMs: 180000
+    journeys:
+      - id: bob
+        source: ./bob-app-grant.ujg.yamlld
+        select: urn:sai:scenario:bob-app-grant
+        executor: web
+        operations:
+          consent: urn:sai:state:consent
+          returned: urn:sai:state:returned
+          projects: urn:sai:state:projects
+    inputModes:
+      - id: pointer
+        journeys: { bob: pointer }
+executors:
+  web:
+    use: ../ujg-web-executor.ts
+    options:
+      browser: chromium
+      headless: ${HEADLESS:-true}
+      # The UJG role windows listen on CDP ports CDP_PORT + cast index (alice 9300, bob 9301, ...).
+      cdpBasePort: ${UJG_CDP_PORT:-9300}
+      # Pause after every state check and transition so a viewer can follow along (0 = no pause).
+      stepDelayMs: ${STEP_MS:-800}
+      assertionTimeoutMs: 45000
+      navigationTimeoutMs: 60000
+      launchOptions:
+        # Playwright ignores an empty executablePath and uses its bundled Chromium.
+        executablePath: ${PLAYWRIGHT_CHROMIUM:-}
+        args:
+          - --host-resolver-rules=MAP *.docker 127.0.0.1
+          # Vuejectron registers a service worker, which also needs the local
+          # development certificate accepted. No system CA install.
+          - --ignore-certificate-errors
+      contextOptions:
+        ignoreHTTPSErrors: true
+        viewport: { width: 1280, height: 900 }
+        locale: en-US
+    client:
+      use: ../sai-web-client.ts
+      options:
+        touchpoints:
+          urn:sai:touchpoint:web: { baseURL: 'https://vuejectron.docker' }
+        users:
+          urn:sai:persona:bob:
+            # Seeded development credentials of the UJG cast (public, test-only).
+            username: ${SAI_BOB_EMAIL:-bob@yoyodyne.example}
+            password: ${SAI_BOB_PASSWORD:-password}
+        entries: { sai.vuejectron: / }
+modalitySelectors:
+  pointer:
+    use: '@journey-mesh/modality-selectors/plugin'
+    options: { preset: default, requireMaterialization: true }

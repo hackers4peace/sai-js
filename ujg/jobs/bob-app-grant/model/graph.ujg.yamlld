@@ -1,0 +1,67 @@
+# GRAPH: the journey itself. States, transitions and commands only; no UI, selectors or copy. Read this first.
+# The UJG cast pre-seeds each role's account session cookie (quick login), so
+# Login goes straight to the authorization UI consent screen: no email/password form.
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld
+id: urn:sai:document:bob-app-grant:graph
+type: UJGDocument
+nodes:
+  - id: urn:sai:composite:bob-app-grant
+    type: CompositeState
+    label: Bob accesses his project data
+    subjourneys:
+      - urn:sai:journey:bob-app-grant
+  - id: urn:sai:journey:bob-app-grant
+    type: Journey
+    label: Bob signs into Vuejectron and accesses his project data
+    entries:
+      - id: urn:sai:entry:vuejectron
+        type: JourneyEntry
+        state: urn:sai:state:start
+    defaultEntry: urn:sai:entry:vuejectron
+    states:
+      - id: urn:sai:state:start
+        type: State
+        label: Vuejectron offers login
+      - id: urn:sai:state:consent
+        type: State
+        label: Bob can confirm application consent
+      - id: urn:sai:state:returned
+        type: State
+        label: Bob can select his data in Vuejectron
+      - id: urn:sai:state:projects
+        type: State
+        label: Bob sees both Neon and Glitch in his project list
+    transitions:
+      - id: urn:sai:transition:login
+        type: Transition
+        from: urn:sai:state:start
+        to: urn:sai:state:consent
+        command:
+          id: urn:sai:command:login
+          type: Command
+          label: Start login
+        label: Start login
+      - id: urn:sai:transition:consent
+        type: Transition
+        from: urn:sai:state:consent
+        to: urn:sai:state:returned
+        command:
+          id: urn:sai:command:consent
+          type: Command
+          label: Confirm application consent
+        label: Confirm application consent
+      - id: urn:sai:transition:projects
+        type: Transition
+        from: urn:sai:state:returned
+        to: urn:sai:state:projects
+        command:
+          id: urn:sai:command:projects
+          type: Command
+          label: Open Bob's project data
+        label: Open Bob's project data
+  - id: urn:sai:index:bob-app-grant
+    type: JourneyEntryIndex
+    entries:
+      - urn:sai:entry:vuejectron

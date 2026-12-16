@@ -1,0 +1,25 @@
+# Expected successful user journey; HTTP diagnostics and revision expectations live outside this model.
+# Final recognition intersects two main-container locators: BOTH named project links must exist.
+#
+# Document map (all under ./model):
+#   graph.ujg.yamlld                              journey, states, transitions, commands
+#   scenario.ujg.yamlld                           persona, touchpoint, entry binding, scenario
+#   l10n.ujg.yamlld                               user-visible copy
+#   observability/locators.ujg.yamlld             how elements are found
+#   observability/modalities.ujg.yamlld           input modalities and observation events
+#   observability/state-observations.ujg.yamlld   how each state is recognised
+#   observability/command-observations.ujg.yamlld how each command is observed
+#   operability.ujg.yamlld                        how each transition is performed
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+id: urn:sai:document:bob-app-grant
+type: UJGDocument
+imports:
+  - ./model/graph.ujg.yamlld
+  - ./model/scenario.ujg.yamlld
+  - ./model/l10n.ujg.yamlld
+  - ./model/observability/locators.ujg.yamlld
+  - ./model/observability/modalities.ujg.yamlld
+  - ./model/observability/state-observations.ujg.yamlld
+  - ./model/observability/command-observations.ujg.yamlld
+  - ./model/operability.ujg.yamlld

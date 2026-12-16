@@ -1,0 +1,29 @@
+# SCENARIO: who (persona), where (web touchpoint), where the journey starts (entry binding) and which scenario is selected by the mesh test.
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/entry-binding.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/scenario.context.jsonld
+id: urn:sai:document:bob-app-grant:scenario
+type: UJGDocument
+nodes:
+  - id: urn:sai:entrybinding:vuejectron
+    type: EntryBinding
+    entry: urn:sai:entry:vuejectron
+    bindingValue: sai.vuejectron
+  - id: urn:sai:touchpoint:web
+    type: Touchpoint
+    journeys:
+      - urn:sai:journey:bob-app-grant
+  - id: urn:sai:persona:bob
+    type: Persona
+    touchpoints:
+      - urn:sai:touchpoint:web
+  - id: urn:sai:scenario:bob-app-grant
+    type: Scenario
+    label: Bob signs into Vuejectron and accesses his project data
+  - id: urn:sai:scenario-step:bob-app-grant
+    type: Step
+    scenario: urn:sai:scenario:bob-app-grant
+    subject: urn:sai:composite:bob-app-grant

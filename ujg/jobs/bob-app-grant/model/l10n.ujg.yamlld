@@ -1,0 +1,42 @@
+# LOCALIZATION: the user-visible copy (English) that locators match by accessible name.
+"@context":
+  - https://ujg.specs.openuji.org/ed/ns/core.context.jsonld
+  - https://ujg.specs.openuji.org/ed/ns/l10n.context.jsonld
+id: urn:sai:document:bob-app-grant:l10n
+type: UJGDocument
+nodes:
+  - id: urn:sai:locale:en
+    type: Locale
+    localeCode: en
+  - id: urn:sai:message:login
+    type: MessageMeta
+    defaultLocale: urn:sai:locale:en
+  - id: urn:sai:message-value:login
+    type: Message
+    messageMeta: urn:sai:message:login
+    locale: urn:sai:locale:en
+    messageValue: Login
+  - id: urn:sai:message:signIn
+    type: MessageMeta
+    defaultLocale: urn:sai:locale:en
+  - id: urn:sai:message-value:signIn
+    type: Message
+    messageMeta: urn:sai:message:signIn
+    locale: urn:sai:locale:en
+    messageValue: Sign In
+  - id: urn:sai:message:bob
+    type: MessageMeta
+    defaultLocale: urn:sai:locale:en
+  - id: urn:sai:message-value:bob
+    type: Message
+    messageMeta: urn:sai:message:bob
+    locale: urn:sai:locale:en
+    messageValue: Bob
+  - id: urn:sai:message:cancel
+    type: MessageMeta
+    defaultLocale: urn:sai:locale:en
+  - id: urn:sai:message-value:cancel
+    type: Message
+    messageMeta: urn:sai:message:cancel
+    locale: urn:sai:locale:en
+    messageValue: Cancel

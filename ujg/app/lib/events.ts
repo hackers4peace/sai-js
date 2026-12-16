@@ -1,6 +1,12 @@
-import type { BrowserContext, Page } from 'playwright'
+import { readFileSync } from 'node:fs'
+import type { ClientRequest } from 'node:https'
+import { request } from 'node:https'
+import { join } from 'node:path'
+
+import type { BrowserContext } from 'playwright'
 
 import { URLS } from './actors.ts'
+import { HOST_IP, carootDir } from './stack.ts'
 
 export type EventKind = 'activity' | 'http' | 'error' | 'system'
 
@@ -36,12 +42,6 @@ export function tapHttp(context: BrowserContext, role: string, emit: Emit): void
     }
     if (url.pathname === '/.sai/events' || url.pathname.startsWith('/otlp')) {
       return
-    }
-    if (
-      request.resourceType() === 'document' &&
-      url.pathname === '/.well-known/openid-configuration'
-    ) {
-      return // the activity tap's own page
     }
     const status = response.status()
     // a 401 is the first leg of the LWS/OAuth handshake (challenge → token → retry)
@@ -80,20 +80,27 @@ function summarize(message: StreamMessage): string {
 }
 
 /**
- * The SAI activity stream of one role: a tab on the authorization server's
- * origin reads GET /.sai/events with the role's account cookie and forwards
- * every NDJSON line (ui/authorization/e2e/support.ts watchActivityDone). The page is
- * a public well-known document, so visiting it does not refresh the account
- * cookie. Until the role is signed in the stream answers 401; the tap retries.
+ * The SAI activity stream of one role, read directly from this process with the
+ * role's account cookie (the same GET /.sai/events the e2e watchActivityDone
+ * helper uses). Nothing is opened in the role's browser window. Until the role
+ * is signed in the stream answers 401; the tap retries every 2 seconds.
+ * Returns a stop function that aborts the stream and its retry timer.
  */
-export async function tapActivity(
-  context: BrowserContext,
-  role: string,
-  emit: Emit
-): Promise<Page> {
+export function tapActivity(role: string, cookie: string, emit: Emit): () => void {
+  const target = new URL(`${URLS.authServer}/.sai/events`)
+  let stopped = false
   let lastStatus = ''
-  const page = await context.newPage()
-  await page.exposeFunction('saiEvent', (line: string) => {
+  let current: ClientRequest | undefined
+  let retry: NodeJS.Timeout | undefined
+
+  const setStatus = (status: string): void => {
+    if (status !== lastStatus) {
+      lastStatus = status
+      emit({ role, kind: 'system', summary: `activity stream: ${status}` })
+    }
+  }
+
+  const accept = (line: string): void => {
     try {
       const message = JSON.parse(line) as StreamMessage
       if (message.type === 'heartbeat') {
@@ -103,60 +110,82 @@ export async function tapActivity(
     } catch {
       emit({ role, kind: 'activity', summary: 'unparsed line', detail: line })
     }
-  })
-  await page.exposeFunction('saiStatus', (status: string) => {
-    if (status !== lastStatus) {
-      lastStatus = status
-      emit({ role, kind: 'system', summary: `activity stream: ${status}` })
+  }
+
+  const later = (): void => {
+    if (stopped) {
+      return
     }
-  })
-  await page.goto(`${URLS.authServer}/.well-known/openid-configuration`)
-  void page
-    .evaluate(async (label) => {
-      document.title = `${label} · SAI activity tap`
-      const w = window as unknown as {
-        saiEvent: (line: string) => Promise<void>
-        saiStatus: (status: string) => Promise<void>
+    retry = setTimeout(connect, 2000)
+  }
+
+  const connect = (): void => {
+    if (stopped) {
+      return
+    }
+    let settled = false
+    const finish = (status?: string): void => {
+      if (settled || stopped) {
+        return
       }
-      for (;;) {
-        try {
-          const response = await fetch('/.sai/events', { credentials: 'include' })
-          if (response.status !== 200 || !response.body) {
-            await w.saiStatus(`not signed in (${response.status})`)
-            await new Promise<void>((resolve) => {
-              setTimeout(resolve, 2000)
-            })
-            continue
-          }
-          await w.saiStatus('connected')
-          const reader = response.body.getReader()
-          const decoder = new TextDecoder()
-          let buffer = ''
-          for (;;) {
-            const { value, done } = await reader.read()
-            if (done) {
-              break
-            }
-            buffer += decoder.decode(value, { stream: true })
-            let newline = buffer.indexOf('\n')
-            while (newline >= 0) {
-              const line = buffer.slice(0, newline).trim()
-              buffer = buffer.slice(newline + 1)
-              if (line) {
-                await w.saiEvent(line)
-              }
-              newline = buffer.indexOf('\n')
-            }
-          }
-          await w.saiStatus('disconnected')
-        } catch (error) {
-          await w.saiStatus(`error: ${String(error)}`)
+      settled = true
+      current = undefined
+      if (status) {
+        setStatus(status)
+      }
+      later()
+    }
+    const req = request(
+      {
+        host: HOST_IP,
+        port: 443,
+        servername: target.hostname,
+        path: `${target.pathname}${target.search}`,
+        headers: {
+          host: target.hostname,
+          cookie: `css-account=${cookie}`,
+          accept: 'application/x-ndjson',
+        },
+        ca: readFileSync(join(carootDir(), 'rootCA.pem')),
+      },
+      (res) => {
+        if (res.statusCode !== 200) {
+          res.resume()
+          finish(`not signed in (${res.statusCode})`)
+          return
         }
-        await new Promise<void>((resolve) => {
-          setTimeout(resolve, 2000)
+        setStatus('connected')
+        res.setEncoding('utf8')
+        let buffer = ''
+        res.on('data', (chunk: string) => {
+          buffer += chunk
+          let newline = buffer.indexOf('\n')
+          while (newline >= 0) {
+            const line = buffer.slice(0, newline).trim()
+            buffer = buffer.slice(newline + 1)
+            if (line) {
+              accept(line)
+            }
+            newline = buffer.indexOf('\n')
+          }
         })
+        res.on('end', () => finish('disconnected'))
+        res.on('error', (error) => finish(`error: ${error.message}`))
       }
-    }, role)
-    .catch(() => undefined) // the page closed
-  return page
+    )
+    current = req
+    req.on('error', (error) => {
+      if (!stopped) {
+        finish(`error: ${error.message}`)
+      }
+    })
+    req.end()
+  }
+
+  connect()
+  return () => {
+    stopped = true
+    clearTimeout(retry)
+    current?.destroy()
+  }
 }
